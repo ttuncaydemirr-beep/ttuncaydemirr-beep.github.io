@@ -35,6 +35,9 @@ header{position:sticky;top:0;z-index:10;background:rgba(14,19,32,.92);backdrop-f
 .brand h1{font-size:17px;font-weight:700;letter-spacing:-.01em}
 .brand small{display:block;font-size:12px;color:var(--muted);font-weight:500}
 .updline{font-size:11px;color:var(--muted);font-weight:500;padding-bottom:10px}
+.freshline{display:block;background:none;border:0;padding:0 0 10px;margin:-6px 0 0;font:500 11px inherit;font-family:inherit;color:var(--muted);text-align:left;cursor:pointer}
+.freshnote{font-size:11px;line-height:1.45;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 10px;margin:-2px 0 10px}
+.freshline[hidden],.freshnote[hidden]{display:none}
 .filters{display:flex;gap:8px;padding-bottom:12px;flex-wrap:wrap}
 .seg{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:3px;width:100%;max-width:480px}
 .seg button{flex:1;border:0;background:none;color:var(--muted);font:600 13px inherit;font-family:inherit;padding:6px 4px;border-radius:7px;cursor:pointer;white-space:nowrap}
@@ -213,6 +216,8 @@ body[data-st=auth] #btnRef,body[data-st=auth] #updTxt{display:none}
       <button class="btn ghost sm" id="btnRef" data-a="refresh">Yenile</button>
     </div>
     <div class="updline" id="updTxt">Son güncelleme: —</div>
+    <button class="freshline" id="freshTxt" data-a="fresh" aria-expanded="false" hidden></button>
+    <div class="freshnote" id="freshNote" hidden>Google istatistik raporlarını 3–4 gün geriden yayınlar; sürümler, yorumlar ve hatalar her gün güncellenir.</div>
     <div class="filters" id="filters">
       <div class="seg" id="range">
         <button id="r_7" data-a="range" data-r="7">7 gün</button><button id="r_30" data-a="range" data-r="30" class="on">30 gün</button><button id="r_90" data-a="range" data-r="90">90 gün</button><button id="r_365" data-a="range" data-r="365">365 gün</button><button id="r_all" data-a="range" data-r="all">Tümü</button>
@@ -635,6 +640,10 @@ function buildModel(raw){
   const nz=v=>isNum(v)?v:0,pkOk={};m.apps.forEach(a=>pkOk[a.pkg]=1);m.pkOk=pkOk;
   m.sales=[];
   arr(gl.satis_gunluk).forEach(r=>{if(!r)return;const i=ix(r.tarih);if(isNaN(i))return;m.sales.push({i,pk:String(r.paket||''),sku:String(r.sku||''),cc:String(r.ulke||'??'),cur:String(r.para_birimi||'?'),n:nz(r.adet),rn:nz(r.iade_adet),gross:nz(r.tutar),ref:nz(r.iade_tutar)})});
+  m.lastKur=NaN;
+  m.apps.forEach(a=>Object.keys(obj(obj(a.raw.kurulum).overview)).forEach(d=>{const n=dn(d);if(!isNaN(n)&&!(n<=m.lastKur))m.lastKur=n}));
+  m.lastSale=NaN;
+  m.sales.forEach(r=>{if(r.i>=0&&r.i<N){const n=m.S0+r.i;if(!(n<=m.lastSale))m.lastSale=n}});
   m.aylik=[];
   arr(gl.aylik).forEach(r=>{if(!r||!/^\d{4}-\d{2}/.test(String(r.ay||'')))return;m.aylik.push({ay:String(r.ay).slice(0,7),pk:String(r.paket||''),cc:String(r.ulke||'??'),sku:String(r.sku||''),cur:String(r.para_birimi||'?'),brut:nz(r.brut),iade:nz(r.iade),ucret:nz(r.google_ucreti),vergi:nz(r.vergi),net:nz(r.net),toplam:nz(r.toplam)})});
   const ct={};m.sales.forEach(r=>ct[r.cur]=(ct[r.cur]||0)+Math.abs(r.gross+r.ref));
@@ -785,9 +794,29 @@ const dotH=a=>`<span class="dot" style="background:${esc(a.color)}"></span>`;
 const hasK=(apps,cs,key)=>apps.some(a=>scope(a,cs).has[key]);
 const hasQ=(apps,cs,key)=>apps.some(a=>qsc(a,cs)[key].n>0);
 const dayLbl=i=>fmtDay(M.S0+i);
-function periodTxt(){
+function periodTxt(fresh){
   const L=Math.min(R(),M.N);
-  return `${dayLbl(M.N-L)} – ${dayLbl(M.N-1)} · `+(S.all?'ilk veriden bugüne':`önceki ${R()} günle karşılaştırma`)+(BK()===7?' · grafikler haftalık':'');
+  const lag=fresh&&isFinite(M.lastKur)&&M.S0+M.N-1>M.lastKur?` · son veri günü ${fmtDay(M.lastKur,{day:'numeric',month:'short'})}`:'';
+  return `${dayLbl(M.N-L)} – ${dayLbl(M.N-1)} · `+(S.all?'ilk veriden bugüne':`önceki ${R()} günle karşılaştırma`)+(BK()===7?' · grafikler haftalık':'')+lag;
+}
+/* "Kas'a", "Kas 2026'ya": Türkçe yönelme eki */
+const DAT_AY=['ya','a','a','e','a','a','e','ya','e','ye','a','ya'];
+const DAT_RK=['a','e','ye','e','e','e','ya','ye','e','a'];
+const DAT_ON=['a','a','ye','a','a','ye','a','e','e','a'];
+function freshTxt(){
+  const parts=[];
+  if(isFinite(M.lastKur)){const mi=dtDate(M.lastKur).getUTCMonth();parts.push(`Kurulum verileri: ${fmtDay(M.lastKur,{day:'numeric',month:'short'})}'${DAT_AY[mi]} kadar`)}
+  if(isFinite(M.lastSale)){const mi=dtDate(M.lastSale).getUTCMonth();parts.push(`Gelir: ${fmtDay(M.lastSale,{day:'numeric',month:'short'})}'${DAT_AY[mi]} kadar`)}
+  else{let best='';M.aylik.forEach(r=>{if(r.ay>best)best=r.ay});
+    const y=+best.slice(0,4),mo=+best.slice(5,7);
+    if(best&&y>=2015&&mo>=1&&mo<=12){const n=Math.round(Date.UTC(y,mo-1,1)/864e5),d=y%10,suf=d?DAT_RK[d]:DAT_ON[Math.floor(y/10)%10];parts.push(`Gelir: ${fmtDay(n,{month:'short',year:'numeric'})}'${suf} kadar`)}}
+  return parts.join(' · ');
+}
+const setExp=v=>{const b=$('#freshTxt');if(b&&b.setAttribute)b.setAttribute('aria-expanded',String(v))};
+function renderFresh(){
+  const t=freshTxt(),b=$('#freshTxt'),n=$('#freshNote');
+  b.textContent=t;b.hidden=!t;
+  if(!t){n.hidden=true;setExp(false)}
 }
 
 /* ---------- Genel ---------- */
@@ -799,7 +828,7 @@ const KPI_APP=[['Şu an yüklü (cihaz)','installed',fN],['Toplam yükleyen','to
 function renderGenel(){
   const apps=selApps(),cs=S.country,rg=R();
   const cur=agg(apps,cs,rg),prev=prevOf(apps,cs);
-  $('#periodTxt').textContent=periodTxt();
+  $('#periodTxt').textContent=periodTxt(true);
   $('#genelEmpty').hidden=M.hasStats||M.sales.length>0;
   $('#hDau').textContent=BK()===7?'Aktif cihaz (haftalık, son değer)':'Aktif cihaz (yüklü, günlük)';
   kpis('#kpiGenel',cur,prev,KPI_APP);
@@ -1383,6 +1412,7 @@ function initUI(){
   if(!S.repK||!M.months.some(x=>x.key===S.repK))S.repK=cm.key;
   const d=obj(M.raw.durum);
   $('#updTxt').textContent='Son güncelleme: '+(d.calisma_zamani?fIst(d.calisma_zamani):'—');
+  renderFresh();
   GOALS=null;
 }
 
@@ -1427,6 +1457,7 @@ function act(a,d){
   switch(a){
     case 'login':return;
     case 'refresh':case 'retry':load();return;
+    case 'fresh':{const n=$('#freshNote');n.hidden=!n.hidden;setExp(!n.hidden);return}
     case 'logout':logout();return;
     case 'tab':case 'go':if(M)go(d.v);return;
     case 'range':if(!M)return;S.all=d.r==='all';S.range=S.all?30:+d.r;render();return;
