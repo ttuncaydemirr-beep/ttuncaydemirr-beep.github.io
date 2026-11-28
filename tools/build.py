@@ -29,6 +29,8 @@ DOC_LANGS = LANGS + ["es", "pt", "ru", "id"]
 BACK_LABELS = {"es": "Volver al estudio", "pt": "Voltar ao estúdio", "ru": "Вернуться в студию", "id": "Kembali ke studio"}
 EMAIL = "nilkaren.tuncay.demir@gmail.com"
 
+import hashlib
+ASSET_V = hashlib.sha1(b"".join((SRC / f).read_bytes() for f in ("tokens.css", "site.css", "js/flags.js"))).hexdigest()[:8]
 content = json.loads((SRC / "content.json").read_text(encoding="utf-8"))
 apps_cfg = json.loads((SRC / "apps.json").read_text(encoding="utf-8"))
 apps_by_slug = {a["slug"]: a for a in content["apps"]}
@@ -78,7 +80,7 @@ def page(lang, title, body, *, path, alternates=None, noindex=False, description
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 {desc}{robots}{alt}<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/site.css?v={ASSET_V}">
 {head_extra}</head>
 <body>
 <a class="skip" href="#main">{esc(ui(lang, "skip_to_content"))}</a>
@@ -184,7 +186,7 @@ def build_home(lang):
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page(lang, f"Demir Games Studio – {ui(lang, 'nav_apps')}", body, path=f"/{lang}/",
                         alternates=alternates_for("/{lang}/"), description=st["intro"],
-                        head_extra='<script src="/assets/js/flags.js" defer></script>\n'), encoding="utf-8")
+                        head_extra=f'<script src="/assets/js/flags.js?v={ASSET_V}" defer></script>\n'), encoding="utf-8")
 
 
 LANG_PICK_JS = """<script>
@@ -361,7 +363,7 @@ def build_root_and_404():
 {''.join(f'<link rel="alternate" hreflang="{l}" href="{SITE_URL}/{l}/">' for l in LANGS)}
 <link rel="alternate" hreflang="x-default" href="{SITE_URL}/en/">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/site.css?v={ASSET_V}">
 <script>
 (function(){{var L=["tr","en","de","ar"],n=navigator.languages||[navigator.language||"en"],p="en";
 for(var i=0;i<n.length;i++){{var c=(n[i]||"").slice(0,2).toLowerCase();if(L.indexOf(c)>=0){{p=c;break;}}}}
