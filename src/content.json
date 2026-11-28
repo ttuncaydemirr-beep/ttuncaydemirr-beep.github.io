@@ -308,7 +308,11 @@
       "invitation_not_found": "Bu davetiye bulunamadı",
       "invitation_check_link": "Aldığınız bağlantıyı kontrol edin",
       "not_found_title": "Sayfa bulunamadı",
-      "not_found_text": "Aradığınız sayfa yok ya da taşınmış olabilir. Stüdyo ana sayfasına dönebilirsiniz."
+      "not_found_text": "Aradığınız sayfa yok ya da taşınmış olabilir. Stüdyo ana sayfasına dönebilirsiniz.",
+      "flag_tr": "Türk bayrağı",
+      "flag_studio": "Demir Games Studio bayrağı",
+      "ataturk_quote": "“Yurtta sulh, cihanda sulh.”",
+      "nov10": "10 Kasım 1938'de aramızdan ayrılan Gazi Mustafa Kemal Atatürk'ü saygı ve özlemle anıyoruz."
     },
     "en": {
       "nav_apps": "Apps",
@@ -332,7 +336,11 @@
       "invitation_not_found": "This invitation could not be found",
       "invitation_check_link": "Check the link you received",
       "not_found_title": "Page not found",
-      "not_found_text": "The page you are looking for does not exist or may have moved. You can go back to the studio home page."
+      "not_found_text": "The page you are looking for does not exist or may have moved. You can go back to the studio home page.",
+      "flag_tr": "Flag of Türkiye",
+      "flag_studio": "Demir Games Studio flag",
+      "ataturk_quote": "“Peace at home, peace in the world.”",
+      "nov10": "We remember with respect and longing Mustafa Kemal Atatürk, founder of the Republic of Türkiye, who passed away on 10 November 1938."
     },
     "de": {
       "nav_apps": "Apps",
@@ -356,7 +364,11 @@
       "invitation_not_found": "Diese Einladung wurde nicht gefunden",
       "invitation_check_link": "Prüfen Sie den Link, den Sie erhalten haben",
       "not_found_title": "Seite nicht gefunden",
-      "not_found_text": "Die gesuchte Seite existiert nicht oder wurde verschoben. Sie können zur Startseite des Studios zurückkehren."
+      "not_found_text": "Die gesuchte Seite existiert nicht oder wurde verschoben. Sie können zur Startseite des Studios zurückkehren.",
+      "flag_tr": "Flagge der Türkei",
+      "flag_studio": "Flagge von Demir Games Studio",
+      "ataturk_quote": "„Frieden in der Heimat, Frieden in der Welt.“",
+      "nov10": "Wir gedenken in Ehrfurcht und Sehnsucht Mustafa Kemal Atatürks, des Gründers der Republik Türkei, der am 10. November 1938 verstarb."
     },
     "ar": {
       "nav_apps": "التطبيقات",
@@ -380,7 +392,11 @@
       "invitation_not_found": "تعذّر العثور على هذه الدعوة",
       "invitation_check_link": "تحقق من الرابط الذي وصلك",
       "not_found_title": "الصفحة غير موجودة",
-      "not_found_text": "الصفحة التي تبحث عنها غير موجودة أو ربما نُقلت. يمكنك العودة إلى الصفحة الرئيسية للاستوديو."
+      "not_found_text": "الصفحة التي تبحث عنها غير موجودة أو ربما نُقلت. يمكنك العودة إلى الصفحة الرئيسية للاستوديو.",
+      "flag_tr": "علم تركيا",
+      "flag_studio": "علم Demir Games Studio",
+      "ataturk_quote": "«سلامٌ في الوطن، سلامٌ في العالم.»",
+      "nov10": "نستذكر بكل احترام وحنين مصطفى كمال أتاتورك، مؤسس الجمهورية التركية، الذي توفي في 10 نوفمبر 1938."
     }
   }
 }

@@ -79,3 +79,17 @@ img{max-width:100%;height:auto}
 .shots{flex:1 1 100%;display:flex;gap:.6rem;overflow-x:auto;padding-top:.25rem}
 .shots img{height:260px;width:auto;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);flex:none}
 @media (max-width:520px){.app-body{flex:none;width:100%}.shots{flex:none;width:100%}.shots img{height:220px}}
+/* Bayraklar */
+.hero-side{display:flex;flex-direction:column;align-items:center;gap:1.5rem}
+.flags{display:flex;gap:18px;align-items:flex-end;direction:ltr}
+.pole{position:relative;width:150px;height:210px}
+.pole::before{content:"";position:absolute;inset-inline-start:0;top:6px;bottom:0;width:5px;border-radius:3px;
+  background:linear-gradient(90deg,#8d8794,#e9e6ec 45%,#9b95a2)}
+.pole::after{content:"";position:absolute;inset-inline-start:-3.5px;top:0;width:12px;height:12px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#fff3c4,#d9a93b 55%,#9a7117)}
+.pole canvas{position:absolute;inset-inline-start:5px;top:12px;width:145px;height:110px;transition:top 1.2s ease}
+.flags--half .pole canvas{top:78px}
+.quote{font-family:var(--font-display);font-size:1.15rem;color:var(--text);margin-top:-.25rem}
+.quote bdi{color:var(--text-muted);font-family:var(--font-body);font-size:.95rem;white-space:nowrap}
+.nov10{border-inline-start:3px solid var(--text);padding:.4rem .9rem;background:var(--surface-2);border-radius:6px;max-width:44rem}
+@media (max-width:520px){.pole{width:120px;height:170px}.pole canvas{width:116px;height:88px}.flags--half .pole canvas{top:62px}}

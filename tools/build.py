@@ -157,8 +157,16 @@ def build_home(lang):
     <div class="hero-text">
       <h1>Demir Games Studio</h1>
       <p class="lead">{esc(st['intro'])}</p>
+      <p class="quote"><span>{esc(ui(lang, 'ataturk_quote'))}</span> <bdi>— Mustafa Kemal Atatürk</bdi></p>
+      <p class="nov10" hidden>{esc(ui(lang, 'nov10'))}</p>
     </div>
-    <ul class="hero-icons" aria-label="{esc(ui(lang, 'nav_apps'))}">{strip}</ul>
+    <div class="hero-side">
+      <div class="flags" role="group" aria-label="{esc(ui(lang, 'flag_tr'))} · {esc(ui(lang, 'flag_studio'))}">
+        <div class="pole"><canvas data-flag="tr" role="img" aria-label="{esc(ui(lang, 'flag_tr'))}"></canvas></div>
+        <div class="pole"><canvas data-flag="studio" role="img" aria-label="{esc(ui(lang, 'flag_studio'))}"></canvas></div>
+      </div>
+      <ul class="hero-icons" aria-label="{esc(ui(lang, 'nav_apps'))}">{strip}</ul>
+    </div>
   </div>
 </section>
 <section class="wrap" id="apps" aria-labelledby="apps-h">
@@ -175,7 +183,8 @@ def build_home(lang):
     out = ROOT / lang / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page(lang, f"Demir Games Studio – {ui(lang, 'nav_apps')}", body, path=f"/{lang}/",
-                        alternates=alternates_for("/{lang}/"), description=st["intro"]), encoding="utf-8")
+                        alternates=alternates_for("/{lang}/"), description=st["intro"],
+                        head_extra='<script src="/assets/js/flags.js" defer></script>\n'), encoding="utf-8")
 
 
 LANG_PICK_JS = """<script>
@@ -369,7 +378,7 @@ location.replace("/"+p+"/");}})();
 
 
 def copy_assets():
-    for sub in ("icons", "fonts", "shots"):
+    for sub in ("icons", "fonts", "shots", "js"):
         s = SRC / sub
         if s.is_dir():
             dst = ROOT / "assets" / sub
