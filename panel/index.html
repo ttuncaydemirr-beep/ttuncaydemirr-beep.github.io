@@ -16,6 +16,7 @@
 <link rel="icon" type="image/png" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
 :root{
@@ -206,6 +207,13 @@ body[data-st=auth] #btnRef,body[data-st=auth] #updTxt{display:none}
 .srcrow .sh{display:flex;justify-content:space-between;gap:10px;align-items:center}
 .srcrow .sn{font-weight:700}
 .srcrow p{color:var(--muted);font-size:12px;line-height:1.45;margin-top:4px}
+.yrkart{padding:0;overflow:hidden}
+.yrbas{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;color:inherit;font-family:inherit;text-align:left;padding:13px 14px;cursor:pointer;min-height:48px}
+.yrbas b{font:600 16px 'Fredoka','Plus Jakarta Sans',sans-serif}
+.yrbas small{color:var(--muted);font-size:12px;font-weight:600;flex:1;min-width:0}
+.yrbas .yrok{color:var(--muted);font-size:18px;transition:transform .2s}
+.yrbas[aria-expanded=false] .yrok{transform:rotate(-90deg)}
+.yrgovde{padding:0 10px 10px}
 </style>
 </head>
 <body data-st="loading">
@@ -252,6 +260,7 @@ body[data-st=auth] #btnRef,body[data-st=auth] #updTxt{display:none}
   <!-- GENEL BAKIŞ -->
   <section class="view" id="v-genel">
     <h2>Genel Bakış</h2>
+    <section class="card yrkart" id="yerleskeKart"><button class="yrbas" id="yerleskeBas" type="button" aria-expanded="true" aria-controls="yerleskeGovde"><b>Yerleşke</b><small id="yerleskeOzet"></small><span class="yrok" aria-hidden="true">▾</span></button><div class="yrgovde" id="yerleskeGovde"></div></section>
     <p class="sub" id="periodTxt"></p>
     <div class="card emp" id="genelEmpty" hidden>Henüz veri yok — Google istatistik raporları geldiğinde burada görünecek. Aşağıda sürüm bilgileri şimdiden listeleniyor.</div>
     <button class="card ytsum" id="ytSum" data-a="go" data-v="kanal" hidden></button>
@@ -438,6 +447,9 @@ body[data-st=auth] #btnRef,body[data-st=auth] #updTxt{display:none}
   <button id="t_diger" data-a="tab" data-v="diger"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>Diğer</button>
 </nav>
 
+<script src="yerleske/tema.js"></script>
+<script src="yerleske/parcalar.js"></script>
+<script src="yerleske/yerleske.js"></script>
 <script>
 'use strict';
 /* =====================================================================
@@ -825,7 +837,19 @@ const lvl=(v,l)=>v>l?2:v>=.75*l?1:0;
 const LV=[['İyi','t-prod'],['Sınıra yakın','t-rev'],['Sınırı aştı','t-bad']];
 const lvBadge=n=>`<span class="track ${LV[n][1]}">${LV[n][0]}</span>`;
 const KPI_APP=[['Şu an yüklü (cihaz)','installed',fN],['Toplam yükleyen','total',fN],['Yeni kurulum','inst',fN],['Kaldırma','un',fN,true],['Aktif cihaz (ort.)','users',fN],['Satış geliri (tahmini)','rev',fM],['Çökme oranı','crash',fP,true],['Ortalama puan','rate',fR]];
+/* Yerleşke: yüklenmiş modelden kampüs sahnesi (hata olsa da panel çalışmaya devam eder) */
+function renderYerleske(){
+  try{
+    const Y=window.Yerleske;if(!Y||!M)return;
+    Y.goster($('#yerleskeGovde'),Y.modeldenVeri(M,{qual,short}),{
+      bas:$('#yerleskeBas'),ozet:$('#yerleskeOzet'),
+      uygulamayaGit:id=>{S.detail=id;go('uygulamalar');try{setTimeout(()=>{const el=$('#appDetail');if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'})},60)}catch(e){}},
+      gelireGit:()=>go('gelir')
+    });
+  }catch(e){try{console.error('yerleşke hatası:',e&&e.message)}catch(x){}}
+}
 function renderGenel(){
+  renderYerleske();
   const apps=selApps(),cs=S.country,rg=R();
   const cur=agg(apps,cs,rg),prev=prevOf(apps,cs);
   $('#periodTxt').textContent=periodTxt(true);

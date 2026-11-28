@@ -1,0 +1,221 @@
+/* =====================================================================
+   Yerleşke — TEMA (tek nesne)
+   Renkler, ölçüler, süreler, gündüz/gece paletleri ve mevsim kancaları
+   burada. Görünümü değiştirmek için çoğunlukla yalnızca bu dosya
+   düzenlenir. Başka dosyalar renk/ölçü/süre sabiti içermemelidir.
+   ===================================================================== */
+(function (g) {
+  'use strict';
+
+  /* ---------- küçük renk yardımcıları ---------- */
+  function hex2rgb(h) {
+    h = String(h).replace('#', '');
+    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    var n = parseInt(h, 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function rgb2hex(c) {
+    return '#' + c.map(function (v) {
+      v = Math.max(0, Math.min(255, Math.round(v)));
+      return (v < 16 ? '0' : '') + v.toString(16);
+    }).join('');
+  }
+  /* a rengini b rengine t oranında yaklaştırır (0..1) */
+  function karistir(a, b, t) {
+    var x = hex2rgb(a), y = hex2rgb(b);
+    return rgb2hex([x[0] + (y[0] - x[0]) * t, x[1] + (y[1] - x[1]) * t, x[2] + (y[2] - x[2]) * t]);
+  }
+  var acik = function (h, t) { return karistir(h, '#ffffff', t); };
+  var koyu = function (h, t) { return karistir(h, '#101828', t); };
+
+  /* Bir taban renkten 3 tonlu yüzey takımı: üst en açık, sol orta, sağ en koyu,
+     kenar = aynı tonun koyusu. (siyah kontur yok) */
+  function ton(h) {
+    return { ust: acik(h, 0.16), sol: h, sag: koyu(h, 0.2), kenar: koyu(h, 0.34) };
+  }
+
+  var T = {
+    surum: 1,
+
+    /* ---------- izometrik ızgara ---------- */
+    fayans: { w: 64, h: 32 },   // 2:1 fayans
+    adim: 3.4,                  // iki fabrika yuvası arası (fayans): bina alanı + yol şeridi
+    yolGenis: 0.7,              // yol şeridi genişliği (fayans)
+    adaKenar: 0.9,              // son yuva yolundan ada kenarına boşluk (fayans)
+    adaDerinlik: 20,            // adanın toprak kalınlığı (px)
+    kenarKalin: 1.3,            // 3 tonlu yüzeylerin ince kenar çizgisi (px)
+
+    /* ---------- temel renkler (gündüz) ---------- */
+    renk: {
+      cimA: '#6CBF73', cimB: '#4F9D5D',
+      yol: '#C9B79C',
+      toprak: '#9A7A56',
+      hqDuvar: '#F4E3C1', hqCati: '#E4572E',
+      fabDuvar: '#8FB8DE', fabCati: '#3D5A99',
+      altin: '#FFC857',
+      duman: '#E8ECF4',
+      yesil: '#2ED3A0', sari: '#FFB020', kirmizi: '#FF5C6C', gri: '#9AA3B5',
+      kapi: '#9C6B43',
+      govdeAgac: '#8A5A3A',
+      yaprakA: '#3FA35E', yaprakB: '#5CBB6C',
+      cit: '#F1E6D0',
+      lambaDirek: '#5B6478',
+      cam: '#CFE8F7',
+      cevre: '#F7F9FC',       // etiket yazısı
+      etiketZemin: '#0E1320',
+      metal: '#B8C4D6',
+      kutu: '#D9A441',
+      santiye: '#F2994A',
+      kum: '#D8C08A',
+      deriA: '#F3C9A0',
+      isciRenkleri: ['#E4572E', '#3D8BFD', '#F2C230', '#9B5DE5', '#2ED3A0']
+    },
+
+    /* ---------- gökyüzü ve gündüz/gece ---------- */
+    gunduz: { bas: 6, bit: 18 },    // 06–18 gündüz, aksi gece
+    gece: {
+      karisim: 0.52,                // gündüz renklerinin geceye karışma oranı
+      renk: '#0F1A44',              // gece tonu
+      pencere: '#FFD36B',           // yanan pencere
+      isik: '#FFE9A6',              // lamba ışığı (düz açık çokgen)
+      isikOpaklik: 0.30
+    },
+    gok: {
+      gunduz: { ust: '#9ED8F5', alt: '#D5F0FA', bulut: '#FFFFFF', gunes: '#FFE27A' },
+      gece: { ust: '#16224F', alt: '#16224F', bulut: '#4A5A92', ay: '#F4F1D0', yildiz: '#FFF6C9' }
+    },
+
+    /* ---------- seviye (aktif cihaz → fabrika boyu) ---------- */
+    seviye: {
+      esikler: [10, 100, 1000],     // <10 → 1, <100 → 2, <1000 → 3, ≥1000 → 4
+      /* fabrika ölçüleri: w,d = taban (fayans), h = duvar yüksekliği (px), cati = çatı yüksekliği */
+      olcu: [
+        null,
+        { w: 1.0, d: 1.0, h: 20, cati: 14, baca: 1 },
+        { w: 1.3, d: 1.3, h: 26, cati: 16, baca: 1 },
+        { w: 1.65, d: 1.65, h: 33, cati: 18, baca: 2 },
+        { w: 2.0, d: 2.0, h: 40, cati: 20, baca: 2 }
+      ]
+    },
+
+    /* ---------- veri → görsel eşleme sabitleri ---------- */
+    esle: {
+      /* son 7 günlük günlük kurulum toplamı → duman parçacığı sayısı (en çok 4) */
+      dumanEsik: [[1, 1], [3, 2], [10, 3], [30, 4]],   // [en az kurulum, parçacık]
+      dumanEnFazla: 4,
+      dumanSureYavas: 6.0,          // sn (az kurulum)
+      dumanSureHizli: 2.4,          // sn (çok kurulum)
+      dumanHizOlcek: 2.2,           // süre = yavaş − log10(1+kurulum)·bu
+      /* işçi sayısı = round(sqrt(aktif cihaz) / bol), en çok enFazla */
+      iscibol: 2.0, isciEnFazla: 5,
+      /* kalite sınırları (Google kötü davranış eşikleri, %) */
+      crashSinir: 1.09, anrSinir: 0.47, uyariOran: 0.75,
+      konfetiGun: 3,                // en yeni sürüm bu kadar gün içinde göründüyse
+      satisGun: 7                   // kamyon için satış penceresi (veri ekseninin son günleri)
+    },
+
+    /* ---------- süreler (sn) ve hızlar ---------- */
+    zaman: {
+      bantAkis: 1.1,                // konveyör dash döngüsü
+      isciYuru: [5.5, 8.5],         // işçi bir yönde yürüme süresi aralığı
+      kamyonHiz: 70,                // px/sn
+      kamyonBekleme: [2.5, 7],
+      tamirDongu: 6.5,
+      kivilcim: 0.55,
+      konfeti: 3.2,
+      bayrak: 1.4,
+      isaretNabiz: 1.3,
+      isaretSalinim: 2.8,
+      vinc: 7,
+      bulut: [60, 110],
+      yildiz: 3.5,
+      gecisCrossfade: 0
+    },
+
+    /* ---------- yazı tipleri ---------- */
+    yazi: {
+      baslik: "'Fredoka','Nunito',system-ui,sans-serif",
+      ui: "'Nunito','Plus Jakarta Sans',system-ui,sans-serif"
+    },
+
+    /* ---------- mevsim kancaları ----------
+       sezon: 'yaz' | 'ilkbahar' | 'sonbahar' | 'kis'
+       Her mevsim yalnızca değişen renkleri yazar; palet() bunları taban renklerin üstüne bindirir. */
+    sezon: 'yaz',
+    sezonOtomatik: false,           // true: tarihe göre otomatik (gunSezon)
+    sezonlar: {
+      yaz: {},
+      ilkbahar: { cimA: '#7CCB7D', cimB: '#5DB06A', yaprakA: '#4FB373', yaprakB: '#8AD48C', cicek: '#FF9DC6' },
+      sonbahar: { cimA: '#A8B65A', cimB: '#8E9C48', yaprakA: '#E07A2F', yaprakB: '#F2A33C', cicek: '#E4572E' },
+      kis: { cimA: '#EEF4F8', cimB: '#D8E5EE', yaprakA: '#3C7D59', yaprakB: '#EAF2F6', toprak: '#8C93A3', cicek: '#FFFFFF', kar: true }
+    },
+
+    /* ---------- bayraklar / ayarlar ---------- */
+    sahne: {
+      darGenislik: 520,             // bu genişlikten dar kapta: yüksek kutu + başlangıç yakınlaştırması
+      darOran: 0.95, darZoom: 1.32, genisZoom: 1.1,
+      zoomMin: 0.8,                 // sığdırma ölçeğine göre
+      zoomMax: 4,
+      zoomAdim: 1.4,
+      sinirPay: 34,                 // içerik sınırı etrafına boşluk (px)
+      enBoyMin: 0.55,               // kutu yüksekliği = genişlik·oran (içeriğe göre sınırlanır)
+      enBoyMax: 1.05,
+      isciOlcek: 1.35,              // işçi/tamirci çizim ölçeği
+      isaretOlcek: 1.4,             // durum işareti ölçeği
+      kamyonOlcek: 1.25
+    },
+    depolamaAnahtari: 'pp_yerleske_acik',
+
+    /* ---------- yardımcılar (parcalar.js ve yerleske.js kullanır) ---------- */
+    ton: ton, karistir: karistir, acik: acik, koyu: koyu,
+
+    seviyeDe: function (n) {
+      if (typeof n !== 'number' || !isFinite(n)) return 0;   // 0 = veri yok
+      var e = T.seviye.esikler;
+      return n < e[0] ? 1 : n < e[1] ? 2 : n < e[2] ? 3 : 4;
+    },
+
+    gunduzMu: function (d) {
+      var h = (d || new Date()).getHours();
+      return h >= T.gunduz.bas && h < T.gunduz.bit;
+    },
+
+    gunSezon: function (d) {
+      var m = (d || new Date()).getMonth();
+      return m >= 2 && m <= 4 ? 'ilkbahar' : m >= 5 && m <= 7 ? 'yaz' : m >= 8 && m <= 10 ? 'sonbahar' : 'kis';
+    },
+
+    /* Çözülmüş palet: parcalar bunu alır. gece=true ise renkler geceye doğru kararır,
+       durum renkleri (yeşil/amber/kırmızı) ve altın canlı kalır. */
+    palet: function (gece, sezon, tarih) {
+      var ad = sezon || (T.sezonOtomatik ? T.gunSezon(tarih) : T.sezon);
+      var r = {}, k;
+      for (k in T.renk) r[k] = T.renk[k];
+      var s = T.sezonlar[ad] || {};
+      for (k in s) r[k] = s[k];
+      var canli = { yesil: 1, sari: 1, kirmizi: 1, gri: 1, altin: 1, cevre: 1, etiketZemin: 1, isciRenkleri: 1, cicek: 1, kar: 1 };
+      var C = { gece: !!gece, sezon: ad, kar: !!r.kar, tema: T };
+      var mix = function (h) { return gece ? karistir(h, T.gece.renk, T.gece.karisim) : h; };
+      for (k in r) {
+        if (k === 'isciRenkleri') C[k] = r[k].map(function (x) { return gece ? karistir(x, T.gece.renk, 0.25) : x; });
+        else if (typeof r[k] === 'string') C[k] = canli[k] ? r[k] : mix(r[k]);
+        else C[k] = r[k];
+      }
+      /* hazır 3 tonlu takımlar */
+      C.tCimA = ton(C.cimA); C.tCimB = ton(C.cimB);
+      C.tHqDuvar = ton(C.hqDuvar); C.tHqCati = ton(C.hqCati);
+      C.tFabDuvar = ton(C.fabDuvar); C.tFabCati = ton(C.fabCati);
+      C.tAltin = ton(C.altin); C.tKapi = ton(C.kapi); C.tMetal = ton(C.metal);
+      C.tToprak = ton(C.toprak); C.tYol = ton(C.yol); C.tKutu = ton(C.kutu);
+      C.pencere = gece ? T.gece.pencere : C.cam;
+      C.pencereKenar = gece ? '#C99A2E' : koyu(C.cam, 0.35);
+      C.isik = T.gece.isik;
+      C.gok = gece ? T.gok.gece : T.gok.gunduz;
+      C.duman = gece ? karistir(T.renk.duman, T.gece.renk, 0.35) : T.renk.duman;
+      return C;
+    }
+  };
+
+  g.YerleskeTema = T;
+  if (typeof module !== 'undefined' && module.exports) module.exports = T;
+})(typeof window !== 'undefined' ? window : globalThis);
