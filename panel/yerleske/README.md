@@ -38,6 +38,27 @@ Genel ekranın en üstündeki katlanır kart. Play Paneli'nin gerçek verisinden
 
 ## Kurallar
 
+## Renkler ve bayraklar
+
+**Renk kuralı (kesin):** binalarda ve çevre parçalarında lacivert / koyu mavi YOK; sarı hiçbir zaman lacivertin yanında kullanılmaz. Sarı/altın yalnızca kırmızının yanında (aksan) durur.
+
+* Fabrika duvarları: sıcak krem / açık kiremit / yumuşak taş tonları (`renk.fabDuvarlar`), çatılar Galatasaray kırmızısı ailesi + sıcak turuncu-kırmızı (`renk.fabCatilar`: #B3102F, #C8102E, #9E0E28 …; 3 tonlu gölgeleme). Yuva sırasına göre döngüyle seçilir, komşular farklı görünür.
+* HQ: krem duvar, #C8102E çatı, altın süs; levha koyu bordo + altın yazı. Kamyon kırmızı, yükü altın; işçiler kırmızı/turuncu/yeşil/gri.
+* Uygulamanın vurgu rengi büyük yüzeyde kullanılmaz: yalnızca duvarda ince tabela şeridi ve etiket çerçevesi (mavi olsa bile küçük).
+* Etiket zemini koyu sıcak gri `#2A2526`. Gece gökyüzü derin mor-siyah `#1A1424`. Gölgeler/koyulaştırma hedefi sıcak koyu kahve (lacivert değil). Gölet açık mavi kalır, yanında sarı yok.
+
+**Bayrak meydanı:** adanın bir köşesinde kaldırımlı küçük meydan, üç direk. Yeri/boyutu/direk sırası `tema.js` → `bayrakAlani` (`kose: 'sag'|'sol'|'arka'|'on'`, `uzat`, `boyut`, `direkler`). Parça: `parcalar.js` → `bayrak(tip, C, {x,y,yuk})` ve `plaza()`; derinlik `gx+gy` ile sıralanır. Dalgalanma yalnızca CSS `transform` (`yr-dalga`).
+
+| Direk | Bayrak |
+|---|---|
+| `tr` (en uzun) | Türk bayrağı: 3:2, kırmızı #E30A17, beyaz hilal ve beş köşeli yıldız (resmî orana yakın, 1200×800 birim) |
+| `gs` | Sarı #FDB912 ve kırmızı #A90432 dikey ikiye bölünmüş; yalnız renk, arma/yazı yok |
+| `dgs` | Demir Games Studio: sıcak koyu zemin, altın baklava + "DGS", altın çerçeve, alt kırmızı şerit |
+
+**10 Kasım (Atatürk'ü Anma Günü):** her yıl cihazın yerel tarihi 10 Kasım ise üç bayrak da direğin ortasına iner (`bayrakAlani.yariOran`) ve çok daha sakin durur (`yr-sakin`). Günler `tema.js` → `yariya: [{ ay: 11, gun: 10 }]` (başka gün eklenebilir); kontrol `yerleske.js` → `yariDirekMi(tarih)`, otomatik. Önizlemede `#10kasim` adresi veya "10 Kas." düğmesi bu durumu gösterir.
+
+## Kurallar
+
 * Siyah kontur yok; her yüzey 3 ton (üst açık, sol orta, sağ koyu) + aynı tonun koyusu ince kenar. Gradyan, bulanıklık, SVG filtresi yok.
 * Durum asla yalnız renkle verilmez (şekil + simge).
 * Animasyonlar CSS; kart kapalıyken, sekme gizliyken ve ekran dışındayken duraklar; `prefers-reduced-motion` ise sahne durağandır.

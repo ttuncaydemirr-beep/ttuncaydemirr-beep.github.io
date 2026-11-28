@@ -26,7 +26,8 @@
     return rgb2hex([x[0] + (y[0] - x[0]) * t, x[1] + (y[1] - x[1]) * t, x[2] + (y[2] - x[2]) * t]);
   }
   var acik = function (h, t) { return karistir(h, '#ffffff', t); };
-  var koyu = function (h, t) { return karistir(h, '#101828', t); };
+  /* koyulaştırma hedefi sıcak koyu kahve-bordo (lacivert değil): kırmızı/krem tonlar mora/maviye kaymaz */
+  var koyu = function (h, t) { return karistir(h, '#2A1A1A', t); };
 
   /* Bir taban renkten 3 tonlu yüzey takımı: üst en açık, sol orta, sağ en koyu,
      kenar = aynı tonun koyusu. (siyah kontur yok) */
@@ -50,39 +51,47 @@
       cimA: '#6CBF73', cimB: '#4F9D5D',
       yol: '#C9B79C',
       toprak: '#9A7A56',
-      hqDuvar: '#F4E3C1', hqCati: '#E4572E',
-      fabDuvar: '#8FB8DE', fabCati: '#3D5A99',
-      altin: '#FFC857',
-      duman: '#E8ECF4',
+      /* HQ: krem duvar + Galatasaray kırmızısı çatı + altın süs. Lacivert/koyu mavi YOK. */
+      hqDuvar: '#F4E3C1', hqCati: '#C8102E',
+      /* fabrikalar: sıcak krem / açık kiremit / yumuşak taş duvarlar; kırmızı ailesi çatılar.
+         Yuva sırasına göre döngüyle seçilir (komşular farklı görünür). */
+      fabDuvar: '#EAD9BC', fabCati: '#B3102F',
+      fabDuvarlar: ['#F3E3C3', '#EBC4A0', '#E2D5BE', '#EED2AE', '#DCCDB5', '#F0DCC0'],
+      fabCatilar: ['#B3102F', '#C8102E', '#9E0E28', '#D2451E', '#B3102F', '#C23B22'],
+      altin: '#FDB912',
+      duman: '#EFE9E6',
       yesil: '#2ED3A0', sari: '#FFB020', kirmizi: '#FF5C6C', gri: '#9AA3B5',
       kapi: '#9C6B43',
       govdeAgac: '#8A5A3A',
       yaprakA: '#3FA35E', yaprakB: '#5CBB6C',
       cit: '#F1E6D0',
-      lambaDirek: '#5B6478',
+      lambaDirek: '#6B6264',
       cam: '#CFE8F7',
       cevre: '#F7F9FC',       // etiket yazısı
-      etiketZemin: '#0E1320',
-      metal: '#B8C4D6',
+      etiketZemin: '#2A2526',
+      metal: '#CFC6BC',
       kutu: '#D9A441',
       santiye: '#F2994A',
       kum: '#D8C08A',
       deriA: '#F3C9A0',
-      isciRenkleri: ['#E4572E', '#3D8BFD', '#F2C230', '#9B5DE5', '#2ED3A0']
+      pantolon: '#4A4244',    // işçi/tamirci pantolonu (sıcak koyu gri)
+      plaza: '#E6D5B8', plazaB: '#D3BE9A',   // bayrak meydanı kaldırımı
+      direk: '#E9E1D8',                      // bayrak direği
+      isciRenkleri: ['#E4572E', '#D62839', '#2E9E6B', '#8E8A88', '#F08A24']   // kırmızı/turuncu/yeşil/gri
     },
 
     /* ---------- gökyüzü ve gündüz/gece ---------- */
     gunduz: { bas: 6, bit: 18 },    // 06–18 gündüz, aksi gece
     gece: {
       karisim: 0.52,                // gündüz renklerinin geceye karışma oranı
-      renk: '#0F1A44',              // gece tonu
+      renk: '#1A1424',              // gece tonu (derin mor-siyah)
       pencere: '#FFD36B',           // yanan pencere
       isik: '#FFE9A6',              // lamba ışığı (düz açık çokgen)
       isikOpaklik: 0.30
     },
     gok: {
       gunduz: { ust: '#9ED8F5', alt: '#D5F0FA', bulut: '#FFFFFF', gunes: '#FFE27A' },
-      gece: { ust: '#16224F', alt: '#16224F', bulut: '#4A5A92', ay: '#F4F1D0', yildiz: '#FFF6C9' }
+      gece: { ust: '#1A1424', alt: '#1A1424', bulut: '#4B3E66', ay: '#F4F1D0', yildiz: '#FFF6C9' }
     },
 
     /* ---------- seviye (aktif cihaz → fabrika boyu) ---------- */
@@ -124,6 +133,9 @@
       kivilcim: 0.55,
       konfeti: 3.2,
       bayrak: 1.4,
+      dalga: 2.8,
+      dalgaSakin: 9,                // yarıda bayrak: çok hafif sallanma döngüsü
+      /* meydandaki bayrakların dalgalanma döngüsü: dalga */
       isaretNabiz: 1.3,
       isaretSalinim: 2.8,
       vinc: 7,
@@ -147,13 +159,35 @@
       yaz: {},
       ilkbahar: { cimA: '#7CCB7D', cimB: '#5DB06A', yaprakA: '#4FB373', yaprakB: '#8AD48C', cicek: '#FF9DC6' },
       sonbahar: { cimA: '#A8B65A', cimB: '#8E9C48', yaprakA: '#E07A2F', yaprakB: '#F2A33C', cicek: '#E4572E' },
-      kis: { cimA: '#EEF4F8', cimB: '#D8E5EE', yaprakA: '#3C7D59', yaprakB: '#EAF2F6', toprak: '#8C93A3', cicek: '#FFFFFF', kar: true }
+      kis: { cimA: '#EEF4F8', cimB: '#D8E5EE', yaprakA: '#3C7D59', yaprakB: '#EAF2F6', toprak: '#9A8F8A', cicek: '#FFFFFF', kar: true }
+    },
+
+    /* ---------- bayrak meydanı (köşede küçük kaldırımlı alan, üç direk) ----------
+       kose: 'sag' | 'sol' | 'arka' | 'on'  (ekranda adanın hangi köşesi)
+       uzat: ada o köşeye doğru bu kadar fayans büyür (tam sayı)
+       boyut: meydan kenarı (fayans) · pay: ada kenarından boşluk
+       direkler: direk sırası (meydanın içinde ekranda soldan sağa, ortadaki en öndedir);
+                 tip: 'tr' Türk bayrağı | 'gs' sarı-kırmızı (yalnız renk, arma/yazı YOK) | 'dgs' stüdyo bayrağı
+                 yuk: direk boyu (px) — Türk bayrağı en uzun direkte */
+    bayrakAlani: {
+      goster: true, kose: 'sag', uzat: 2, boyut: 2.3, pay: 0.35, aralik: 0.95,
+      bayrakGenis: 34, bayrakYuk: 22.7,
+      yariOran: 0.5,                // yarıya inmiş bayrak: bezin üstü direğin bu oranında (0.5 = orta)
+      direkler: [{ tip: 'tr', yuk: 94 }, { tip: 'gs', yuk: 76 }, { tip: 'dgs', yuk: 58 }]
+    },
+    /* Yarıya indirilen günler (cihaz yerel tarihi, her yıl otomatik): ay 1–12, gün 1–31.
+       10 Kasım = Atatürk'ü Anma Günü → üç bayrak da yarıya iner ve sakin durur. */
+    yariya: [{ ay: 11, gun: 10 }],
+    bayrakRenk: {
+      trKirmizi: '#E30A17', trBeyaz: '#FFFFFF',
+      gsSari: '#FDB912', gsKirmizi: '#A90432',
+      dgsZemin: '#2A2526', dgsAltin: '#FDB912', dgsKirmizi: '#C8102E'
     },
 
     /* ---------- bayraklar / ayarlar ---------- */
     sahne: {
       darGenislik: 520,             // bu genişlikten dar kapta: yüksek kutu + başlangıç yakınlaştırması
-      darOran: 0.95, darZoom: 1.32, genisZoom: 1.1,
+      darOran: 0.78, darZoom: 1.0, genisZoom: 1.1,
       zoomMin: 0.8,                 // sığdırma ölçeğine göre
       zoomMax: 4,
       zoomAdim: 1.4,
@@ -193,11 +227,12 @@
       for (k in T.renk) r[k] = T.renk[k];
       var s = T.sezonlar[ad] || {};
       for (k in s) r[k] = s[k];
-      var canli = { yesil: 1, sari: 1, kirmizi: 1, gri: 1, altin: 1, cevre: 1, etiketZemin: 1, isciRenkleri: 1, cicek: 1, kar: 1 };
+      var canli = { bayrakRenk: 1, yesil: 1, sari: 1, kirmizi: 1, gri: 1, altin: 1, cevre: 1, etiketZemin: 1, isciRenkleri: 1, cicek: 1, kar: 1 };
       var C = { gece: !!gece, sezon: ad, kar: !!r.kar, tema: T };
       var mix = function (h) { return gece ? karistir(h, T.gece.renk, T.gece.karisim) : h; };
       for (k in r) {
         if (k === 'isciRenkleri') C[k] = r[k].map(function (x) { return gece ? karistir(x, T.gece.renk, 0.25) : x; });
+        else if (k === 'fabDuvarlar' || k === 'fabCatilar') C[k] = r[k].map(mix);
         else if (typeof r[k] === 'string') C[k] = canli[k] ? r[k] : mix(r[k]);
         else C[k] = r[k];
       }
@@ -205,10 +240,12 @@
       C.tCimA = ton(C.cimA); C.tCimB = ton(C.cimB);
       C.tHqDuvar = ton(C.hqDuvar); C.tHqCati = ton(C.hqCati);
       C.tFabDuvar = ton(C.fabDuvar); C.tFabCati = ton(C.fabCati);
+      C.tFabDuvarlar = C.fabDuvarlar.map(ton); C.tFabCatilar = C.fabCatilar.map(ton);
+      C.tPlaza = ton(C.plaza);
       C.tAltin = ton(C.altin); C.tKapi = ton(C.kapi); C.tMetal = ton(C.metal);
       C.tToprak = ton(C.toprak); C.tYol = ton(C.yol); C.tKutu = ton(C.kutu);
       C.pencere = gece ? T.gece.pencere : C.cam;
-      C.pencereKenar = gece ? '#C99A2E' : koyu(C.cam, 0.35);
+      C.pencereKenar = gece ? '#C99A2E' : '#8C8179';
       C.isik = T.gece.isik;
       C.gok = gece ? T.gok.gece : T.gok.gunduz;
       C.duman = gece ? karistir(T.renk.duman, T.gece.renk, 0.35) : T.renk.duman;

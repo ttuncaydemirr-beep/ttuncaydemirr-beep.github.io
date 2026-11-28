@@ -47,7 +47,7 @@
   function golge(C, x, y, w, d, h) {
     var sx = h * 0.55, sy = h * 0.2, a = [], k, c = [[x, y], [x + w, y], [x + w, y + d], [x, y + d]];
     for (k = 0; k < 4; k++) { var p = pt(c[k][0], c[k][1], 0); a.push(p); a.push([p[0] + sx, p[1] + sy]); }
-    return poly(zarf(a), '#0B1020', null, ' fill-opacity="' + (C.gece ? 0.22 : 0.17) + '"');
+    return poly(zarf(a), '#1A1012', null, ' fill-opacity="' + (C.gece ? 0.22 : 0.17) + '"');
   }
 
   /* kutu yüzeylerinde parametrik dörtgenler (u,v ∈ 0..1) */
@@ -110,7 +110,7 @@
     var band = T.ton(C.gece ? T.karistir('#F4E3C1', T.gece.renk, 0.5) : '#F4E3C1');
     var s = kutu(x, y, ws, ws, zb, hh, t);
     s += kutu(x - 0.02, y - 0.02, ws + 0.04, ws + 0.04, zb + hh * 0.72, hh * 0.1, band);
-    s += kutu(x - 0.05, y - 0.05, ws + 0.1, ws + 0.1, zb + hh - 3.5, 3.5, T.ton(C.gece ? '#3A4468' : '#5B6478'));
+    s += kutu(x - 0.05, y - 0.05, ws + 0.1, ws + 0.1, zb + hh - 3.5, 3.5, T.ton(C.gece ? '#3E3436' : '#6B6264'));
     var top = pt(x + ws / 2, y + ws / 2, zb + hh);
     return { svg: s, x: top[0], y: top[1] - 2 };
   }
@@ -185,17 +185,25 @@
   function fabrika(C, o) {
     var L = o.seviye, m = T.seviye.olcu[L], cx = o.cx, cy = o.cy, w = m.w, d = m.d, h = m.h, rh = m.cati;
     var x = cx - w / 2, y = cy - d / 2;
-    var wall = C.tFabDuvar, roof = C.tFabCati;
-    var acc = T.ton(C.gece ? T.karistir(o.aksan, T.gece.renk, 0.2) : o.aksan);
+    var vy = Math.abs(o.varyant | 0);
+    var wall = C.tFabDuvarlar[vy % C.tFabDuvarlar.length], roof = C.tFabCatilar[(vy * 5 + Math.floor(vy / 3)) % C.tFabCatilar.length];
+    var acc = C.tAltin;                       // çatı şeridi: kırmızı yanında altın (sarı+kırmızı)
+    var aksanRenk = C.gece ? T.karistir(o.aksan, T.gece.renk, 0.2) : o.aksan;
     var s = '', bacalar = [], B, ust;
+    /* uygulamanın vurgu rengi yalnızca duvarda ince bir tabela şeridi (büyük yüzeyde kullanılmaz) */
+    function tabela(Bx) {
+      var q = yuzSol(Bx.x, Bx.y, Bx.w, Bx.d, Bx.zb, Bx.h, 0.1, 0.9, 0.86, 0.95);
+      return poly(q, aksanRenk, T.koyu(aksanRenk, 0.4));
+    }
 
     s += golge(C, x - 0.05, y - 0.05, w + 0.1, d + 0.1, h + rh * 0.6);
     /* temel (taş kaide) */
-    s += kutu(x - 0.1, y - 0.1, w + 0.2, d + 0.2, 0, 4, T.ton(C.gece ? '#4A5170' : '#A9B2C4'));
+    s += kutu(x - 0.1, y - 0.1, w + 0.2, d + 0.2, 0, 4, T.ton(C.gece ? '#5A4F55' : '#CBBFAE'));
 
     if (L === 1) {
       B = { x: x, y: y, w: w, d: d, zb: 4, h: h - 4 };
       s += kutu(B.x, B.y, B.w, B.d, B.zb, B.h, wall);
+      s += tabela(B);
       s += kapiSag(C, B, 0.3, 0.62, 0.6, false);
       s += pencere(C, yuzSol(B.x, B.y, B.w, B.d, B.zb, B.h, 0.22, 0.52, 0.38, 0.78));
       s += catiKalca(x, y, w, d, h, rh, 0.14, roof, acc, 0.34);
@@ -205,6 +213,7 @@
     } else if (L === 2) {
       B = { x: x, y: y, w: w, d: d, zb: 4, h: h - 4 };
       s += kutu(B.x, B.y, B.w, B.d, B.zb, B.h, wall);
+      s += tabela(B);
       s += kapiSag(C, B, 0.2, 0.56, 0.62, true);
       s += pencere(C, yuzSol(B.x, B.y, B.w, B.d, B.zb, B.h, 0.12, 0.34, 0.4, 0.78));
       s += pencere(C, yuzSol(B.x, B.y, B.w, B.d, B.zb, B.h, 0.5, 0.72, 0.4, 0.78));
@@ -221,6 +230,7 @@
       s += catiBesik(x, by, w, bd, h, rh, 0.12, roof, acc, 0.32);
       var A = { x: x - 0.04, y: by + bd, w: w * 0.62, d: d - bd, zb: 4, h: 24 };
       s += kutu(A.x, A.y, A.w, A.d, A.zb, A.h, wall);
+      s += tabela(A);
       s += catiKalca(A.x, A.y, A.w, A.d, 28, 11, 0.1, roof, acc, 0.4);
       s += pencere(C, yuzSol(A.x, A.y, A.w, A.d, A.zb, A.h, 0.15, 0.4, 0.3, 0.8));
       s += pencere(C, yuzSol(A.x, A.y, A.w, A.d, A.zb, A.h, 0.58, 0.83, 0.3, 0.8));
@@ -243,6 +253,7 @@
       var fy = hy + hd, fd = d - hd, fw = w * 0.56;
       var F = { x: x - 0.05, y: fy, w: fw, d: fd, zb: 4, h: 32 };
       s += kutu(F.x, F.y, F.w, F.d, F.zb, F.h, wall);
+      s += tabela(F);
       s += catiBesik(F.x, F.y, F.w, F.d, 36, 14, 0.1, roof, acc, 0.34);
       s += pencere(C, yuzSol(F.x, F.y, F.w, F.d, F.zb, F.h, 0.12, 0.38, 0.35, 0.8));
       s += pencere(C, yuzSol(F.x, F.y, F.w, F.d, F.zb, F.h, 0.55, 0.85, 0.35, 0.8));
@@ -284,7 +295,8 @@
     for (c = 0; c < 2; c++) s += pencere(C, yuzSag(B.x, B.y, B.w, B.d, B.zb, B.h, 0.1 + c * 0.38, 0.34 + c * 0.38, 0.42, 0.72));
     /* levha (sol yüz, üst bölüm) */
     var lq = yuzSol(B.x, B.y, B.w, B.d, B.zb, B.h, 0.06, 0.94, 0.5, 0.94);
-    s += poly(lq, C.gece ? T.karistir('#2B3A67', T.gece.renk, 0.2) : '#2B3A67', T.koyu('#2B3A67', 0.4));
+    var levhaRenk = C.gece ? T.karistir('#7A0C20', T.gece.renk, 0.2) : '#7A0C20';   // koyu bordo levha + altın yazı
+    s += poly(lq, levhaRenk, C.altin);
     s += yuzYazi(C, lq, 'sol', ['Demir Games', 'Studio'], 9, C.altin);
     /* kapı (sağ yüz) + saçak */
     s += kapiSag(C, B, 0.36, 0.64, 0.5, false);
@@ -297,14 +309,18 @@
     s += kutu(K.x, K.y, K.w, K.d, K.zb, K.h, wall);
     var sc = pt(K.x + K.w, K.y + K.d / 2, K.zb + K.h * 0.55);
     var sc2 = pt(K.x + K.w / 2, K.y + K.d, K.zb + K.h * 0.55);
-    [sc, sc2].forEach(function (q) { s += '<circle cx="' + f(q[0]) + '" cy="' + f(q[1]) + '" r="5" fill="#fff" stroke="' + T.koyu(C.hqDuvar, 0.5) + '" stroke-width="1.2"/><polyline points="' + f(q[0]) + ',' + f(q[1] - 3.2) + ' ' + f(q[0]) + ',' + f(q[1]) + ' ' + f(q[0] + 2.4) + ',' + f(q[1] + 1) + '" stroke="#2B3A67" stroke-width="1.1" fill="none"/>'; });
+    [sc, sc2].forEach(function (q) { s += '<circle cx="' + f(q[0]) + '" cy="' + f(q[1]) + '" r="5" fill="#fff" stroke="' + T.koyu(C.hqDuvar, 0.5) + '" stroke-width="1.2"/><polyline points="' + f(q[0]) + ',' + f(q[1] - 3.2) + ' ' + f(q[0]) + ',' + f(q[1]) + ' ' + f(q[0] + 2.4) + ',' + f(q[1] + 1) + '" stroke="#2A2526" stroke-width="1.1" fill="none"/>'; });
     s += catiKalca(K.x, K.y, K.w, K.d, K.zb + K.h, 17, 0.08, T.ton(C.altin), null);
     var tip = pt(cx, cy, K.zb + K.h + 17);
     /* bayrak direği */
     s += '<line x1="' + f(tip[0]) + '" y1="' + f(tip[1]) + '" x2="' + f(tip[0]) + '" y2="' + f(tip[1] - 24) + '" stroke="' + C.lambaDirek + '" stroke-width="1.8"/>' +
-      '<g transform="translate(' + f(tip[0]) + ',' + f(tip[1] - 24) + ')"><g class="yr-bayrak"><polygon points="0,0 17,4 0,9" fill="' + C.altin + '" stroke="' + T.koyu(C.altin, 0.3) + '" stroke-width="1"/></g></g>' +
+      '<g transform="translate(' + f(tip[0]) + ',' + f(tip[1] - 24) + ')"><g class="yr-bayrak"><polygon points="0,0 17,4 0,9" fill="' + C.hqCati + '" stroke="' + T.koyu(C.hqCati, 0.3) + '" stroke-width="1"/></g></g>' +
       '<circle cx="' + f(tip[0]) + '" cy="' + f(tip[1] - 25) + '" r="1.9" fill="' + C.altin + '"/>';
-    return { svg: s, ust: [tip[0], tip[1] - 28], ayak: pt(cx + w / 2, cy + d / 2, 0) };
+    var lx = [lq[0][0], lq[1][0], lq[2][0], lq[3][0]], ly = [lq[0][1], lq[1][1], lq[2][1], lq[3][1]];
+    return {
+      svg: s, ust: [tip[0], tip[1] - 28], ayak: pt(cx + w / 2, cy + d / 2, 0),
+      levha: { x: Math.min.apply(null, lx), y: Math.min.apply(null, ly), w: Math.max.apply(null, lx) - Math.min.apply(null, lx), h: Math.max.apply(null, ly) - Math.min.apply(null, ly) }
+    };
   }
 
   /* Hazine kasası: çelik kasa + altın yuvarlak kapak + altın külçe/madeni para yığını */
@@ -334,7 +350,7 @@
     s += kutu(x + 0.15, y + 0.15, w - 0.3, d - 0.3, 0, 13, C.tFabDuvar);
     /* iskele direkleri + çaprazlar */
     var P = [[x, y], [x + w, y], [x + w, y + d], [x, y + d]], H1 = 34, i;
-    var kol = C.gece ? '#6D7596' : '#F2994A';
+    var kol = C.gece ? '#7A6A6A' : '#F2994A';
     s += '<g stroke="' + kol + '" stroke-width="2" stroke-linecap="round" fill="none">';
     for (i = 0; i < 4; i++) { var a = pt(P[i][0], P[i][1], 0), b = pt(P[i][0], P[i][1], H1); s += '<line x1="' + f(a[0]) + '" y1="' + f(a[1]) + '" x2="' + f(b[0]) + '" y2="' + f(b[1]) + '"/>'; }
     s += '<polyline points="' + pts([pt(x, y + d, H1), pt(x + w, y + d, H1), pt(x + w, y, H1)]) + '"/>' +
@@ -345,18 +361,21 @@
     s += poly([pt(x + 0.05, y + d, 17), pt(x + w - 0.05, y + d, 17), pt(x + w - 0.05, y + d + 0.22, 17), pt(x + 0.05, y + d + 0.22, 17)], T.ton(C.gece ? '#6B5A4A' : '#C79A66').ust, T.ton('#C79A66').kenar);
     /* vinç */
     var vx = x + w + 0.05, vy = y - 0.05, base = pt(vx, vy, 0), top = pt(vx, vy, 74);
-    s += '<line x1="' + f(base[0]) + '" y1="' + f(base[1]) + '" x2="' + f(top[0]) + '" y2="' + f(top[1]) + '" stroke="' + C.altin + '" stroke-width="3.6" stroke-linecap="round"/>' +
-      '<line x1="' + f(base[0]) + '" y1="' + f(base[1]) + '" x2="' + f(top[0]) + '" y2="' + f(top[1]) + '" stroke="' + C.tAltin.kenar + '" stroke-width="1" stroke-dasharray="3 3"/>';
+    var vc = C.hqCati, vk = T.koyu(C.hqCati, 0.34);    // vinç kırmızı (altın yalnız küçük süs)
+    s += '<line x1="' + f(base[0]) + '" y1="' + f(base[1]) + '" x2="' + f(top[0]) + '" y2="' + f(top[1]) + '" stroke="' + vc + '" stroke-width="3.6" stroke-linecap="round"/>' +
+      '<line x1="' + f(base[0]) + '" y1="' + f(base[1]) + '" x2="' + f(top[0]) + '" y2="' + f(top[1]) + '" stroke="' + vk + '" stroke-width="1" stroke-dasharray="3 3"/>';
     s += '<g transform="translate(' + f(top[0]) + ',' + f(top[1]) + ')"><g class="yr-vinc">' +
-      '<polygon points="-30,-2 18,-2 18,2 -30,2" fill="' + C.altin + '" stroke="' + C.tAltin.kenar + '" stroke-width="1.2"/>' +
-      '<polygon points="-6,-2 0,-12 6,-2" fill="' + C.altin + '" stroke="' + C.tAltin.kenar + '" stroke-width="1.2"/>' +
+      '<polygon points="-30,-2 18,-2 18,2 -30,2" fill="' + vc + '" stroke="' + vk + '" stroke-width="1.2"/>' +
+      '<polygon points="-6,-2 0,-12 6,-2" fill="' + vc + '" stroke="' + vk + '" stroke-width="1.2"/>' +
       '<rect x="14" y="-2" width="9" height="6" fill="' + C.tMetal.sag + '"/>' +
       '<line x1="-24" y1="2" x2="-24" y2="14" stroke="' + C.lambaDirek + '" stroke-width="1.2"/>' +
-      '<polygon points="-27,14 -21,14 -21,19 -27,19" fill="' + acc + '" stroke="' + T.koyu(acc, 0.35) + '" stroke-width="1"/>' +
+      '<polygon points="-27,14 -21,14 -21,19 -27,19" fill="' + C.altin + '" stroke="' + C.tAltin.kenar + '" stroke-width="1"/>' +
       '</g></g>';
     /* vurgu bayrağı kule ucunda */
     s += '<line x1="' + f(top[0]) + '" y1="' + f(top[1] - 12) + '" x2="' + f(top[0]) + '" y2="' + f(top[1] - 24) + '" stroke="' + C.lambaDirek + '" stroke-width="1.4"/>' +
-      '<g transform="translate(' + f(top[0]) + ',' + f(top[1] - 24) + ')"><g class="yr-bayrak"><polygon points="0,0 12,3 0,7" fill="' + acc + '"/></g></g>';
+      '<g transform="translate(' + f(top[0]) + ',' + f(top[1] - 24) + ')"><g class="yr-bayrak"><polygon points="0,0 12,3 0,7" fill="' + C.altin + '" stroke="' + C.tAltin.kenar + '" stroke-width=".8"/></g></g>';
+    /* uygulama vurgu rengi: yalnızca kum zemin üstünde küçük tabela şeridi */
+    s += poly([pt(x + 0.05, y + d + 0.3, 0), pt(x + w - 0.05, y + d + 0.3, 0), pt(x + w - 0.05, y + d + 0.3, 4), pt(x + 0.05, y + d + 0.3, 4)], acc, T.koyu(acc, 0.4));
     /* koniler */
     [[x - 0.1, y + d + 0.12], [x + w + 0.18, y + d + 0.05], [x - 0.15, y + 0.4]].forEach(function (c) {
       var q = pt(c[0], c[1], 0);
@@ -408,9 +427,9 @@
   /* İşçi: ayak (0,0). yuru: {dx,dy,sure,gec}. kutuTasi: omuzda paket */
   function isci(C, o) {
     var col = o.renk, tasi = o.tasi;
-    var body = '<ellipse cx="0" cy="0.6" rx="4.4" ry="1.6" fill="#0B1020" fill-opacity=".2"/>' +
-      '<rect x="-2.6" y="-4.6" width="2" height="4.6" rx=".8" fill="' + (C.gece ? '#2A3258' : '#34406A') + '"/>' +
-      '<rect x=".6" y="-4.6" width="2" height="4.6" rx=".8" fill="' + (C.gece ? '#2A3258' : '#34406A') + '"/>' +
+    var body = '<ellipse cx="0" cy="0.6" rx="4.4" ry="1.6" fill="#1A1012" fill-opacity=".2"/>' +
+      '<rect x="-2.6" y="-4.6" width="2" height="4.6" rx=".8" fill="' + (C.gece ? '#2F282A' : C.pantolon) + '"/>' +
+      '<rect x=".6" y="-4.6" width="2" height="4.6" rx=".8" fill="' + (C.gece ? '#2F282A' : C.pantolon) + '"/>' +
       '<rect x="-3.6" y="-10.6" width="7.2" height="6.8" rx="2.4" fill="' + col + '" stroke="' + T.koyu(col, 0.35) + '" stroke-width="1"/>' +
       '<circle cx="0" cy="-13.6" r="3.2" fill="' + C.deriA + '" stroke="' + T.koyu(C.deriA, 0.3) + '" stroke-width=".9"/>' +
       '<path d="M-3.5 -14.2A3.5 3.2 0 0 1 3.5 -14.2Z" fill="#FFC857" stroke="' + T.koyu('#FFC857', 0.35) + '" stroke-width=".9"/>';
@@ -426,20 +445,20 @@
   function kamyon(C, o) {
     var sc = o.yon < 0 ? ' transform="scale(-1,1)"' : '';
     return '<g' + sc + '>' +
-      '<ellipse cx="0" cy="1.4" rx="13" ry="3" fill="#0B1020" fill-opacity=".2"/>' +
-      '<rect x="-12" y="-11" width="15" height="9" rx="1.6" fill="' + C.tMetal.sol + '" stroke="' + C.tMetal.kenar + '" stroke-width="1.1"/>' +
+      '<ellipse cx="0" cy="1.4" rx="13" ry="3" fill="#1A1012" fill-opacity=".2"/>' +
+      '<rect x="-12" y="-11" width="15" height="9" rx="1.6" fill="' + C.tHqCati.sag + '" stroke="' + C.tHqCati.kenar + '" stroke-width="1.1"/>' +
       '<g fill="' + C.altin + '" stroke="' + C.tAltin.kenar + '" stroke-width=".9"><rect x="-10.4" y="-13.6" width="5.2" height="3.2" rx=".8"/><rect x="-4.6" y="-13.6" width="5.2" height="3.2" rx=".8"/><rect x="-7.6" y="-16.4" width="5.4" height="3.2" rx=".8"/></g>' +
       '<path d="M3.5 -10H9L12.8 -5.6V-1.8H3.5Z" fill="' + C.hqCati + '" stroke="' + T.koyu(C.hqCati, 0.32) + '" stroke-width="1.1" stroke-linejoin="round"/>' +
       '<path d="M5.4 -8.4H8.4L10.6 -5.8H5.4Z" fill="' + C.pencere + '" stroke="' + C.pencereKenar + '" stroke-width=".8"/>' +
-      '<circle cx="-7" cy="-.6" r="2.6" fill="#2A3150" stroke="#10162B" stroke-width="1"/><circle cx="8.4" cy="-.6" r="2.6" fill="#2A3150" stroke="#10162B" stroke-width="1"/>' +
-      '<circle cx="-7" cy="-.6" r="1" fill="#C9D2E4"/><circle cx="8.4" cy="-.6" r="1" fill="#C9D2E4"/></g>';
+      '<circle cx="-7" cy="-.6" r="2.6" fill="#2A2526" stroke="#1A1415" stroke-width="1"/><circle cx="8.4" cy="-.6" r="2.6" fill="#2A2526" stroke="#1A1415" stroke-width="1"/>' +
+      '<circle cx="-7" cy="-.6" r="1" fill="#D8D0C8"/><circle cx="8.4" cy="-.6" r="1" fill="#D8D0C8"/></g>';
   }
 
   /* Tamirci: çekiçle vurur; ayak (0,0). Kıvılcım ayrı çizilir (kivilcim). */
   function tamirci(C) {
     var col = '#FF8A3D';
-    return '<ellipse cx="0" cy="0.6" rx="4.6" ry="1.6" fill="#0B1020" fill-opacity=".2"/>' +
-      '<rect x="-2.6" y="-4.6" width="2" height="4.6" rx=".8" fill="#2A3150"/><rect x=".6" y="-4.6" width="2" height="4.6" rx=".8" fill="#2A3150"/>' +
+    return '<ellipse cx="0" cy="0.6" rx="4.6" ry="1.6" fill="#1A1012" fill-opacity=".2"/>' +
+      '<rect x="-2.6" y="-4.6" width="2" height="4.6" rx=".8" fill="' + C.pantolon + '"/><rect x=".6" y="-4.6" width="2" height="4.6" rx=".8" fill="' + C.pantolon + '"/>' +
       '<rect x="-3.6" y="-10.8" width="7.2" height="7" rx="2.4" fill="' + col + '" stroke="' + T.koyu(col, 0.35) + '" stroke-width="1"/>' +
       '<circle cx="0" cy="-13.8" r="3.2" fill="' + C.deriA + '" stroke="' + T.koyu(C.deriA, 0.3) + '" stroke-width=".9"/>' +
       '<path d="M-3.5 -14.4A3.5 3.2 0 0 1 3.5 -14.4Z" fill="#E4572E" stroke="#8C2A12" stroke-width=".9"/>' +
@@ -460,7 +479,7 @@
 
   /* Konfeti + bayraklar (çatı köşeleri) */
   function konfeti(C, o) {
-    var cols = [C.altin, '#FF5C6C', '#3D8BFD', '#2ED3A0', '#B49BFF', '#FF9A5C'], s = '', i, n = o.n || 12;
+    var cols = [C.altin, '#E30A17', '#FFFFFF', '#2ED3A0', '#F08A24', '#C8102E'], s = '', i, n = o.n || 12;
     for (i = 0; i < n; i++) {
       var dx = ((i * 37) % 60) - 30, dr = ((i * 53) % 360) - 180, gec = -(T.zaman.konfeti * ((i * 29) % 100) / 100);
       s += '<g transform="translate(' + f(o.x + dx) + ',' + f(o.y) + ')"><g class="yr-konfeti" style="animation-duration:' + T.zaman.konfeti + 's;animation-delay:' + f(gec) + 's;--kx:' + (((i * 17) % 14) - 7) + 'px;--kr:' + dr + 'deg">' +
@@ -470,7 +489,7 @@
   }
   function bayrakCifti(C, o) {
     var s = '';
-    [[o.x1, o.y1, o.renk], [o.x2, o.y2, C.altin]].forEach(function (b, i) {
+    [[o.x1, o.y1, C.hqCati], [o.x2, o.y2, C.altin]].forEach(function (b, i) {
       s += '<line x1="' + f(b[0]) + '" y1="' + f(b[1]) + '" x2="' + f(b[0]) + '" y2="' + f(b[1] - 20) + '" stroke="' + C.lambaDirek + '" stroke-width="1.6" stroke-linecap="round"/>' +
         '<g transform="translate(' + f(b[0]) + ',' + f(b[1] - 20) + ')"><g class="yr-bayrak" style="animation-delay:' + (i * 0.3) + 's"><polygon points="0,0 13,3.4 0,7.4" fill="' + b[2] + '" stroke="' + T.koyu(b[2], 0.32) + '" stroke-width="1"/></g></g>';
     });
@@ -480,7 +499,7 @@
   /* ---------- çevre: ağaç, çalı, çiçek, lamba, çit, sandık ---------- */
 
   function gol(C, x, y, rx, ry, a) {
-    return '<ellipse cx="' + f(x) + '" cy="' + f(y) + '" rx="' + rx + '" ry="' + ry + '" fill="#0B1020" fill-opacity="' + (a || 0.16) + '"/>';
+    return '<ellipse cx="' + f(x) + '" cy="' + f(y) + '" rx="' + rx + '" ry="' + ry + '" fill="#1A1012" fill-opacity="' + (a || 0.16) + '"/>';
   }
   function kar(C, x, y, r) { return C.kar ? '<ellipse cx="' + f(x) + '" cy="' + f(y) + '" rx="' + r + '" ry="' + f(r * 0.55) + '" fill="#fff"/>' : ''; }
 
@@ -505,7 +524,7 @@
       var cc = C.cicek || '#FF9DC6';
       return [[-4, 0], [3, -1.5], [0, 2.4], [6, 1.8]].map(function (q) {
         return '<line x1="' + f(x + q[0]) + '" y1="' + f(y + q[1]) + '" x2="' + f(x + q[0]) + '" y2="' + f(y + q[1] - 4) + '" stroke="' + C.yaprakA + '" stroke-width="1.2"/>' +
-          '<circle cx="' + f(x + q[0]) + '" cy="' + f(y + q[1] - 5) + '" r="2.4" fill="' + cc + '" stroke="' + T.koyu(cc, 0.3) + '" stroke-width=".8"/><circle cx="' + f(x + q[0]) + '" cy="' + f(y + q[1] - 5) + '" r=".9" fill="#FFE27A"/>';
+          '<circle cx="' + f(x + q[0]) + '" cy="' + f(y + q[1] - 5) + '" r="2.4" fill="' + cc + '" stroke="' + T.koyu(cc, 0.3) + '" stroke-width=".8"/><circle cx="' + f(x + q[0]) + '" cy="' + f(y + q[1] - 5) + '" r=".9" fill="#FFFFFF"/>';
       }).join('');
     }
     /* yuvarlak ağaç */
@@ -555,11 +574,89 @@
 
   /* göletçik (boş yuva = park) */
   function golet(C, o) {
-    var x = o.gx, y = o.gy, w = o.w, d = o.d, su = C.gece ? '#2D4A8A' : '#7CC8E8';
+    var x = o.gx, y = o.gy, w = o.w, d = o.d, su = C.gece ? '#3F5C86' : '#7CC8E8';
     return poly([pt(x - 0.12, y - 0.12, 0), pt(x + w + 0.12, y - 0.12, 0), pt(x + w + 0.12, y + d + 0.12, 0), pt(x - 0.12, y + d + 0.12, 0)], C.tToprak.ust, null) +
       poly([pt(x, y, 0), pt(x + w, y, 0), pt(x + w, y + d, 0), pt(x, y + d, 0)], su, T.koyu(su, 0.3)) +
       '<polyline points="' + pts([pt(x + w * 0.2, y + d * 0.35, 0), pt(x + w * 0.45, y + d * 0.35, 0)]) + '" stroke="#fff" stroke-opacity=".6" stroke-width="1.4" stroke-linecap="round"/>' +
       '<ellipse cx="' + f(pt(x + w * 0.7, y + d * 0.62, 0)[0]) + '" cy="' + f(pt(x + w * 0.7, y + d * 0.62, 0)[1]) + '" rx="5" ry="2.4" fill="' + C.yaprakB + '"/>';
+  }
+
+  /* ---------- bayrak meydanı ---------- */
+
+  /* Kaldırımlı meydan: alçak taş kaide + 0.5 fayanslık dama kaldırım + ince altın kenar şeridi */
+  function plaza(C, o) {
+    var x = o.gx, y = o.gy, w = o.w, d = o.d, t = C.tPlaza, s = '', u, v, a = '', n = 0.5, zt = 3;
+    s += golge(C, x, y, w, d, 4);
+    s += kutu(x, y, w, d, 0, zt, t);
+    for (v = 0; v < d - 1e-6; v += n) for (u = 0; u < w - 1e-6; u += n) {
+      if ((Math.round(u / n) + Math.round(v / n)) & 1) continue;
+      var un = Math.min(n, w - u), vn = Math.min(n, d - v);
+      var q = [pt(x + u, y + v, zt), pt(x + u + un, y + v, zt), pt(x + u + un, y + v + vn, zt), pt(x + u, y + v + vn, zt)];
+      a += 'M' + pts(q).replace(/ /g, 'L').replace(/,/g, ' ') + 'Z';
+    }
+    s += '<path d="' + a + '" fill="' + C.plazaB + '"/>';
+    /* altın iç çerçeve */
+    var m = 0.12, zz = zt;
+    s += '<polygon points="' + pts([pt(x + m, y + m, zz), pt(x + w - m, y + m, zz), pt(x + w - m, y + d - m, zz), pt(x + m, y + d - m, zz)]) + '" fill="none" stroke="' + C.altin + '" stroke-width="1.2" stroke-opacity=".9" stroke-linejoin="round"/>';
+    return s;
+  }
+
+  /* yıldız (5 köşeli) yolu: merkez (cx,cy), dış yarıçap R, birinci köşe 'ac' derece */
+  function yildizYol(cx, cy, R, ac) {
+    var i, p = [], k = [0, 2, 4, 1, 3];
+    for (i = 0; i < 5; i++) {
+      var a = (ac + 72 * k[i]) * Math.PI / 180;
+      p.push(f(cx + R * Math.cos(a)) + ' ' + f(cy + R * Math.sin(a)));
+    }
+    return 'M' + p.join('L') + 'Z';
+  }
+
+  /* Bayrak bezi (0,0 sol-üst; W×H). tip: 'tr' | 'gs' | 'dgs' */
+  function bez(C, tip, W, H) {
+    var R = T.bayrakRenk, gec = function (h) { return C.gece ? T.karistir(h, T.gece.renk, 0.16) : h; };
+    var s = '', k = W / 1200;
+    if (tip === 'tr') {
+      /* Türk bayrağı: 3:2, kırmızı #E30A17; hilal: dış daire r=H/4 (merkez x=425), iç daire r=0.2H·… (merkez x=475);
+         yıldız: bir köşesi hilale (sola) bakar, çevre çemberi r≈H/8. 1200×800 birimlik resmî oran çizimi */
+      s += '<g transform="scale(' + f(k * 1000) / 1000 + ')">' +
+        '<rect width="1200" height="800" fill="' + gec(R.trKirmizi) + '"/>' +
+        '<circle cx="425" cy="400" r="200" fill="' + gec(R.trBeyaz) + '"/>' +
+        '<circle cx="475" cy="400" r="160" fill="' + gec(R.trKirmizi) + '"/>' +
+        '<path d="' + yildizYol(683, 400, 100, 180) + '" fill="' + gec(R.trBeyaz) + '"/></g>';
+    } else if (tip === 'gs') {
+      /* yalnız renk: dikey ikiye bölünmüş sarı | kırmızı (arma/yazı yok) */
+      s += '<rect x="0" y="0" width="' + W / 2 + '" height="' + H + '" fill="' + gec(R.gsSari) + '"/>' +
+        '<rect x="' + W / 2 + '" y="0" width="' + W / 2 + '" height="' + H + '" fill="' + gec(R.gsKirmizi) + '"/>';
+    } else {
+      /* Demir Games Studio: sıcak koyu zemin, altın baklava + DGS, altın çerçeve, alt kırmızı şerit */
+      var cx = W / 2, cy = H * 0.46, r = H * 0.34;
+      s += '<rect width="' + W + '" height="' + H + '" fill="' + gec(R.dgsZemin) + '"/>' +
+        '<rect x="1.2" y="1.2" width="' + f(W - 2.4) + '" height="' + f(H - 2.4) + '" fill="none" stroke="' + gec(R.dgsAltin) + '" stroke-width=".8" stroke-opacity=".85"/>' +
+        '<polygon points="' + f(cx) + ',' + f(cy - r) + ' ' + f(cx + r * 1.15) + ',' + f(cy) + ' ' + f(cx) + ',' + f(cy + r) + ' ' + f(cx - r * 1.15) + ',' + f(cy) + '" fill="' + gec(R.dgsAltin) + '"/>' +
+        '<text x="' + f(cx) + '" y="' + f(cy + 2.3) + '" text-anchor="middle" font-size="6.6" style="font-family:' + T.yazi.baslik + ';font-weight:700" fill="' + gec(R.dgsZemin) + '">DGS</text>' +
+        '<rect x="1.2" y="' + f(H - 3.8) + '" width="' + f(W - 2.4) + '" height="2.6" fill="' + gec(R.dgsKirmizi) + '"/>';
+    }
+    /* kumaş kıvrım gölgeleri (düz yarı saydam şeritler) */
+    s += '<rect x="' + f(W * 0.3) + '" y="0" width="' + f(W * 0.16) + '" height="' + H + '" fill="#1A1012" fill-opacity=".07"/>' +
+      '<rect x="' + f(W * 0.62) + '" y="0" width="' + f(W * 0.16) + '" height="' + H + '" fill="#1A1012" fill-opacity=".07"/>';
+    return s;
+  }
+
+  /* Bayrak direği + dalgalanan bez. (x,y) = direk dibi (ekran), yuk = direk boyu (px).
+     Animasyon yalnız CSS transform (yr-dalga); dışta konum, içte animasyon. */
+  function bayrak(tip, C, o) {
+    var W = o.w || T.bayrakAlani.bayrakGenis, H = o.h || T.bayrakAlani.bayrakYuk, x = o.x, y = o.y, yuk = o.yuk, top = y - yuk;
+    var s = gol(C, x + 4, y + 0.5, 6.5, 2.4, 0.2) +
+      '<ellipse cx="' + f(x) + '" cy="' + f(y) + '" rx="4.4" ry="2" fill="' + C.tMetal.sag + '" stroke="' + C.tMetal.kenar + '" stroke-width="1"/>' +
+      '<line x1="' + f(x) + '" y1="' + f(y) + '" x2="' + f(x) + '" y2="' + f(top) + '" stroke="' + C.tMetal.kenar + '" stroke-width="3" stroke-linecap="round"/>' +
+      '<line x1="' + f(x - 0.4) + '" y1="' + f(y - 1) + '" x2="' + f(x - 0.4) + '" y2="' + f(top) + '" stroke="' + C.direk + '" stroke-width="1.7" stroke-linecap="round"/>' +
+      '<circle cx="' + f(x) + '" cy="' + f(top - 1.8) + '" r="2.7" fill="' + C.altin + '" stroke="' + C.tAltin.kenar + '" stroke-width="1"/>';
+    /* yarıya inen bayrak: bez direğin ortasına iner, daha sakin sallanır (yr-sakin) */
+    var yari = !!o.yari, bezY = yari ? y - yuk * T.bayrakAlani.yariOran - H / 2 : top + 2;
+    s += '<g transform="translate(' + f(x + 0.8) + ',' + f(bezY) + ')"><g class="' + (yari ? 'yr-sakin' : 'yr-dalga') + '" style="animation-duration:' + (yari ? T.zaman.dalgaSakin : (o.sure || T.zaman.dalga)) + 's;animation-delay:' + f(o.gec || 0) + 's">' +
+      bez(C, tip, W, H) +
+      '<rect width="' + W + '" height="' + H + '" fill="none" stroke="' + T.koyu(C.cit, 0.55) + '" stroke-opacity=".35" stroke-width=".7"/></g></g>';
+    return s;
   }
 
   /* ---------- gökyüzü ---------- */
@@ -584,7 +681,7 @@
     var rz = !!o.durum;
     var w = Math.max(wA + (rz ? 8 : 0), wS + 18, 62), h = 36, x = -w / 2;
     var s = '<g transform="translate(' + f(o.x) + ',' + f(o.y) + ')">' +
-      '<rect x="' + f(x) + '" y="0" width="' + f(w) + '" height="' + h + '" rx="9" fill="' + C.etiketZemin + '" fill-opacity=".8" stroke="' + (o.renk || '#fff') + '" stroke-width="1.6"/>' +
+      '<rect x="' + f(x) + '" y="0" width="' + f(w) + '" height="' + h + '" rx="9" fill="' + C.etiketZemin + '" fill-opacity=".92" stroke="' + (o.renk || '#fff') + '" stroke-width="1.6"/>' +
       (rz ? '' : '<circle cx="' + f(x + 10) + '" cy="13" r="4" fill="' + (o.renk || '#fff') + '"/>') +
       '<text x="' + f(x + (rz ? 26 : 20)) + '" y="17" font-size="15" style="font-family:' + T.yazi.baslik + ';font-weight:600" fill="' + C.cevre + '">' + esc(ad) + '</text>' +
       '<text x="0" y="31" text-anchor="middle" font-size="12.5" style="font-family:' + T.yazi.baslik + ';font-weight:500" fill="' + (o.altRenk || C.altin) + '">' + esc(sayi) + '</text>' + (rz ? isaret(C, { durum: o.durum, x: x + 2, y: h / 2, olcek: 1.2, direk: false }) : '') + '</g>';
@@ -598,7 +695,7 @@
     baca: baca, duman: duman, isaret: isaret, isci: isci, kamyon: kamyon, tamirci: tamirci, kivilcim: kivilcim,
     konfeti: konfeti, bayrakCifti: bayrakCifti,
     agac: agac, golet: golet, lamba: lamba, cit: cit, sandik: sandik, varil: varil,
-    bulut: bulut, yildiz: yildiz, gunesAy: gunesAy, etiket: etiket
+    plaza: plaza, bayrak: bayrak, bulut: bulut, yildiz: yildiz, gunesAy: gunesAy, etiket: etiket
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = g.YerleskeParcalar;
 })(typeof window !== 'undefined' ? window : globalThis);
