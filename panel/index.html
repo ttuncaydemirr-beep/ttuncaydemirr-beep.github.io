@@ -214,6 +214,11 @@ body[data-st=auth] #btnRef,body[data-st=auth] #updTxt{display:none}
 .yrbas .yrok{color:var(--muted);font-size:18px;transition:transform .2s}
 .yrbas[aria-expanded=false] .yrok{transform:rotate(-90deg)}
 .yrgovde{padding:0 10px 10px}
+/* Zamanname (site) */
+.ytsum.sitesum .yh .ri{color:var(--accent)}
+.sitesum .ys b.sm{font-size:14px}
+.cur{display:block}
+.sitenote{font-size:11px;line-height:1.45;color:var(--muted);margin:-4px 0 12px}
 </style>
 </head>
 <body data-st="loading">
@@ -264,6 +269,7 @@ body[data-st=auth] #btnRef,body[data-st=auth] #updTxt{display:none}
     <p class="sub" id="periodTxt"></p>
     <div class="card emp" id="genelEmpty" hidden>Henüz veri yok — Google istatistik raporları geldiğinde burada görünecek. Aşağıda sürüm bilgileri şimdiden listeleniyor.</div>
     <button class="card ytsum" id="ytSum" data-a="go" data-v="kanal" hidden></button>
+    <button class="card ytsum sitesum" id="siteSum" data-a="go" data-v="site"></button>
     <div class="kpis" id="kpiGenel"></div>
     <div class="card"><h3 id="hDau">Aktif cihaz</h3><div class="chart" id="w_cDau"><canvas id="cDau"></canvas></div><p class="emp" id="e_cDau" hidden></p></div>
     <div class="card"><h3>Uygulamalar özeti</h3><div class="tbl" id="tApps"></div></div>
@@ -302,6 +308,7 @@ body[data-st=auth] #btnRef,body[data-st=auth] #updTxt{display:none}
     <div class="card emp" id="gelirEmpty" hidden>Henüz veri yok — Google satış ve kazanç raporları geldiğinde burada görünecek.</div>
     <div class="kpis" id="kpiGelir"></div>
     <div class="card" id="ytGelir"></div>
+    <div class="card" id="siteGelir"></div>
     <div class="card"><h3 id="hRev">Günlük satış</h3><div class="chart" id="w_cRev"><canvas id="cRev"></canvas></div><p class="emp" id="e_cRev" hidden></p></div>
     <div class="grid2">
       <div class="card"><h3>Uygulamaya göre pay</h3><div class="chart" id="w_cRevApp"><canvas id="cRevApp"></canvas></div><p class="emp" id="e_cRevApp" hidden></p></div>
@@ -326,7 +333,8 @@ body[data-st=auth] #btnRef,body[data-st=auth] #updTxt{display:none}
   <!-- DİĞER -->
   <section class="view" id="v-diger">
     <h2>Diğer</h2>
-    <p class="sub">Kanal, mağaza, yorumlar, aylık rapor, hedefler ve veri durumu</p>
+    <p class="sub">Zamanname sitesi, kanal, mağaza, yorumlar, aylık rapor, hedefler ve veri durumu</p>
+    <button class="row" data-a="go" data-v="site"><div class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 12h7M7 15h4"/></svg></div><div><b>Zamanname</b><span class="d2">zamanname.com: Google arama, sorgular, sayfalar, AdSense</span></div><span class="ch">›</span></button>
     <button class="row" data-a="go" data-v="kanal"><div class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg></div><div><b>Kanal</b><span class="d2">YouTube: abone, izlenme, en iyi videolar, gelir eşiği</span></div><span class="ch">›</span></button>
     <button class="row" data-a="go" data-v="magaza"><div class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.2 12.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8z"/><path d="M8.5 7a3.5 3.5 0 0 1 7 0"/></svg></div><div><b>Mağaza</b><span class="d2">Ziyaretçi, edinme, kaynak, cihaz ve dil</span></div><span class="ch">›</span></button>
     <button class="row" data-a="go" data-v="yorumlar"><div class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div><div><b>Yorumlar</b><span class="d2">Puan dağılımı, yorumlar ve cevaplar</span></div><span class="ch">›</span></button>
@@ -334,6 +342,33 @@ body[data-st=auth] #btnRef,body[data-st=auth] #updTxt{display:none}
     <button class="row" data-a="go" data-v="hedefler"><div class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></div><div><b>Hedefler</b><span class="d2">Aylık hedeflerin ve ilerlemen</span></div><span class="ch">›</span></button>
     <button class="row" data-a="go" data-v="veri"><div class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div><div><b>Veri durumu</b><span class="d2">Son veri toplama ve kaynakların durumu</span></div><span class="ch">›</span></button>
     <button class="row danger" id="btnLogout" data-a="logout"><div class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></div><div><b id="logoutTxt">Anahtarı sil ve çıkış yap</b><span class="d2" id="logoutSub">Bu cihazdaki erişim anahtarı silinir</span></div><span class="ch">›</span></button>
+  </section>
+
+  <!-- ZAMANNAME (site) -->
+  <section class="view" id="v-site">
+    <button class="back" data-a="go" data-v="diger">← Diğer</button>
+    <h2>Zamanname</h2>
+    <p class="sub" id="siteSub"></p>
+    <p class="mnote" id="siteFilt" hidden style="margin-bottom:12px">Uygulama ve ülke filtreleri Zamanname'ye uygulanmaz; yalnızca tarih aralığı geçerlidir.</p>
+    <div class="card emp" id="siteScEmpty" hidden></div>
+    <div id="siteAraBody">
+      <h3 class="sec" style="margin-top:6px">Google arama</h3>
+      <div class="kpis" id="kpiSiteA"></div>
+      <div class="card"><h3 id="hSiteA">Google tıklama ve gösterim</h3><div class="chart" id="w_cSiteA"><canvas id="cSiteA"></canvas></div><p class="emp" id="e_cSiteA" hidden></p></div>
+    </div>
+    <div class="card emp" id="siteAdEmpty" hidden></div>
+    <div id="siteAdBody">
+      <h3 class="sec">AdSense</h3>
+      <div class="kpis k3" id="kpiSiteB"></div>
+      <div class="card"><h3 id="hSiteB">AdSense kazancı</h3><div class="chart" id="w_cSiteB"><canvas id="cSiteB"></canvas></div><p class="emp" id="e_cSiteB" hidden></p></div>
+    </div>
+    <div id="siteTabloBody">
+      <h3 class="sec">Arama ayrıntısı</h3>
+      <p class="sub" id="siteTabSub"></p>
+      <div class="card"><h3>En çok tıklanan sorgular</h3><div class="tbl" id="tSiteQ"></div></div>
+      <div class="card"><h3>En çok tıklanan sayfalar</h3><div class="tbl" id="tSiteP"></div></div>
+      <div class="card"><h3>Ülkeler</h3><div class="tbl" id="tSiteC"></div></div>
+    </div>
   </section>
 
   <!-- KANAL (YouTube) -->
@@ -515,9 +550,9 @@ async function getFile(path,tok){
 const safePkg=p=>typeof p==='string'&&/^[A-Za-z0-9._]+$/.test(p);
 async function loadAll(tok){
   const g=p=>getFile('data/'+p,tok);
-  const names=['durum.json','uygulamalar.json','surumler.json','surum_gecmisi.json','yorumlar.json','panel/istatistik.json','panel/gelir.json','youtube/ozet.json','youtube/gunluk.json'];
+  const names=['durum.json','uygulamalar.json','surumler.json','surum_gecmisi.json','yorumlar.json','panel/istatistik.json','panel/gelir.json','youtube/ozet.json','youtube/gunluk.json','site/arama_gunluk.json','site/arama_ozet.json','site/adsense_gunluk.json','site/adsense_ozet.json'];
   const r=await Promise.all(names.map(g));
-  const raw={durum:r[0],apps:r[1],surum:r[2],gecmis:r[3],yorum:r[4],ist:r[5],gelir:r[6],ytOzet:r[7],ytGunluk:r[8],kal:{},hat:{}};
+  const raw={durum:r[0],apps:r[1],surum:r[2],gecmis:r[3],yorum:r[4],ist:r[5],gelir:r[6],ytOzet:r[7],ytGunluk:r[8],siteSc:r[9],siteScOz:r[10],siteAd:r[11],siteAdOz:r[12],kal:{},hat:{}};
   const pk=new Set();
   arr(raw.apps).forEach(a=>{if(a&&safePkg(a.paket))pk.add(a.paket)});
   [raw.surum,raw.gecmis,raw.ist].forEach(o=>Object.keys(obj(o)).forEach(k=>{if(safePkg(k))pk.add(k)}));
@@ -676,6 +711,7 @@ function buildModel(raw){
   m.countries=[...cc];
   m.ist=ist;
   m.yt=buildYT(raw.ytOzet,raw.ytGunluk);
+  m.site=buildSite(raw);
   return m;
 }
 
@@ -841,10 +877,11 @@ const KPI_APP=[['Şu an yüklü (cihaz)','installed',fN],['Toplam yükleyen','to
 function renderYerleske(){
   try{
     const Y=window.Yerleske;if(!Y||!M)return;
-    Y.goster($('#yerleskeGovde'),Y.modeldenVeri(M,{qual,short}),{
+    Y.goster($('#yerleskeGovde'),Y.modeldenVeri(M,{qual,short,site:siteYerleske()}),{
       bas:$('#yerleskeBas'),ozet:$('#yerleskeOzet'),
       uygulamayaGit:id=>{S.detail=id;go('uygulamalar');try{setTimeout(()=>{const el=$('#appDetail');if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'})},60)}catch(e){}},
-      gelireGit:()=>go('gelir')
+      gelireGit:()=>go('gelir'),
+      siteyeGit:()=>go('site')
     });
   }catch(e){try{console.error('yerleşke hatası:',e&&e.message)}catch(x){}}
 }
@@ -857,6 +894,7 @@ function renderGenel(){
   $('#hDau').textContent=BK()===7?'Aktif cihaz (haftalık, son değer)':'Aktif cihaz (yüklü, günlük)';
   kpis('#kpiGenel',cur,prev,KPI_APP);
   renderYtSummary();
+  renderSiteSummary();
   const act=apps.filter(a=>scope(a,cs).has.act);
   chart('cDau',{type:'line',data:{labels:labels(),datasets:act.map(a=>({label:short(a),data:bucket(series([a],cs,rg,'act'),2),borderColor:a.color,backgroundColor:a.color,borderWidth:2,pointRadius:0,tension:.3}))},
     options:{interaction:{mode:'index',intersect:false},scales:{x:xAxis,y:yAxis(fN)},plugins:{legend:legendBottom,tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${fN(c.raw)}`}}}}},act.length>0);
@@ -926,6 +964,7 @@ function renderGelir(){
   if(prev&&prev!=='all'&&prev.ok!==false)prev.ok=true;
   kpis('#kpiGelir',cur,prev,[['Net satış','net',fM],['Brüt satış','gross',fM],['İade','refund',fM,true],['Günlük ortalama','daily',fM],['Satış adedi','qty',fN]]);
   renderYtGelir();
+  renderSiteGelir();
   $('#hRev').textContent=per()+' satış';
   const g1=bucket(salesSeries(apps,cs,rg,'gross')),r1=bucket(salesSeries(apps,cs,rg,'ref')).map(v=>-v);
   chart('cRev',{type:'bar',data:{labels:labels(),datasets:[
@@ -933,6 +972,9 @@ function renderGelir(){
       {label:'İade',data:r1,backgroundColor:'#FF6B6B',stack:'s',borderRadius:2}]},
     options:{interaction:{mode:'index',intersect:false},scales:{x:{...xAxis,stacked:true},y:{...yAxis(fM),beginAtZero:true,stacked:true}},plugins:{legend:legendBottom,tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${fM(Math.abs(c.raw))}`}}}}},M.sales.length>0,'Henüz satış verisi yok — Google satış raporları geldiğinde burada görünecek.');
   const rows=apps.map(a=>{const g=salesAgg([a],cs,rg,0);return{name:a.name,app:a,gross:g.gross,refund:g.refund,net:g.net,qty:g.qty}});
+  /* Zamanname (AdSense): yalnızca para birimi seçili para birimiyle aynıysa uygulamaların yanına eklenir; farklı para birimleri asla toplanmaz */
+  const sg=siteAdForGelir();
+  if(sg&&sg.cur===S.cur&&S.app==='all'&&cs==='all')rows.push({name:SITE_AD_NAME,app:{name:SITE_AD_NAME,color:SITE_COLOR},gross:sg.earn,refund:0,net:sg.earn,qty:null});
   const tn=rows.reduce((t,r)=>t+(isNum(r.net)?r.net:0),0);rows.forEach(r=>r.share=tn>0&&isNum(r.net)?r.net/tn*100:null);
   const pie=rows.filter(r=>isNum(r.net)&&r.net>0);
   chart('cRevApp',{type:'doughnut',data:{labels:pie.map(r=>short(r.app)),datasets:[{data:pie.map(r=>r.net),backgroundColor:pie.map(r=>r.app.color),borderColor:'#161D2D',borderWidth:3}]},
@@ -1135,6 +1177,133 @@ function renderKanal(){
     +(es.ayrim?'':'<p class="mnote">Shorts ayrılamadı; saat tahmini (tüm videoların izlenme süresi sayıldı).</p>')
     +(both?`<p class="mnote">İkisi birden tamamlanınca: <b style="color:var(--text)">${esc(both.txt)}</b> (~${fN(both.days)} gün)</p>`:'')
     +'<p class="mnote">Tahmin son 28 günün günlük ortalamasına dayanır; hız değiştikçe tarih de değişir.</p>';
+}
+
+/* ---------- Zamanname (site): Search Console + AdSense ---------- */
+const SITE_NAME='Zamanname',SITE_HOST='zamanname.com',SITE_AD_NAME='Zamanname (AdSense)',SITE_COLOR='#E8556D';
+const siteUrl=u=>/^https:\/\/(www\.)?zamanname\.com(\/|$)/i.test(String(u||''))?String(u):'';
+const sitePath=u=>{const p=String(u||'').replace(/^https?:\/\/[^\/]+/i,'')||'/';return p.length>64?p.slice(0,63)+'…':p};
+const nzS=v=>isNum(v)&&v>=0?v:0;
+function buildSite(raw){
+  const scG=obj(raw.siteSc),scO=obj(raw.siteScOz),adG=obj(raw.siteAd),adO=obj(raw.siteAdOz),dk=obj(obj(obj(raw.durum).kaynaklar));
+  const cur=typeof adO.para_birimi==='string'&&/^[A-Za-z]{3}$/.test(adO.para_birimi)?adO.para_birimi.toUpperCase():null;
+  const ayrim=adO.alan_adi_ayrimi!==false;
+  const sc=[],ad=[];
+  Object.keys(scG).forEach(k=>{const n=dn(k);if(isNaN(n))return;const o=obj(scG[k]);sc.push({n,c:nzS(o.tiklama),i:nzS(o.gosterim),p:nzS(o.konum)})});
+  Object.keys(adG).forEach(k=>{const n=dn(k);if(isNaN(n))return;const doms=obj(adG[k]);let e=0,pv=0,im=0,cl=0,any=false;
+    Object.keys(doms).forEach(d=>{if(ayrim&&!/(^|\.)zamanname\.com$/i.test(d))return;const o=obj(doms[d]);e+=nzS(o.kazanc);pv+=nzS(o.sayfa_gosterimi);im+=nzS(o.gosterim);cl+=nzS(o.tiklama);any=true});
+    if(any)ad.push({n,e,pv,im,cl})});
+  const st={scO,adO,cur,ayrim,hasSc:sc.length>0,hasAd:ad.length>0,hasScOz:Object.keys(scO).length>0,
+    q:arr(scO.sorgular).filter(x=>x&&typeof x==='object'),pg:arr(scO.sayfalar).filter(x=>x&&typeof x==='object'),ul:arr(scO.ulkeler).filter(x=>x&&typeof x==='object'),
+    scErr:String(obj(dk.site_arama).hata||''),adErr:String(obj(dk.adsense).hata||''),N:0,S0:0,E0:0,scEnd:0,adEnd:0};
+  const all=sc.concat(ad);
+  if(!all.length)return st;
+  let mn=Infinity,mx=-Infinity;all.forEach(r=>{if(r.n<mn)mn=r.n;if(r.n>mx)mx=r.n});
+  st.E0=mx;st.S0=Math.max(mn,mx-3649);st.N=st.E0-st.S0+1;
+  const N=st.N,nn=()=>new Float64Array(N).fill(NaN);
+  st.c=nn();st.i=nn();st.pw=nn();st.e=nn();st.pv=nn();st.ai=nn();st.ac=nn();
+  sc.forEach(r=>{const i=r.n-st.S0;if(i<0||i>=N)return;st.c[i]=r.c;st.i[i]=r.i;st.pw[i]=r.p*r.i;if(i+1>st.scEnd)st.scEnd=i+1});
+  ad.forEach(r=>{const i=r.n-st.S0;if(i<0||i>=N)return;st.e[i]=r.e;st.pv[i]=r.pv;st.ai[i]=r.im;st.ac[i]=r.cl;if(i+1>st.adEnd)st.adEnd=i+1});
+  return st;
+}
+const fSM=v=>{const s=M&&M.site,c=s&&s.cur;return isNum(v)?(c?mfmt(c,2).format(v):v.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})):'—'};
+const sRg=s=>S.all?s.N:Math.min(S.range,s.N);
+const sBR=s=>S.all?s.N:S.range;   /* haftalık gruplama ölçütü: diğer ekranlarla aynı (seçili aralık >120 gün) */
+const sBK=s=>sBR(s)>120?7:1;
+function sWin(end,range,offset){let e=end-offset,st=e-range;e=Math.max(0,e);st=Math.max(0,Math.min(e,st));return [st,e]}
+function scAgg(s,range,offset){
+  const t={c:null,i:null,ctr:null,pos:null,ok:false};
+  if(!s.hasSc||!s.N)return t;
+  const [a,e]=sWin(s.scEnd,range,offset);
+  t.c=sumA(s.c,a,e);t.i=sumA(s.i,a,e);t.ctr=t.i>0?t.c/t.i*100:null;t.pos=t.i>0?sumA(s.pw,a,e)/t.i:null;t.ok=s.scEnd-offset-range>=0;return t;
+}
+function adAgg(s,range,offset){
+  const t={earn:null,pv:null,rpm:null,imp:null,clk:null,ok:false};
+  if(!s.hasAd||!s.N)return t;
+  const [a,e]=sWin(s.adEnd,range,offset);
+  t.earn=sumA(s.e,a,e);t.pv=sumA(s.pv,a,e);t.rpm=t.pv>0?t.earn/t.pv*1000:null;t.imp=sumA(s.ai,a,e);t.clk=sumA(s.ac,a,e);t.ok=s.adEnd-offset-range>=0;return t;
+}
+function sBucket(ar,a,e,b){const o=[];for(let i=a;i<e;i+=b){let t=0,any=false;for(let j=i;j<Math.min(e,i+b);j++){const v=ar[j];if(v===v){t+=v;any=true}}o.push(any?t:null)}return o}
+function sLabels(s,a,e,b){const l=[];for(let i=a;i<e;i+=b)l.push(fmtDay(s.S0+i,b===7?{day:'numeric',month:'short',year:'2-digit'}:{day:'numeric',month:'short'}));return l}
+function siteEmptyNote(err){return err&&!/henüz kurulmadı/.test(err)?`<br><span class="muted">Son deneme: ${esc(err.length>140?err.slice(0,139)+'…':err)}</span>`:''}
+
+/* Yerleşke için nötr özet (matbaa): son veri gününe göre */
+function siteYerleske(){
+  const s=M&&M.site;
+  if(!s)return {var:false,tik28:null,tik7:null,tik1:null,adToplam:null,adPara:null};
+  const w=n=>s.hasSc?sumA(s.c,Math.max(0,s.scEnd-n),s.scEnd):null;
+  const last=s.hasSc&&s.scEnd>0&&s.c[s.scEnd-1]===s.c[s.scEnd-1]?s.c[s.scEnd-1]:null;
+  return {var:s.hasSc||s.hasAd,tik28:w(28),tik7:w(7),tik1:last,adToplam:s.hasAd?sumA(s.e,0,s.N):null,adPara:s.cur};
+}
+function siteAdForGelir(){
+  const s=M&&M.site;if(!s||!s.hasAd)return null;
+  return {cur:s.cur,earn:adAgg(s,sRg(s),0).earn};
+}
+
+function renderSiteSummary(){
+  const el=$('#siteSum'),s=M.site;
+  const ico='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 12h7M7 15h4"/></svg>';
+  const sc=s&&s.hasSc?scAgg(s,7,0):null,ad=s&&s.hasAd?adAgg(s,7,0):null;
+  el.innerHTML=`<div class="yh"><div class="ri">${ico}</div><b>${SITE_NAME} · ${SITE_HOST}</b><span class="ch">›</span></div>
+  <div class="ys"><div><b>${sc?fN(sc.c):'—'}</b>${sc?'son 7 gün tıklama':'Search Console bağlantısı bekleniyor'}</div><div><b>${ad?fSM(ad.earn):'—'}</b>${ad?'son 7 gün kazanç':'AdSense bağlantısı bekleniyor'}</div></div>`;
+}
+
+function renderSiteGelir(){
+  const el=$('#siteGelir'),s=M.site;
+  const note=(S.app!=='all'||S.country!=='all')?'<p class="mnote">Uygulama/ülke filtreleri Zamanname verisine uygulanmaz.</p>':'';
+  if(!s||!s.hasAd){el.innerHTML=`<h3>${SITE_AD_NAME}</h3><p class="emp" style="padding:6px 4px">AdSense bağlantısı bekleniyor</p>`+note;return}
+  const a=adAgg(s,sRg(s),0),all=sumA(s.e,0,s.N),c=s.cur||'—';
+  const cn=s.cur==='TRY'?'Türk lirası olduğu için Yerleşke hazinesine eklenir.':`AdSense'in bildirdiği tahmini gelir, ${esc(c)} cinsinden. Türk lirası toplamlarına eklenmez.`;
+  el.innerHTML=`<h3>${SITE_AD_NAME} (tahmini, ${esc(c)})</h3>
+  <div class="gcur"><span class="muted">Seçili aralık</span><b>${fSM(a.earn)}</b></div>
+  <div class="gcur" style="margin-top:6px"><span class="muted">Tüm kayıtlı dönem</span><b>${fSM(all)}</b></div>
+  <p class="mnote">${cn}</p>`+note;
+}
+
+function renderSite(){
+  const s=M.site,hasAny=s.hasSc||s.hasAd;
+  $('#siteFilt').hidden=S.app==='all'&&S.country==='all';
+  /* boş durumlar */
+  const scEmpty=!s.hasSc&&!s.hasScOz,adEmpty=!s.hasAd;
+  const e1=$('#siteScEmpty'),e2=$('#siteAdEmpty');
+  e1.hidden=!scEmpty;e1.innerHTML=scEmpty?'Search Console bağlantısı bekleniyor'+siteEmptyNote(s.scErr):'';
+  e2.hidden=!adEmpty;e2.innerHTML=adEmpty?'AdSense bağlantısı bekleniyor'+siteEmptyNote(s.adErr):'';
+  $('#siteAraBody').hidden=scEmpty;$('#siteAdBody').hidden=adEmpty;$('#siteTabloBody').hidden=scEmpty;
+  const rg=hasAny?sRg(s):0;
+  $('#siteSub').textContent=hasAny?`${SITE_HOST} · ${fmtDay(s.E0-rg+1)} – ${fmtDay(s.E0)} · `+(S.all?'ilk veriden bugüne':`önceki ${rg} günle karşılaştırma`)+(sBK(s)===7?' · grafikler haftalık':'')+' · Google verileri 2–3 gün geriden gelir':`${SITE_HOST} · henüz veri yok`;
+  /* Google arama */
+  if(!scEmpty){
+    const cur=scAgg(s,rg,0),prev=S.all?'all':scAgg(s,rg,rg);
+    kpis('#kpiSiteA',cur,prev,[['Google tıklama','c',fN],['Gösterim','i',fN],['TO (tıklama oranı)','ctr',fP],['Ort. sıra','pos',fR,true]]);
+    const b=sBK(s),L=Math.min(rg,s.N),a0=s.N-L;
+    $('#hSiteA').textContent=(b===7?'Haftalık':'Günlük')+' Google tıklama ve gösterim';
+    const tk=s.hasSc?sBucket(s.c,a0,s.N,b):[],gs=s.hasSc?sBucket(s.i,a0,s.N,b):[];
+    chart('cSiteA',{data:{labels:sLabels(s,a0,s.N,b),datasets:[
+        {type:'bar',label:'Tıklama',data:tk,backgroundColor:'#3DD9B4',borderRadius:3,yAxisID:'y',order:2},
+        {type:'line',label:'Gösterim',data:gs,borderColor:'#7AA2FF',backgroundColor:'#7AA2FF',borderWidth:2,pointRadius:0,tension:.3,yAxisID:'y1',order:1}]},
+      options:{interaction:{mode:'index',intersect:false},scales:{x:xAxis,y:{...yAxis(fN),position:'left'},y1:{...yAxis(fN),position:'right',grid:{display:false}}},plugins:{legend:legendBottom,tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${fN(c.raw)}`}}}}},
+      s.hasSc&&(tk.some(v=>v>0)||gs.some(v=>v>0)),'Bu aralıkta arama verisi yok.');
+    /* tablolar (son 28 gün, Search Console özeti) */
+    $('#siteTabSub').textContent=s.hasScOz?`Son 28 gün · en çok tıklananlar (ilk 25)${s.scO.mulk?' · mülk: '+s.scO.mulk:''}`:'Özet dosyası henüz gelmedi.';
+    const num=x=>isNum(x)?x:null;
+    table('#tSiteQ',[{k:'q',l:'Sorgu'},{k:'c',l:'Tıklama',num:1,f:fN},{k:'i',l:'Gösterim',num:1,f:fN},{k:'t',l:'TO',num:1,f:fP},{k:'p',l:'Ort. sıra',num:1,f:fR}],
+      s.q.map(r=>({q:String(r.sorgu==null?'':r.sorgu),c:num(r.tiklama),i:num(r.gosterim),t:isNum(r.ctr)?r.ctr*100:null,p:num(r.konum)})),'c','Henüz sorgu verisi yok.');
+    table('#tSiteP',[{k:'u',l:'Sayfa',h:r=>{const h=siteUrl(r.url);return h?`<a class="link" href="${esc(h)}" target="_blank" rel="noopener noreferrer">${esc(sitePath(r.url))}</a>`:esc(sitePath(r.url))}},{k:'c',l:'Tıklama',num:1,f:fN},{k:'i',l:'Gösterim',num:1,f:fN},{k:'t',l:'TO',num:1,f:fP},{k:'p',l:'Ort. sıra',num:1,f:fR}],
+      s.pg.map(r=>({u:sitePath(r.sayfa),url:String(r.sayfa==null?'':r.sayfa),c:num(r.tiklama),i:num(r.gosterim),t:isNum(r.ctr)?r.ctr*100:null,p:num(r.konum)})),'c','Henüz sayfa verisi yok.');
+    table('#tSiteC',[{k:'name',l:'Ülke'},{k:'c',l:'Tıklama',num:1,f:fN},{k:'i',l:'Gösterim',num:1,f:fN},{k:'t',l:'TO',num:1,f:fP},{k:'p',l:'Ort. sıra',num:1,f:fR}],
+      s.ul.map(r=>({name:cfull(r.ulke),c:num(r.tiklama),i:num(r.gosterim),t:isNum(r.ctr)?r.ctr*100:null,p:num(r.konum)})),'c','Henüz ülke verisi yok.');
+  }
+  /* AdSense */
+  if(!adEmpty){
+    const cur=adAgg(s,rg,0),prev=S.all?'all':adAgg(s,rg,rg);
+    kpis('#kpiSiteB',cur,prev,[['AdSense kazanç','earn',fSM],['Sayfa görüntüleme','pv',fN],['RPM','rpm',fSM]]);
+    const b=sBK(s),L=Math.min(rg,s.N),a0=s.N-L;
+    $('#hSiteB').textContent=(b===7?'Haftalık':'Günlük')+' AdSense kazancı'+(s.cur?' ('+s.cur+')':'');
+    const ke=sBucket(s.e,a0,s.N,b);
+    chart('cSiteB',{type:'bar',data:{labels:sLabels(s,a0,s.N,b),datasets:[{label:'Kazanç',data:ke,backgroundColor:'#F27BBD',borderRadius:3}]},
+      options:{interaction:{mode:'index',intersect:false},scales:{x:xAxis,y:{...yAxis(fSM),beginAtZero:true}},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` Kazanç: ${fSM(c.raw)}`}}}}},
+      ke.some(v=>v>0),'Bu aralıkta AdSense kazancı yok.');
+  }
 }
 
 /* ---------- hatalar ---------- */
@@ -1376,7 +1545,7 @@ function saveGoal(key){
 }
 
 /* ---------- Veri durumu ---------- */
-const SRC_TR={youtube:'YouTube kanalı',depolama:'Play raporları (Cloud Storage)',hatalar:'Hata kayıtları',kalite:'Kalite (Vitals)',panel:'Panel özeti',surumler:'Sürümler',uygulamalar:'Uygulama listesi',yorumlar:'Yorumlar'};
+const SRC_TR={site_arama:'Zamanname arama (Search Console)',adsense:'Zamanname AdSense',youtube:'YouTube kanalı',depolama:'Play raporları (Cloud Storage)',hatalar:'Hata kayıtları',kalite:'Kalite (Vitals)',panel:'Panel özeti',surumler:'Sürümler',uygulamalar:'Uygulama listesi',yorumlar:'Yorumlar'};
 function humanErr(src,msg){
   const t=String(msg||'');
   const parts=t.split(';').map(x=>x.trim()).filter(Boolean);
@@ -1405,9 +1574,9 @@ function renderVeri(){
 }
 
 /* ---------- gezinme ---------- */
-const VIEWS={genel:renderGenel,uygulamalar:renderUygulamalar,ulkeler:renderUlkeler,gelir:renderGelir,diger:()=>{},kalite:renderKalite,magaza:renderMagaza,yorumlar:renderYorumlar,rapor:renderRapor,hedefler:renderHedefler,veri:renderVeri,kanal:renderKanal};
+const VIEWS={genel:renderGenel,uygulamalar:renderUygulamalar,ulkeler:renderUlkeler,gelir:renderGelir,diger:()=>{},kalite:renderKalite,magaza:renderMagaza,yorumlar:renderYorumlar,rapor:renderRapor,hedefler:renderHedefler,veri:renderVeri,kanal:renderKanal,site:renderSite};
 const VIEW_IDS=Object.keys(VIEWS);
-const PARENT={kanal:'diger',magaza:'diger',yorumlar:'diger',rapor:'diger',hedefler:'diger',veri:'diger'};
+const PARENT={site:'diger',kanal:'diger',magaza:'diger',yorumlar:'diger',rapor:'diger',hedefler:'diger',veri:'diger'};
 const TAB_IDS=['genel','uygulamalar','ulkeler','kalite','gelir','diger'];
 function setSt(s){document.body.dataset.st=s}
 function render(){
