@@ -157,16 +157,16 @@ def build_home(lang):
     body = f"""<section class="hero">
   <div class="wrap">
     <div class="hero-text">
+      <div class="flags" role="group" aria-label="{esc(ui(lang, 'flag_tr'))} · {esc(ui(lang, 'flag_studio'))}">
+        <div class="pole"><canvas data-flag="tr" role="img" aria-label="{esc(ui(lang, 'flag_tr'))}"></canvas></div>
+        <div class="pole"><canvas data-flag="studio" role="img" aria-label="{esc(ui(lang, 'flag_studio'))}"></canvas></div>
+      </div>
       <h1>Demir Games Studio</h1>
       <p class="lead">{esc(st['intro'])}</p>
       <p class="quote"><span>{esc(ui(lang, 'ataturk_quote'))}</span> <bdi>— Mustafa Kemal Atatürk</bdi></p>
       <p class="nov10" hidden>{esc(ui(lang, 'nov10'))}</p>
     </div>
     <div class="hero-side">
-      <div class="flags" role="group" aria-label="{esc(ui(lang, 'flag_tr'))} · {esc(ui(lang, 'flag_studio'))}">
-        <div class="pole"><canvas data-flag="tr" role="img" aria-label="{esc(ui(lang, 'flag_tr'))}"></canvas></div>
-        <div class="pole"><canvas data-flag="studio" role="img" aria-label="{esc(ui(lang, 'flag_studio'))}"></canvas></div>
-      </div>
       <ul class="hero-icons" aria-label="{esc(ui(lang, 'nav_apps'))}">{strip}</ul>
     </div>
   </div>
