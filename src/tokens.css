@@ -1,70 +1,63 @@
-/* Demir Games Studio - "Erik ve Tas" (Plum & Stone) identity tokens.
-   Fonts live in /assets/fonts/. All text pairs meet WCAG AA (see identity.md). */
+/* Demir Games Studio - "Çini Bahçesi" kimliği (Kasım 2026, sahibin seçtiği B yönü).
+   İznik çinisinden esinli: porselen beyazı zemin, turkuaz ve domates kırmızısı, motif yeşili.
+   Kural: sarı ile lacivert hiçbir yerde yan yana kullanılmaz (paletlerde sarı da lacivert de yok).
+   Tüm metin renk çiftleri iki temada da WCAG AA'yı geçer (en düşük 5,1:1).
+   Yazı tipleri /assets/fonts/ altında (OFL): Bricolage Grotesque (başlık), Readex Pro (metin + Arapça), Onest (Kiril). */
 
-@font-face{font-family:"Fraunces";font-style:normal;font-weight:500 700;font-display:swap;
-  src:url('/assets/fonts/Fraunces-Soft-500-700.woff') format('woff');
-  unicode-range:U+0020-007E,U+00A0-017F,U+018F,U+0259,U+02C6,U+02DA,U+02DC,U+2013-2014,U+2018-201E,U+2022,U+2026,U+20AC,U+20BA,U+2122,U+2190,U+2192,U+2212}
-@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:400 700;font-display:swap;
-  src:url('/assets/fonts/InstrumentSans-400-700.woff') format('woff');
-  unicode-range:U+0020-007E,U+00A0-017F,U+018F,U+0259,U+02C6,U+02DA,U+02DC,U+2013-2014,U+2018-201E,U+2022,U+2026,U+20AC,U+2122,U+2190,U+2192,U+2212}
-@font-face{font-family:"Fraunces";font-style:normal;font-weight:500 700;font-display:swap;
-  src:url('/assets/fonts/Lora-Cyrillic-500-700.woff') format('woff');
-  unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:400 700;font-display:swap;
-  src:url('/assets/fonts/Manrope-Cyrillic-400-700.woff') format('woff');
-  unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:"Noto Sans Arabic";font-style:normal;font-weight:400 700;font-display:swap;
-  src:url('/assets/fonts/NotoSansArabic-400-700.woff') format('woff');
-  unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Bricolage";font-weight:500 800;font-stretch:85% 100%;font-display:swap;
+  src:url('/assets/fonts/bricolage-latin.woff2') format('woff2');
+  unicode-range:U+0020-007E,U+00A0-024F,U+0259,U+02C6-02DC,U+1E9E,U+2010-2027,U+2030-203A,U+20AC,U+20BA,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:"Bricolage";font-weight:400 800;font-display:swap;
+  src:url('/assets/fonts/onest-cyr.woff2') format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Bricolage";font-weight:300 700;font-display:swap;
+  src:url('/assets/fonts/readex-arabic.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Readex";font-weight:300 700;font-display:swap;
+  src:url('/assets/fonts/readex-latin.woff2') format('woff2');
+  unicode-range:U+0020-007E,U+00A0-024F,U+0259,U+02C6-02DC,U+1E9E,U+2010-2027,U+2030-203A,U+20AC,U+20BA,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:"Readex";font-weight:400 800;font-display:swap;
+  src:url('/assets/fonts/onest-cyr.woff2') format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Readex";font-weight:300 700;font-display:swap;
+  src:url('/assets/fonts/readex-arabic.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
 
 :root{
-  color-scheme:light dark;
-  /* fonts */
-  --font-display:"Fraunces","Noto Sans Arabic",Georgia,"Times New Roman",serif;
-  --font-body:"Instrument Sans","Noto Sans Arabic","Fraunces",sans-serif; /* Fraunces supplies the lira sign */
-  /* light theme */
-  --bg:#F6F4F7;
+  color-scheme:light;
+  --font-display:"Bricolage",sans-serif;
+  --font-body:"Readex",sans-serif;
+  /* açık tema */
+  --bg:#FBF8F2;          /* porselen */
   --surface:#FFFFFF;
-  --surface-2:#ECE8F0;
-  --text:#1F1A24;
-  --text-muted:#5A5262;
-  --primary:#4A2C5E;
+  --surface-2:#EDF5F1;
+  --text:#12302D;        /* koyu yeşil mürekkep */
+  --text-muted:#475E5A;
+  --primary:#0B6B64;     /* turkuaz */
   --primary-contrast:#FFFFFF;
-  --primary-hover:#3B2149;
-  --accent:#7A4FA3;
-  --accent-text:#6A3F94;
-  --link:#5B3480;
-  --border:#D6CFDD;
-  --border-strong:#857B90;
-  --focus:#B0306E;
-  --danger:#A3252B;
-  --success:#1F6B45;
-  --shadow-color:31 26 36;
-  /* shape */
+  --accent:#BF3A29;      /* İznik domates kırmızısı */
+  --accent-soft:#FBE4DD;
+  --link:#0B6B64;
+  --border:#D7E3DE;
+  --border-strong:#7A908B;
+  --focus:#BF3A29;
+  --ink:#12302D; --on-ink:#FBF8F2;
+  --t1:#0E8A80; --t2:#BF3A29; --t3:#2F6E50; --tbg:#F4F8F3;   /* motif renkleri */
+  --live-bg:#DDF3E4; --live-text:#14532D; --live-dot:#16A34A;
+  --pat-o:.07;
+  --shadow-1:0 1px 2px rgb(18 48 45/.06),0 8px 24px rgb(18 48 45/.08);
   --radius-sm:8px; --radius:14px; --radius-lg:22px; --radius-pill:999px;
-  --shadow-1:0 1px 2px rgb(var(--shadow-color)/.06),0 2px 8px rgb(var(--shadow-color)/.06);
-  --shadow-2:0 2px 4px rgb(var(--shadow-color)/.06),0 12px 32px rgb(var(--shadow-color)/.10);
 }
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#16121A;
-    --surface:#201A27;
-    --surface-2:#2B2334;
-    --text:#F1EDF4;
-    --text-muted:#B8AEC2;
-    --primary:#D2B8EA;
-    --primary-contrast:#1F1226;
-    --primary-hover:#E2CEF3;
-    --accent:#C9A0E8;
-    --accent-text:#D6B4F0;
-    --link:#DCC2F2;
-    --border:#3A3044;
-    --border-strong:#8B8197;
-    --focus:#FF8FC0;
-    --danger:#FF9A9F;
-    --success:#7FD6A4;
-    --shadow-color:0 0 0;
-    --shadow-1:0 1px 2px rgb(var(--shadow-color)/.4);
-    --shadow-2:0 12px 32px rgb(var(--shadow-color)/.45);
-  }
+/* koyu tema: sistem ayarı (tema düğmesiyle "light" seçilmediyse) ya da düğmeyle "dark" */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  color-scheme:dark;
+  --bg:#0E1A18; --surface:#142523; --surface-2:#1B302D; --text:#EAF3F0; --text-muted:#A9C0BB;
+  --primary:#5ED3C5; --primary-contrast:#062421; --accent:#FF8C76; --accent-soft:#3B201B; --link:#7FE0D4;
+  --border:#27403C; --border-strong:#7F9893; --focus:#FF8C76; --ink:#EAF3F0; --on-ink:#0E1A18;
+  --t1:#4FC3B6; --t2:#F07A64; --t3:#6BB48F; --tbg:#183330; --pat-o:.10;
+  --shadow-1:0 1px 2px rgb(0 0 0/.4),0 10px 28px rgb(0 0 0/.4);
+}}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#0E1A18; --surface:#142523; --surface-2:#1B302D; --text:#EAF3F0; --text-muted:#A9C0BB;
+  --primary:#5ED3C5; --primary-contrast:#062421; --accent:#FF8C76; --accent-soft:#3B201B; --link:#7FE0D4;
+  --border:#27403C; --border-strong:#7F9893; --focus:#FF8C76; --ink:#EAF3F0; --on-ink:#0E1A18;
+  --t1:#4FC3B6; --t2:#F07A64; --t3:#6BB48F; --tbg:#183330; --pat-o:.10;
+  --shadow-1:0 1px 2px rgb(0 0 0/.4),0 10px 28px rgb(0 0 0/.4);
 }

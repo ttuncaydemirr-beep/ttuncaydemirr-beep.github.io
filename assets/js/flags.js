@@ -1,4 +1,4 @@
-/* Dalgalanan bayraklar. 10 Kasım'da (İstanbul saatiyle) bayraklar yarıya iner.
+/* Dalgalanan Türk bayrağı (Kasım 2026: stüdyo bayrağı sahibin isteğiyle kaldırıldı). 10 Kasım'da (İstanbul saatiyle) bayrak yarıya iner ve .nov10 notu görünür.
    Önizleme: adrese ?yarim=1 eklenirse yarıya inmiş hali görünür. */
 (function () {
   "use strict";
@@ -22,21 +22,6 @@
       ctx.lineTo(sx + rr * Math.cos(a), cy + rr * Math.sin(a));
     }
     ctx.closePath(); ctx.fill();
-  }
-
-  function drawStudio(ctx, w, h) {
-    var g = ctx.createLinearGradient(0, 0, w, h);
-    g.addColorStop(0, "#5B3873"); g.addColorStop(1, "#3B2149");
-    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-    // logo: D harfi ve ortasında nokta, bayrağın ortasında
-    var s = h * 0.7, x = (w - s) / 2 - h * 0.04, y = (h - s) / 2;
-    ctx.save(); ctx.translate(x, y); ctx.scale(s / 64, s / 64);
-    ctx.strokeStyle = "#F6F4F7"; ctx.lineWidth = 6; ctx.lineJoin = "round";
-    ctx.beginPath(); ctx.moveTo(20, 16); ctx.lineTo(32, 16);
-    ctx.bezierCurveTo(42, 16, 49, 22.6, 49, 32); ctx.bezierCurveTo(49, 41.4, 42, 48, 32, 48);
-    ctx.lineTo(20, 48); ctx.closePath(); ctx.stroke();
-    ctx.fillStyle = "#C9A0E8"; ctx.beginPath(); ctx.arc(33, 32, 4.5, 0, Math.PI * 2); ctx.fill();
-    ctx.restore();
   }
 
   function isNov10() {
@@ -75,10 +60,10 @@
     var box = document.querySelector(".flags");
     if (!box) return;
     var half = isNov10();
-    if (half) { box.classList.add("flags--half"); var n = document.querySelector(".nov10"); if (n) n.hidden = false; }
+    if (half) { box.classList.add("flags--half"); document.querySelectorAll(".nov10").forEach(function (n) { n.hidden = false; }); }
     var cans = box.querySelectorAll("canvas[data-flag]"), flags = [];
     cans.forEach(function (c, i) {
-      flags.push(new Flag(c, c.dataset.flag === "tr" ? drawTurkish : drawStudio, i * 1.7));
+      if (c.dataset.flag === "tr") flags.push(new Flag(c, drawTurkish, i * 1.7));
     });
     var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (still) { flags.forEach(function (f) { f.draw(0.6); }); return; }

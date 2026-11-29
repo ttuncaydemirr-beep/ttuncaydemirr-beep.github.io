@@ -14,9 +14,12 @@
 <link rel="alternate" hreflang="ru" href="https://ttuncaydemirr-beep.github.io/ru/">
 <link rel="alternate" hreflang="id" href="https://ttuncaydemirr-beep.github.io/id/">
 <link rel="alternate" hreflang="x-default" href="https://ttuncaydemirr-beep.github.io/en/">
+<script>try{var t=localStorage.getItem("dgs-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}var m=/[?&]theme=(dark|light)/.exec(location.search);if(m)document.documentElement.setAttribute("data-theme",m[1]);</script>
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/site.css?v=0ea6f2b9">
-<script src="/assets/js/flags.js?v=0ea6f2b9" defer></script>
+<link rel="preload" href="/assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=51e8b842">
+<script src="/assets/js/flags.js?v=51e8b842" defer></script>
+<script src="/assets/js/site.js?v=51e8b842" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -24,119 +27,92 @@
   <div class="wrap top-in">
     <a class="brand" href="/en/"><img src="/assets/img/logo.svg" alt="" width="32" height="32"><span>Demir Games Studio</span></a>
     <div class="top-end">
-      <div class="flags" role="group" aria-label="Flag of Türkiye · Demir Games Studio flag">
+      <div class="flags">
         <div class="pole"><canvas data-flag="tr" role="img" aria-label="Flag of Türkiye"></canvas></div>
-        <div class="pole"><canvas data-flag="studio" role="img" aria-label="Demir Games Studio flag"></canvas></div>
         <img class="ataturk" src="/assets/photos/ataturk-192.webp" alt="Mustafa Kemal Atatürk" width="44" height="44">
       </div>
       <details class="langs"><summary aria-label="Language"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.6 2.6 4 5.6 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.6-4-9s1.4-6.4 4-9z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>English</span></summary><nav aria-label="Language"><a href="/tr/" lang="tr" hreflang="tr">Türkçe</a><a href="/en/" lang="en" hreflang="en" aria-current="true">English</a><a href="/de/" lang="de" hreflang="de">Deutsch</a><a href="/ar/" lang="ar" hreflang="ar">العربية</a><a href="/es/" lang="es" hreflang="es">Español</a><a href="/pt/" lang="pt" hreflang="pt">Português</a><a href="/ru/" lang="ru" hreflang="ru">Русский</a><a href="/id/" lang="id" hreflang="id">Bahasa Indonesia</a></nav></details>
+      <button class="theme-btn" type="button" aria-label="Light/dark theme" title="Light/dark theme"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="sun" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5v3m0 14v3M2 12h3m14 0h3M4.9 4.9 7 7m10 10 2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
     </div>
   </div>
 </header>
+<div class="strip" aria-hidden="true"></div>
 <main id="main">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="m-star" viewBox="0 0 100 100"><path d="M50 8l12 29 30 13-30 13-12 29-12-29L8 50l30-13z" fill="var(--t1)"/><path d="M50 22l20 8 8 20-8 20-20 8-20-8-8-20 8-20z" fill="none" stroke="var(--t3)" stroke-width="3"/><circle cx="50" cy="50" r="9" fill="var(--t2)"/></symbol>
+<symbol id="m-tulip" viewBox="0 0 100 100"><path d="M50 88V52" stroke="var(--t3)" stroke-width="5" stroke-linecap="round"/><path d="M50 70c-10-12-22-12-28-8 8 1 18 6 28 18M50 66c10-12 22-12 28-8-8 1-18 6-28 18" fill="var(--t3)"/><path d="M50 56c-14 0-20-12-20-26 6 4 10 6 12 10 2-8 5-14 8-20 3 6 6 12 8 20 2-4 6-6 12-10 0 14-6 26-20 26z" fill="var(--t2)"/></symbol>
+<symbol id="m-four" viewBox="0 0 100 100"><g fill="var(--t1)"><circle cx="50" cy="28" r="16"/><circle cx="50" cy="72" r="16"/><circle cx="28" cy="50" r="16"/><circle cx="72" cy="50" r="16"/></g><circle cx="50" cy="50" r="12" fill="var(--tbg)"/><circle cx="50" cy="50" r="6" fill="var(--t2)"/></symbol>
+<symbol id="m-rose" viewBox="0 0 100 100"><g fill="var(--t2)"><ellipse cx="50" cy="24" rx="9" ry="16"/><ellipse cx="50" cy="76" rx="9" ry="16"/><ellipse cx="24" cy="50" rx="16" ry="9"/><ellipse cx="76" cy="50" rx="16" ry="9"/></g><g fill="var(--t1)" transform="rotate(45 50 50)"><ellipse cx="50" cy="26" rx="7" ry="13"/><ellipse cx="50" cy="74" rx="7" ry="13"/><ellipse cx="26" cy="50" rx="13" ry="7"/><ellipse cx="74" cy="50" rx="13" ry="7"/></g><circle cx="50" cy="50" r="10" fill="var(--tbg)" stroke="var(--t3)" stroke-width="3"/></symbol>
+</svg>
 <section class="hero">
-  <div class="wrap">
+  <div class="wrap hero-grid">
     <div class="hero-text">
-      <p class="kicker">Mobile games &amp; apps</p>
-      <h1><span class="h1-a">Demir</span> <span class="h1-b">Games</span> <span class="h1-c" lang="en">Studio</span></h1>
+      <p class="kicker"><svg aria-hidden="true" focusable="false"><use href="#m-rose"/></svg>Mobile games &amp; apps</p>
+      <h1 lang="en">Demir <span class="g">Games</span> <span class="s">Studio</span></h1>
       <p class="lead">We are a small, independent family studio from Türkiye making mobile games and apps. Our apps are available in up to eight languages:</p>
-      <ul class="lang-chips" aria-label="Languages"><li lang="tr">Türkçe</li><li lang="en">English</li><li lang="de">Deutsch</li><li lang="ar">العربية</li><li lang="es">Español</li><li lang="pt">Português</li><li lang="ru">Русский</li><li lang="id">Bahasa Indonesia</li></ul>
-      <p class="quote"><span>“Peace at home, peace in the world.”</span> <bdi>— Mustafa Kemal Atatürk</bdi></p>
+      <ul class="lang-chips" aria-label="Languages"><li lang="tr" dir="ltr">Türkçe</li><li lang="en" dir="ltr">English</li><li lang="de" dir="ltr">Deutsch</li><li lang="ar" dir="rtl">العربية</li><li lang="es" dir="ltr">Español</li><li lang="pt" dir="ltr">Português</li><li lang="ru" dir="ltr">Русский</li><li lang="id" dir="ltr">Bahasa Indonesia</li></ul>
+      <figure class="quote"><blockquote><p>“Peace at home, peace in the world.”</p></blockquote><figcaption><bdi>Mustafa Kemal Atatürk</bdi></figcaption></figure>
       <p class="nov10" hidden>We remember with respect and longing Mustafa Kemal Atatürk, founder of the Republic of Türkiye, who passed away on 10 November 1938.</p>
     </div>
+    <div class="mosaic"><a class="tile app" href="#arrowtile" aria-label="Arrowtile"><img class="app-icon" src="/assets/icons/arrowtile-192.webp" alt="" width="96" height="96" decoding="async"></a><div class="tile"><svg aria-hidden="true" focusable="false"><use href="#m-star"/></svg></div><a class="tile app" href="#lid-kocu" aria-label="LiD Koçu"><img class="app-icon" src="/assets/icons/lid-kocu-192.webp" alt="" width="96" height="96" decoding="async"></a><div class="tile"><svg aria-hidden="true" focusable="false"><use href="#m-tulip"/></svg></div><div class="tile"><svg aria-hidden="true" focusable="false"><use href="#m-four"/></svg></div><a class="tile app" href="#miyo" aria-label="Miyo"><img class="app-icon" src="/assets/icons/miyo-192.webp" alt="" width="96" height="96" decoding="async"></a><div class="tile wide"><div><strong>7 · 8</strong><span>Apps · Languages</span></div></div><a class="tile app" href="#tidy-nook" aria-label="Tidy Nook"><img class="app-icon" src="/assets/icons/tidy-nook-192.webp" alt="" width="96" height="96" decoding="async"></a><div class="tile"><svg aria-hidden="true" focusable="false"><use href="#m-rose"/></svg></div><a class="tile app" href="#bereket-ciftligi" aria-label="Bereket Farm"><img class="app-icon" src="/assets/icons/bereket-ciftligi-192.webp" alt="" width="96" height="96" decoding="async"></a><a class="tile app" href="#zarfla" aria-label="Zarfla"><img class="app-icon" src="/assets/icons/zarfla-192.webp" alt="" width="96" height="96" decoding="async"></a><div class="tile"><svg aria-hidden="true" focusable="false"><use href="#m-tulip"/></svg></div><a class="tile app" href="#mozaik-mantik" aria-label="Mozaik Mantık"><img class="app-icon" src="/assets/icons/mozaik-mantik-192.webp" alt="" width="96" height="96" decoding="async"></a><div class="tile"><svg aria-hidden="true" focusable="false"><use href="#m-star"/></svg></div><div class="tile"><svg aria-hidden="true" focusable="false"><use href="#m-four"/></svg></div></div>
   </div>
 </section>
 <section class="wrap" id="apps" aria-labelledby="apps-h">
-  <h2 id="apps-h">Apps</h2>
-  <div class="apps">
-<article class="app" id="arrowtile">
-  <img class="app-icon" src="/assets/icons/arrowtile-192.webp" alt="" width="96" height="96" loading="lazy">
-  <div class="app-body">
-    <h3>Arrowtile </h3>
+  <div class="sec-h"><svg aria-hidden="true" focusable="false"><use href="#m-star"/></svg><h2 id="apps-h">Apps</h2></div>
+  <article class="feature" id="arrowtile">
+  <div>
+    <div class="feature-head"><img class="app-icon" src="/assets/icons/arrowtile-192.webp" alt="" width="88" height="88" decoding="async"><div><span class="live">Available</span><h3>Arrowtile</h3></div></div>
     <p class="tagline">No timers, no internet: a calm but tough arrow puzzle</p>
-    <p>Tap an arrow and it slides the way it points; if the path is clear it leaves the board. 5,000 levels, then endless chapters and a fresh daily puzzle every day.</p>
+    <p class="desc">Tap an arrow and it slides the way it points; if the path is clear it leaves the board. 5,000 levels, then endless chapters and a fresh daily puzzle every day.</p>
     <p class="app-langs"><span>Languages:</span> <bdi>TR · EN · DE · AR</bdi></p>
-    <p class="actions"><a class="btn" href="https://play.google.com/store/apps/details?id=com.arrowtile.puzzle" rel="noopener">Get it on Google Play</a><a class="link" href="/privacy/arrowtile/?lang=en">Privacy policy</a></p>
+    <p class="actions"><a class="play" href="https://play.google.com/store/apps/details?id=com.arrowtile.puzzle" rel="noopener">Get it on Google Play</a><a class="link" href="/privacy/arrowtile/?lang=en">Privacy policy</a></p>
   </div>
-  <div class="shots"><img src="/assets/shots/arrowtile/en-1.webp" alt="Arrowtile – 1" width="360" height="640" loading="lazy" decoding="async"><img src="/assets/shots/arrowtile/en-2.webp" alt="Arrowtile – 2" width="360" height="640" loading="lazy" decoding="async"></div>
+  <div class="phones"><figure class="phone"><img src="/assets/shots/arrowtile/en-1.webp" alt="Arrowtile – 1" width="360" height="640" loading="lazy" decoding="async"></figure><figure class="phone"><img src="/assets/shots/arrowtile/en-2.webp" alt="Arrowtile – 2" width="360" height="640" loading="lazy" decoding="async"></figure></div>
 </article>
-<article class="app" id="lid-kocu">
-  <img class="app-icon" src="/assets/icons/lid-kocu-192.webp" alt="" width="96" height="96" loading="lazy">
-  <div class="app-body">
-    <h3>LiD Koçu <span class="badge">In testing</span></h3>
-    <p class="tagline">Prepare for the German citizenship test in your language</p>
-    <p>Practice the Leben in Deutschland questions in German and see them in Turkish, English or Arabic. Includes mock tests and plain explanations; not an official app and not connected to the BAMF.</p>
-    <p class="app-langs"><span>Languages:</span> <bdi>TR · EN · DE · AR</bdi></p>
-    <p class="actions"><a class="link" href="/privacy/lid-kocu/?lang=en">Privacy policy</a></p>
-  </div>
-  <div class="shots"><img src="/assets/shots/lid-kocu/en-1.webp" alt="LiD Koçu – 1" width="360" height="779" loading="lazy" decoding="async"><img src="/assets/shots/lid-kocu/en-2.webp" alt="LiD Koçu – 2" width="360" height="779" loading="lazy" decoding="async"></div>
+  <h3 class="tier">In testing</h3>
+<div class="grid3"><article class="card" id="lid-kocu">
+  <div class="card-head"><img class="app-icon" src="/assets/icons/lid-kocu-192.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><div><h3>LiD Koçu</h3><span class="badge">In testing</span></div></div>
+  <div class="card-body"><p class="tagline">Prepare for the German citizenship test in your language</p><p class="desc">Practice the Leben in Deutschland questions in German and see them in Turkish, English or Arabic. Includes mock tests and plain explanations; not an official app and not connected to the BAMF.</p></div>
+  <div class="card-shots"><figure class="phone"><img src="/assets/shots/lid-kocu/en-2.webp" alt="LiD Koçu – 1" width="360" height="779" loading="lazy" decoding="async"></figure></div>
+  <div class="card-foot"><p class="app-langs"><span>Languages:</span> <bdi>TR · EN · DE · AR</bdi></p><a class="link" href="/privacy/lid-kocu/?lang=en">Privacy policy</a></div>
 </article>
-<article class="app" id="miyo">
-  <img class="app-icon" src="/assets/icons/miyo-192.webp" alt="" width="96" height="96" loading="lazy">
-  <div class="app-body">
-    <h3>Miyo <span class="badge">In testing</span></h3>
-    <p class="tagline">Be a cute house cat: mischief, dreams and new friends</p>
-    <p>Miyo is a relaxing 3D house cat game that is suitable for kids and families. Explore the house through a cat&#x27;s eyes, get up to a little mischief and dream of a moonlit street.</p>
-    <p class="app-langs"><span>Languages:</span> <bdi>TR · EN · DE · AR</bdi></p>
-    <p class="actions"><a class="link" href="/privacy/miyo/?lang=en">Privacy policy</a></p>
-  </div>
-  <div class="shots"><img src="/assets/shots/miyo/en-1.webp" alt="Miyo – 1" width="360" height="640" loading="lazy" decoding="async"><img src="/assets/shots/miyo/en-2.webp" alt="Miyo – 2" width="360" height="640" loading="lazy" decoding="async"></div>
+<article class="card" id="miyo">
+  <div class="card-head"><img class="app-icon" src="/assets/icons/miyo-192.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><div><h3>Miyo</h3><span class="badge">In testing</span></div></div>
+  <div class="card-body"><p class="tagline">Be a cute house cat: mischief, dreams and new friends</p><p class="desc">Miyo is a relaxing 3D house cat game that is suitable for kids and families. Explore the house through a cat&#x27;s eyes, get up to a little mischief and dream of a moonlit street.</p></div>
+  <div class="card-shots"><figure class="phone"><img src="/assets/shots/miyo/en-1.webp" alt="Miyo – 1" width="360" height="640" loading="lazy" decoding="async"></figure><figure class="phone"><img src="/assets/shots/miyo/en-2.webp" alt="Miyo – 2" width="360" height="640" loading="lazy" decoding="async"></figure></div>
+  <div class="card-foot"><p class="app-langs"><span>Languages:</span> <bdi>TR · EN · DE · AR</bdi></p><a class="link" href="/privacy/miyo/?lang=en">Privacy policy</a></div>
 </article>
-<article class="app" id="tidy-nook">
-  <img class="app-icon" src="/assets/icons/tidy-nook-192.webp" alt="" width="96" height="96" loading="lazy">
-  <div class="app-body">
-    <h3>Tidy Nook <span class="badge">In testing</span></h3>
-    <p class="tagline">Unpack cozy boxes, fill your home and relax</p>
-    <p>A cozy organizing puzzle where you put messy boxes in order, one item at a time: no timers, no way to lose. 30 handmade levels, endless bonus boxes and a new box every day.</p>
-    <p class="app-langs"><span>Languages:</span> <bdi>TR · EN · DE · AR</bdi></p>
-    <p class="actions"><a class="link" href="/privacy/tidy-nook/?lang=en">Privacy policy</a></p>
-  </div>
-  <div class="shots"><img src="/assets/shots/tidy-nook/en-1.webp" alt="Tidy Nook – 1" width="360" height="779" loading="lazy" decoding="async"><img src="/assets/shots/tidy-nook/en-2.webp" alt="Tidy Nook – 2" width="360" height="779" loading="lazy" decoding="async"></div>
+<article class="card" id="tidy-nook">
+  <div class="card-head"><img class="app-icon" src="/assets/icons/tidy-nook-192.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><div><h3>Tidy Nook</h3><span class="badge">In testing</span></div></div>
+  <div class="card-body"><p class="tagline">Unpack cozy boxes, fill your home and relax</p><p class="desc">A cozy organizing puzzle where you put messy boxes in order, one item at a time: no timers, no way to lose. 30 handmade levels, endless bonus boxes and a new box every day.</p></div>
+  <div class="card-shots"><figure class="phone"><img src="/assets/shots/tidy-nook/en-1.webp" alt="Tidy Nook – 1" width="360" height="779" loading="lazy" decoding="async"></figure><figure class="phone"><img src="/assets/shots/tidy-nook/en-2.webp" alt="Tidy Nook – 2" width="360" height="779" loading="lazy" decoding="async"></figure></div>
+  <div class="card-foot"><p class="app-langs"><span>Languages:</span> <bdi>TR · EN · DE · AR</bdi></p><a class="link" href="/privacy/tidy-nook/?lang=en">Privacy policy</a></div>
+</article></div><h3 class="tier">Coming soon</h3>
+<div class="soon"><article class="mini" id="bereket-ciftligi"><img class="app-icon" src="/assets/icons/bereket-ciftligi-192.webp" alt="" width="60" height="60" loading="lazy" decoding="async">
+  <h3>Bereket Farm <span class="badge">Coming soon</span></h3>
+  <p class="tagline">Run your farm: fields, animals and workers</p><p>A top-down farm game: drive vehicles and manage your workers, fields and animals. Keep the ledger and deal with the market, orders and credit.</p>
+  <div class="row"><p class="app-langs"><span>Languages:</span> <bdi>TR · EN · DE · AR</bdi></p><a class="link" href="/privacy/bereket-ciftligi/?lang=en">Privacy policy</a></div>
 </article>
-<article class="app" id="bereket-ciftligi">
-  <img class="app-icon" src="/assets/icons/bereket-ciftligi-192.webp" alt="" width="96" height="96" loading="lazy">
-  <div class="app-body">
-    <h3>Bereket Farm <span class="badge">Coming soon</span></h3>
-    <p class="tagline">Run your farm: fields, animals and workers</p>
-    <p>A top-down farm game: drive vehicles and manage your workers, fields and animals. Keep the ledger and deal with the market, orders and credit.</p>
-    <p class="app-langs"><span>Languages:</span> <bdi>TR · EN · DE · AR</bdi></p>
-    <p class="actions"><a class="link" href="/privacy/bereket-ciftligi/?lang=en">Privacy policy</a></p>
-  </div>
-  <div class="shots"><img src="/assets/shots/bereket-ciftligi/en-1.webp" alt="Bereket Farm – 1" width="360" height="779" loading="lazy" decoding="async"><img src="/assets/shots/bereket-ciftligi/en-2.webp" alt="Bereket Farm – 2" width="360" height="779" loading="lazy" decoding="async"></div>
+<article class="mini" id="zarfla"><img class="app-icon" src="/assets/icons/zarfla-192.webp" alt="" width="60" height="60" loading="lazy" decoding="async">
+  <h3>Zarfla <span class="badge">Coming soon</span></h3>
+  <p class="tagline">Create your digital invitation in minutes</p><p>Design an elegant invitation for a wedding, engagement, birthday and more, and share it on WhatsApp with a single link. Guests&#x27; replies reach you directly.</p>
+  <div class="row"><p class="app-langs"><span>Languages:</span> <bdi>TR · EN · DE · AR · ES · PT · ID</bdi></p><a class="link" href="/privacy/zarfla/?lang=en">Privacy policy</a></div>
 </article>
-<article class="app" id="zarfla">
-  <img class="app-icon" src="/assets/icons/zarfla-192.webp" alt="" width="96" height="96" loading="lazy">
-  <div class="app-body">
-    <h3>Zarfla <span class="badge">Coming soon</span></h3>
-    <p class="tagline">Create your digital invitation in minutes</p>
-    <p>Design an elegant invitation for a wedding, engagement, birthday and more, and share it on WhatsApp with a single link. Guests&#x27; replies reach you directly.</p>
-    <p class="app-langs"><span>Languages:</span> <bdi>TR · EN · DE · AR · ES · PT · ID</bdi></p>
-    <p class="actions"><a class="link" href="/privacy/zarfla/?lang=en">Privacy policy</a></p>
-  </div>
-  
-</article>
-<article class="app" id="mozaik-mantik">
-  <img class="app-icon" src="/assets/icons/mozaik-mantik-192.webp" alt="" width="96" height="96" loading="lazy">
-  <div class="app-body">
-    <h3>Mozaik Mantık <span class="badge">Coming soon</span></h3>
-    <p class="tagline">One tile in every row, column and region: a calm logic puzzle</p>
-    <p>An offline region logic puzzle inspired by İznik tiles. Place one tile in every row, column and region; no account needed, and your progress stays on your device.</p>
-    <p class="app-langs"><span>Languages:</span> <bdi>TR · EN · DE · AR · ES · PT · RU · ID</bdi></p>
-    <p class="actions"><a class="link" href="/privacy/mozaik-mantik/?lang=en">Privacy policy</a></p>
-  </div>
-  
-</article>
-  </div>
+<article class="mini" id="mozaik-mantik"><img class="app-icon" src="/assets/icons/mozaik-mantik-192.webp" alt="" width="60" height="60" loading="lazy" decoding="async">
+  <h3>Mozaik Mantık <span class="badge">Coming soon</span></h3>
+  <p class="tagline">One tile in every row, column and region: a calm logic puzzle</p><p>An offline region logic puzzle inspired by İznik tiles. Place one tile in every row, column and region; no account needed, and your progress stays on your device.</p>
+  <div class="row"><p class="app-langs"><span>Languages:</span> <bdi>TR · EN · DE · AR · ES · PT · RU · ID</bdi></p><a class="link" href="/privacy/mozaik-mantik/?lang=en">Privacy policy</a></div>
+</article></div>
 </section>
 <section class="wrap" id="support" aria-labelledby="support-h">
-  <h2 id="support-h">Support</h2>
-  <p>For help, bug reports or data-deletion requests, email nilkaren.tuncay.demir@gmail.com. We will reply as soon as possible.</p>
-  <p><a class="btn btn--ghost" href="mailto:nilkaren.tuncay.demir@gmail.com">nilkaren.tuncay.demir@gmail.com</a></p>
+  <div class="support"><svg aria-hidden="true" focusable="false"><use href="#m-four"/></svg><div><h2 id="support-h">Support</h2><p>For help, bug reports or data-deletion requests, email nilkaren.tuncay.demir@gmail.com. We will reply as soon as possible.</p></div>
+  <a class="mail" href="mailto:nilkaren.tuncay.demir@gmail.com"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h18v12H3z M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>nilkaren.tuncay.demir@gmail.com</span></a></div>
 </section>
 </main>
 <footer class="foot">
-  <div class="wrap">
-    <p><bdi>© 2026 Demir Games Studio</bdi> · <a href="mailto:nilkaren.tuncay.demir@gmail.com">nilkaren.tuncay.demir@gmail.com</a></p>
+  <div class="wrap foot-in">
+    <p><bdi>© 2026 Demir Games Studio</bdi></p>
+    <p><a href="mailto:nilkaren.tuncay.demir@gmail.com">nilkaren.tuncay.demir@gmail.com</a> · <a href="/privacy/">Privacy</a></p>
   </div>
 </footer>
 </body>

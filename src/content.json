@@ -527,7 +527,8 @@
       "nov10": "10 Kasım 1938'de aramızdan ayrılan Gazi Mustafa Kemal Atatürk'ü saygı ve özlemle anıyoruz.",
       "app_languages": "Diller",
       "doc_lang_note": "Bu metin henüz Türkçe olarak yok; İngilizce sürümü gösteriliyor.",
-      "hero_kicker": "Mobil oyunlar ve uygulamalar"
+      "hero_kicker": "Mobil oyunlar ve uygulamalar",
+      "theme": "Açık/koyu tema"
     },
     "en": {
       "nav_apps": "Apps",
@@ -558,7 +559,8 @@
       "nov10": "We remember with respect and longing Mustafa Kemal Atatürk, founder of the Republic of Türkiye, who passed away on 10 November 1938.",
       "app_languages": "Languages",
       "doc_lang_note": "This text is not yet available in English.",
-      "hero_kicker": "Mobile games & apps"
+      "hero_kicker": "Mobile games & apps",
+      "theme": "Light/dark theme"
     },
     "de": {
       "nav_apps": "Apps",
@@ -589,7 +591,8 @@
       "nov10": "Wir gedenken in Ehrfurcht und Sehnsucht Mustafa Kemal Atatürks, des Gründers der Republik Türkei, der am 10. November 1938 verstarb.",
       "app_languages": "Sprachen",
       "doc_lang_note": "Dieser Text ist noch nicht auf Deutsch verfügbar; die englische Fassung wird angezeigt.",
-      "hero_kicker": "Mobile Spiele & Apps"
+      "hero_kicker": "Mobile Spiele & Apps",
+      "theme": "Helles/dunkles Design"
     },
     "ar": {
       "nav_apps": "التطبيقات",
@@ -620,7 +623,8 @@
       "nov10": "نستذكر بكل احترام وحنين مصطفى كمال أتاتورك، مؤسس الجمهورية التركية، الذي توفي في 10 نوفمبر 1938.",
       "app_languages": "اللغات",
       "doc_lang_note": "هذا النص غير متوفر بالعربية بعد؛ تُعرض النسخة الإنجليزية.",
-      "hero_kicker": "ألعاب وتطبيقات للهواتف"
+      "hero_kicker": "ألعاب وتطبيقات للهواتف",
+      "theme": "الوضع الفاتح/الداكن"
     },
     "es": {
       "nav_apps": "Apps",
@@ -651,7 +655,8 @@
       "nov10": "Recordamos con respeto y nostalgia a Mustafa Kemal Atatürk, fundador de la República de Türkiye, fallecido el 10 de noviembre de 1938.",
       "app_languages": "Idiomas",
       "doc_lang_note": "Este texto aún no está disponible en español; se muestra la versión en inglés.",
-      "hero_kicker": "Juegos y apps móviles"
+      "hero_kicker": "Juegos y apps móviles",
+      "theme": "Tema claro/oscuro"
     },
     "pt": {
       "nav_apps": "Apps",
@@ -682,7 +687,8 @@
       "nov10": "Lembramos com respeito e saudade Mustafa Kemal Atatürk, fundador da República da Türkiye, falecido em 10 de novembro de 1938.",
       "app_languages": "Idiomas",
       "doc_lang_note": "Este texto ainda não está disponível em português; mostramos a versão em inglês.",
-      "hero_kicker": "Jogos e apps para celular"
+      "hero_kicker": "Jogos e apps para celular",
+      "theme": "Tema claro/escuro"
     },
     "ru": {
       "nav_apps": "Приложения",
@@ -713,7 +719,8 @@
       "nov10": "С уважением и тоской вспоминаем Мустафу Кемаля Ататюрка, основателя Турецкой Республики, скончавшегося 10 ноября 1938 года.",
       "app_languages": "Языки",
       "doc_lang_note": "Этот текст пока недоступен на русском языке; показана английская версия.",
-      "hero_kicker": "Мобильные игры и приложения"
+      "hero_kicker": "Мобильные игры и приложения",
+      "theme": "Светлая/тёмная тема"
     },
     "id": {
       "nav_apps": "Aplikasi",
@@ -744,7 +751,8 @@
       "nov10": "Kami mengenang dengan penuh hormat dan rindu Mustafa Kemal Atatürk, pendiri Republik Türkiye, yang wafat pada 10 November 1938.",
       "app_languages": "Bahasa",
       "doc_lang_note": "Teks ini belum tersedia dalam bahasa Indonesia; versi bahasa Inggris ditampilkan.",
-      "hero_kicker": "Game dan aplikasi seluler"
+      "hero_kicker": "Game dan aplikasi seluler",
+      "theme": "Tema terang/gelap"
     }
   }
 }

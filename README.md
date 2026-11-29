@@ -15,3 +15,7 @@ Yayın adresi: https://ttuncaydemirr-beep.github.io
   sunar (build_hosting.py dosyaları buradan sha256 doğrulayarak alır). `/music/` eski uygulama sürümlerinin editör önizlemesi için
   bir süre daha yayında kalır.
 - `/.well-known/assetlinks.json` davetiye uygulaması hazır olunca doldurulacak.
+- Görünüm "Çini Bahçesi" (Kasım 2026): renkler ve yazı tipleri `src/tokens.css`, yerleşim `src/site.css`. Kural: sarı ile lacivert
+  hiçbir yerde yan yana kullanılmaz. Üst bilgide yalnız Türk bayrağı (10 Kasım'da yarıya iner, `?yarim=1` önizleme), Atatürk
+  portresi, dil menüsü ve açık/koyu tema düğmesi (`src/js/site.js`; `?theme=dark` önizleme) var. Google Play düğmesi logosuz, yazılı.
+- Kurala uymayan ekran görüntüleri silinmez, `tools/build.py` içindeki `SKIP_SHOTS` listesiyle gizlenir.
