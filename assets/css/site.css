@@ -82,9 +82,6 @@ img{max-width:100%;height:auto}
 .top{border-bottom:1px solid var(--border);background:var(--surface)}
 .top-in{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-block:.8rem}
 .brand{display:flex;align-items:center;gap:.6rem;color:var(--text);text-decoration:none;font-family:var(--font-display);font-weight:700;font-size:1.1rem}
-.langs{display:flex;gap:.25rem;flex-wrap:wrap}
-.langs a{padding:.35rem .6rem;border-radius:var(--radius-sm,6px);text-decoration:none;color:var(--text-muted);font-size:.95rem}
-.langs a[aria-current="true"]{color:var(--text);background:var(--surface-2);font-weight:600}
 
 .hero{padding-block:clamp(2.5rem,8vw,5rem) 1rem}
 .lead{font-size:1.2rem;color:var(--text-muted);max-width:44rem}
@@ -125,7 +122,6 @@ img{max-width:100%;height:auto}
 @media (prefers-reduced-motion:no-preference){a,.btn{transition:background-color .15s,color .15s}}
 @media (max-width:520px){.app{flex-direction:column;gap:.75rem}.app-icon{width:64px;height:64px}}
 .doc table{display:block;overflow-x:auto;max-width:100%}
-.langs a{padding:.55rem .7rem}
 .actions .link,.actions .btn{padding-block:.6rem;display:inline-block}
 .foot a{display:inline-block;padding-block:.5rem}
 .doc{overflow-wrap:anywhere}.doc td,.doc th{overflow-wrap:normal;min-width:8rem}
@@ -144,19 +140,26 @@ img{max-width:100%;height:auto}
 .shots{flex:1 1 100%;display:flex;gap:.6rem;overflow-x:auto;padding-top:.25rem}
 .shots img{height:260px;width:auto;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);flex:none}
 @media (max-width:520px){.app-body{flex:none;width:100%}.shots{flex:none;width:100%}.shots img{height:220px}}
-/* Bayraklar */
-.hero-side{display:flex;flex-direction:column;align-items:center;gap:1.5rem}
-.flags{display:flex;gap:14px;align-items:flex-end;direction:ltr;margin-bottom:1.25rem}
-[dir="rtl"] .flags{justify-content:flex-end}
-.pole{position:relative;width:100px;height:130px}
-.pole::before{content:"";position:absolute;inset-inline-start:0;top:6px;bottom:0;width:4px;border-radius:3px;
-  background:linear-gradient(90deg,#8d8794,#e9e6ec 45%,#9b95a2)}
-.pole::after{content:"";position:absolute;inset-inline-start:-3.5px;top:0;width:12px;height:12px;border-radius:50%;
-  background:radial-gradient(circle at 35% 35%,#fff3c4,#d9a93b 55%,#9a7117)}
-.pole canvas{position:absolute;inset-inline-start:4px;top:10px;width:96px;height:72px;transition:top 1.2s ease}
-.flags--half .pole canvas{top:52px}
-.quote{display:flex;align-items:center;gap:.9rem;margin:0 0 1em;font-family:var(--font-display);font-size:1.15rem;color:var(--text)}
-.quote img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--border-strong,var(--border));filter:grayscale(1)}
+/* Üst çubuk: bayraklar, Atatürk portresi, dil menüsü */
+.top-end{display:flex;align-items:center;gap:1rem}
+.flags{display:flex;align-items:flex-end;gap:8px;direction:ltr}
+.pole{position:relative;width:52px;height:50px}
+.pole::before{content:"";position:absolute;left:0;top:4px;bottom:0;width:3px;border-radius:2px;background:linear-gradient(90deg,#8d8794,#e9e6ec 45%,#9b95a2)}
+.pole::after{content:"";position:absolute;left:-2.5px;top:0;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3c4,#d9a93b 55%,#9a7117)}
+.pole canvas{position:absolute;left:3px;top:6px;width:49px;height:37px;transition:top 1.2s ease}
+.flags--half .pole canvas{top:22px}
+.ataturk{width:44px;height:44px;border-radius:50%;object-fit:cover;filter:grayscale(1);border:2px solid var(--border-strong,var(--border));margin-inline-start:4px}
+.langs{position:relative}
+.langs summary{list-style:none;display:flex;align-items:center;gap:.4rem;cursor:pointer;padding:.5rem .75rem;border:1px solid var(--border);border-radius:999px;color:var(--text);font-size:.95rem;background:var(--surface)}
+.langs summary::-webkit-details-marker{display:none}
+.langs summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);margin-inline-start:.15rem}
+.langs nav{position:absolute;inset-inline-end:0;top:calc(100% + 6px);min-width:10rem;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow-2,0 8px 24px rgba(0,0,0,.12));padding:.35rem;z-index:20;display:flex;flex-direction:column}
+.langs nav a{padding:.6rem .8rem;border-radius:8px;text-decoration:none;color:var(--text)}
+.langs nav a:hover{background:var(--surface-2)}
+.langs nav a[aria-current="true"]{font-weight:700;background:var(--surface-2)}
+.quote{font-family:var(--font-display);font-size:1.15rem;color:var(--text);margin-top:-.25rem}
 .quote bdi{color:var(--text-muted);font-family:var(--font-body);font-size:.95rem;white-space:nowrap}
 .nov10{border-inline-start:3px solid var(--text);padding:.4rem .9rem;background:var(--surface-2);border-radius:6px;max-width:44rem}
-@media (max-width:520px){.pole{width:84px;height:110px}.pole canvas{width:80px;height:60px}.flags--half .pole canvas{top:44px}}
+@media (max-width:560px){.top-in{flex-wrap:nowrap;gap:.5rem}.brand{gap:.45rem}.brand span{font-size:.86rem;white-space:nowrap}.flags{gap:4px}.top-end{gap:.5rem}.pole{width:38px;height:40px}.pole canvas{width:35px;height:27px}.flags--half .pole canvas{top:16px}.ataturk{width:34px;height:34px}.langs summary span{display:none}.langs summary{padding:.45rem .55rem}}
+@media (max-width:430px){.brand span{display:none}}
+.hero-side{display:flex;flex-direction:column;align-items:center;gap:1.5rem}

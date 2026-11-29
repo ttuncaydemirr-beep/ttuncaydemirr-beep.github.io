@@ -72,7 +72,11 @@ def page(lang, title, body, *, path, alternates=None, noindex=False, description
         for l in LANGS:
             cur = ' aria-current="true"' if l == lang else ""
             items.append(f'<a href="{alternates[l]}" lang="{l}" hreflang="{l}"{cur}>{LANG_NAMES[l]}</a>')
-        lang_links = f'<nav class="langs" aria-label="{esc(ui(lang, "language"))}">{"".join(items)}</nav>'
+        lang_links = (f'<details class="langs"><summary aria-label="{esc(ui(lang, "language"))}">'
+                      f'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>'
+                      f'<path d="M3 12h18M12 3c2.6 2.6 4 5.6 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.6-4-9s1.4-6.4 4-9z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>'
+                      f'<span>{LANG_NAMES[lang]}</span></summary>'
+                      f'<nav aria-label="{esc(ui(lang, "language"))}">{"".join(items)}</nav></details>')
     return f"""<!DOCTYPE html>
 <html lang="{lang}" dir="{dir_of(lang)}">
 <head>
@@ -81,13 +85,21 @@ def page(lang, title, body, *, path, alternates=None, noindex=False, description
 <title>{esc(title)}</title>
 {desc}{robots}{alt}<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/css/site.css?v={ASSET_V}">
+<script src="/assets/js/flags.js?v={ASSET_V}" defer></script>
 {head_extra}</head>
 <body>
 <a class="skip" href="#main">{esc(ui(lang, "skip_to_content"))}</a>
 <header class="top">
   <div class="wrap top-in">
     <a class="brand" href="/{lang}/"><img src="/assets/img/logo.svg" alt="" width="32" height="32"><span>Demir Games Studio</span></a>
-    {lang_links}
+    <div class="top-end">
+      <div class="flags" role="group" aria-label="{esc(ui(lang, 'flag_tr'))} · {esc(ui(lang, 'flag_studio'))}">
+        <div class="pole"><canvas data-flag="tr" role="img" aria-label="{esc(ui(lang, 'flag_tr'))}"></canvas></div>
+        <div class="pole"><canvas data-flag="studio" role="img" aria-label="{esc(ui(lang, 'flag_studio'))}"></canvas></div>
+        <img class="ataturk" src="/assets/photos/ataturk-192.webp" alt="Mustafa Kemal Atatürk" width="44" height="44">
+      </div>
+      {lang_links}
+    </div>
   </div>
 </header>
 <main id="main">
@@ -157,16 +169,9 @@ def build_home(lang):
     body = f"""<section class="hero">
   <div class="wrap">
     <div class="hero-text">
-      <div class="flags" role="group" aria-label="{esc(ui(lang, 'flag_tr'))} · {esc(ui(lang, 'flag_studio'))}">
-        <div class="pole"><canvas data-flag="tr" role="img" aria-label="{esc(ui(lang, 'flag_tr'))}"></canvas></div>
-        <div class="pole"><canvas data-flag="studio" role="img" aria-label="{esc(ui(lang, 'flag_studio'))}"></canvas></div>
-      </div>
       <h1>Demir Games Studio</h1>
       <p class="lead">{esc(st['intro'])}</p>
-      <figure class="quote">
-        <img src="/assets/photos/ataturk-192.webp" alt="Mustafa Kemal Atatürk" width="64" height="64" loading="lazy" decoding="async">
-        <figcaption><span>{esc(ui(lang, 'ataturk_quote'))}</span> <bdi>— Mustafa Kemal Atatürk</bdi></figcaption>
-      </figure>
+      <p class="quote"><span>{esc(ui(lang, 'ataturk_quote'))}</span> <bdi>— Mustafa Kemal Atatürk</bdi></p>
       <p class="nov10" hidden>{esc(ui(lang, 'nov10'))}</p>
     </div>
     <div class="hero-side">
@@ -188,8 +193,7 @@ def build_home(lang):
     out = ROOT / lang / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page(lang, f"Demir Games Studio – {ui(lang, 'nav_apps')}", body, path=f"/{lang}/",
-                        alternates=alternates_for("/{lang}/"), description=st["intro"],
-                        head_extra=f'<script src="/assets/js/flags.js?v={ASSET_V}" defer></script>\n'), encoding="utf-8")
+                        alternates=alternates_for("/{lang}/"), description=st["intro"]), encoding="utf-8")
 
 
 LANG_PICK_JS = """<script>
