@@ -173,20 +173,16 @@ def app_card(lang, cfg):
 def build_home(lang):
     st = content["studio"][lang]
     cards = "\n".join(app_card(lang, c) for c in apps_cfg["apps"])
-    strip = "".join(
-        f'<li><a href="#{esc(c["slug"])}"><img src="/assets/icons/{Path(apps_by_slug[c["slug"]]["icon_192"]).name}" '
-        f'alt="{esc(apps_by_slug[c["slug"]][lang]["name"])}" width="72" height="72"></a></li>'
-        for c in apps_cfg["apps"] if apps_by_slug[c["slug"]].get("icon_192"))
+    chips = "".join(f'<li lang="{l}">{LANG_NAMES[l]}</li>' for l in LANGS)
     body = f"""<section class="hero">
   <div class="wrap">
     <div class="hero-text">
-      <h1>Demir Games Studio</h1>
+      <p class="kicker">{esc(ui(lang, 'hero_kicker'))}</p>
+      <h1><span class="h1-a">Demir</span> <span class="h1-b">Games</span> <span class="h1-c" lang="en">Studio</span></h1>
       <p class="lead">{esc(st['intro'])}</p>
+      <ul class="lang-chips" aria-label="{esc(ui(lang, 'app_languages'))}">{chips}</ul>
       <p class="quote"><span>{esc(ui(lang, 'ataturk_quote'))}</span> <bdi>— Mustafa Kemal Atatürk</bdi></p>
       <p class="nov10" hidden>{esc(ui(lang, 'nov10'))}</p>
-    </div>
-    <div class="hero-side">
-      <ul class="hero-icons" aria-label="{esc(ui(lang, 'nav_apps'))}">{strip}</ul>
     </div>
   </div>
 </section>

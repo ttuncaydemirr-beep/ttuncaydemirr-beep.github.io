@@ -465,35 +465,35 @@
   ],
   "studio": {
     "tr": {
-      "intro": "Demir Games Studio, Türkiye'den küçük, bağımsız bir aile stüdyosudur; mobil oyunlar ve uygulamalar yapıyoruz. Uygulamalarımız Türkçe, İngilizce, Almanca ve Arapça dahil birçok dilde sunulur.",
+      "intro": "Türkiye'den küçük, bağımsız bir aile stüdyosuyuz; mobil oyunlar ve uygulamalar yapıyoruz. Uygulamalarımız sekiz dile kadar sunuluyor:",
       "support": "Yardım, hata bildirimi veya veri silme talebi için nilkaren.tuncay.demir@gmail.com adresine e-posta gönderebilirsiniz. En kısa sürede yanıt vermeye çalışırız."
     },
     "en": {
-      "intro": "Demir Games Studio is a small, independent family studio from Türkiye; we make mobile games and apps. Our apps are available in several languages, including Turkish, English, German and Arabic.",
+      "intro": "We are a small, independent family studio from Türkiye making mobile games and apps. Our apps are available in up to eight languages:",
       "support": "For help, bug reports or data-deletion requests, email nilkaren.tuncay.demir@gmail.com. We will reply as soon as possible."
     },
     "de": {
-      "intro": "Demir Games Studio ist ein kleines, unabhängiges Familienstudio aus der Türkei, das mobile Spiele und Apps entwickelt. Unsere Apps gibt es in mehreren Sprachen, darunter Türkisch, Englisch, Deutsch und Arabisch.",
+      "intro": "Wir sind ein kleines, unabhängiges Familienstudio aus der Türkei und entwickeln mobile Spiele und Apps. Unsere Apps gibt es in bis zu acht Sprachen:",
       "support": "Bei Fragen, Fehlermeldungen oder Anträgen auf Datenlöschung schreiben Sie bitte an nilkaren.tuncay.demir@gmail.com. Wir antworten so schnell wie möglich."
     },
     "ar": {
-      "intro": "«Demir Games Studio» استوديو عائلي صغير ومستقل من تركيا، يصنع ألعابًا وتطبيقات للهاتف المحمول. تطبيقاتنا متوفرة بعدة لغات، من بينها التركية والإنجليزية والألمانية والعربية.",
+      "intro": "نحن استوديو عائلي صغير ومستقل من تركيا، نصنع ألعابًا وتطبيقات للهواتف المحمولة. تتوفر تطبيقاتنا بما يصل إلى ثماني لغات:",
       "support": "للحصول على المساعدة أو للإبلاغ عن الأخطاء أو لطلب حذف البيانات، راسلونا على nilkaren.tuncay.demir@gmail.com. سنرد في أقرب وقت ممكن."
     },
     "es": {
-      "intro": "Demir Games Studio es un pequeño estudio familiar independiente de Türkiye; creamos juegos y aplicaciones para móviles. Nuestras apps están disponibles en varios idiomas, entre ellos turco, inglés, alemán y árabe.",
+      "intro": "Somos un pequeño estudio familiar independiente de Türkiye que crea juegos y aplicaciones móviles. Nuestras apps están disponibles en hasta ocho idiomas:",
       "support": "Para obtener ayuda, informar de errores o solicitar la eliminación de datos, escribe a nilkaren.tuncay.demir@gmail.com. Responderemos lo antes posible."
     },
     "pt": {
-      "intro": "A Demir Games Studio é um pequeno estúdio familiar independente da Türkiye; criamos jogos e aplicativos para celular. Nossos aplicativos estão disponíveis em vários idiomas, incluindo turco, inglês, alemão e árabe.",
+      "intro": "Somos um pequeno estúdio familiar independente da Turquia que cria jogos e aplicativos para celular. Nossos apps estão disponíveis em até oito idiomas:",
       "support": "Para ajuda, relatos de erros ou pedidos de exclusão de dados, envie um e-mail para nilkaren.tuncay.demir@gmail.com. Responderemos o mais rápido possível."
     },
     "ru": {
-      "intro": "Demir Games Studio — небольшая независимая семейная студия из Турции; мы создаём мобильные игры и приложения. Наши приложения доступны на нескольких языках, включая турецкий, английский, немецкий и арабский.",
+      "intro": "Мы — небольшая независимая семейная студия из Турции, создаём мобильные игры и приложения. Наши приложения доступны максимум на восьми языках:",
       "support": "Если вам нужна помощь, вы хотите сообщить об ошибке или запросить удаление данных, напишите нам на nilkaren.tuncay.demir@gmail.com. Мы постараемся ответить как можно скорее."
     },
     "id": {
-      "intro": "Demir Games Studio adalah studio keluarga independen kecil dari Türkiye yang membuat game dan aplikasi seluler. Aplikasi kami tersedia dalam beberapa bahasa, termasuk Turki, Inggris, Jerman, dan Arab.",
+      "intro": "Kami adalah studio keluarga kecil dan independen dari Türkiye yang membuat game dan aplikasi seluler. Aplikasi kami tersedia hingga delapan bahasa:",
       "support": "Untuk bantuan, laporan bug, atau permintaan penghapusan data, kirim email ke nilkaren.tuncay.demir@gmail.com. Kami akan membalas secepat mungkin."
     }
   },
@@ -526,7 +526,8 @@
       "ataturk_quote": "“Yurtta sulh, cihanda sulh.”",
       "nov10": "10 Kasım 1938'de aramızdan ayrılan Gazi Mustafa Kemal Atatürk'ü saygı ve özlemle anıyoruz.",
       "app_languages": "Diller",
-      "doc_lang_note": "Bu metin henüz Türkçe olarak yok; İngilizce sürümü gösteriliyor."
+      "doc_lang_note": "Bu metin henüz Türkçe olarak yok; İngilizce sürümü gösteriliyor.",
+      "hero_kicker": "Mobil oyunlar ve uygulamalar"
     },
     "en": {
       "nav_apps": "Apps",
@@ -556,7 +557,8 @@
       "ataturk_quote": "“Peace at home, peace in the world.”",
       "nov10": "We remember with respect and longing Mustafa Kemal Atatürk, founder of the Republic of Türkiye, who passed away on 10 November 1938.",
       "app_languages": "Languages",
-      "doc_lang_note": "This text is not yet available in English."
+      "doc_lang_note": "This text is not yet available in English.",
+      "hero_kicker": "Mobile games & apps"
     },
     "de": {
       "nav_apps": "Apps",
@@ -586,7 +588,8 @@
       "ataturk_quote": "„Frieden in der Heimat, Frieden in der Welt.“",
       "nov10": "Wir gedenken in Ehrfurcht und Sehnsucht Mustafa Kemal Atatürks, des Gründers der Republik Türkei, der am 10. November 1938 verstarb.",
       "app_languages": "Sprachen",
-      "doc_lang_note": "Dieser Text ist noch nicht auf Deutsch verfügbar; die englische Fassung wird angezeigt."
+      "doc_lang_note": "Dieser Text ist noch nicht auf Deutsch verfügbar; die englische Fassung wird angezeigt.",
+      "hero_kicker": "Mobile Spiele & Apps"
     },
     "ar": {
       "nav_apps": "التطبيقات",
@@ -616,7 +619,8 @@
       "ataturk_quote": "«سلامٌ في الوطن، سلامٌ في العالم.»",
       "nov10": "نستذكر بكل احترام وحنين مصطفى كمال أتاتورك، مؤسس الجمهورية التركية، الذي توفي في 10 نوفمبر 1938.",
       "app_languages": "اللغات",
-      "doc_lang_note": "هذا النص غير متوفر بالعربية بعد؛ تُعرض النسخة الإنجليزية."
+      "doc_lang_note": "هذا النص غير متوفر بالعربية بعد؛ تُعرض النسخة الإنجليزية.",
+      "hero_kicker": "ألعاب وتطبيقات للهواتف"
     },
     "es": {
       "nav_apps": "Apps",
@@ -646,7 +650,8 @@
       "ataturk_quote": "“Paz en casa, paz en el mundo.”",
       "nov10": "Recordamos con respeto y nostalgia a Mustafa Kemal Atatürk, fundador de la República de Türkiye, fallecido el 10 de noviembre de 1938.",
       "app_languages": "Idiomas",
-      "doc_lang_note": "Este texto aún no está disponible en español; se muestra la versión en inglés."
+      "doc_lang_note": "Este texto aún no está disponible en español; se muestra la versión en inglés.",
+      "hero_kicker": "Juegos y apps móviles"
     },
     "pt": {
       "nav_apps": "Apps",
@@ -676,7 +681,8 @@
       "ataturk_quote": "“Paz em casa, paz no mundo.”",
       "nov10": "Lembramos com respeito e saudade Mustafa Kemal Atatürk, fundador da República da Türkiye, falecido em 10 de novembro de 1938.",
       "app_languages": "Idiomas",
-      "doc_lang_note": "Este texto ainda não está disponível em português; mostramos a versão em inglês."
+      "doc_lang_note": "Este texto ainda não está disponível em português; mostramos a versão em inglês.",
+      "hero_kicker": "Jogos e apps para celular"
     },
     "ru": {
       "nav_apps": "Приложения",
@@ -706,7 +712,8 @@
       "ataturk_quote": "«Мир в стране — мир во всём мире.»",
       "nov10": "С уважением и тоской вспоминаем Мустафу Кемаля Ататюрка, основателя Турецкой Республики, скончавшегося 10 ноября 1938 года.",
       "app_languages": "Языки",
-      "doc_lang_note": "Этот текст пока недоступен на русском языке; показана английская версия."
+      "doc_lang_note": "Этот текст пока недоступен на русском языке; показана английская версия.",
+      "hero_kicker": "Мобильные игры и приложения"
     },
     "id": {
       "nav_apps": "Aplikasi",
@@ -736,7 +743,8 @@
       "ataturk_quote": "“Damai di dalam negeri, damai di dunia.”",
       "nov10": "Kami mengenang dengan penuh hormat dan rindu Mustafa Kemal Atatürk, pendiri Republik Türkiye, yang wafat pada 10 November 1938.",
       "app_languages": "Bahasa",
-      "doc_lang_note": "Teks ini belum tersedia dalam bahasa Indonesia; versi bahasa Inggris ditampilkan."
+      "doc_lang_note": "Teks ini belum tersedia dalam bahasa Indonesia; versi bahasa Inggris ditampilkan.",
+      "hero_kicker": "Game dan aplikasi seluler"
     }
   }
 }
