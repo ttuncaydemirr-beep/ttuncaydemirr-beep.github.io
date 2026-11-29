@@ -274,8 +274,10 @@ def web_card(lang, w):
     else:
         act = ""
         badge = f'<span class="badge">{esc(ui(lang, "coming_soon"))}</span>'
+    mark = (f'<img class="web-mark" src="/assets/photos/{esc(w["logo"])}" alt="" width="84" height="84" loading="lazy">'
+            if w.get("logo") else HOURGLASS)
     return f"""<article class="web-card" id="{esc(w['slug'])}">
-  {HOURGLASS}
+  {mark}
   <div class="web-body">
     <h3>{esc(t['name'])} {badge}</h3>
     <p class="tagline">{esc(t['tagline'])}</p>
