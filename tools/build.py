@@ -199,12 +199,18 @@ SPRITE = """<svg width="0" height="0" style="position:absolute" aria-hidden="tru
 </svg>"""
 
 # Mozaik yerleşimi (4 sütun): A = sıradaki uygulama, M = sıradaki motif, W = geniş "uygulama · dil sayısı" karosu.
-MOSAIC = "AMAM" "MAWW" "AMAA" "MAMM"
+MOSAIC = "AMAM" "MAWW" "AMAA" "MAMA"
 MOTIFS = ["star", "tulip", "four", "rose", "tulip", "star", "four"]
+
+
+def web_tile(lang, w):
+    return (f'<a class="tile app" href="#{esc(w["slug"])}" aria-label="{esc(w[lang]["name"])}">'
+            f'<img src="/assets/photos/{esc(w["logo"])}" alt="" width="96" height="96" loading="lazy"></a>')
 
 
 def mosaic(lang):
     apps = [apps_by_slug[c["slug"]] for c in apps_cfg["apps"]]
+    webs = [w for w in (content.get("web") or []) if w.get("logo")]
     ai, mi, tiles = 0, 0, []
     for ch in MOSAIC:
         if ch == "W":
@@ -215,11 +221,14 @@ def mosaic(lang):
         if ch == "A" and ai < len(apps):
             a = apps[ai]; ai += 1
             tiles.append(f'<a class="tile app" href="#{esc(a["slug"])}" aria-label="{esc(a[lang]["name"])}">{app_icon(a, 96, True)}</a>')
+        elif ch == "A" and webs:
+            tiles.append(web_tile(lang, webs.pop(0)))
         else:
             tiles.append(f'<div class="tile">{motif(MOTIFS[mi % len(MOTIFS)])}</div>'); mi += 1
     while ai < len(apps):   # yeni uygulama eklenirse mozaiğin sonuna eklenir
         a = apps[ai]; ai += 1
         tiles.append(f'<a class="tile app" href="#{esc(a["slug"])}" aria-label="{esc(a[lang]["name"])}">{app_icon(a, 96, True)}</a>')
+    tiles += [web_tile(lang, w) for w in webs]
     return f'<div class="mosaic">{"".join(tiles)}</div>'
 
 
