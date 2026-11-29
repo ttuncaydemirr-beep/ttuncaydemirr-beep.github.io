@@ -7,14 +7,15 @@
 <meta name="description" content="404 · Demir Games Studio">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/site.css?v=6e61108b">
-<script src="/assets/js/flags.js?v=6e61108b" defer></script>
+<link rel="stylesheet" href="/assets/css/site.css?v=8affa38a">
+<script src="/assets/js/flags.js?v=8affa38a" defer></script>
 <script>
 (function(){
-  var L=["tr","en","de","ar"], q=new URLSearchParams(location.search).get("lang");
+  var L=["tr","en","de","ar","es","pt","ru","id"], q=new URLSearchParams(location.search).get("lang");
   var pick=L.indexOf(q)>=0?q:null;
   if(!pick){var n=(navigator.languages||[navigator.language||"en"]);
     for(var i=0;i<n.length&&!pick;i++){var c=(n[i]||"").slice(0,2).toLowerCase();if(L.indexOf(c)>=0)pick=c;}}
+  var want=q||((navigator.languages||[navigator.language||""])[0]||"").slice(0,2).toLowerCase();
   pick=pick||"en";
   document.documentElement.setAttribute("data-lang",pick); document.documentElement.classList.add("js");
   document.addEventListener("DOMContentLoaded",function(){
@@ -29,6 +30,8 @@
       try{history.replaceState(null,"","?lang="+l);}catch(e){}
     });});
     show(pick);
+    var ln=document.querySelector(".langnote");
+    if(ln&&want&&want!==pick&&ln.getAttribute("data-note-"+want)){ln.textContent=ln.getAttribute("data-note-"+want);ln.lang=want;ln.hidden=false;}
   });
 })();
 </script>
@@ -50,7 +53,8 @@
 </header>
 <main id="main">
 <div class="wrap doc">
-  <div class="tabs" role="group" aria-label="Language / Dil / Sprache / اللغة"><button type="button" data-tab="tr" lang="tr" aria-pressed="false">Türkçe</button><button type="button" data-tab="en" lang="en" aria-pressed="false">English</button><button type="button" data-tab="de" lang="de" aria-pressed="false">Deutsch</button><button type="button" data-tab="ar" lang="ar" aria-pressed="false">العربية</button></div>
+  <div class="tabs" role="group" aria-label="Language / Dil / Sprache / اللغة / Idioma / Язык / Bahasa"><button type="button" data-tab="tr" lang="tr" aria-pressed="false">Türkçe</button><button type="button" data-tab="en" lang="en" aria-pressed="false">English</button><button type="button" data-tab="de" lang="de" aria-pressed="false">Deutsch</button><button type="button" data-tab="ar" lang="ar" aria-pressed="false">العربية</button><button type="button" data-tab="es" lang="es" aria-pressed="false">Español</button><button type="button" data-tab="pt" lang="pt" aria-pressed="false">Português</button><button type="button" data-tab="ru" lang="ru" aria-pressed="false">Русский</button><button type="button" data-tab="id" lang="id" aria-pressed="false">Bahasa Indonesia</button></div>
+  <p class="langnote" hidden data-note-tr="Bu metin henüz Türkçe olarak yok; İngilizce sürümü gösteriliyor." data-note-en="This text is not yet available in English." data-note-de="Dieser Text ist noch nicht auf Deutsch verfügbar; die englische Fassung wird angezeigt." data-note-ar="هذا النص غير متوفر بالعربية بعد؛ تُعرض النسخة الإنجليزية." data-note-es="Este texto aún no está disponible en español; se muestra la versión en inglés." data-note-pt="Este texto ainda não está disponível em português; mostramos a versão em inglês." data-note-ru="Этот текст пока недоступен на русском языке; показана английская версия." data-note-id="Teks ini belum tersedia dalam bahasa Indonesia; versi bahasa Inggris ditampilkan."></p>
 <section data-panel="tr" lang="tr" dir="ltr" data-title="404 · Demir Games Studio"><p class="back"><a href="/tr/">Stüdyoya dön</a></p>
 <h1>404</h1>
 <p>Aradığınız sayfa yok ya da taşınmış olabilir. Stüdyo ana sayfasına dönebilirsiniz.</p>
@@ -66,6 +70,22 @@
 <section data-panel="ar" lang="ar" dir="rtl" data-title="404 · Demir Games Studio"><p class="back"><a href="/ar/">العودة إلى الاستوديو</a></p>
 <h1>404</h1>
 <p>الصفحة التي تبحث عنها غير موجودة أو ربما نُقلت. يمكنك العودة إلى الصفحة الرئيسية للاستوديو.</p>
+</section>
+<section data-panel="es" lang="es" dir="ltr" data-title="404 · Demir Games Studio"><p class="back"><a href="/es/">Volver al estudio</a></p>
+<h1>404</h1>
+<p>La página que buscas no existe o es posible que se haya movido. Puedes volver a la página principal del estudio.</p>
+</section>
+<section data-panel="pt" lang="pt" dir="ltr" data-title="404 · Demir Games Studio"><p class="back"><a href="/pt/">Voltar ao estúdio</a></p>
+<h1>404</h1>
+<p>A página que você procura não existe ou pode ter sido movida. Você pode voltar à página inicial do estúdio.</p>
+</section>
+<section data-panel="ru" lang="ru" dir="ltr" data-title="404 · Demir Games Studio"><p class="back"><a href="/ru/">Вернуться в студию</a></p>
+<h1>404</h1>
+<p>Страница, которую вы ищете, не существует или была перемещена. Вы можете вернуться на главную страницу студии.</p>
+</section>
+<section data-panel="id" lang="id" dir="ltr" data-title="404 · Demir Games Studio"><p class="back"><a href="/id/">Kembali ke studio</a></p>
+<h1>404</h1>
+<p>Halaman yang Anda cari tidak ada atau mungkin telah dipindahkan. Anda dapat kembali ke beranda studio.</p>
 </section>
 </div>
 </main>

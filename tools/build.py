@@ -18,13 +18,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 SITE_URL = "https://ttuncaydemirr-beep.github.io"
-LANGS = ["tr", "en", "de", "ar"]
+LANGS = ["tr", "en", "de", "ar", "es", "pt", "ru", "id"]   # sitenin dilleri (Kasım 2026: 8 dil)
+BASE_LANGS = ["tr", "en", "de", "ar"]   # her uygulama belgesinde zorunlu diller
 LANG_NAMES = {"tr": "Türkçe", "en": "English", "de": "Deutsch", "ar": "العربية",
               "es": "Español", "pt": "Português", "ru": "Русский", "id": "Bahasa Indonesia"}
 # Hukuki metinler (gizlilik / kullanım koşulları) için ek çeviri dilleri: stüdyo sitesinin kendisi 4 dilde kalır (LANGS);
 # bu diller yalnız src/privacy|terms/<slug>/<dil>.html dosyası varsa o sayfada sekme olarak görünür. Çeviri bilgi amaçlıdır,
 # çelişkide Türkçe/İngilizce sürüm geçerlidir (çeviri dosyalarının başında belirtilir).
-DOC_LANGS = LANGS + ["es", "pt", "ru", "id"]
+DOC_LANGS = LANGS
 # Ek diller için "stüdyoya dön" bağlantısı (stüdyo ana sayfası 4 dilde; bu diller İngilizce ana sayfaya gider).
 BACK_LABELS = {"es": "Volver al estudio", "pt": "Voltar ao estúdio", "ru": "Вернуться в студию", "id": "Kembali ke studio"}
 EMAIL = "nilkaren.tuncay.demir@gmail.com"
@@ -47,7 +48,7 @@ def ui(lang, key):
 def doc_langs(d):
     """Bir belge klasöründe parçası bulunan diller (DOC_LANGS sırasıyla); tr ve en zorunludur."""
     langs = [l for l in DOC_LANGS if (d / f"{l}.html").is_file()]
-    missing = [l for l in LANGS if l not in langs]
+    missing = [l for l in BASE_LANGS if l not in langs]
     if missing:
         raise SystemExit(f"{d}: eksik zorunlu dil dosyası: {missing}")
     return langs
@@ -124,6 +125,14 @@ def status_badge(lang, status):
     return f'<span class="badge">{esc(ui(lang, key))}</span>' if key else ""
 
 
+def app_langs_line(lang, slug):
+    d = SRC / "privacy" / slug
+    if not d.is_dir():
+        return ""
+    codes = " · ".join(l.upper() for l in DOC_LANGS if (d / f"{l}.html").is_file())
+    return f'<p class="app-langs"><span>{esc(ui(lang, "app_languages"))}:</span> <bdi>{codes}</bdi></p>'
+
+
 def app_card(lang, cfg):
     a = apps_by_slug[cfg["slug"]]
     t = a[lang]
@@ -137,7 +146,8 @@ def app_card(lang, cfg):
     privacy = f'<a class="link" href="/privacy/{esc(a["slug"])}/?lang={lang}">{esc(ui(lang, "privacy_policy"))}</a>'
     shots = ""
     sdir = SRC / "shots" / a["slug"]
-    files = [f for f in (f"{lang}-1.webp", f"{lang}-2.webp") if (sdir / f).is_file()]
+    files = [f for f in (f"{lang}-1.webp", f"{lang}-2.webp") if (sdir / f).is_file()] or \
+            [f for f in ("en-1.webp", "en-2.webp") if (sdir / f).is_file()]
     if files:
         from PIL import Image
         def dims(f):
@@ -153,6 +163,7 @@ def app_card(lang, cfg):
     <h3>{esc(t['name'])} {status_badge(lang, cfg.get('status'))}</h3>
     <p class="tagline">{esc(t['tagline'])}</p>
     <p>{esc(t['description'])}</p>
+    {app_langs_line(lang, a["slug"])}
     <p class="actions">{play}{privacy}</p>
   </div>
   {shots}
@@ -202,6 +213,7 @@ LANG_PICK_JS = """<script>
   var pick=L.indexOf(q)>=0?q:null;
   if(!pick){var n=(navigator.languages||[navigator.language||"en"]);
     for(var i=0;i<n.length&&!pick;i++){var c=(n[i]||"").slice(0,2).toLowerCase();if(L.indexOf(c)>=0)pick=c;}}
+  var want=q||((navigator.languages||[navigator.language||""])[0]||"").slice(0,2).toLowerCase();
   pick=pick||"en";
   document.documentElement.setAttribute("data-lang",pick); document.documentElement.classList.add("js");
   document.addEventListener("DOMContentLoaded",function(){
@@ -216,6 +228,8 @@ LANG_PICK_JS = """<script>
       try{history.replaceState(null,"","?lang="+l);}catch(e){}
     });});
     show(pick);
+    var ln=document.querySelector(".langnote");
+    if(ln&&want&&want!==pick&&ln.getAttribute("data-note-"+want)){ln.textContent=ln.getAttribute("data-note-"+want);ln.lang=want;ln.hidden=false;}
   });
 })();
 </script>
@@ -232,15 +246,17 @@ def multilang_page(title_by_lang, panels_by_lang, *, back_label_key="back_to_stu
 
     def back(l):
         # Stüdyo ana sayfası yalnız LANGS dillerinde var; ek dillerde İngilizce ana sayfaya dönülür.
-        return (f'/{l}/', ui(l, back_label_key)) if l in LANGS else ('/en/', BACK_LABELS.get(l, ui("en", back_label_key)))
+        return (f'/{l}/', ui(l, back_label_key))
 
     panels = "\n".join(
         f'<section data-panel="{l}" lang="{l}" dir="{dir_of(l)}" data-title="{esc(title_by_lang[l])}">'
         f'<p class="back"><a href="{back(l)[0]}">{esc(back(l)[1])}</a></p>\n{panels_by_lang[l]}\n</section>'
         for l in langs)
-    tab_label = "Language / Dil / Sprache / اللغة" + (" / Idioma / Язык / Bahasa" if len(langs) > len(LANGS) else "")
+    tab_label = "Language / Dil / Sprache / اللغة / Idioma / Язык / Bahasa"
+    notes = "".join(f' data-note-{l}="{esc(ui(l, "doc_lang_note"))}"' for l in LANGS)
     body = f"""<div class="wrap doc">
   <div class="tabs" role="group" aria-label="{esc(tab_label)}">{tabs}</div>
+  <p class="langnote" hidden{notes}></p>
 {panels}
 </div>"""
     pick_js = LANG_PICK_JS.replace("__LANGS__", json.dumps(langs, separators=(",", ":")))
@@ -268,7 +284,7 @@ def build_privacy():
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(multilang_page(titles, panels, canonical=f"/privacy/{slug}/"), encoding="utf-8")
         for l in LANGS:
-            index_items[l].append(f'<li><a href="/privacy/{slug}/?lang={l}">{esc(meta["titles"][l])}</a></li>')
+            index_items[l].append(f'<li><a href="/privacy/{slug}/?lang={l}">{esc(meta["titles"].get(l) or meta["titles"]["en"])}</a></li>')
     panels = {l: f'<h1>{esc(ui(l, "nav_privacy"))}</h1>\n<ul class="plist">{"".join(index_items[l])}</ul>' for l in LANGS}
     titles = {l: f'{ui(l, "nav_privacy")} · Demir Games Studio' for l in LANGS}
     out = ROOT / "privacy" / "index.html"
@@ -372,7 +388,7 @@ def build_root_and_404():
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/css/site.css?v={ASSET_V}">
 <script>
-(function(){{var L=["tr","en","de","ar"],n=navigator.languages||[navigator.language||"en"],p="en";
+(function(){{var L=["tr","en","de","ar","es","pt","ru","id"],n=navigator.languages||[navigator.language||"en"],p="en";
 for(var i=0;i<n.length;i++){{var c=(n[i]||"").slice(0,2).toLowerCase();if(L.indexOf(c)>=0){{p=c;break;}}}}
 location.replace("/"+p+"/");}})();
 </script>

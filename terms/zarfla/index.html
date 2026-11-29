@@ -6,8 +6,8 @@
 <title>Zarfla - Terms of Use · Demir Games Studio</title>
 <meta name="description" content="Zarfla - Terms of Use · Demir Games Studio">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/site.css?v=6e61108b">
-<script src="/assets/js/flags.js?v=6e61108b" defer></script>
+<link rel="stylesheet" href="/assets/css/site.css?v=8affa38a">
+<script src="/assets/js/flags.js?v=8affa38a" defer></script>
 <link rel="canonical" href="https://ttuncaydemirr-beep.github.io/terms/zarfla/">
 <script>
 (function(){
@@ -15,6 +15,7 @@
   var pick=L.indexOf(q)>=0?q:null;
   if(!pick){var n=(navigator.languages||[navigator.language||"en"]);
     for(var i=0;i<n.length&&!pick;i++){var c=(n[i]||"").slice(0,2).toLowerCase();if(L.indexOf(c)>=0)pick=c;}}
+  var want=q||((navigator.languages||[navigator.language||""])[0]||"").slice(0,2).toLowerCase();
   pick=pick||"en";
   document.documentElement.setAttribute("data-lang",pick); document.documentElement.classList.add("js");
   document.addEventListener("DOMContentLoaded",function(){
@@ -29,6 +30,8 @@
       try{history.replaceState(null,"","?lang="+l);}catch(e){}
     });});
     show(pick);
+    var ln=document.querySelector(".langnote");
+    if(ln&&want&&want!==pick&&ln.getAttribute("data-note-"+want)){ln.textContent=ln.getAttribute("data-note-"+want);ln.lang=want;ln.hidden=false;}
   });
 })();
 </script>
@@ -51,6 +54,7 @@
 <main id="main">
 <div class="wrap doc">
   <div class="tabs" role="group" aria-label="Language / Dil / Sprache / اللغة / Idioma / Язык / Bahasa"><button type="button" data-tab="tr" lang="tr" aria-pressed="false">Türkçe</button><button type="button" data-tab="en" lang="en" aria-pressed="false">English</button><button type="button" data-tab="de" lang="de" aria-pressed="false">Deutsch</button><button type="button" data-tab="ar" lang="ar" aria-pressed="false">العربية</button><button type="button" data-tab="es" lang="es" aria-pressed="false">Español</button><button type="button" data-tab="pt" lang="pt" aria-pressed="false">Português</button><button type="button" data-tab="id" lang="id" aria-pressed="false">Bahasa Indonesia</button></div>
+  <p class="langnote" hidden data-note-tr="Bu metin henüz Türkçe olarak yok; İngilizce sürümü gösteriliyor." data-note-en="This text is not yet available in English." data-note-de="Dieser Text ist noch nicht auf Deutsch verfügbar; die englische Fassung wird angezeigt." data-note-ar="هذا النص غير متوفر بالعربية بعد؛ تُعرض النسخة الإنجليزية." data-note-es="Este texto aún no está disponible en español; se muestra la versión en inglés." data-note-pt="Este texto ainda não está disponível em português; mostramos a versão em inglês." data-note-ru="Этот текст пока недоступен на русском языке; показана английская версия." data-note-id="Teks ini belum tersedia dalam bahasa Indonesia; versi bahasa Inggris ditampilkan."></p>
 <section data-panel="tr" lang="tr" dir="ltr" data-title="Zarfla - Kullanım Koşulları · Demir Games Studio"><p class="back"><a href="/tr/">Stüdyoya dön</a></p>
 <h1>Zarfla - Kullanım Koşulları</h1>
 <p class="updated">Yürürlük tarihi: 22 Kasım 2026</p>
@@ -255,7 +259,7 @@
 <p>Demir Games Studio · <a href="mailto:nilkaren.tuncay.demir@gmail.com">nilkaren.tuncay.demir@gmail.com</a></p>
 
 </section>
-<section data-panel="es" lang="es" dir="ltr" data-title="Zarfla - Términos de uso · Demir Games Studio"><p class="back"><a href="/en/">Volver al estudio</a></p>
+<section data-panel="es" lang="es" dir="ltr" data-title="Zarfla - Términos de uso · Demir Games Studio"><p class="back"><a href="/es/">Volver al estudio</a></p>
 <h1>Zarfla - Términos de uso</h1>
 <p class="updated"><strong>Traducción</strong> — the Turkish/English version prevails. En caso de discrepancia prevalece la versión en turco/inglés.</p>
 <p class="updated">Fecha de entrada en vigor: 22 de noviembre de 2026</p>
@@ -307,7 +311,7 @@
 <p>Demir Games Studio · <a href="mailto:nilkaren.tuncay.demir@gmail.com">nilkaren.tuncay.demir@gmail.com</a></p>
 
 </section>
-<section data-panel="pt" lang="pt" dir="ltr" data-title="Zarfla - Termos de Uso · Demir Games Studio"><p class="back"><a href="/en/">Voltar ao estúdio</a></p>
+<section data-panel="pt" lang="pt" dir="ltr" data-title="Zarfla - Termos de Uso · Demir Games Studio"><p class="back"><a href="/pt/">Voltar ao estúdio</a></p>
 <h1>Zarfla - Termos de Uso</h1>
 <p class="updated"><strong>Tradução</strong> — the Turkish/English version prevails. Em caso de divergência, prevalece a versão em turco/inglês.</p>
 <p class="updated">Data de vigência: 22 de novembro de 2026</p>
@@ -359,7 +363,7 @@
 <p>Demir Games Studio · <a href="mailto:nilkaren.tuncay.demir@gmail.com">nilkaren.tuncay.demir@gmail.com</a></p>
 
 </section>
-<section data-panel="id" lang="id" dir="ltr" data-title="Zarfla - Ketentuan Penggunaan · Demir Games Studio"><p class="back"><a href="/en/">Kembali ke studio</a></p>
+<section data-panel="id" lang="id" dir="ltr" data-title="Zarfla - Ketentuan Penggunaan · Demir Games Studio"><p class="back"><a href="/id/">Kembali ke studio</a></p>
 <h1>Zarfla - Ketentuan Penggunaan</h1>
 <p class="updated"><strong>Terjemahan</strong> — the Turkish/English version prevails. Jika terdapat perbedaan, versi bahasa Turki/Inggris yang berlaku.</p>
 <p class="updated">Tanggal berlaku: 22 November 2026</p>

@@ -36,6 +36,34 @@
         "description": "المس سهمًا فينزلق في الاتجاه الذي يشير إليه، وإذا كان الطريق مفتوحًا يخرج من اللوحة. 5000 مستوى ثم فصول لا تنتهي، ولغز يومي جديد كل يوم.",
         "category": "لعبة - ألغاز",
         "audience": "للاعبين من جميع الأعمار"
+      },
+      "es": {
+        "name": "Arrowtile",
+        "tagline": "Sin tiempo ni internet: rompecabezas de flechas, calmo y retador",
+        "description": "Toca una flecha y se desliza hacia donde apunta; si el camino está libre, sale del tablero. 5000 niveles, luego capítulos infinitos y un nuevo reto diario cada día.",
+        "category": "Juego - Rompecabezas",
+        "audience": "Para jugadores de todas las edades"
+      },
+      "pt": {
+        "name": "Arrowtile",
+        "tagline": "Sem tempo e sem internet: quebra-cabeça de setas calmo e desafiador",
+        "description": "Toque em uma seta e ela desliza na direção em que aponta; se o caminho estiver livre, ela sai do tabuleiro. 5.000 fases, depois capítulos infinitos e um novo desafio diário todos os dias.",
+        "category": "Jogo - Quebra-cabeça",
+        "audience": "Para jogadores de todas as idades"
+      },
+      "ru": {
+        "name": "Arrowtile",
+        "tagline": "Без таймера и интернета: спокойная, но сложная игра со стрелками",
+        "description": "Коснитесь стрелки, и она скользит в ту сторону, куда указывает; если путь свободен, она покидает поле. 5000 уровней, затем бесконечные главы и новая ежедневная головоломка каждый день.",
+        "category": "Игра - Головоломка",
+        "audience": "Для игроков любого возраста"
+      },
+      "id": {
+        "name": "Arrowtile",
+        "tagline": "Tanpa timer dan internet: teka-teki panah tenang tapi menantang",
+        "description": "Ketuk sebuah panah dan ia meluncur ke arah yang ditunjuk; jika jalurnya kosong, ia keluar dari papan. 5.000 level, lalu bab tanpa akhir dan teka-teki harian baru setiap hari.",
+        "category": "Game - Teka-teki",
+        "audience": "Untuk pemain segala usia"
       }
     },
     {
@@ -74,6 +102,34 @@
         "description": "تدرّب على أسئلة اختبار «Leben in Deutschland» بالألمانية وشاهدها بالعربية أو التركية أو الإنجليزية. يتضمن اختبارات تجريبية وشروحًا مبسّطة، وهو تطبيق غير رسمي لا يرتبط بـ BAMF.",
         "category": "تعليم",
         "audience": "للبالغين 18 عامًا فأكثر؛ أداة تحضير غير رسمية"
+      },
+      "es": {
+        "name": "LiD Koçu",
+        "tagline": "Prepara el examen de nacionalidad alemana en tu idioma",
+        "description": "Practica las preguntas de «Leben in Deutschland» en alemán y consúltalas en turco, inglés o árabe. Incluye exámenes de prueba y explicaciones sencillas; no es una app oficial ni está vinculada al BAMF.",
+        "category": "Educación",
+        "audience": "Para mayores de 18 años; ayuda de estudio no oficial"
+      },
+      "pt": {
+        "name": "LiD Koçu",
+        "tagline": "Prepare-se para o teste de cidadania alemã no seu idioma",
+        "description": "Pratique as perguntas do “Leben in Deutschland” em alemão e veja-as em turco, inglês ou árabe. Inclui simulados e explicações simples; não é um app oficial e não tem vínculo com o BAMF.",
+        "category": "Educação",
+        "audience": "Para maiores de 18 anos; material de estudo não oficial"
+      },
+      "ru": {
+        "name": "LiD Koçu",
+        "tagline": "Готовьтесь к тесту на гражданство Германии на своём языке",
+        "description": "Тренируйте вопросы теста «Leben in Deutschland» на немецком и смотрите их на турецком, английском или арабском. Есть пробные тесты и простые пояснения; неофициальное приложение, не связано с BAMF.",
+        "category": "Образование",
+        "audience": "Для взрослых от 18 лет; неофициальное учебное пособие"
+      },
+      "id": {
+        "name": "LiD Koçu",
+        "tagline": "Persiapkan tes kewarganegaraan Jerman dalam bahasa Anda",
+        "description": "Latih soal-soal “Leben in Deutschland” dalam bahasa Jerman dan lihat juga dalam bahasa Turki, Inggris, atau Arab. Ada tes latihan dan penjelasan sederhana; bukan aplikasi resmi dan tidak terkait dengan BAMF.",
+        "category": "Edukasi",
+        "audience": "Untuk dewasa 18+; alat bantu belajar tidak resmi"
       }
     },
     {
@@ -112,6 +168,34 @@
         "description": "«ميو» لعبة ثلاثية الأبعاد مريحة عن قطة منزلية، مناسبة للأطفال والعائلات. استكشف البيت بعيني قطة، وافعل بعض المقالب الصغيرة، واحلم بشارع تحت ضوء القمر.",
         "category": "لعبة - محاكاة",
         "audience": "للأطفال من 6 إلى 12 عامًا وللعائلات"
+      },
+      "es": {
+        "name": "Miyo",
+        "tagline": "Sé un adorable gato doméstico: travesuras, sueños y nuevos amigos",
+        "description": "Miyo es un relajante juego 3D de gato doméstico, apto para niños y familias. Explora la casa a través de los ojos de un gato, haz pequeñas travesuras y sueña con una calle iluminada por la luna.",
+        "category": "Juego - Simulación",
+        "audience": "Para niños de 6 a 12 años y familias"
+      },
+      "pt": {
+        "name": "Miyo",
+        "tagline": "Seja um gatinho fofo de casa: travessuras, sonhos e novos amigos",
+        "description": "Miyo é um jogo 3D relaxante de gato doméstico, adequado para crianças e famílias. Explore a casa pelos olhos de um gato, apronte pequenas travessuras e sonhe com uma rua iluminada pela lua.",
+        "category": "Jogo - Simulação",
+        "audience": "Para crianças de 6 a 12 anos e famílias"
+      },
+      "ru": {
+        "name": "Miyo",
+        "tagline": "Станьте милым домашним котом: шалости, сны и новые друзья",
+        "description": "Miyo — расслабляющая 3D-игра о домашнем коте, подходящая для детей и семей. Исследуйте дом глазами кота, устраивайте маленькие шалости и увидьте во сне залитую лунным светом улицу.",
+        "category": "Игра - Симулятор",
+        "audience": "Для детей 6–12 лет и семей"
+      },
+      "id": {
+        "name": "Miyo",
+        "tagline": "Jadilah kucing rumahan yang imut: kenakalan, mimpi, dan teman baru",
+        "description": "Miyo adalah game kucing rumahan 3D yang santai dan cocok untuk anak-anak dan keluarga. Jelajahi rumah lewat mata seekor kucing, lakukan sedikit kenakalan, dan bermimpilah tentang jalanan yang diterangi cahaya bulan.",
+        "category": "Game - Simulasi",
+        "audience": "Untuk anak usia 6–12 tahun dan keluarga"
       }
     },
     {
@@ -150,6 +234,34 @@
         "description": "لعبة ألغاز مريحة ترتّب فيها الصناديق الفوضوية قطعةً بعد قطعة، بلا وقت محدد وبلا خسارة. 30 مرحلة مصممة يدويًا وصناديق إضافية بلا نهاية وصندوق جديد كل يوم.",
         "category": "لعبة - ألغاز",
         "audience": "من 13 عامًا فأكثر"
+      },
+      "es": {
+        "name": "Tidy Nook",
+        "tagline": "Desempaca cajas acogedoras, decora tu hogar y relájate",
+        "description": "Un acogedor rompecabezas de orden en el que organizas cajas desordenadas, objeto por objeto: sin temporizador y sin perder. 30 niveles hechos a mano, cajas extra infinitas y una caja nueva cada día.",
+        "category": "Juego - Rompecabezas",
+        "audience": "A partir de 13 años"
+      },
+      "pt": {
+        "name": "Tidy Nook",
+        "tagline": "Desempacote caixas aconchegantes, decore sua casa e relaxe",
+        "description": "Um quebra-cabeça de organização aconchegante em que você arruma caixas bagunçadas, item por item: sem tempo e sem como perder. 30 fases feitas à mão, caixas bônus infinitas e uma caixa nova todo dia.",
+        "category": "Jogo - Quebra-cabeça",
+        "audience": "A partir de 13 anos"
+      },
+      "ru": {
+        "name": "Tidy Nook",
+        "tagline": "Распаковывайте уютные коробки, обставляйте дом и отдыхайте",
+        "description": "Уютная головоломка-уборка: вы наводите порядок в беспорядочных коробках, предмет за предметом. Без таймера и без проигрышей. 30 уровней ручной работы, бесконечные бонусные коробки и новая коробка каждый день.",
+        "category": "Игра - Головоломка",
+        "audience": "От 13 лет"
+      },
+      "id": {
+        "name": "Tidy Nook",
+        "tagline": "Buka kotak-kotak yang nyaman, isi rumah Anda, lalu bersantai",
+        "description": "Teka-teki merapikan yang nyaman: Anda menata kotak-kotak berantakan satu per satu, tanpa timer dan tanpa kalah. 30 level buatan tangan, kotak bonus tanpa akhir, dan kotak baru setiap hari.",
+        "category": "Game - Teka-teki",
+        "audience": "Usia 13+"
       }
     },
     {
@@ -188,6 +300,34 @@
         "description": "لعبة مزرعة بمنظور علوي: قد المركبات وأدر العمال والحقول والحيوانات. دوّن حساباتك في دفتر الحسابات وتعامل مع السوق والطلبات والقروض.",
         "category": "لعبة - محاكاة (إدارة مزرعة)",
         "audience": "من 13 عامًا فأكثر"
+      },
+      "es": {
+        "name": "Granja Bereket",
+        "tagline": "Dirige tu granja: campos, animales y trabajadores",
+        "description": "Un juego de granja con vista aérea: conduce vehículos y gestiona a tus trabajadores, campos y animales. Lleva el libro de cuentas y encárgate del mercado, los pedidos y el crédito.",
+        "category": "Juego - Simulación (gestión de granja)",
+        "audience": "A partir de 13 años"
+      },
+      "pt": {
+        "name": "Fazenda Bereket",
+        "tagline": "Gerencie sua fazenda: campos, animais e trabalhadores",
+        "description": "Um jogo de fazenda com visão de cima: dirija veículos e gerencie seus trabalhadores, campos e animais. Mantenha o livro-caixa e cuide do mercado, dos pedidos e do crédito.",
+        "category": "Jogo - Simulação (gestão de fazenda)",
+        "audience": "A partir de 13 anos"
+      },
+      "ru": {
+        "name": "Ферма Берекет",
+        "tagline": "Управляйте фермой: поля, животные и работники",
+        "description": "Игра о ферме с видом сверху: водите технику, управляйте работниками, полями и животными. Ведите учётную книгу, занимайтесь рынком, заказами и кредитом.",
+        "category": "Игра - Симулятор (управление фермой)",
+        "audience": "От 13 лет"
+      },
+      "id": {
+        "name": "Pertanian Bereket",
+        "tagline": "Kelola pertanian Anda: ladang, hewan, dan pekerja",
+        "description": "Game pertanian dengan sudut pandang atas: kemudikan kendaraan dan kelola pekerja, ladang, serta hewan Anda. Catat buku kas dan urus pasar, pesanan, serta kredit.",
+        "category": "Game - Simulasi (manajemen pertanian)",
+        "audience": "Usia 13+"
       }
     },
     {
@@ -226,6 +366,34 @@
         "description": "صمّم دعوة أنيقة لحفل زفاف أو خطوبة أو عيد ميلاد وغيرها، وشاركها عبر واتساب برابط واحد. تصلك ردود الضيوف مباشرة.",
         "category": "تطبيق - أسلوب حياة (دعوات رقمية)",
         "audience": "من عمر 13 سنة فما فوق"
+      },
+      "es": {
+        "name": "Zarfla",
+        "tagline": "Crea tu invitación digital en minutos",
+        "description": "Diseña una invitación elegante para boda, compromiso, cumpleaños y más, y compártela por WhatsApp con un solo enlace. Las respuestas de los invitados te llegan directamente.",
+        "category": "App - Estilo de vida (invitaciones digitales)",
+        "audience": "A partir de 13 años"
+      },
+      "pt": {
+        "name": "Zarfla",
+        "tagline": "Crie seu convite digital em minutos",
+        "description": "Crie um convite elegante para casamento, noivado, aniversário e mais, e compartilhe pelo WhatsApp com um único link. As respostas dos convidados chegam direto para você.",
+        "category": "App - Estilo de vida (convites digitais)",
+        "audience": "A partir de 13 anos"
+      },
+      "ru": {
+        "name": "Zarfla",
+        "tagline": "Создайте цифровое приглашение за несколько минут",
+        "description": "Создайте элегантное приглашение на свадьбу, помолвку, день рождения и не только и отправьте его в WhatsApp одной ссылкой. Ответы гостей приходят прямо к вам.",
+        "category": "Приложение - Образ жизни (цифровые приглашения)",
+        "audience": "От 13 лет"
+      },
+      "id": {
+        "name": "Zarfla",
+        "tagline": "Buat undangan digital Anda dalam hitungan menit",
+        "description": "Rancang undangan elegan untuk pernikahan, pertunangan, ulang tahun, dan lainnya, lalu bagikan lewat WhatsApp dengan satu tautan. Balasan para tamu langsung sampai kepada Anda.",
+        "category": "Aplikasi - Gaya hidup (undangan digital)",
+        "audience": "Usia 13+"
       }
     },
     {
@@ -264,25 +432,69 @@
         "audience": "من عمر 13 سنة فما فوق"
       },
       "icon_192": "icons/mozaik-mantik-192.webp",
-      "icon_placeholder": true
+      "icon_placeholder": true,
+      "es": {
+        "name": "Mozaik Mantık",
+        "tagline": "Una pieza por fila, columna y región: rompecabezas lógico calmo",
+        "description": "Un rompecabezas lógico de regiones sin conexión, inspirado en los azulejos de İznik. Coloca una pieza en cada fila, columna y región; no necesitas cuenta y tu progreso se queda en tu dispositivo.",
+        "category": "Juego - Rompecabezas",
+        "audience": "A partir de 13 años"
+      },
+      "pt": {
+        "name": "Mozaik Mantık",
+        "tagline": "Uma peça por linha, coluna e região: quebra-cabeça lógico calmo",
+        "description": "Um quebra-cabeça lógico de regiões, offline, inspirado nos azulejos de İznik. Coloque uma peça em cada linha, coluna e região; não precisa de conta e seu progresso fica no seu dispositivo.",
+        "category": "Jogo - Quebra-cabeça",
+        "audience": "A partir de 13 anos"
+      },
+      "ru": {
+        "name": "Mozaik Mantık",
+        "tagline": "Одна плитка в каждой строке, столбце и области: спокойная головоломка",
+        "description": "Логическая головоломка с областями, которая работает без интернета и вдохновлена изразцами Изника. Поставьте по одной плитке в каждой строке, столбце и области; аккаунт не нужен, прогресс хранится на вашем устройстве.",
+        "category": "Игра - Головоломка",
+        "audience": "От 13 лет"
+      },
+      "id": {
+        "name": "Mozaik Mantık",
+        "tagline": "Satu ubin di setiap baris, kolom, dan wilayah: teka-teki logika tenang",
+        "description": "Teka-teki logika wilayah tanpa internet yang terinspirasi ubin İznik. Tempatkan satu ubin di setiap baris, kolom, dan wilayah; tanpa akun, dan progres Anda tersimpan di perangkat Anda.",
+        "category": "Game - Teka-teki",
+        "audience": "Usia 13+"
+      }
     }
   ],
   "studio": {
     "tr": {
-      "intro": "Demir Games Studio, Türkiye'den küçük, bağımsız bir aile stüdyosudur; mobil oyunlar ve uygulamalar yapıyoruz. Tüm uygulamalarımız Türkçe, İngilizce, Almanca ve Arapça olarak sunulur.",
+      "intro": "Demir Games Studio, Türkiye'den küçük, bağımsız bir aile stüdyosudur; mobil oyunlar ve uygulamalar yapıyoruz. Uygulamalarımız Türkçe, İngilizce, Almanca ve Arapça dahil birçok dilde sunulur.",
       "support": "Yardım, hata bildirimi veya veri silme talebi için nilkaren.tuncay.demir@gmail.com adresine e-posta gönderebilirsiniz. En kısa sürede yanıt vermeye çalışırız."
     },
     "en": {
-      "intro": "Demir Games Studio is a small, independent family studio from Turkey making mobile games and apps. All of our apps are available in Turkish, English, German and Arabic.",
+      "intro": "Demir Games Studio is a small, independent family studio from Türkiye; we make mobile games and apps. Our apps are available in several languages, including Turkish, English, German and Arabic.",
       "support": "For help, bug reports or data-deletion requests, email nilkaren.tuncay.demir@gmail.com. We will reply as soon as possible."
     },
     "de": {
-      "intro": "Demir Games Studio ist ein kleines, unabhängiges Familienstudio aus der Türkei, das mobile Spiele und Apps entwickelt. Alle unsere Apps gibt es auf Türkisch, Englisch, Deutsch und Arabisch.",
+      "intro": "Demir Games Studio ist ein kleines, unabhängiges Familienstudio aus der Türkei, das mobile Spiele und Apps entwickelt. Unsere Apps gibt es in mehreren Sprachen, darunter Türkisch, Englisch, Deutsch und Arabisch.",
       "support": "Bei Fragen, Fehlermeldungen oder Anträgen auf Datenlöschung schreiben Sie bitte an nilkaren.tuncay.demir@gmail.com. Wir antworten so schnell wie möglich."
     },
     "ar": {
-      "intro": "«Demir Games Studio» استوديو عائلي صغير ومستقل من تركيا، يصنع ألعابًا وتطبيقات للهاتف المحمول. جميع تطبيقاتنا متوفرة بالتركية والإنجليزية والألمانية والعربية.",
+      "intro": "«Demir Games Studio» استوديو عائلي صغير ومستقل من تركيا، يصنع ألعابًا وتطبيقات للهاتف المحمول. تطبيقاتنا متوفرة بعدة لغات، من بينها التركية والإنجليزية والألمانية والعربية.",
       "support": "للحصول على المساعدة أو للإبلاغ عن الأخطاء أو لطلب حذف البيانات، راسلونا على nilkaren.tuncay.demir@gmail.com. سنرد في أقرب وقت ممكن."
+    },
+    "es": {
+      "intro": "Demir Games Studio es un pequeño estudio familiar independiente de Türkiye; creamos juegos y aplicaciones para móviles. Nuestras apps están disponibles en varios idiomas, entre ellos turco, inglés, alemán y árabe.",
+      "support": "Para obtener ayuda, informar de errores o solicitar la eliminación de datos, escribe a nilkaren.tuncay.demir@gmail.com. Responderemos lo antes posible."
+    },
+    "pt": {
+      "intro": "A Demir Games Studio é um pequeno estúdio familiar independente da Türkiye; criamos jogos e aplicativos para celular. Nossos aplicativos estão disponíveis em vários idiomas, incluindo turco, inglês, alemão e árabe.",
+      "support": "Para ajuda, relatos de erros ou pedidos de exclusão de dados, envie um e-mail para nilkaren.tuncay.demir@gmail.com. Responderemos o mais rápido possível."
+    },
+    "ru": {
+      "intro": "Demir Games Studio — небольшая независимая семейная студия из Турции; мы создаём мобильные игры и приложения. Наши приложения доступны на нескольких языках, включая турецкий, английский, немецкий и арабский.",
+      "support": "Если вам нужна помощь, вы хотите сообщить об ошибке или запросить удаление данных, напишите нам на nilkaren.tuncay.demir@gmail.com. Мы постараемся ответить как можно скорее."
+    },
+    "id": {
+      "intro": "Demir Games Studio adalah studio keluarga independen kecil dari Türkiye yang membuat game dan aplikasi seluler. Aplikasi kami tersedia dalam beberapa bahasa, termasuk Turki, Inggris, Jerman, dan Arab.",
+      "support": "Untuk bantuan, laporan bug, atau permintaan penghapusan data, kirim email ke nilkaren.tuncay.demir@gmail.com. Kami akan membalas secepat mungkin."
     }
   },
   "ui": {
@@ -312,7 +524,9 @@
       "flag_tr": "Türk bayrağı",
       "flag_studio": "Demir Games Studio bayrağı",
       "ataturk_quote": "“Yurtta sulh, cihanda sulh.”",
-      "nov10": "10 Kasım 1938'de aramızdan ayrılan Gazi Mustafa Kemal Atatürk'ü saygı ve özlemle anıyoruz."
+      "nov10": "10 Kasım 1938'de aramızdan ayrılan Gazi Mustafa Kemal Atatürk'ü saygı ve özlemle anıyoruz.",
+      "app_languages": "Diller",
+      "doc_lang_note": "Bu metin henüz Türkçe olarak yok; İngilizce sürümü gösteriliyor."
     },
     "en": {
       "nav_apps": "Apps",
@@ -340,7 +554,9 @@
       "flag_tr": "Flag of Türkiye",
       "flag_studio": "Demir Games Studio flag",
       "ataturk_quote": "“Peace at home, peace in the world.”",
-      "nov10": "We remember with respect and longing Mustafa Kemal Atatürk, founder of the Republic of Türkiye, who passed away on 10 November 1938."
+      "nov10": "We remember with respect and longing Mustafa Kemal Atatürk, founder of the Republic of Türkiye, who passed away on 10 November 1938.",
+      "app_languages": "Languages",
+      "doc_lang_note": "This text is not yet available in English."
     },
     "de": {
       "nav_apps": "Apps",
@@ -368,7 +584,9 @@
       "flag_tr": "Flagge der Türkei",
       "flag_studio": "Flagge von Demir Games Studio",
       "ataturk_quote": "„Frieden in der Heimat, Frieden in der Welt.“",
-      "nov10": "Wir gedenken in Ehrfurcht und Sehnsucht Mustafa Kemal Atatürks, des Gründers der Republik Türkei, der am 10. November 1938 verstarb."
+      "nov10": "Wir gedenken in Ehrfurcht und Sehnsucht Mustafa Kemal Atatürks, des Gründers der Republik Türkei, der am 10. November 1938 verstarb.",
+      "app_languages": "Sprachen",
+      "doc_lang_note": "Dieser Text ist noch nicht auf Deutsch verfügbar; die englische Fassung wird angezeigt."
     },
     "ar": {
       "nav_apps": "التطبيقات",
@@ -396,7 +614,129 @@
       "flag_tr": "علم تركيا",
       "flag_studio": "علم Demir Games Studio",
       "ataturk_quote": "«سلامٌ في الوطن، سلامٌ في العالم.»",
-      "nov10": "نستذكر بكل احترام وحنين مصطفى كمال أتاتورك، مؤسس الجمهورية التركية، الذي توفي في 10 نوفمبر 1938."
+      "nov10": "نستذكر بكل احترام وحنين مصطفى كمال أتاتورك، مؤسس الجمهورية التركية، الذي توفي في 10 نوفمبر 1938.",
+      "app_languages": "اللغات",
+      "doc_lang_note": "هذا النص غير متوفر بالعربية بعد؛ تُعرض النسخة الإنجليزية."
+    },
+    "es": {
+      "nav_apps": "Apps",
+      "nav_privacy": "Privacidad",
+      "nav_support": "Soporte",
+      "get_on_google_play": "Disponible en Google Play",
+      "privacy_policy": "Política de privacidad",
+      "coming_soon": "Próximamente",
+      "in_testing": "En pruebas",
+      "available": "Disponible",
+      "language": "Idioma",
+      "footer": "© 2026 Demir Games Studio",
+      "skip_to_content": "Saltar al contenido",
+      "back_to_studio": "Volver al estudio",
+      "about_title": "Sobre nosotros",
+      "support_title": "Soporte",
+      "open_app_page": "Abrir la página de la app",
+      "category": "Categoría",
+      "audience": "Público",
+      "status": "Estado",
+      "invitation_not_found": "No se encontró esta invitación",
+      "invitation_check_link": "Revisa el enlace que recibiste",
+      "not_found_title": "Página no encontrada",
+      "not_found_text": "La página que buscas no existe o es posible que se haya movido. Puedes volver a la página principal del estudio.",
+      "flag_tr": "Bandera de Türkiye",
+      "flag_studio": "Bandera de Demir Games Studio",
+      "ataturk_quote": "“Paz en casa, paz en el mundo.”",
+      "nov10": "Recordamos con respeto y nostalgia a Mustafa Kemal Atatürk, fundador de la República de Türkiye, fallecido el 10 de noviembre de 1938.",
+      "app_languages": "Idiomas",
+      "doc_lang_note": "Este texto aún no está disponible en español; se muestra la versión en inglés."
+    },
+    "pt": {
+      "nav_apps": "Apps",
+      "nav_privacy": "Privacidade",
+      "nav_support": "Suporte",
+      "get_on_google_play": "Baixe no Google Play",
+      "privacy_policy": "Política de privacidade",
+      "coming_soon": "Em breve",
+      "in_testing": "Em teste",
+      "available": "Disponível",
+      "language": "Idioma",
+      "footer": "© 2026 Demir Games Studio",
+      "skip_to_content": "Pular para o conteúdo",
+      "back_to_studio": "Voltar ao estúdio",
+      "about_title": "Sobre nós",
+      "support_title": "Suporte",
+      "open_app_page": "Abrir a página do app",
+      "category": "Categoria",
+      "audience": "Público-alvo",
+      "status": "Status",
+      "invitation_not_found": "Este convite não foi encontrado",
+      "invitation_check_link": "Verifique o link que você recebeu",
+      "not_found_title": "Página não encontrada",
+      "not_found_text": "A página que você procura não existe ou pode ter sido movida. Você pode voltar à página inicial do estúdio.",
+      "flag_tr": "Bandeira da Türkiye",
+      "flag_studio": "Bandeira da Demir Games Studio",
+      "ataturk_quote": "“Paz em casa, paz no mundo.”",
+      "nov10": "Lembramos com respeito e saudade Mustafa Kemal Atatürk, fundador da República da Türkiye, falecido em 10 de novembro de 1938.",
+      "app_languages": "Idiomas",
+      "doc_lang_note": "Este texto ainda não está disponível em português; mostramos a versão em inglês."
+    },
+    "ru": {
+      "nav_apps": "Приложения",
+      "nav_privacy": "Конфиденциальность",
+      "nav_support": "Поддержка",
+      "get_on_google_play": "Скачать в Google Play",
+      "privacy_policy": "Политика конфиденциальности",
+      "coming_soon": "Скоро",
+      "in_testing": "На тестировании",
+      "available": "Доступно",
+      "language": "Язык",
+      "footer": "© 2026 Demir Games Studio",
+      "skip_to_content": "Перейти к содержимому",
+      "back_to_studio": "Вернуться в студию",
+      "about_title": "О нас",
+      "support_title": "Поддержка",
+      "open_app_page": "Открыть страницу приложения",
+      "category": "Категория",
+      "audience": "Аудитория",
+      "status": "Статус",
+      "invitation_not_found": "Это приглашение не найдено",
+      "invitation_check_link": "Проверьте ссылку, которую вы получили",
+      "not_found_title": "Страница не найдена",
+      "not_found_text": "Страница, которую вы ищете, не существует или была перемещена. Вы можете вернуться на главную страницу студии.",
+      "flag_tr": "Флаг Турции",
+      "flag_studio": "Флаг Demir Games Studio",
+      "ataturk_quote": "«Мир в стране — мир во всём мире.»",
+      "nov10": "С уважением и тоской вспоминаем Мустафу Кемаля Ататюрка, основателя Турецкой Республики, скончавшегося 10 ноября 1938 года.",
+      "app_languages": "Языки",
+      "doc_lang_note": "Этот текст пока недоступен на русском языке; показана английская версия."
+    },
+    "id": {
+      "nav_apps": "Aplikasi",
+      "nav_privacy": "Privasi",
+      "nav_support": "Dukungan",
+      "get_on_google_play": "Dapatkan di Google Play",
+      "privacy_policy": "Kebijakan privasi",
+      "coming_soon": "Segera hadir",
+      "in_testing": "Dalam pengujian",
+      "available": "Tersedia",
+      "language": "Bahasa",
+      "footer": "© 2026 Demir Games Studio",
+      "skip_to_content": "Lewati ke konten",
+      "back_to_studio": "Kembali ke studio",
+      "about_title": "Tentang kami",
+      "support_title": "Dukungan",
+      "open_app_page": "Buka halaman aplikasi",
+      "category": "Kategori",
+      "audience": "Target pengguna",
+      "status": "Status",
+      "invitation_not_found": "Undangan ini tidak ditemukan",
+      "invitation_check_link": "Periksa tautan yang Anda terima",
+      "not_found_title": "Halaman tidak ditemukan",
+      "not_found_text": "Halaman yang Anda cari tidak ada atau mungkin telah dipindahkan. Anda dapat kembali ke beranda studio.",
+      "flag_tr": "Bendera Türkiye",
+      "flag_studio": "Bendera Demir Games Studio",
+      "ataturk_quote": "“Damai di dalam negeri, damai di dunia.”",
+      "nov10": "Kami mengenang dengan penuh hormat dan rindu Mustafa Kemal Atatürk, pendiri Republik Türkiye, yang wafat pada 10 November 1938.",
+      "app_languages": "Bahasa",
+      "doc_lang_note": "Teks ini belum tersedia dalam bahasa Indonesia; versi bahasa Inggris ditampilkan."
     }
   }
 }
