@@ -266,8 +266,10 @@ HOURGLASS = ('<svg class="web-mark" viewBox="0 0 64 64" aria-hidden="true"><rect
 def web_card(lang, w):
     t = w[lang]
     topics = "".join(f"<li>{esc(x)}</li>" for x in t["topics"])
+    web_langs = (f'<p class="app-langs"><span>{esc(ui(lang, "app_languages"))}:</span> <bdi>{" · ".join(x.upper() for x in w["langs"])}</bdi></p>'
+                 if w.get("langs") else "")
     if w.get("status") == "live" and w.get("url"):
-        act = f'<a class="play" href="{esc(w["url"])}" rel="noopener">{esc(ui(lang, "visit_site"))}</a>'
+        act = f'<a class="play" href="{esc(w["url"])}" rel="noopener">{esc(ui(lang, "visit_site"))} <span aria-hidden="true">↗</span></a>'
         badge = ""
     else:
         act = ""
@@ -279,7 +281,8 @@ def web_card(lang, w):
     <p class="tagline">{esc(t['tagline'])}</p>
     <p class="desc">{esc(t['description'])}</p>
     <ul class="web-topics">{topics}</ul>
-    {act}
+    {web_langs}
+    <p class="actions">{act}</p>
   </div>
 </article>"""
 

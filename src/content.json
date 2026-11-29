@@ -773,97 +773,119 @@
   },
   "web": [
     {
-      "slug": "zamanin-izinde",
-      "status": "soon",
-      "url": "",
+      "slug": "zamanname",
+      "status": "live",
+      "url": "https://zamanname.com/",
       "tr": {
-        "name": "Zamanın İzinde",
-        "tagline": "Tarihin büyük olayları, hikâye gibi",
-        "description": "Savaşlar, liderler, büyük buluşlar ve spor tarihinden olaylar; görsellerle anlatılan, yıllara ve konulara göre ayrılmış hikâyeler.",
+        "name": "Zamanname",
+        "tagline": "Tarih, hikâye gibi",
+        "description": "Savaş meydanlarından laboratuvarlara, tahtlardan stadyumlara: insanlığın dönüm noktaları, yaşayanların gözünden anlatılan 100'ü aşkın resimli hikâye.",
         "topics": [
           "Savaşlar",
-          "Liderler",
+          "Atatürk",
           "Büyük Buluşlar",
+          "Antik Uygarlıklar",
+          "Tarihin Gizemleri",
           "Spor"
         ]
       },
       "en": {
-        "name": "Zamanın İzinde",
-        "tagline": "History's great moments, told as stories",
-        "description": "Battles, leaders, great discoveries and sports history: illustrated stories organised by year and topic.",
+        "name": "Zamanname",
+        "tagline": "History, told like a story",
+        "description": "From battlefields to laboratories, from thrones to stadiums: more than 100 illustrated stories of humanity's turning points, told through the eyes of those who lived them.",
         "topics": [
           "Battles",
-          "Leaders",
+          "Atatürk",
           "Great Discoveries",
+          "Ancient Civilisations",
+          "Mysteries of History",
           "Sports"
         ]
       },
       "de": {
-        "name": "Zamanın İzinde",
-        "tagline": "Große Momente der Geschichte, als Geschichten erzählt",
-        "description": "Schlachten, Herrscher, große Entdeckungen und Sportgeschichte: bebilderte Geschichten, geordnet nach Jahr und Thema.",
+        "name": "Zamanname",
+        "tagline": "Geschichte, erzählt wie eine Erzählung",
+        "description": "Von Schlachtfeldern bis zu Laboren, von Thronen bis zu Stadien: über 100 bebilderte Geschichten über Wendepunkte der Menschheit, erzählt aus der Sicht derer, die sie erlebten.",
         "topics": [
           "Schlachten",
-          "Herrscher",
+          "Atatürk",
           "Große Entdeckungen",
+          "Antike Kulturen",
+          "Rätsel der Geschichte",
           "Sport"
         ]
       },
       "ar": {
-        "name": "Zamanın İzinde",
-        "tagline": "أعظم أحداث التاريخ، تُروى كالحكايات",
-        "description": "معارك وقادة واكتشافات كبرى وتاريخ الرياضة: حكايات مصوّرة مرتبة حسب السنة والموضوع.",
+        "name": "Zamanname",
+        "tagline": "التاريخ كأنه حكاية",
+        "description": "من ساحات المعارك إلى المختبرات، ومن العروش إلى الملاعب: أكثر من 100 حكاية مصوّرة عن منعطفات البشرية، تُروى بعيون من عاشوها.",
         "topics": [
           "المعارك",
-          "القادة",
+          "أتاتورك",
           "الاكتشافات الكبرى",
+          "الحضارات القديمة",
+          "ألغاز التاريخ",
           "الرياضة"
         ]
       },
       "es": {
-        "name": "Zamanın İzinde",
-        "tagline": "Los grandes momentos de la historia, contados como relatos",
-        "description": "Batallas, líderes, grandes descubrimientos e historia del deporte: relatos ilustrados ordenados por año y tema.",
+        "name": "Zamanname",
+        "tagline": "La historia, contada como un relato",
+        "description": "De los campos de batalla a los laboratorios, de los tronos a los estadios: más de 100 relatos ilustrados sobre los momentos decisivos de la humanidad, contados por quienes los vivieron.",
         "topics": [
           "Batallas",
-          "Líderes",
+          "Atatürk",
           "Grandes descubrimientos",
+          "Civilizaciones antiguas",
+          "Misterios de la historia",
           "Deporte"
         ]
       },
       "pt": {
-        "name": "Zamanın İzinde",
-        "tagline": "Os grandes momentos da história, contados como histórias",
-        "description": "Batalhas, líderes, grandes descobertas e história do esporte: histórias ilustradas organizadas por ano e tema.",
+        "name": "Zamanname",
+        "tagline": "A história, contada como uma narrativa",
+        "description": "Dos campos de batalha aos laboratórios, dos tronos aos estádios: mais de 100 histórias ilustradas sobre os momentos decisivos da humanidade, contadas por quem os viveu.",
         "topics": [
           "Batalhas",
-          "Líderes",
+          "Atatürk",
           "Grandes descobertas",
+          "Civilizações antigas",
+          "Mistérios da história",
           "Esporte"
         ]
       },
       "ru": {
-        "name": "Zamanın İzinde",
-        "tagline": "Великие события истории — как увлекательные рассказы",
-        "description": "Сражения, правители, великие открытия и история спорта — иллюстрированные рассказы по годам и темам.",
+        "name": "Zamanname",
+        "tagline": "История, рассказанная как повесть",
+        "description": "От полей сражений до лабораторий, от тронов до стадионов: более 100 иллюстрированных рассказов о поворотных моментах истории глазами их очевидцев.",
         "topics": [
           "Сражения",
-          "Правители",
+          "Ататюрк",
           "Великие открытия",
+          "Древние цивилизации",
+          "Загадки истории",
           "Спорт"
         ]
       },
       "id": {
-        "name": "Zamanın İzinde",
-        "tagline": "Peristiwa besar sejarah, diceritakan seperti kisah",
-        "description": "Pertempuran, para pemimpin, penemuan besar, dan sejarah olahraga: kisah bergambar yang disusun menurut tahun dan topik.",
+        "name": "Zamanname",
+        "tagline": "Sejarah, diceritakan seperti kisah",
+        "description": "Dari medan perang hingga laboratorium, dari takhta hingga stadion: lebih dari 100 kisah bergambar tentang titik balik umat manusia, diceritakan dari sudut pandang mereka yang mengalaminya.",
         "topics": [
           "Pertempuran",
-          "Pemimpin",
+          "Atatürk",
           "Penemuan Besar",
+          "Peradaban Kuno",
+          "Misteri Sejarah",
           "Olahraga"
         ]
-      }
+      },
+      "langs": [
+        "tr",
+        "en",
+        "de",
+        "ar"
+      ]
     }
   ]
 }
