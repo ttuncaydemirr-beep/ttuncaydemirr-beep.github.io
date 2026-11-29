@@ -528,7 +528,9 @@
       "app_languages": "Diller",
       "doc_lang_note": "Bu metin henüz Türkçe olarak yok; İngilizce sürümü gösteriliyor.",
       "hero_kicker": "Mobil oyunlar ve uygulamalar",
-      "theme": "Açık/koyu tema"
+      "theme": "Açık/koyu tema",
+      "web_projects": "Web projelerimiz",
+      "visit_site": "Siteye git"
     },
     "en": {
       "nav_apps": "Apps",
@@ -560,7 +562,9 @@
       "app_languages": "Languages",
       "doc_lang_note": "This text is not yet available in English.",
       "hero_kicker": "Mobile games & apps",
-      "theme": "Light/dark theme"
+      "theme": "Light/dark theme",
+      "web_projects": "Our web projects",
+      "visit_site": "Visit site"
     },
     "de": {
       "nav_apps": "Apps",
@@ -592,7 +596,9 @@
       "app_languages": "Sprachen",
       "doc_lang_note": "Dieser Text ist noch nicht auf Deutsch verfügbar; die englische Fassung wird angezeigt.",
       "hero_kicker": "Mobile Spiele & Apps",
-      "theme": "Helles/dunkles Design"
+      "theme": "Helles/dunkles Design",
+      "web_projects": "Unsere Webprojekte",
+      "visit_site": "Zur Website"
     },
     "ar": {
       "nav_apps": "التطبيقات",
@@ -624,7 +630,9 @@
       "app_languages": "اللغات",
       "doc_lang_note": "هذا النص غير متوفر بالعربية بعد؛ تُعرض النسخة الإنجليزية.",
       "hero_kicker": "ألعاب وتطبيقات للهواتف",
-      "theme": "الوضع الفاتح/الداكن"
+      "theme": "الوضع الفاتح/الداكن",
+      "web_projects": "مشاريعنا على الويب",
+      "visit_site": "زيارة الموقع"
     },
     "es": {
       "nav_apps": "Apps",
@@ -656,7 +664,9 @@
       "app_languages": "Idiomas",
       "doc_lang_note": "Este texto aún no está disponible en español; se muestra la versión en inglés.",
       "hero_kicker": "Juegos y apps móviles",
-      "theme": "Tema claro/oscuro"
+      "theme": "Tema claro/oscuro",
+      "web_projects": "Nuestros proyectos web",
+      "visit_site": "Ir al sitio"
     },
     "pt": {
       "nav_apps": "Apps",
@@ -688,7 +698,9 @@
       "app_languages": "Idiomas",
       "doc_lang_note": "Este texto ainda não está disponível em português; mostramos a versão em inglês.",
       "hero_kicker": "Jogos e apps para celular",
-      "theme": "Tema claro/escuro"
+      "theme": "Tema claro/escuro",
+      "web_projects": "Nossos projetos web",
+      "visit_site": "Visitar o site"
     },
     "ru": {
       "nav_apps": "Приложения",
@@ -720,7 +732,9 @@
       "app_languages": "Языки",
       "doc_lang_note": "Этот текст пока недоступен на русском языке; показана английская версия.",
       "hero_kicker": "Мобильные игры и приложения",
-      "theme": "Светлая/тёмная тема"
+      "theme": "Светлая/тёмная тема",
+      "web_projects": "Наши веб-проекты",
+      "visit_site": "Перейти на сайт"
     },
     "id": {
       "nav_apps": "Aplikasi",
@@ -752,7 +766,104 @@
       "app_languages": "Bahasa",
       "doc_lang_note": "Teks ini belum tersedia dalam bahasa Indonesia; versi bahasa Inggris ditampilkan.",
       "hero_kicker": "Game dan aplikasi seluler",
-      "theme": "Tema terang/gelap"
+      "theme": "Tema terang/gelap",
+      "web_projects": "Proyek web kami",
+      "visit_site": "Kunjungi situs"
     }
-  }
+  },
+  "web": [
+    {
+      "slug": "zamanin-izinde",
+      "status": "soon",
+      "url": "",
+      "tr": {
+        "name": "Zamanın İzinde",
+        "tagline": "Tarihin büyük olayları, hikâye gibi",
+        "description": "Savaşlar, liderler, büyük buluşlar ve spor tarihinden olaylar; görsellerle anlatılan, yıllara ve konulara göre ayrılmış hikâyeler.",
+        "topics": [
+          "Savaşlar",
+          "Liderler",
+          "Büyük Buluşlar",
+          "Spor"
+        ]
+      },
+      "en": {
+        "name": "Zamanın İzinde",
+        "tagline": "History's great moments, told as stories",
+        "description": "Battles, leaders, great discoveries and sports history: illustrated stories organised by year and topic.",
+        "topics": [
+          "Battles",
+          "Leaders",
+          "Great Discoveries",
+          "Sports"
+        ]
+      },
+      "de": {
+        "name": "Zamanın İzinde",
+        "tagline": "Große Momente der Geschichte, als Geschichten erzählt",
+        "description": "Schlachten, Herrscher, große Entdeckungen und Sportgeschichte: bebilderte Geschichten, geordnet nach Jahr und Thema.",
+        "topics": [
+          "Schlachten",
+          "Herrscher",
+          "Große Entdeckungen",
+          "Sport"
+        ]
+      },
+      "ar": {
+        "name": "Zamanın İzinde",
+        "tagline": "أعظم أحداث التاريخ، تُروى كالحكايات",
+        "description": "معارك وقادة واكتشافات كبرى وتاريخ الرياضة: حكايات مصوّرة مرتبة حسب السنة والموضوع.",
+        "topics": [
+          "المعارك",
+          "القادة",
+          "الاكتشافات الكبرى",
+          "الرياضة"
+        ]
+      },
+      "es": {
+        "name": "Zamanın İzinde",
+        "tagline": "Los grandes momentos de la historia, contados como relatos",
+        "description": "Batallas, líderes, grandes descubrimientos e historia del deporte: relatos ilustrados ordenados por año y tema.",
+        "topics": [
+          "Batallas",
+          "Líderes",
+          "Grandes descubrimientos",
+          "Deporte"
+        ]
+      },
+      "pt": {
+        "name": "Zamanın İzinde",
+        "tagline": "Os grandes momentos da história, contados como histórias",
+        "description": "Batalhas, líderes, grandes descobertas e história do esporte: histórias ilustradas organizadas por ano e tema.",
+        "topics": [
+          "Batalhas",
+          "Líderes",
+          "Grandes descobertas",
+          "Esporte"
+        ]
+      },
+      "ru": {
+        "name": "Zamanın İzinde",
+        "tagline": "Великие события истории — как увлекательные рассказы",
+        "description": "Сражения, правители, великие открытия и история спорта — иллюстрированные рассказы по годам и темам.",
+        "topics": [
+          "Сражения",
+          "Правители",
+          "Великие открытия",
+          "Спорт"
+        ]
+      },
+      "id": {
+        "name": "Zamanın İzinde",
+        "tagline": "Peristiwa besar sejarah, diceritakan seperti kisah",
+        "description": "Pertempuran, para pemimpin, penemuan besar, dan sejarah olahraga: kisah bergambar yang disusun menurut tahun dan topik.",
+        "topics": [
+          "Pertempuran",
+          "Pemimpin",
+          "Penemuan Besar",
+          "Olahraga"
+        ]
+      }
+    }
+  ]
 }

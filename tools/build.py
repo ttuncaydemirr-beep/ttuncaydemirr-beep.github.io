@@ -258,8 +258,45 @@ def app_mini(lang, a, status):
 </article>"""
 
 
+HOURGLASS = ('<svg class="web-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#F7F3EA"/>'
+             '<path d="M20 12h24M20 52h24M23 12c0 12 18 14 18 20s-18 8-18 20M41 12c0 12-18 14-18 20s18 8 18 20" fill="none" stroke="#745510" '
+             'stroke-width="3" stroke-linecap="round"/><path d="M27 47c2-4 8-4 10 0z" fill="#745510"/></svg>')
+
+
+def web_card(lang, w):
+    t = w[lang]
+    topics = "".join(f"<li>{esc(x)}</li>" for x in t["topics"])
+    if w.get("status") == "live" and w.get("url"):
+        act = f'<a class="play" href="{esc(w["url"])}" rel="noopener">{esc(ui(lang, "visit_site"))}</a>'
+        badge = ""
+    else:
+        act = ""
+        badge = f'<span class="badge">{esc(ui(lang, "coming_soon"))}</span>'
+    return f"""<article class="web-card" id="{esc(w['slug'])}">
+  {HOURGLASS}
+  <div class="web-body">
+    <h3>{esc(t['name'])} {badge}</h3>
+    <p class="tagline">{esc(t['tagline'])}</p>
+    <p class="desc">{esc(t['description'])}</p>
+    <ul class="web-topics">{topics}</ul>
+    {act}
+  </div>
+</article>"""
+
+
 MAIL_ICON = ('<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h18v12H3z M3 7l9 6 9-6" fill="none" '
              'stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>')
+
+
+def web_section(lang):
+    items = content.get("web") or []
+    if not items:
+        return ""
+    cards = "\n".join(web_card(lang, w) for w in items)
+    return f"""<section class="wrap" id="web" aria-labelledby="web-h">
+  <div class="sec-h">{motif('tulip')}<h2 id="web-h">{esc(ui(lang, 'web_projects'))}</h2></div>
+  {cards}
+</section>"""
 
 
 def build_home(lang):
@@ -295,6 +332,7 @@ def build_home(lang):
   {feats}
   {tiers}
 </section>
+{web_section(lang)}
 <section class="wrap" id="support" aria-labelledby="support-h">
   <div class="support">{motif('four')}<div><h2 id="support-h">{esc(ui(lang, 'nav_support'))}</h2><p>{esc(st['support'])}</p></div>
   <a class="mail" href="mailto:{EMAIL}">{MAIL_ICON}<span>{EMAIL}</span></a></div>
