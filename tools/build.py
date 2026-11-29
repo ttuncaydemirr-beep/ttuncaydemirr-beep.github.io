@@ -163,7 +163,10 @@ def build_home(lang):
       </div>
       <h1>Demir Games Studio</h1>
       <p class="lead">{esc(st['intro'])}</p>
-      <p class="quote"><span>{esc(ui(lang, 'ataturk_quote'))}</span> <bdi>— Mustafa Kemal Atatürk</bdi></p>
+      <figure class="quote">
+        <img src="/assets/photos/ataturk-192.webp" alt="Mustafa Kemal Atatürk" width="64" height="64" loading="lazy" decoding="async">
+        <figcaption><span>{esc(ui(lang, 'ataturk_quote'))}</span> <bdi>— Mustafa Kemal Atatürk</bdi></figcaption>
+      </figure>
       <p class="nov10" hidden>{esc(ui(lang, 'nov10'))}</p>
     </div>
     <div class="hero-side">
@@ -380,7 +383,7 @@ location.replace("/"+p+"/");}})();
 
 
 def copy_assets():
-    for sub in ("icons", "fonts", "shots", "js"):
+    for sub in ("icons", "fonts", "shots", "js", "photos"):
         s = SRC / sub
         if s.is_dir():
             dst = ROOT / "assets" / sub

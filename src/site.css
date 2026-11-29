@@ -90,7 +90,8 @@ img{max-width:100%;height:auto}
   background:radial-gradient(circle at 35% 35%,#fff3c4,#d9a93b 55%,#9a7117)}
 .pole canvas{position:absolute;inset-inline-start:4px;top:10px;width:96px;height:72px;transition:top 1.2s ease}
 .flags--half .pole canvas{top:52px}
-.quote{font-family:var(--font-display);font-size:1.15rem;color:var(--text);margin-top:-.25rem}
+.quote{display:flex;align-items:center;gap:.9rem;margin:0 0 1em;font-family:var(--font-display);font-size:1.15rem;color:var(--text)}
+.quote img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--border-strong,var(--border));filter:grayscale(1)}
 .quote bdi{color:var(--text-muted);font-family:var(--font-body);font-size:.95rem;white-space:nowrap}
 .nov10{border-inline-start:3px solid var(--text);padding:.4rem .9rem;background:var(--surface-2);border-radius:6px;max-width:44rem}
 @media (max-width:520px){.pole{width:84px;height:110px}.pole canvas{width:80px;height:60px}.flags--half .pole canvas{top:44px}}
