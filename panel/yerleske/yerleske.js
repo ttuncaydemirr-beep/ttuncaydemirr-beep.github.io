@@ -223,32 +223,10 @@
     put(0, hqS.svg);
     kutular.push([-1.3, -1.3, 1.3, 1.3]);
     var kasaP = { cx: 0, cy: A / 2 + 0.02 };
-    var ks = P.kasa(C, kasaP);
+    var hazine = para(veri.hazine && veri.hazine.tutar);
+    var ks = P.kasa(C, kasaP, hazine);
     put(kasaP.cx + kasaP.cy, ks.svg);
     kutular.push([-0.55, A / 2 - 0.4, 0.55, A / 2 + 0.45]);
-
-    /* --- etiket yerleşimi için yasak bölgeler: HQ levhası ve Hazine etiketi hiçbir etiketle örtülmez --- */
-    var hazine = para(veri.hazine && veri.hazine.tutar);
-    var kl = P.etiket(C, { x: ks.ayak[0], y: ks.ayak[1] + 14, ad: 'Hazine', sayi: hazine, renk: C.altin, altRenk: '#FFFFFF' });
-    var yasak = [
-      { x: hqS.levha.x - 4, y: hqS.levha.y - 4, w: hqS.levha.w + 8, h: hqS.levha.h + 8 },
-      { x: ks.ayak[0] - kl.w / 2, y: ks.ayak[1] + 14, w: kl.w, h: kl.h }
-    ];
-    var etiketler = [];
-    function carp(a, b) { return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y; }
-    function etiketYeri(cx0, y0, w, h, ustY) {
-      /* sırayla dene: normal yer → bina çatısının üstü → yana kaydır → aşağı; ilk çakışmasızı seç */
-      var c = [[0, 0], [0, ustY - y0 - h - 6]], k;
-      for (k = 1; k <= 4; k++) { c.push([k * 26, 0], [-k * 26, 0]); }
-      c.push([0, 40], [0, 70]);
-      for (k = 0; k < c.length; k++) {
-        var r = { x: cx0 + c[k][0] - w / 2, y: y0 + c[k][1], w: w, h: h }, ok = true, i;
-        for (i = 0; i < yasak.length && ok; i++) if (carp(r, yasak[i])) ok = false;
-        for (i = 0; i < etiketler.length && ok; i++) if (carp(r, etiketler[i])) ok = false;
-        if (ok) return { x: cx0 + c[k][0], y: y0 + c[k][1] };
-      }
-      return { x: cx0, y: y0 };
-    }
 
     /* --- fabrikalar / inşaat alanları --- */
     var zincir = {}, rotalar = [];
@@ -269,10 +247,10 @@
       if (!sl.app) return;
       var a = sl.app, e = sl.e, cx = sl.gx, cy = sl.gy, bina, w, d, key = cx + cy;
       if (e.insaat) {
-        bina = P.santiye(C, { cx: cx, cy: cy, aksan: a.renk });
+        bina = P.santiye(C, { cx: cx, cy: cy, aksan: a.renk, ad: T.catiAdi(a.ad) });
         w = bina.olcu.w; d = bina.olcu.d;
       } else {
-        bina = P.fabrika(C, { cx: cx, cy: cy, seviye: e.seviye, aksan: a.renk, varyant: sl.n });
+        bina = P.fabrika(C, { cx: cx, cy: cy, seviye: e.seviye, aksan: a.renk, varyant: sl.n, ad: T.catiAdi(a.ad), sayi: fN(a.kurulu) });
         w = bina.olcu.w; d = bina.olcu.d;
       }
       sl.w = w; sl.d = d; sl.bina = bina;
@@ -327,20 +305,13 @@
         rotalar.push({ sl: sl, rota: rota });
       }
 
-      /* üst katman: etiket, işaret, konfeti, hit */
-      var ay = bina.ayak, lopt = {
-        x: ay[0], y: ay[1] + 16,
-        ad: kisalt(a.ad, 14),
-        sayi: e.insaat ? 'Yapım aşamasında' : fN(a.kurulu) + ' cihaz',
-        renk: a.renk, durum: e.durum
-      }, lab = P.etiket(C, lopt);
-      var lyer = etiketYeri(ay[0], ay[1] + 16, lab.w, lab.h, bina.ust[1] - 8);
-      lopt.x = lyer.x; lopt.y = lyer.y; lab = P.etiket(C, lopt);
-      etiketler.push({ x: lyer.x - lab.w / 2, y: lyer.y, w: lab.w, h: lab.h });
-      sl.etiket = { x: lyer.x, y: lyer.y, w: lab.w, h: lab.h };
-      var topY = bina.ust[1] - 18;
+      /* üst katman: durum rozeti (çatı ucunda), konfeti, dokunma alanı */
+      var ay = bina.ayak, topY = bina.ust[1] - 18;
       if (!e.insaat) {
         if (e.durum === 'kirmizi') ozet.kirmizi++; else if (e.durum === 'sari') ozet.sari++; else if (e.durum === 'yesil') ozet.yesil++;
+        var rz = bina.rozet;
+        ust.push({ k: key + 0.5, s: P.isaret(C, { durum: e.durum, x: rz[0], y: rz[1], olcek: T.sahne.rozetOlcek, direk: 'sabit' }) });
+        topY = Math.min(topY, rz[1] - 20 * T.sahne.rozetOlcek - 14);
       }
       if (e.konfeti) {
         var kb = pt(cx, cy, bina.olcu ? bina.olcu.h + bina.olcu.cati : 60);
@@ -348,12 +319,11 @@
         ust.push({ k: key + 0.002, s: P.bayrakCifti(C, { x1: q1[0] + 6, y1: q1[1] - 4, x2: q2[0] - 2, y2: q2[1] - 4, renk: a.renk }) + P.konfeti(C, { x: kb[0], y: kb[1] - 30, n: 14 }) });
         topY -= 14;
       }
-      ust.push({ k: key + 0.5, s: lab.svg });
-      var hx0 = ay[0] - Math.max((w + d) * 16 + 18, lab.w / 2), hx1 = ay[0] + Math.max((w + d) * 16 + 18, lab.w / 2);
-      var yAlt = Math.max(ay[1] + 4, lyer.y + lab.h), yUst = Math.min(topY, lyer.y);
-      hits.push({ k: key, tip: 'app', id: a.id, ad: a.ad, x: Math.min(hx0, lyer.x - lab.w / 2), y: yUst, w: Math.max(hx1, lyer.x + lab.w / 2) - Math.min(hx0, lyer.x - lab.w / 2), h: yAlt - yUst });
-      say(Math.min(ay[0], lyer.x) - lab.w / 2, yUst); say(Math.max(ay[0], lyer.x) + lab.w / 2, yAlt);
-
+      /* dokunma alanı: bina + rozet; en az HIT_MIN (≈44 px'e karşılık gelen sahne birimi) */
+      var hcx = P.X(cx, cy), hw = Math.max((w + d) * 16 + 20, T.sahne.dokunMin / 2), yAlt = ay[1] + 6, yUst = topY;
+      if (yAlt - yUst < T.sahne.dokunMin) { var mid = (yAlt + yUst) / 2; yUst = mid - T.sahne.dokunMin / 2; yAlt = mid + T.sahne.dokunMin / 2; }
+      hits.push({ k: key, tip: 'app', id: a.id, ad: a.ad, x: hcx - hw, y: yUst, w: hw * 2, h: yAlt - yUst });
+      say(hcx - hw, yUst); say(hcx + hw, yAlt);
     });
 
     /* --- konveyörler (ağaç kenarları, çocuk → ebeveyn = kasaya doğru) --- */
@@ -469,10 +439,9 @@
       put(fz + 1.2 + ada.u1 - 0.4, P.cit(C, { gx0: ada.u1 - 0.4, gy0: fz, gx1: ada.u1 - 0.4, gy1: e2 }));
     }
 
-    /* --- HQ / kasa dokunma alanı + etiketler --- */
-    ust.push({ k: 9999, s: kl.svg });
-    var hx = Math.max(130, kl.w / 2 + 6);
-    hits.unshift({ k: -1, tip: 'hq', id: 'hq', ad: 'Demir Games Studio hazinesi', x: hqS.ust[0] - hx, y: hqS.ust[1] - 8, w: hx * 2, h: ks.ayak[1] + 14 + kl.h - hqS.ust[1] + 8 });
+    /* --- HQ / kasa dokunma alanı --- */
+    var hx = 130;
+    hits.unshift({ k: -1, tip: 'hq', id: 'hq', ad: 'Demir Games Studio hazinesi', x: hqS.ust[0] - hx, y: hqS.ust[1] - 8, w: hx * 2, h: ks.ayak[1] + 14 - hqS.ust[1] + 8 });
     say(hqS.ust[0], hqS.ust[1] - 8);
 
     /* --- ada çizimi, sınırlar --- */

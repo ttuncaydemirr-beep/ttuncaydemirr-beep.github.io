@@ -7,7 +7,7 @@ Genel ekranın en üstündeki katlanır kart. Play Paneli'nin gerçek verisinden
 | Dosya | Görevi |
 |---|---|
 | `tema.js` | **Tek nesne**: renkler, ölçüler, süreler, eşikler, gündüz/gece paletleri, mevsimler. Görünümü değiştirmek için çoğu zaman yalnızca burası düzenlenir. |
-| `parcalar.js` | Her çizim parçası saf fonksiyondur: `(palet, seçenekler) → SVG metni` (zemin, yol, konveyör, HQ, kasa, fabrika 1–4, inşaat alanı, baca/duman, durum işareti, işçi, kamyon, tamirci, kıvılcım, konfeti, ağaç, lamba, çit, bulut, etiket). |
+| `parcalar.js` | Her çizim parçası saf fonksiyondur: `(palet, seçenekler) → SVG metni` (zemin, yol, konveyör, HQ, kasa, fabrika 1–4, inşaat alanı, baca/duman, durum işareti, işçi, kamyon, tamirci, kıvılcım, konfeti, ağaç, lamba, çit, bulut, çatı yazısı, plaket). |
 | `yerleske.js` | Motor: **veri→görsel eşleme tablosu (`ESLE`)**, ızgara yerleşimi, yol ağı, derinlik sıralaması, dokunma, kaydırma/yakınlaştırma, duraklatma. |
 | `onizleme-uret.js` | Geliştirme aracı: `node panel/yerleske/onizleme-uret.js çıktı.html` → tek dosyalık, örnek veriyle önizleme. Panel bunu yüklemez. |
 
@@ -44,8 +44,8 @@ Genel ekranın en üstündeki katlanır kart. Play Paneli'nin gerçek verisinden
 
 * Fabrika duvarları: sıcak krem / açık kiremit / yumuşak taş tonları (`renk.fabDuvarlar`), çatılar Galatasaray kırmızısı ailesi + sıcak turuncu-kırmızı (`renk.fabCatilar`: #B3102F, #C8102E, #9E0E28 …; 3 tonlu gölgeleme). Yuva sırasına göre döngüyle seçilir, komşular farklı görünür.
 * HQ: krem duvar, #C8102E çatı, altın süs; levha koyu bordo + altın yazı. Kamyon kırmızı, yükü altın; işçiler kırmızı/turuncu/yeşil/gri.
-* Uygulamanın vurgu rengi büyük yüzeyde kullanılmaz: yalnızca duvarda ince tabela şeridi ve etiket çerçevesi (mavi olsa bile küçük).
-* Etiket zemini koyu sıcak gri `#2A2526`. Gece gökyüzü derin mor-siyah `#1A1424`. Gölgeler/koyulaştırma hedefi sıcak koyu kahve (lacivert değil). Gölet açık mavi kalır, yanında sarı yok.
+* Uygulamanın vurgu rengi büyük yüzeyde kullanılmaz: yalnızca duvarda ince tabela şeridi (mavi olsa bile küçük).
+* Gece gökyüzü derin mor-siyah `#1A1424`. Gölgeler/koyulaştırma hedefi sıcak koyu kahve (lacivert değil). Gölet açık mavi kalır, yanında sarı yok.
 
 **Bayrak meydanı:** adanın bir köşesinde kaldırımlı küçük meydan, üç direk. Yeri/boyutu/direk sırası `tema.js` → `bayrakAlani` (`kose: 'sag'|'sol'|'arka'|'on'`, `uzat`, `boyut`, `direkler`). Parça: `parcalar.js` → `bayrak(tip, C, {x,y,yuk})` ve `plaza()`; derinlik `gx+gy` ile sıralanır. Dalgalanma yalnızca CSS `transform` (`yr-dalga`).
 
@@ -56,6 +56,18 @@ Genel ekranın en üstündeki katlanır kart. Play Paneli'nin gerçek verisinden
 | `dgs` | Demir Games Studio: sıcak koyu zemin, altın baklava + "DGS", altın çerçeve, alt kırmızı şerit |
 
 **10 Kasım (Atatürk'ü Anma Günü):** her yıl cihazın yerel tarihi 10 Kasım ise üç bayrak da direğin ortasına iner (`bayrakAlani.yariOran`) ve çok daha sakin durur (`yr-sakin`). Günler `tema.js` → `yariya: [{ ay: 11, gun: 10 }]` (başka gün eklenebilir); kontrol `yerleske.js` → `yariDirekMi(tarih)`, otomatik. Önizlemede `#10kasim` adresi veya "10 Kas." düğmesi bu durumu gösterir.
+
+## Yazılar (etiketler)
+
+Havada asılı etiket **yok**; adlar binanın üstüne yazılır.
+
+* **Çatı yazısı:** uygulama adı, çatının izometrik düzlemine SVG `matrix` ile izdüşürülür (yazının x ekseni saçak, y ekseni yamaç yönündedir; harfler çatıyla birlikte eğik durur). Boyalı görünüm: krem harf + çatı renginin koyusundan damla kenar (filtre yok), yazı tipi Fredoka. HQ çatısında altın harfle "Demir Games Studio". Parça: `parcalar.js` → `catiYazi()`.
+* **Kısa çatı adı:** `tema.js` → `catiAd` tablosu (ör. "Bereket Çiftliği" → "Bereket", "Mozaik Mantık" → "Mozaik"; listede olmayan ad aynen yazılır). Yeni uzun ad için tabloya bir satır eklemek yeter.
+* **Otomatik sığdırma:** harf boyu çatı yüzünün genişliğine ve yüksekliğine göre küçülür (Fredoka harf genişlik tablosu `tema.js` → `yazi.en`; `tema.cati` → en büyük/en küçük boy, doluluk). Gerekirse iki satıra bölünür; en küçük boyda hâlâ sığmıyorsa "…" ile kısalır. Yazı çatıdan taşmaz. Seviye 1 yarım kalça (yamuk), 2–3 beşik çatı, 4'te tamamı görünen ön kanat çatısı kullanılır.
+* **Cihaz sayısı:** ön duvarda küçük plaket (telefon simgesi + sayı); yer dar ise simge düşer, sayı küçülür. Hazine tutarı kasanın ön yüzünde para simgeli plaket. `tema.js` → `plaket`.
+* **Durum rozeti:** çatı sırtının ucuna saplı kısa direkte küçük rozet (✓ / ! / ✕ / …; şekil + simge, asla yalnız renk). Kırmızı/sarı rozet nabız atar.
+* **İnşaat alanı:** ad, ön tarafta direkli ahşap şantiye panosuna yazılır.
+* **Dokunma:** görünmez alan bina + rozeti kapsar, en az `tema.sahne.dokunMin` (≈44 px). Dar kapta başlangıç yakınlaştırması `darZoom` 1,3'tür (yazılar okunsun diye); kaydırma/yakınlaştırma açıktır.
 
 ## Kurallar
 

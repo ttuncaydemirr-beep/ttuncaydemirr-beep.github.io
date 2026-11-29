@@ -147,7 +147,38 @@
     /* ---------- yazı tipleri ---------- */
     yazi: {
       baslik: "'Fredoka','Nunito',system-ui,sans-serif",
-      ui: "'Nunito','Plus Jakarta Sans',system-ui,sans-serif"
+      ui: "'Nunito','Plus Jakarta Sans',system-ui,sans-serif",
+      /* Fredoka 600 harf genişlikleri (em). Çatı yazısının sığdırılması için; tarayıcı ölçümü gerekmez.
+         Türkçe harfler taban harfin genişliğiyle (ğ→g, ş→s, İ→I …) hesaplanır; bilinmeyen harf = 0.56. */
+      en: {"a":0.563,"b":0.563,"c":0.505,"d":0.565,"e":0.537,"f":0.405,"g":0.552,"h":0.554,"i":0.242,"j":0.236,"k":0.504,"l":0.301,"m":0.803,"n":0.563,"o":0.559,"p":0.552,"q":0.551,"r":0.423,"s":0.458,"t":0.411,"u":0.56,"v":0.564,"w":0.746,"x":0.523,"y":0.559,"z":0.54,"A":0.709,"B":0.619,"C":0.643,"D":0.667,"E":0.61,"F":0.619,"G":0.715,"H":0.662,"I":0.232,"J":0.536,"K":0.595,"L":0.565,"M":0.814,"N":0.683,"O":0.725,"P":0.597,"Q":0.792,"R":0.611,"S":0.546,"T":0.648,"U":0.688,"V":0.727,"W":0.953,"X":0.691,"Y":0.638,"Z":0.59,"0":0.572,"1":0.383,"2":0.577,"3":0.572,"4":0.549,"5":0.501,"6":0.526,"7":0.533,"8":0.547,"9":0.526," ":0.241,".":0.217,",":0.224,"-":0.411,"'":0.189,"&":0.702,"—":0.672,"ı":0.225,"ç":0.496,"Ç":0.643,"ö":0.559,"Ö":0.725,"ü":0.56,"Ü":0.688},
+      enTaban: { 'ğ': 'g', 'Ğ': 'G', 'ş': 's', 'Ş': 'S', 'İ': 'I', 'â': 'a', 'î': 'i', 'û': 'u', '₺': '8' },
+      enVarsayilan: 0.56
+    },
+
+    /* ---------- çatı yazısı (uygulama adı çatıya boyanır) ----------
+       Kısa çatı adları: uzun ad burada kısaltılır (anahtar: panelde görünen ad, küçük harf).
+       Listede olmayan ad aynen yazılır; sığmazsa yazı küçülür, alt sınırda kısaltılır (…). */
+    catiAd: {
+      'bereket çiftliği': 'Bereket', 'bereket ciftligi': 'Bereket',
+      'mozaik mantık': 'Mozaik', 'mozaik mantik': 'Mozaik',
+      'tidy nook': 'Tidy Nook', 'tidynook': 'Tidy Nook',
+      'lid koçu': 'LiD Koçu', 'lid kocu': 'LiD Koçu'
+    },
+    cati: {
+      yazi: '#FFF1CF',              // boyanmış krem harf (kırmızı çatıda)
+      yaziGece: '#F6E6BE',          // gecede biraz kısık
+      kenar: 0.5,                   // damla kenar: çatı renginin bu oranda koyusu (0..1)
+      kenarKay: 0.9,                // damla kenar kayması (px, yazı düzleminde aşağı)
+      enBuyuk: 15,                  // en büyük harf boyu (px)
+      enKucuk: 5.5,                 // altına inmez → ad kısaltılır
+      doluluk: 0.88,                // çatı genişliğinin yazıya ayrılan oranı
+      harfAralik: 0.012,            // em
+      altinYazi: '#FDB912'          // HQ çatısı: altın harf
+    },
+    plaket: {                       // küçük plaket (cihaz sayısı / hazine / inşaat tahtası)
+      zemin: '#FFF1CF', kenar: '#7A0C20', yazi: '#6E0A1C', altin: '#FDB912',
+      tahta: '#C79A66', tahtaYazi: '#3E2A18',
+      boy: 12, yaziBoy: 9.5
     },
 
     /* ---------- mevsim kancaları ----------
@@ -187,7 +218,7 @@
     /* ---------- bayraklar / ayarlar ---------- */
     sahne: {
       darGenislik: 520,             // bu genişlikten dar kapta: yüksek kutu + başlangıç yakınlaştırması
-      darOran: 0.78, darZoom: 1.0, genisZoom: 1.1,
+      darOran: 0.78, darZoom: 1.3, genisZoom: 1.1,
       zoomMin: 0.8,                 // sığdırma ölçeğine göre
       zoomMax: 4,
       zoomAdim: 1.4,
@@ -195,7 +226,9 @@
       enBoyMin: 0.55,               // kutu yüksekliği = genişlik·oran (içeriğe göre sınırlanır)
       enBoyMax: 1.05,
       isciOlcek: 1.35,              // işçi/tamirci çizim ölçeği
-      isaretOlcek: 1.4,             // durum işareti ölçeği
+      isaretOlcek: 1.4,             // durum işareti ölçeği (sallanan işaret)
+      rozetOlcek: 1.15,             // çatı ucundaki durum rozeti ölçeği
+      dokunMin: 80,                 // dokunma alanı en az (sahne birimi; ≈44 px'e denk, dar kapta ölçek ≈0,6)
       kamyonOlcek: 1.25
     },
     depolamaAnahtari: 'pp_yerleske_acik',
@@ -207,6 +240,23 @@
       if (typeof n !== 'number' || !isFinite(n)) return 0;   // 0 = veri yok
       var e = T.seviye.esikler;
       return n < e[0] ? 1 : n < e[1] ? 2 : n < e[2] ? 3 : 4;
+    },
+
+    /* Çatıya yazılacak kısa ad (catiAd tablosu; yoksa aynen) */
+    catiAdi: function (ad) {
+      var s = String(ad == null ? '' : ad).trim(), k = s.toLocaleLowerCase('tr-TR');
+      return T.catiAd[k] || T.catiAd[s.toLowerCase()] || s;
+    },
+    /* Yazı genişliği (px) = harf genişlikleri toplamı × boy (+ harf aralığı) */
+    yaziGenislik: function (s, boy) {
+      var Y = T.yazi, w = 0, i, c;
+      s = String(s);
+      for (i = 0; i < s.length; i++) {
+        c = s.charAt(i);
+        w += Y.en[c] != null ? Y.en[c] : (Y.enTaban[c] && Y.en[Y.enTaban[c]] != null ? Y.en[Y.enTaban[c]] : Y.enVarsayilan);
+        w += T.cati.harfAralik;
+      }
+      return w * boy;
     },
 
     gunduzMu: function (d) {
