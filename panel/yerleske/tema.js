@@ -77,7 +77,9 @@
       pantolon: '#4A4244',    // işçi/tamirci pantolonu (sıcak koyu gri)
       plaza: '#E6D5B8', plazaB: '#D3BE9A',   // bayrak meydanı kaldırımı
       direk: '#E9E1D8',                      // bayrak direği
-      isciRenkleri: ['#E4572E', '#D62839', '#2E9E6B', '#8E8A88', '#F08A24']   // kırmızı/turuncu/yeşil/gri
+      isciRenkleri: ['#E4572E', '#D62839', '#2E9E6B', '#8E8A88', '#F08A24'],   // kırmızı/turuncu/yeşil/gri
+      /* Matbaa (Zamanname): krem tuğla duvar + kırmızı çatı + altın süs; mürekkep sıcak koyu kahve (lacivert YOK) */
+      matDuvar: '#EFD9B0', matCati: '#B3102F', kagit: '#FFF6E2', murekkep: '#3A2A24'
     },
 
     /* ---------- gökyüzü ve gündüz/gece ---------- */
@@ -105,6 +107,24 @@
         { w: 1.65, d: 1.65, h: 33, cati: 18, baca: 2 },
         { w: 2.0, d: 2.0, h: 40, cati: 20, baca: 2 }
       ]
+    },
+
+    /* ---------- Matbaa (Zamanname sitesi) ----------
+       Boy: son 28 günlük Google tıklaması. <30 → 1, <300 → 2, <3000 → 3, ≥3000 → 4.
+       Duman: son 7 günlük tıklama. Kâğıt uçuşması: son veri gününde tıklama varsa. */
+    matbaa: {
+      ad: 'Zamanname',
+      renk: '#C8102E',                 // inşaat panosundaki vurgu şeridi (kırmızı)
+      esikler: [30, 300, 3000],
+      olcu: [
+        null,
+        { w: 1.2, d: 1.2, h: 22, cati: 15, baca: 1 },
+        { w: 1.5, d: 1.5, h: 27, cati: 17, baca: 1 },
+        { w: 1.8, d: 1.8, h: 33, cati: 19, baca: 1 },
+        { w: 2.05, d: 2.05, h: 40, cati: 21, baca: 1 }
+      ],
+      dumanEsik: [[1, 1], [20, 2], [100, 3], [500, 4]],   // [son 7 gün tıklama, parçacık]
+      kagitSayi: 5                      // uçuşan kâğıt adedi (son veri gününde tıklama varsa)
     },
 
     /* ---------- veri → görsel eşleme sabitleri ---------- */
@@ -139,6 +159,8 @@
       isaretNabiz: 1.3,
       isaretSalinim: 2.8,
       vinc: 7,
+      pres: 0.9,                    // matbaa baskı tablası döngüsü
+      kagit: 3.4,                   // uçan kâğıt döngüsü
       bulut: [60, 110],
       yildiz: 3.5,
       gecisCrossfade: 0
@@ -242,6 +264,13 @@
       return n < e[0] ? 1 : n < e[1] ? 2 : n < e[2] ? 3 : 4;
     },
 
+    /* Matbaa seviyesi: son 28 günlük tıklama (0 = veri yok → inşaat alanı) */
+    matbaaSeviye: function (n) {
+      if (typeof n !== 'number' || !isFinite(n)) return 0;
+      var e = T.matbaa.esikler;
+      return n < e[0] ? 1 : n < e[1] ? 2 : n < e[2] ? 3 : 4;
+    },
+
     /* Çatıya yazılacak kısa ad (catiAd tablosu; yoksa aynen) */
     catiAdi: function (ad) {
       var s = String(ad == null ? '' : ad).trim(), k = s.toLocaleLowerCase('tr-TR');
@@ -292,6 +321,7 @@
       C.tFabDuvar = ton(C.fabDuvar); C.tFabCati = ton(C.fabCati);
       C.tFabDuvarlar = C.fabDuvarlar.map(ton); C.tFabCatilar = C.fabCatilar.map(ton);
       C.tPlaza = ton(C.plaza);
+      C.tMatDuvar = ton(C.matDuvar); C.tMatCati = ton(C.matCati); C.tKagit = ton(C.kagit);
       C.tAltin = ton(C.altin); C.tKapi = ton(C.kapi); C.tMetal = ton(C.metal);
       C.tToprak = ton(C.toprak); C.tYol = ton(C.yol); C.tKutu = ton(C.kutu);
       C.pencere = gece ? T.gece.pencere : C.cam;

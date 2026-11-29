@@ -36,6 +36,17 @@ Genel ekranın en üstündeki katlanır kart. Play Paneli'nin gerçek verisinden
 
 **Eşik/eşleme değişikliği:** sayılar `tema.esle`, kurallar `ESLE`.
 
+## Matbaa (Zamanname sitesi)
+
+Kampüsün özel binası: zamanname.com. Fabrika değil **matbaa** (kırmızı / krem / altın; lacivertin yanında sarı yok). Uygulama sırasının **sonuna** eklenir, `ozet.toplam` içinde sayılmaz.
+
+- **Veri:** `veri.site = { var, tik7, tik28, tik1, adToplam, adPara }` (panelde `siteYerleske()` üretir; kaynak `data/site/*.json`). `var:false` ya da `site` yoksa **yapım aşaması tabelası** görünür.
+- **Boyut:** son 28 gün Google tıklaması; eşikler `tema.matbaa.esikler` = `[30, 300, 3000]` (`tema.matbaaSeviye`, seviye 1–4; 4 = saat kulesi). Tıklama verisi yok ama AdSense varsa seviye 1.
+- **Hareket:** `tik1 > 0` ise baskı makinesi çalışır ve havada kâğıt uçar (`ESLE.matbaa.kagit`, `tema.zaman.pres/kagit`); `prefers-reduced-motion` ve sabit modda durur. Baca dumanı 28 günlük tıklamayla artar.
+- **Levha:** son 7 gün tıklaması. Çatıda "Zamanname" yazar. Dokununca `ayar.siteyeGit()` çağrılır (panelde Zamanname ekranı `#site`).
+- **Hazine:** AdSense kazancı yalnızca para birimi **TRY** ise hazine toplamına eklenir; başka para birimi hiç toplanmaz.
+- **Kod:** `parcalar.matbaa(C, o)` ve `parcalar.kagit(...)`; eşleme `ESLE.matbaa` / `esleMatbaa`; renkler `tema.renk.mat*`, `kagit`, `murekkep`.
+
 ## Kurallar
 
 ## Renkler ve bayraklar

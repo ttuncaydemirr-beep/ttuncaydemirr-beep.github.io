@@ -19,7 +19,9 @@ const ORNEK = {
     { id: 'miyo', ad: 'Miyo', renk: '#FF9A5C', kurulu: 9, kurulum7: 0, crash: 0.22, anr: 0.05, satis7: false, yeniSurumGun: null },
     { id: 'tidy', ad: 'Tidy Nook', renk: '#5CD6FF', kurulu: 6, kurulum7: 2, crash: null, anr: null, satis7: false, yeniSurumGun: null }
   ],
-  hazine: { tutar: 18450, para: 'TRY' }
+  hazine: { tutar: 18450, para: 'TRY' },
+  /* Zamanname (Matbaa): tik28 -> bina seviyesi (30/300/3000), tik1>0 -> baski makinesi + ucan kagit */
+  site: { var: true, tik7: 412, tik28: 1560, tik1: 63, adToplam: 0, adPara: null }
 };
 
 const html = `<!DOCTYPE html>
@@ -67,6 +69,7 @@ ${js}
   var inst=Yerleske.goster(kap,veri,{
     ozet:ozet,rozet:'Örnek veri — önizleme',gece:(saat<6||saat>=18),
     uygulamayaGit:function(id){msg.textContent='Dokunuldu: '+id+' → Uygulamalar ekranı açılacak.'},
+    siteyeGit:function(){msg.textContent='Dokunuldu: Matbaa → Zamanname (site) ekranı açılacak.'},
     gelireGit:function(){msg.textContent='Dokunuldu: Hazine → Gelir ekranı açılacak.'}
   });
   function sec(g){document.getElementById('bg').classList.toggle('on',!g);document.getElementById('bn').classList.toggle('on',g);inst.gece(g)}

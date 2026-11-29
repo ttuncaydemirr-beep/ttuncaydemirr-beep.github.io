@@ -144,6 +144,11 @@
     if (o.ikon === 'tel') {
       ik = '<rect x="' + f(x0 + 3.2) + '" y="-3.4" width="3.6" height="6.8" rx="1" fill="none" stroke="' + pk.yazi + '" stroke-width="1"/>' +
         '<circle cx="' + f(x0 + 5) + '" cy="2" r=".6" fill="' + pk.yazi + '"/>';
+    } else if (o.ikon === 'gazete') {
+      ik = '<rect x="' + f(x0 + 2.4) + '" y="-3.4" width="5.2" height="6.8" rx=".9" fill="' + pk.zemin + '" stroke="' + pk.yazi + '" stroke-width="1"/>' +
+        '<polyline points="' + f(x0 + 3.5) + ',-1.6 ' + f(x0 + 6.5) + ',-1.6" stroke="' + pk.yazi + '" stroke-width=".8" fill="none"/>' +
+        '<polyline points="' + f(x0 + 3.5) + ',.2 ' + f(x0 + 6.5) + ',.2" stroke="' + pk.yazi + '" stroke-width=".8" fill="none"/>' +
+        '<polyline points="' + f(x0 + 3.5) + ',1.9 ' + f(x0 + 5.4) + ',1.9" stroke="' + pk.yazi + '" stroke-width=".8" fill="none"/>';
     } else if (o.ikon === 'para') {
       ik = '<circle cx="' + f(x0 + 6.4) + '" cy="0" r="3.6" fill="' + pk.altin + '" stroke="' + pk.kenar + '" stroke-width=".9"/>' +
         '<polyline points="' + f(x0 + 6.4) + ',-1.8 ' + f(x0 + 6.4) + ',1.8" stroke="' + pk.kenar + '" stroke-width=".9"/>';
@@ -509,6 +514,100 @@
     return { svg: s, ust: [top[0], top[1] - 28], ayak: pt(cx + w / 2, cy + d / 2, 0), olcu: { w: w, d: d, h: 40, cati: 34 } };
   }
 
+
+  /* ---------- Matbaa (Zamanname sitesi) ----------
+     Krem tuğla duvar, kırmızı beşik çatı (üstünde boyalı "Zamanname"), altın korniş, ön duvarda
+     baskı makinesi görünen büyük kemerli pencere, baca, ön köşede gazete balyaları.
+     o: {cx, cy, seviye 1–4, ad, sayi (plaket metni), kagit (bool: son veri gününde tıklama → baskı + uçan kâğıt)}
+     Döndürür {svg, ust, bacalar, ayak, olcu, rozet, yuz, kagitNokta} */
+  function matbaa(C, o) {
+    var L = o.seviye, m = T.matbaa.olcu[L], cx = o.cx, cy = o.cy, w = m.w, d = m.d, h = m.h, rh = m.cati;
+    var x = cx - w / 2, y = cy - d / 2, wall = C.tMatDuvar, roof = C.tMatCati, acc = C.tAltin, s = '', bacalar = [];
+    var ink = C.murekkep, B = { x: x, y: y, w: w, d: d, zb: 4, h: h - 4 };
+    function pf(u, v) { return pt(B.x + u * B.w, B.y + B.d, B.zb + v * B.h); }   // ön (sol) yüz: u yatay, v dikey (0..1)
+    s += golge(C, x - 0.05, y - 0.05, w + 0.1, d + 0.1, h + rh * 0.6);
+    s += kutu(x - 0.1, y - 0.1, w + 0.2, d + 0.2, 0, 4, T.ton(C.gece ? '#5A4F55' : '#CBBFAE'));
+    s += kutu(B.x, B.y, B.w, B.d, B.zb, B.h, wall);
+    /* kırmızı alt şerit + altın korniş (kırmızının yanında altın) */
+    s += kutu(x - 0.03, y - 0.03, w + 0.06, d + 0.06, 4, 3, roof);
+    s += kutu(x - 0.05, y - 0.05, w + 0.1, d + 0.1, h - 3.6, 3.6, C.tAltin);
+    /* ön yüz: kemerli baskı penceresi (iç mürekkep kahvesi; silindirler + baskı tablası) */
+    var u0 = 0.08, u1 = 0.52, v0 = 0.12, v1 = 0.74, uc = (u0 + u1) / 2, ru = (u1 - u0) / 2, rv = 0.17, k, ark = [], a;
+    ark.push(pf(u0, v0)); ark.push(pf(u1, v0));
+    for (k = 0; k <= 8; k++) { a = Math.PI * k / 8; ark.push(pf(uc + ru * Math.cos(a), v1 - rv + rv * Math.sin(a))); }
+    s += poly(ark, T.koyu(wall.sol, 0.1), T.koyu(wall.sol, 0.45));                       // pervaz
+    var ic = [pf(u0 + 0.025, v0 + 0.02), pf(u1 - 0.025, v0 + 0.02)];
+    for (k = 0; k <= 8; k++) { a = Math.PI * k / 8; ic.push(pf(uc + (ru - 0.025) * Math.cos(a), v1 - rv + (rv - 0.03) * Math.sin(a))); }
+    s += poly(ic, ink, null);
+    /* iç: iki silindir (krem) + hareketli tabla (kırmızı) + kâğıt şeridi */
+    var r1 = [pf(u0 + 0.06, v0 + 0.5), pf(u1 - 0.06, v0 + 0.5), pf(u1 - 0.06, v0 + 0.5 + 0.08), pf(u0 + 0.06, v0 + 0.5 + 0.08)];
+    var r2 = [pf(u0 + 0.06, v0 + 0.36), pf(u1 - 0.06, v0 + 0.36), pf(u1 - 0.06, v0 + 0.36 + 0.08), pf(u0 + 0.06, v0 + 0.36 + 0.08)];
+    s += poly(r1, C.kagit, T.koyu(C.kagit, 0.4)) + poly(r2, C.tAltin.sol, C.tAltin.kenar);
+    var pl = [pf(u0 + 0.05, v0 + 0.08), pf(u1 - 0.05, v0 + 0.08), pf(u1 - 0.05, v0 + 0.2), pf(u0 + 0.05, v0 + 0.2)];
+    s += '<g class="' + (o.kagit ? 'yr-pres' : '') + '" style="animation-duration:' + T.zaman.pres + 's">' + poly(pl, roof.sol, roof.kenar) + '</g>';
+    s += '<polyline points="' + pts([pf(uc, v0 + 0.5 + 0.08), pf(uc, v0 + 0.2)]) + '" stroke="' + C.kagit + '" stroke-width="2.2" fill="none"/>';
+    /* küçük pencere (sağ yüz) */
+    s += pencere(C, yuzSag(B.x, B.y, B.w, B.d, B.zb, B.h, 0.18, 0.44, 0.4, 0.78));
+    if (L >= 2) s += pencere(C, yuzSag(B.x, B.y, B.w, B.d, B.zb, B.h, 0.56, 0.82, 0.4, 0.78));
+    s += kapiSag(C, B, 0.44, 0.56, 0.2, false);
+    /* cihaz sayısı yerine: son 7 gün tıklama plaketi (gazete simgesi), ön duvarda sağ yarı */
+    if (o.sayi != null) {
+      var pp = pt(B.x + 0.76 * B.w, B.y + B.d, B.zb + T.plaket.boy / 2 + 0.6);
+      s += plaket(C, { x: pp[0], y: pp[1], metin: String(o.sayi), ikon: 'gazete', yon: 'sol', maxW: B.w * TW / 2 * 0.5 }).svg;
+    }
+    /* çatı: kırmızı beşik + altın saçak şeridi + boyalı ad */
+    s += catiBesik(x, y, w, d, h, rh, 0.14, roof, acc, 0.09);
+    var yuz = { xl: x - 0.14, xr: x + w + 0.14, yb: y + d + 0.14, ym: y + d / 2, zb: h, rh: rh, kn: 1 };
+    s += o.ad ? catiYazi(C, yuz, o.ad, { cati: roof.sol, t0: 0.14, t1: 0.86 }).svg : '';
+    /* baca */
+    var b1 = baca(C, x + w * 0.72, cy - 0.15, h + rh * 0.78, 0.26, 24);
+    s += b1.svg; bacalar.push({ x: b1.x, y: b1.y });
+    var top = pt(cx, cy, h + rh);
+    /* sırt fenerleri (seviye 3+) */
+    if (L >= 3) {
+      s += kutu(x + w * 0.12, cy - 0.12, 0.5, 0.24, h + rh - 2, 5, wall);
+      s += catiBesik(x + w * 0.12, cy - 0.12, 0.5, 0.24, h + rh + 3, 4, 0.05, roof, null);
+    }
+    /* seviye 4: ön köşede saat kulesi, altın çatılı */
+    var rz = pt(x + w + 0.14 - 0.1 - w * 0.12, cy, h + rh);
+    if (L >= 4) {
+      var K = { x: x + w - 0.5, y: y + d - 0.3, w: 0.56, d: 0.56, zb: 4, h: 54 };
+      s += kutu(K.x, K.y, K.w, K.d, K.zb, K.h, wall);
+      var sc = pt(K.x + K.w, K.y + K.d / 2, K.zb + K.h * 0.72), sc2 = pt(K.x + K.w / 2, K.y + K.d, K.zb + K.h * 0.72);
+      [sc, sc2].forEach(function (q) { s += '<circle cx="' + f(q[0]) + '" cy="' + f(q[1]) + '" r="4.4" fill="#fff" stroke="' + T.koyu(C.matDuvar, 0.5) + '" stroke-width="1.1"/><polyline points="' + f(q[0]) + ',' + f(q[1] - 2.8) + ' ' + f(q[0]) + ',' + f(q[1]) + ' ' + f(q[0] + 2.1) + ',' + f(q[1] + 0.9) + '" stroke="' + ink + '" stroke-width="1" fill="none"/>'; });
+      s += pencere(C, yuzSol(K.x, K.y, K.w, K.d, K.zb, K.h, 0.22, 0.78, 0.2, 0.46));
+      s += catiKalca(K.x, K.y, K.w, K.d, K.zb + K.h, 17, 0.06, roof, C.tAltin, 0.12);
+      var kt = pt(K.x + K.w / 2, K.y + K.d / 2, K.zb + K.h + 17);
+      top = [kt[0], kt[1] - 4];
+      rz = [kt[0], kt[1] - 2];
+    }
+    /* gazete balyaları (ön sağ köşe) */
+    var bx = x + w + 0.06, by = y + d - 0.46;
+    function bale(gx, gy, zb, ww, hh) {
+      return kutu(gx, gy, ww, 0.3, zb, hh, C.tKagit) + kutu(gx + ww * 0.42, gy - 0.01, ww * 0.16, 0.32, zb, hh, roof);
+    }
+    s += golge(C, bx, by, 0.7, 0.4, 12);
+    s += bale(bx, by, 0, 0.36, 7) + bale(bx + 0.36, by + 0.04, 0, 0.32, 6) + bale(bx + 0.04, by + 0.02, 7, 0.3, 6);
+    /* sırtta küçük altın flama */
+    var fl = pt(x + w * 0.2, cy, h + rh);
+    s += '<line x1="' + f(fl[0]) + '" y1="' + f(fl[1]) + '" x2="' + f(fl[0]) + '" y2="' + f(fl[1] - 15) + '" stroke="' + C.lambaDirek + '" stroke-width="1.4"/>' +
+      '<g transform="translate(' + f(fl[0]) + ',' + f(fl[1] - 15) + ')"><g class="yr-bayrak"><polygon points="0,0 11,2.8 0,6.2" fill="' + roof.sol + '" stroke="' + roof.kenar + '" stroke-width=".8"/></g></g>';
+    return { svg: s, ust: [top[0], top[1] - 6], bacalar: bacalar, ayak: pt(cx + w / 2, cy + d / 2, 0), olcu: m, rozet: rz, yuz: yuz,
+      kagitNokta: pf(u1, v0 + 0.45) };
+  }
+
+  /* Uçan kâğıtlar: (x,y) pencere kenarı (ekran). n yaprak, sure sn. Yalnızca transform/opacity. */
+  function kagit(C, o) {
+    var s = '', i, n = o.n, sure = o.sure;
+    for (i = 0; i < n; i++) {
+      var gec = -(sure * i / n), kx = 16 + (i * 11) % 22, ky = -(24 + (i * 7) % 20), kr = ((i * 53) % 120) - 40;
+      s += '<g transform="translate(' + f(o.x) + ',' + f(o.y) + ')"><g class="yr-kagit" style="animation-duration:' + f(sure) + 's;animation-delay:' + f(gec) + 's;--kx:' + kx + 'px;--ky:' + ky + 'px;--kr:' + kr + 'deg">' +
+        '<rect x="-3.4" y="-2.4" width="6.8" height="4.8" rx=".6" fill="' + C.kagit + '" stroke="' + T.koyu(C.kagit, 0.45) + '" stroke-width=".8"/>' +
+        '<polyline points="-2.2,-.9 2.2,-.9 -2.2,.5 1,.5" stroke="' + C.murekkep + '" stroke-width=".7" fill="none"/></g></g>';
+    }
+    return s;
+  }
+
   /* ---------- hareketli / küçük parçalar ---------- */
 
   /* Duman: n parçacık, süre sn; (x,y) ekran koordinatı (baca ağzı) */
@@ -803,7 +902,7 @@
   g.YerleskeParcalar = {
     X: X, Y: Y, pt: pt, pts: pts, poly: poly, kutu: kutu, golge: golge, esc: esc, f: f,
     ada: ada, yolFayans: yolFayans, bant: bant,
-    fabrika: fabrika, hq: hq, kasa: kasa, santiye: santiye,
+    fabrika: fabrika, hq: hq, kasa: kasa, santiye: santiye, matbaa: matbaa, kagit: kagit,
     baca: baca, duman: duman, isaret: isaret, isci: isci, kamyon: kamyon, tamirci: tamirci, kivilcim: kivilcim,
     konfeti: konfeti, bayrakCifti: bayrakCifti,
     agac: agac, golet: golet, lamba: lamba, cit: cit, sandik: sandik, varil: varil,

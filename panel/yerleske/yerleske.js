@@ -20,6 +20,14 @@
          satis7       : son 7 günde satış var mı (bool)
          yeniSurumGun : en yeni sürümün ilk görüldüğü günden bu yana gün | null
      Her satır tek bir görsel özelliği belirler; ince ayar için burası.
+
+     "site" nötr nesnesi (Zamanname → Matbaa; veri.site, yoksa Matbaa çizilmez):
+       {var, tik7, tik28, tik1}
+         var   : arama/AdSense verisinden en az biri var mı (false → inşaat panosu)
+         tik28 : son 28 günlük Google tıklaması (seviye) | null
+         tik7  : son 7 günlük tıklama (plaket + baca dumanı) | null
+         tik1  : son veri gününün tıklaması (>0 ise baskı makinesi çalışır, kâğıtlar uçar)
+       veri.site.adToplam / adPara: AdSense toplam kazancı (hazineye yalnız adPara==='TRY' ise eklenir)
      =================================================================== */
   var ESLE = {
     /* 0 = inşaat alanı (veri yok), 1..4 = fabrika seviyesi (tema.seviye.esikler) */
@@ -56,7 +64,26 @@
     konfeti: function (a) { return typeof a.yeniSurumGun === 'number' && a.yeniSurumGun >= 0 && a.yeniSurumGun <= T.esle.konfetiGun; }
   };
 
+  /* Matbaa (site): tema.matbaa eşikleri */
+  ESLE.matbaa = {
+    seviye: function (sv) { return !(sv && sv.var) ? 0 : Math.max(1, T.matbaaSeviye(typeof sv.tik28 === 'number' ? sv.tik28 : 0)); },
+    duman: function (sv) {
+      var s = sv && sv.tik7, l = T.matbaa.dumanEsik, n = 0, i;
+      if (!(s > 0)) return null;
+      for (i = 0; i < l.length; i++) if (s >= l[i][0]) n = l[i][1];
+      var e = T.esle, sure = Math.max(e.dumanSureHizli, Math.min(e.dumanSureYavas, e.dumanSureYavas - Math.log(1 + s) / Math.LN10 * e.dumanHizOlcek));
+      return n ? { n: Math.min(n, e.dumanEnFazla), sure: sure } : null;
+    },
+    kagit: function (sv) { return !!(sv && sv.tik1 > 0); }
+  };
+  function esleMatbaa(sv) {
+    var sev = ESLE.matbaa.seviye(sv);
+    return { insaat: sev === 0, seviye: sev === 0 ? 1 : sev, duman: sev === 0 ? null : ESLE.matbaa.duman(sv), durum: null,
+      tamirci: false, isci: 0, kamyon: false, konfeti: false, ozel: 'matbaa', kagit: sev !== 0 && ESLE.matbaa.kagit(sv) };
+  }
+
   function esle(a) {
+    if (a && a.ozel === 'matbaa') return esleMatbaa(a.site);
     var sev = ESLE.seviye(a), d = ESLE.durum(a);
     return {
       insaat: sev === 0,
@@ -102,7 +129,10 @@
     (M.aylik || []).forEach(function (r) { if (r.cur === 'TRY' && isFinite(r.net)) { t += r.net; any = true; } });
     if (!any) (M.sales || []).forEach(function (r) { if (r.cur === 'TRY') { t += r.gross + r.ref; any = true; } });
     if (any) tutar = t;
-    return { apps: apps, hazine: { tutar: tutar, para: 'TRY' } };
+    /* Zamanname AdSense: yalnız para birimi TRY ise hazineye eklenir (farklı para birimleri asla toplanmaz) */
+    var st = h.site || null;
+    if (st && st.adPara === 'TRY' && typeof st.adToplam === 'number' && isFinite(st.adToplam)) tutar = (tutar || 0) + st.adToplam;
+    return { apps: apps, hazine: { tutar: tutar, para: 'TRY' }, site: st };
   }
 
   /* ===================================================================
@@ -165,8 +195,15 @@
     return { nodes: nodes, dist: dist, par: par, root: root, ids: { C: C, V: V, H: H } };
   }
 
+  /* yuvalara dizilecekler: uygulamalar + (varsa) Zamanname matbaası (en sonda) */
+  function girdiler(veri) {
+    var apps = (veri.apps || []).slice();
+    if (veri.site) apps.push({ ozel: 'matbaa', id: 'site', ad: T.matbaa.ad, renk: T.matbaa.renk, site: veri.site });
+    return apps;
+  }
+
   function yerlestir(veri) {
-    var A = T.adim, apps = veri.apps || [], sira = yuvaSirasi(Math.max(1, apps.length)), r = sira.r;
+    var A = T.adim, apps = girdiler(veri), sira = yuvaSirasi(Math.max(1, apps.length)), r = sira.r;
     var ag = agKur(r, A), slots = [], k;
     for (k = 0; k < sira.slots.length; k++) {
       var s = sira.slots[k];
@@ -249,6 +286,10 @@
       if (e.insaat) {
         bina = P.santiye(C, { cx: cx, cy: cy, aksan: a.renk, ad: T.catiAdi(a.ad) });
         w = bina.olcu.w; d = bina.olcu.d;
+      } else if (e.ozel === 'matbaa') {
+        bina = P.matbaa(C, { cx: cx, cy: cy, seviye: e.seviye, ad: T.catiAdi(a.ad), kagit: e.kagit,
+          sayi: typeof a.site.tik7 === 'number' && isFinite(a.site.tik7) ? fN(a.site.tik7) : '—' });
+        w = bina.olcu.w; d = bina.olcu.d;
       } else {
         bina = P.fabrika(C, { cx: cx, cy: cy, seviye: e.seviye, aksan: a.renk, varyant: sl.n, ad: T.catiAdi(a.ad), sayi: fN(a.kurulu) });
         w = bina.olcu.w; d = bina.olcu.d;
@@ -256,6 +297,11 @@
       sl.w = w; sl.d = d; sl.bina = bina;
       kutular.push([cx - w / 2 - 0.2, cy - d / 2 - 0.2, cx + w / 2 + 0.2, cy + d / 2 + 0.2]);
       var grp = bina.svg;
+      /* matbaa: son veri gününde tıklama varsa pencereden kâğıtlar uçar */
+      if (e.ozel && e.kagit && bina.kagitNokta) {
+        grp += P.kagit(C, { x: bina.kagitNokta[0], y: bina.kagitNokta[1], n: T.matbaa.kagitSayi, sure: T.zaman.kagit });
+        say(bina.kagitNokta[0] + 40, bina.kagitNokta[1] - 56);
+      }
 
       /* duman (baca ağızları) */
       if (e.duman && bina.bacalar) {
@@ -307,7 +353,7 @@
 
       /* üst katman: durum rozeti (çatı ucunda), konfeti, dokunma alanı */
       var ay = bina.ayak, topY = bina.ust[1] - 18;
-      if (!e.insaat) {
+      if (!e.insaat && !e.ozel) {
         if (e.durum === 'kirmizi') ozet.kirmizi++; else if (e.durum === 'sari') ozet.sari++; else if (e.durum === 'yesil') ozet.yesil++;
         var rz = bina.rozet;
         ust.push({ k: key + 0.5, s: P.isaret(C, { durum: e.durum, x: rz[0], y: rz[1], olcek: T.sahne.rozetOlcek, direk: 'sabit' }) });
@@ -322,7 +368,7 @@
       /* dokunma alanı: bina + rozet; en az HIT_MIN (≈44 px'e karşılık gelen sahne birimi) */
       var hcx = P.X(cx, cy), hw = Math.max((w + d) * 16 + 20, T.sahne.dokunMin / 2), yAlt = ay[1] + 6, yUst = topY;
       if (yAlt - yUst < T.sahne.dokunMin) { var mid = (yAlt + yUst) / 2; yUst = mid - T.sahne.dokunMin / 2; yAlt = mid + T.sahne.dokunMin / 2; }
-      hits.push({ k: key, tip: 'app', id: a.id, ad: a.ad, x: hcx - hw, y: yUst, w: hw * 2, h: yAlt - yUst });
+      hits.push({ k: key, tip: e.ozel ? 'site' : 'app', id: a.id, ad: a.ad, x: hcx - hw, y: yUst, w: hw * 2, h: yAlt - yUst });
       say(hcx - hw, yUst); say(hcx + hw, yAlt);
     });
 
@@ -468,7 +514,7 @@
       statik.map(function (x) { return x.s; }).join('') +
       ust.map(function (x) { return x.s; }).join('') +
       hits.map(function (h) {
-        return '<rect data-yr="' + h.tip + '" data-id="' + P.esc(h.id) + '" role="button" tabindex="0" aria-label="' + P.esc(h.tip === 'hq' ? 'Gelir ekranını aç' : h.ad + ' uygulama ayrıntısını aç') + '" x="' + f(h.x) + '" y="' + f(h.y) + '" width="' + f(h.w) + '" height="' + f(h.h) + '" rx="10" fill="transparent" pointer-events="all"/>';
+        return '<rect data-yr="' + h.tip + '" data-id="' + P.esc(h.id) + '" role="button" tabindex="0" aria-label="' + P.esc(h.tip === 'hq' ? 'Gelir ekranını aç' : h.tip === 'site' ? 'Zamanname sitesi ayrıntısını aç' : h.ad + ' uygulama ayrıntısını aç') + '" x="' + f(h.x) + '" y="' + f(h.y) + '" width="' + f(h.w) + '" height="' + f(h.h) + '" rx="10" fill="transparent" pointer-events="all"/>';
       }).join('');
     return { svg: body, sinir: sinir, keyframes: kamyonlar.map(function (k) { return k.kf; }).join('\n'), ozet: ozet, gece: gece, gokAlt: C.gok.alt, gokUst: C.gok.ust, slots: L.slots, esleme: L.slots.map(function (s) { return s.app ? { id: s.app.id, e: s.e } : null; }) };
   }
@@ -529,11 +575,15 @@
       '@keyframes yr-bulut{0%{transform:translateX(0);opacity:0}10%,90%{opacity:1}100%{transform:translateX(var(--bx));opacity:0}}',
       '.yr-yildiz{animation:yr-yildiz 3.5s ease-in-out infinite}',
       '@keyframes yr-yildiz{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}',
+      '.yr-pres{animation:yr-pres ' + z.pres + 's ease-in-out infinite alternate}',
+      '@keyframes yr-pres{from{transform:translateY(0)}to{transform:translateY(-9px)}}',
+      '.yr-kagit{animation:yr-kagit 3.4s ease-out infinite;opacity:0}',
+      '@keyframes yr-kagit{0%{transform:translate(0,0) rotate(0) scale(.5);opacity:0}12%{opacity:1}55%{transform:translate(calc(var(--kx)*.55),calc(var(--ky)*.95)) rotate(calc(var(--kr)*.5)) scale(1)}100%{transform:translate(var(--kx),var(--ky)) rotate(var(--kr)) scale(.9);opacity:0}}',
       '.yr-dur *{animation-play-state:paused!important}',
       '.yr-sabit *{animation:none!important}',
       '.yr-sabit .yr-puf,.yr-sabit .yr-kmy,.yr-sabit .yr-konfeti{opacity:.85!important}',
-      '.yr-sabit .yr-kmy,.yr-sabit .yr-tamirkv{opacity:0!important}',
-      '@media (prefers-reduced-motion:reduce){.yr *{animation:none!important}.yr .yr-kmy,.yr .yr-tamirkv{opacity:0!important}}'
+      '.yr-sabit .yr-kmy,.yr-sabit .yr-tamirkv,.yr-sabit .yr-kagit{opacity:0!important}',
+      '@media (prefers-reduced-motion:reduce){.yr *{animation:none!important}.yr .yr-kmy,.yr .yr-tamirkv,.yr .yr-kagit{opacity:0!important}}'
     ].join('\n');
   }
   function stilEkle(doc) {
@@ -544,7 +594,7 @@
 
   /* ===================================================================
      4) DOM: goster(kap, veri, ayar)
-     ayar: {uygulamayaGit(id), gelireGit(), bas (başlık düğmesi), ozet (özet metin öğesi),
+     ayar: {uygulamayaGit(id), gelireGit(), siteyeGit() (Matbaa/Zamanname dokunusu), bas (başlık düğmesi), ozet (özet metin öğesi),
             gece (null|true|false), rozet (metin), acik (varsayılan açık mı)}
      =================================================================== */
   function depoOku(def) { try { var v = localStorage.getItem(T.depolamaAnahtari); if (v === '1') return true; if (v === '0') return false; } catch (e) { } return def; }
@@ -677,7 +727,7 @@
       function etkinlestir(el) {
         if (!el || !el.getAttribute) return;
         var t = el.getAttribute('data-yr'), id = el.getAttribute('data-id');
-        try { if (t === 'hq') { if (S.ayar.gelireGit) S.ayar.gelireGit(); } else if (t === 'app') { if (S.ayar.uygulamayaGit) S.ayar.uygulamayaGit(id); } } catch (e) { }
+        try { if (t === 'hq') { if (S.ayar.gelireGit) S.ayar.gelireGit(); } else if (t === 'app') { if (S.ayar.uygulamayaGit) S.ayar.uygulamayaGit(id); } else if (t === 'site') { if (S.ayar.siteyeGit) S.ayar.siteyeGit(); } } catch (e) { }
       }
       svg.addEventListener('pointerdown', function (e) {
         if (e.pointerType === 'touch' && !kok.classList.contains('yr-zoom')) { ptr = { x: e.clientX, y: e.clientY }; downX = e.clientX; downY = e.clientY; downT = Date.now(); hareket = false; sur = false; return; }
@@ -755,7 +805,7 @@
 
   g.Yerleske = {
     esle: esle, ESLE: ESLE, modeldenVeri: modeldenVeri, yerlestir: yerlestir, sahne: sahne,
-    goster: goster, yariDirekMi: yariDirekMi, stil: stil, para: para, ozetMetni: ozetMetni
+    girdiler: girdiler, goster: goster, yariDirekMi: yariDirekMi, stil: stil, para: para, ozetMetni: ozetMetni
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = g.Yerleske;
 })(typeof window !== 'undefined' ? window : globalThis);
