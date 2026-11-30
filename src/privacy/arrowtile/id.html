@@ -7,13 +7,13 @@
 <h2>2. Data yang hanya disimpan di perangkat Anda</h2>
 <ul>
 <li>Kemajuan level, bintang, dan koin Anda</li>
-<li>Pengaturan Anda (bahasa, tema, suara, getaran, warna/tema panah, mode santai, mode bidik)</li>
+<li>Pengaturan Anda (bahasa, tema, suara, getaran, warna/tema panah, mode santai, mode “Pilih dulu, baru luncurkan”)</li>
 <li>Rentetan teka-teki harian dan kalender trofi</li>
 <li>Status pembelian “Hapus iklan” (cache)</li>
 <li>Penghitung frekuensi iklan (misalnya jumlah level sejak iklan interstisial terakhir) dan nomor grup acak yang dibuat di perangkat untuk uji banner</li>
 <li>Pilihan Anda pada formulir persetujuan Google (UMP), yang disimpan SDK Google di penyimpanan aplikasi</li>
 </ul>
-<p>Data ini tidak dikirim kepada kami. Data dihapus saat Anda menghapus instalasi aplikasi atau menghapus datanya di pengaturan Android. Jika pencadangan Android/Google aktif, kemajuan dan pengaturan ini dapat masuk ke cadangan perangkat di akun Google Anda dan dipulihkan di ponsel baru; cadangan itu dikelola Google dan kami tidak dapat mengaksesnya. Anda juga dapat menghapus kemajuan Anda melalui Pengaturan &gt; Atur ulang kemajuan.</p>
+<p>Data ini tidak dikirim kepada kami. Data dihapus saat Anda menghapus instalasi aplikasi atau menghapus datanya di pengaturan Android. Jika pencadangan Android/Google aktif, kemajuan dan pengaturan ini dapat masuk ke cadangan perangkat di akun Google Anda dan dipulihkan di ponsel baru; cadangan itu dikelola Google dan kami tidak dapat mengaksesnya. Anda juga dapat menghapus kemajuan Anda melalui Pengaturan &gt; Reset kemajuan.</p>
 <h2>3. Data yang diproses oleh layanan Google di aplikasi</h2>
 <h3>3.1 Iklan (Google AdMob)</h3>
 <p>Game ini menampilkan iklan melalui Google AdMob:</p><ul>
@@ -25,7 +25,7 @@
 </ul>
 <p>Untuk menampilkan dan mengukur iklan serta mencegah penipuan, AdMob/Google dapat memproses: ID iklan Android, alamat IP (dipakai untuk menyimpulkan perkiraan lokasi), informasi perangkat dan aplikasi (model, versi OS, bahasa, versi aplikasi), interaksi iklan (tayangan, klik, penayangan), serta pengenal/catatan penyimpanan yang ditulis SDK iklan di perangkat. Jika Anda setuju, data ini juga dapat dipakai untuk mempersonalisasi iklan. Kami tidak menerima data ini dan tidak mengaitkannya dengan nama atau alamat email Anda.</p>
 <h3>3.2 Statistik penggunaan (Firebase Analytics)</h3>
-<p><strong>Peristiwa yang diukur:</strong> awal, selesainya, dan gagalnya level (nomor level, tingkat kesulitan, bintang, kesalahan, petunjuk, durasi, ukuran papan), penggunaan petunjuk, selesainya teka-teki harian, peristiwa iklan (ditampilkan, ditutup, gagal dimuat, jeda, kode error), peristiwa banner, selesainya pembelian “Hapus iklan”, beberapa perubahan pengaturan (mode santai, mode bidik, tampilan, tema panah), masalah tata letak layar, dan peristiwa teknis seperti pemulihan sistem audio. Satu-satunya properti pengguna yang ditulis adalah bahasa aplikasi dan grup banner (banner / kontrol). Tujuannya adalah menyesuaikan tingkat kesulitan, menemukan bug, mengukur penempatan iklan, dan meningkatkan stabilitas.</p>
+<p><strong>Peristiwa yang diukur:</strong> awal, selesainya, dan gagalnya level (nomor level, tingkat kesulitan, bintang, kesalahan, petunjuk, durasi, ukuran papan), penggunaan petunjuk, selesainya teka-teki harian, peristiwa iklan (ditampilkan, ditutup, gagal dimuat, jeda, kode error), peristiwa banner, selesainya pembelian “Hapus iklan”, beberapa perubahan pengaturan (mode santai, mode “Pilih dulu, baru luncurkan”, tampilan, tema panah), masalah tata letak layar, dan peristiwa teknis seperti pemulihan sistem audio. Satu-satunya properti pengguna yang ditulis adalah bahasa aplikasi dan grup banner (banner / kontrol). Tujuannya adalah menyesuaikan tingkat kesulitan, menemukan bug, mengukur penempatan iklan, dan meningkatkan stabilitas.</p>
 <p>Google Firebase Analytics mengumpulkan peristiwa penggunaan pseudonim agar kami memahami cara aplikasi dipakai. Selain itu, Firebase secara otomatis memproses informasi seperti ID instans aplikasi (ID instalasi acak), model perangkat, versi OS, versi aplikasi, bahasa, dan perkiraan lokasi yang diturunkan dari alamat IP (tingkat negara/kota). Sinyal Google dan penggunaan data Analytics untuk personalisasi iklan dimatikan di aplikasi; data tidak dikaitkan dengan nama, email, atau teks bebas yang Anda ketik. Di Wilayah Ekonomi Eropa (EEA), Inggris, dan Swiss, Analytics tidak berjalan tanpa persetujuan Anda.</p>
 <h3>3.3 Laporan error (Firebase Crashlytics)</h3>
 <p>Saat aplikasi crash, Firebase Crashlytics mengirim laporan error: model perangkat, versi OS, stack trace, kondisi aplikasi saat crash, dan ID instalasi acak. Laporan error dikirim untuk menjaga stabilitas dan keamanan aplikasi dan (berbeda dengan Analytics) tidak bergantung pada formulir persetujuan; hak Anda untuk menolak pemrosesan ini tetap ada (lihat bagian 9).</p>
