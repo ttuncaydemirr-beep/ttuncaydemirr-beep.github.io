@@ -28,7 +28,7 @@ LANG_NAMES = {"tr": "Türkçe", "en": "English", "de": "Deutsch", "ar": "الع�
 DOC_LANGS = LANGS
 # Ek diller için "stüdyoya dön" bağlantısı (stüdyo ana sayfası 4 dilde; bu diller İngilizce ana sayfaya gider).
 BACK_LABELS = {"es": "Volver al estudio", "pt": "Voltar ao estúdio", "ru": "Вернуться в студию", "id": "Kembali ke studio"}
-EMAIL = "nilkaren.tuncay.demir@gmail.com"
+EMAIL = "destek@demirgamesstudio.com"
 
 import hashlib
 ASSET_V = hashlib.sha1(b"".join((SRC / f).read_bytes() for f in ("tokens.css", "site.css", "js/flags.js", "js/site.js"))).hexdigest()[:8]
