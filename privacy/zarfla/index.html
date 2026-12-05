@@ -61,7 +61,7 @@
   <p class="langnote" hidden data-note-tr="Bu metin henüz Türkçe olarak yok; İngilizce sürümü gösteriliyor." data-note-en="This text is not yet available in English." data-note-de="Dieser Text ist noch nicht auf Deutsch verfügbar; die englische Fassung wird angezeigt." data-note-ar="هذا النص غير متوفر بالعربية بعد؛ تُعرض النسخة الإنجليزية." data-note-es="Este texto aún no está disponible en español; se muestra la versión en inglés." data-note-pt="Este texto ainda não está disponível em português; mostramos a versão em inglês." data-note-ru="Этот текст пока недоступен на русском языке; показана английская версия." data-note-id="Teks ini belum tersedia dalam bahasa Indonesia; versi bahasa Inggris ditampilkan."></p>
 <section data-panel="tr" lang="tr" dir="ltr" data-title="Zarfla - Gizlilik Politikası · Demir Games Studio"><p class="back"><a href="/tr/">Stüdyoya dön</a></p>
 <h1>Zarfla - Gizlilik Politikası</h1>
-<p class="updated">Yürürlük tarihi: 17 Kasım 2026</p>
+<p class="updated">Yürürlük tarihi: 3 Aralık 2026</p>
 
 <h2>1. Kısaca</h2>
 <p>Zarfla, dijital davetiye hazırlayıp bağlantıyla paylaşmanızı sağlayan bir Android uygulamasıdır. Özetle:</p>
@@ -82,6 +82,7 @@
 <li><strong>Davetiye içeriği:</strong> davetiyeyi hazırlarken kendi girdiğiniz bilgiler: isimler, tarih ve saat, mekan ve adres, davet mesajı, program akışı, WhatsApp numaranız (katılım yanıtlarının gelmesi için girerseniz), canlı yayın bağlantısı ve notu, hediye/IBAN bilgisi (hesap sahibi adı, IBAN, banka; ücretli davetiyede, isterseniz) ve yüklediğiniz fotoğraflar. Canlı yayın ve hediye/IBAN bilgileri davetiyede davetlilere görünür; yani bağlantıyı bilen herkes bunları görebilir. Davetiyede başkalarının adı ya da fotoğrafı varsa, bunları paylaşmak için onların uygun iznine sahip olmak sizin sorumluluğunuzdadır.</li>
 <li><strong>Anonim kimlik:</strong> Uygulama, Firebase Authentication'ın anonim oturumunu kullanır. Adınız ya da e-postanız istenmez; rastgele bir kimlik oluşturulur ve davetiyenin size ait olduğunu doğrulamak için kullanılır. Hesap açmazsınız.</li>
 <li><strong>Reklam kimliği ve cihaz bilgileri:</strong> Reklam gösterildiğinde Google AdMob yazılımı reklam kimliği ve teknik cihaz bilgilerini işleyebilir (bölüm 6).</li>
+<li><strong>Çökme ve hata raporları:</strong> Uygulama çökerse ya da beklenmeyen bir hata olursa Firebase Crashlytics teknik bir rapor gönderir: hatanın oluştuğu kod satırları, uygulama sürümü, cihaz modeli, Android sürümü, bellek ve disk durumu ile rastgele bir kurulum kimliği. Davetiye içeriği, isim, telefon numarası gibi kişisel bilgiler bu raporlara yazılmaz (bölüm 6).</li>
 <li><strong>Toplu günlük istatistikler:</strong> Sunucuda, davetiye ve satın alma kayıtlarından yalnızca sayımlar (ör. günde kaç davetiye yayınlandığı, hangi tasarım, düzen ve dil seçildiği) çıkarılır. Bu sayımlarda kimlik, isim, telefon, davetiye bağlantısı ya da sipariş bilgisi yoktur; kişilerle ilişkilendirilemez (bölüm 6).</li>
 <li><strong>Ödeme:</strong> Ücretli yayın Google Play Faturalandırma ile yapılır. Kart ve ödeme bilgileriniz Google'dadır, bizde değildir; biz yalnızca satın alma işleminin gerçekleştiği bilgisini alırız. Satın almayı doğrulamak, aynı ödemenin iki kez kullanılmasını ve iadeleri yönetmek için sunucumuzda bir satın alma kaydı tutarız: Google Play sipariş numarası, satın alma zamanı, ürün, ülke/bölge kodu ve anonim kullanıcı kimliğiniz. Ödeme jetonu açık hâliyle saklanmaz (yalnızca özeti tutulur). Bu kayıt yasal saklama yükümlülükleri süresince tutulur ve başka bir amaçla kullanılmaz. "Düğün Zinciri" (3 davetiye hakkı) paketinde, satın alınan hakları sunabilmek için aynı satın alma kaydı kategorisinde bir hak kaydı da tutulur: kalan hak sayısı ve hangi davetiyelerde hak kullanıldığı (yalnızca anonim kullanıcı kimliğinizle ilişkili). Bu kayıt da aynı saklama ilkesine tabidir. Satın alma Google tarafından iade edilirse, ilgili haklar silinir ve o paketle ödenmiş davetiyeler kapatılır.</li>
 </ul>
@@ -107,6 +108,7 @@
 <ul>
 <li><strong>Google AdMob:</strong> Ödeme yapmayan kullanıcılarda uygulamada banner reklam gösterilir. Reklam sunmak, ölçmek ve kötüye kullanımı önlemek için Google'ın yazılımı reklam kimliğini, IP adresini ve cihaz/uygulama etkileşimi bilgilerini işleyebilir. Reklam kimliğini Android ayarlarından (Google &gt; Reklamlar) sıfırlayabilir ya da silebilirsiniz.</li>
 <li><strong>Toplu günlük istatistikler:</strong> Uygulamaya analitik yazılımı (ör. Firebase Analytics) eklenmemiştir. Bunun yerine sunucumuz günde bir kez, davetiye ve satın alma kayıtlarından yalnızca toplam sayımları (tür, tasarım, düzen, dil, plan, ürün başına adetler) ayrı bir istatistik kaydına yazar. Kişisel veri ve kullanıcı kimliği içermez; kimseyle ilişkilendirilemez ve bu kayda uygulamadan erişilemez.</li>
+<li><strong>Firebase Crashlytics (çökme raporları):</strong> Uygulamanın kararlılığını izlemek ve hataları düzeltmek için kullanılır. Raporlar Google sunucularında en fazla 90 gün saklanır; reklam ya da profil oluşturma için kullanılmaz ve davetiye içeriği ya da kişisel bilgi içermez.</li>
 <li><strong>Hatırlatma bildirimleri:</strong> Uygulama, davetiyenizle ilgili hatırlatmaları (ör. etkinliğe kalan süre) cihazınızda yerel olarak zamanlar ve gösterir. Bu bildirimler cihaz dışına veri göndermez, sunucu ya da bildirim hizmeti kullanmaz. Android 13 ve üzerinde bildirim izni, ilk ücretsiz yayınınızdan sonra istenir; reddedebilir ya da uygulamada ⋯ &gt; Hatırlatmalar bölümünden istediğiniz an kapatabilirsiniz.</li>
 <li><strong>Uygulama içi değerlendirme:</strong> Zaman zaman Google Play'in değerlendirme penceresi açılabilir. Pencereyi Google Play yönetir ve puanınız Google ile aranızdadır; Zarfla bu pencereden herhangi bir veri almaz.</li>
 <li><strong>Google Play Faturalandırma:</strong> Ücretli yayın satın alımı için. Ödeme bilgileri Google tarafından işlenir.</li>
@@ -117,7 +119,7 @@
 
 <h2>8. Üçüncü taraflar ve yurt dışına aktarım</h2>
 <ul>
-<li>Google Firebase (Firestore, Storage, Authentication, Cloud Functions, Hosting), Google AdMob ve Google Play: Google Ireland Limited ve Google LLC. <a href="https://policies.google.com/privacy">Google Gizlilik Politikası</a>.</li>
+<li>Google Firebase (Firestore, Storage, Authentication, Cloud Functions, Hosting, Crashlytics), Google AdMob ve Google Play: Google Ireland Limited ve Google LLC. <a href="https://policies.google.com/privacy">Google Gizlilik Politikası</a>.</li>
 <li>Davetiye içeriği AB bölgesinde saklanır. Reklam verileri Google tarafından AB dışında (ör. ABD) işlenebilir; bu aktarımlar Google'ın kullandığı güvenceye (ör. standart sözleşme maddeleri, AB-ABD Veri Gizliliği Çerçevesi) dayanır. Biz kendimiz veri satmaz, reklam dışındaki amaçlarla üçüncü taraflara aktarmayız.</li>
 </ul>
 
@@ -139,7 +141,7 @@
 </section>
 <section data-panel="en" lang="en" dir="ltr" data-title="Zarfla - Privacy Policy · Demir Games Studio"><p class="back"><a href="/en/">Back to studio</a></p>
 <h1>Zarfla - Privacy Policy</h1>
-<p class="updated">Effective date: 17 November 2026</p>
+<p class="updated">Effective date: 3 December 2026</p>
 
 <h2>1. In short</h2>
 <p>Zarfla is an Android app for creating a digital invitation and sharing it with a link. In short:</p>
@@ -160,6 +162,7 @@
 <li><strong>Invitation content:</strong> the information you enter yourself when preparing an invitation: names, date and time, venue and address, invitation message, program, your WhatsApp number (if you enter it so that replies can reach you), a live-stream link and note, gift/IBAN details (account holder name, IBAN, bank; optional, paid invitations) and the photos you upload. The live-stream and gift/IBAN details are shown to guests in the invitation, so anyone with the link can see them. If your invitation shows other people's names or photos, you are responsible for having their permission to share them.</li>
 <li><strong>Anonymous identity:</strong> the app uses Firebase Authentication's anonymous sign-in. We do not ask for your name or email; a random ID is created and used to verify that an invitation belongs to you. You do not create an account.</li>
 <li><strong>Advertising ID and device information:</strong> when an ad is shown, Google's AdMob software may process the advertising ID and technical device information (section 6).</li>
+<li><strong>Crash and error reports:</strong> if the app crashes or an unexpected error occurs, Firebase Crashlytics sends a technical report: the code lines where the error occurred, app version, device model, Android version, memory and disk status, and a random installation ID. Personal information such as invitation content, names or phone numbers is not written to these reports (section 6).</li>
 <li><strong>Aggregate daily statistics:</strong> on our server only counts are derived from invitation and purchase records (for example how many invitations were published per day and which design, layout and language were chosen). These counts contain no ID, name, phone number, invitation link or order information and cannot be linked to any person (section 6).</li>
 <li><strong>Payment:</strong> a paid invitation is bought through Google Play Billing. Your card and payment details are held by Google, not by us; we only learn that a purchase was completed. To verify purchases, prevent the same payment from being used twice and handle refunds, our server keeps a purchase record: Google Play order number, purchase time, product, country/region code and your anonymous user ID. The payment token is not stored in plain form (only a hash). This record is kept for as long as legal retention obligations require and is not used for any other purpose. For the "Wedding Chain" (3 invitation credits) pack, a credit record is kept in the same purchase-record category so that we can deliver the rights you bought: the number of credits left and which invitations used credits (linked only to your anonymous user ID). It follows the same retention principle. If Google refunds the purchase, the related credits are removed and invitations paid for with that pack are closed.</li>
 </ul>
@@ -185,6 +188,7 @@
 <ul>
 <li><strong>Google AdMob:</strong> users who have not paid see banner ads in the app. To serve and measure ads and to prevent abuse, Google's software may process the advertising ID, IP address and device and app interaction information. You can reset or delete the advertising ID in Android settings (Google &gt; Ads).</li>
 <li><strong>Aggregate daily statistics:</strong> the app contains no analytics software (such as Firebase Analytics). Instead, once a day our server writes only totals (counts per type, design, layout, language, plan, product) from invitation and purchase records into a separate statistics record. It contains no personal data or user IDs, cannot be linked to anyone and cannot be accessed from the app.</li>
+<li><strong>Firebase Crashlytics (crash reports):</strong> used to monitor the app's stability and fix errors. Reports are kept on Google's servers for at most 90 days; they are not used for advertising or profiling and contain no invitation content or personal information.</li>
 <li><strong>Reminder notifications:</strong> the app schedules and shows reminders about your invitation (for example time left until the event) locally on your device. These notifications send no data off the device and use no server or push service. On Android 13 and later the notification permission is requested after your first free publication; you can decline it or turn reminders off at any time in the app under ⋯ &gt; Reminders.</li>
 <li><strong>In-app review:</strong> from time to time Google Play's review dialog may appear. Google Play handles the dialog and your rating is between you and Google; Zarfla receives no data from it.</li>
 <li><strong>Google Play Billing:</strong> for buying a paid invitation. Payment details are processed by Google.</li>
@@ -195,7 +199,7 @@
 
 <h2>8. Third parties and international transfers</h2>
 <ul>
-<li>Google Firebase (Firestore, Storage, Authentication, Cloud Functions, Hosting), Google AdMob and Google Play: Google Ireland Limited and Google LLC. <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
+<li>Google Firebase (Firestore, Storage, Authentication, Cloud Functions, Hosting, Crashlytics), Google AdMob and Google Play: Google Ireland Limited and Google LLC. <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
 <li>Invitation content is stored in the EU region. Advertising data may be processed by Google outside the EU (for example in the USA); these transfers rely on the safeguards Google uses (for example standard contractual clauses, the EU-US Data Privacy Framework). We do not sell data or pass it to third parties for purposes other than advertising.</li>
 </ul>
 
@@ -217,7 +221,7 @@
 </section>
 <section data-panel="de" lang="de" dir="ltr" data-title="Zarfla - Datenschutzerklärung · Demir Games Studio"><p class="back"><a href="/de/">Zurück zum Studio</a></p>
 <h1>Zarfla - Datenschutzerklärung</h1>
-<p class="updated">Gültig ab: 17. November 2026</p>
+<p class="updated">Gültig ab: 3. Dezember 2026</p>
 
 <h2>1. Kurz gesagt</h2>
 <p>Zarfla ist eine Android-App, mit der Sie eine digitale Einladung erstellen und per Link teilen können. Kurz zusammengefasst:</p>
@@ -238,6 +242,7 @@
 <li><strong>Inhalt der Einladung:</strong> die Angaben, die Sie beim Erstellen selbst eingeben: Namen, Datum und Uhrzeit, Ort und Adresse, Einladungstext, Programmablauf, Ihre WhatsApp-Nummer (wenn Sie sie angeben, damit Antworten Sie erreichen), ein Livestream-Link mit Hinweis, Geschenk-/IBAN-Angaben (Name des Kontoinhabers, IBAN, Bank; optional, bei kostenpflichtigen Einladungen) und die hochgeladenen Fotos. Livestream- und Geschenk-/IBAN-Angaben werden den Gästen in der Einladung angezeigt; jeder, der den Link kennt, kann sie also sehen. Zeigt Ihre Einladung Namen oder Fotos anderer Personen, sind Sie dafür verantwortlich, dass Sie deren Erlaubnis zur Weitergabe haben.</li>
 <li><strong>Anonyme Kennung:</strong> Die App nutzt die anonyme Anmeldung von Firebase Authentication. Wir fragen weder nach Ihrem Namen noch nach Ihrer E-Mail-Adresse; es wird eine zufällige Kennung erzeugt, mit der geprüft wird, dass eine Einladung Ihnen gehört. Sie legen kein Konto an.</li>
 <li><strong>Werbe-ID und Geräteinformationen:</strong> Wenn Werbung angezeigt wird, kann die AdMob-Software von Google die Werbe-ID und technische Geräteinformationen verarbeiten (Abschnitt 6).</li>
+<li><strong>Absturz- und Fehlerberichte:</strong> Stürzt die App ab oder tritt ein unerwarteter Fehler auf, sendet Firebase Crashlytics einen technischen Bericht: die Codezeilen, in denen der Fehler auftrat, App-Version, Gerätemodell, Android-Version, Speicher- und Datenträgerstatus sowie eine zufällige Installations-ID. Persönliche Angaben wie Einladungsinhalte, Namen oder Telefonnummern werden nicht in diese Berichte geschrieben (Abschnitt 6).</li>
 <li><strong>Aggregierte Tagesstatistiken:</strong> Auf unserem Server werden aus Einladungs- und Kaufdatensätzen nur Zahlen abgeleitet (zum Beispiel wie viele Einladungen pro Tag veröffentlicht wurden und welches Design, Layout und welche Sprache gewählt wurden). Diese Zahlen enthalten keine Kennung, keinen Namen, keine Telefonnummer, keinen Einladungslink und keine Bestellangaben und lassen sich keiner Person zuordnen (Abschnitt 6).</li>
 <li><strong>Zahlung:</strong> Eine kostenpflichtige Einladung wird über Google Play Billing gekauft. Ihre Karten- und Zahlungsdaten liegen bei Google, nicht bei uns; wir erfahren nur, dass ein Kauf abgeschlossen wurde. Um Käufe zu prüfen, eine doppelte Verwendung derselben Zahlung zu verhindern und Erstattungen zu bearbeiten, speichert unser Server einen Kaufdatensatz: Google-Play-Bestellnummer, Kaufzeitpunkt, Produkt, Länder-/Regionscode und Ihre anonyme Nutzer-ID. Das Zahlungstoken wird nicht im Klartext gespeichert (nur ein Hashwert). Der Datensatz wird nur so lange aufbewahrt, wie gesetzliche Aufbewahrungspflichten es verlangen, und für keinen anderen Zweck verwendet. Beim Paket „Hochzeitskette“ (3 Einladungsrechte) wird in derselben Kategorie der Kaufdatensätze zusätzlich ein Guthabendatensatz geführt, damit wir die gekauften Rechte bereitstellen können: die Zahl der verbleibenden Rechte und welche Einladungen Rechte verbraucht haben (nur mit Ihrer anonymen Nutzer-ID verknüpft). Es gilt derselbe Aufbewahrungsgrundsatz. Erstattet Google den Kauf, werden die zugehörigen Rechte entfernt und mit diesem Paket bezahlte Einladungen geschlossen.</li>
 </ul>
@@ -263,6 +268,7 @@
 <ul>
 <li><strong>Google AdMob:</strong> Nutzer, die nicht bezahlt haben, sehen in der App Bannerwerbung. Zum Ausspielen und Messen von Werbung und zur Missbrauchsabwehr kann die Software von Google die Werbe-ID, die IP-Adresse sowie Geräte- und App-Interaktionsdaten verarbeiten. Die Werbe-ID können Sie in den Android-Einstellungen (Google &gt; Werbung) zurücksetzen oder löschen.</li>
 <li><strong>Aggregierte Tagesstatistiken:</strong> Die App enthält keine Analyse-Software (wie Firebase Analytics). Stattdessen schreibt unser Server einmal täglich nur Summen (Anzahl je Art, Design, Layout, Sprache, Tarif, Produkt) aus Einladungs- und Kaufdatensätzen in einen getrennten Statistikdatensatz. Er enthält keine personenbezogenen Daten und keine Nutzerkennungen, lässt sich niemandem zuordnen und ist aus der App nicht abrufbar.</li>
+<li><strong>Firebase Crashlytics (Absturzberichte):</strong> dient dazu, die Stabilität der App zu überwachen und Fehler zu beheben. Berichte werden höchstens 90 Tage auf Google-Servern gespeichert, nicht für Werbung oder Profilbildung verwendet und enthalten weder Einladungsinhalte noch persönliche Angaben.</li>
 <li><strong>Erinnerungsbenachrichtigungen:</strong> Die App plant und zeigt Erinnerungen zu Ihrer Einladung (zum Beispiel die Zeit bis zur Feier) lokal auf Ihrem Gerät an. Diese Benachrichtigungen senden keine Daten vom Gerät und nutzen weder einen Server noch einen Push-Dienst. Ab Android 13 wird die Benachrichtigungsberechtigung nach Ihrer ersten kostenlosen Veröffentlichung angefragt; Sie können sie ablehnen oder Erinnerungen jederzeit in der App unter ⋯ &gt; Erinnerungen ausschalten.</li>
 <li><strong>Bewertung in der App:</strong> Gelegentlich kann der Bewertungsdialog von Google Play erscheinen. Google Play verwaltet den Dialog, und Ihre Bewertung bleibt zwischen Ihnen und Google; Zarfla erhält daraus keine Daten.</li>
 <li><strong>Google Play Billing:</strong> für den Kauf einer kostenpflichtigen Einladung. Zahlungsdaten verarbeitet Google.</li>
@@ -273,7 +279,7 @@
 
 <h2>8. Dritte und Übermittlung in Drittländer</h2>
 <ul>
-<li>Google Firebase (Firestore, Storage, Authentication, Cloud Functions, Hosting), Google AdMob und Google Play: Google Ireland Limited und Google LLC. <a href="https://policies.google.com/privacy">Datenschutzerklärung von Google</a>.</li>
+<li>Google Firebase (Firestore, Storage, Authentication, Cloud Functions, Hosting, Crashlytics), Google AdMob und Google Play: Google Ireland Limited und Google LLC. <a href="https://policies.google.com/privacy">Datenschutzerklärung von Google</a>.</li>
 <li>Einladungsinhalte werden in der EU-Region gespeichert. Werbedaten können von Google außerhalb der EU (zum Beispiel in den USA) verarbeitet werden; diese Übermittlungen stützen sich auf die von Google genutzten Garantien (zum Beispiel Standardvertragsklauseln, EU-US Data Privacy Framework). Wir verkaufen keine Daten und geben sie nicht zu anderen Zwecken als Werbung an Dritte weiter.</li>
 </ul>
 
@@ -295,7 +301,7 @@
 </section>
 <section data-panel="ar" lang="ar" dir="rtl" data-title="Zarfla - سياسة الخصوصية · Demir Games Studio"><p class="back"><a href="/ar/">العودة إلى الاستوديو</a></p>
 <h1>Zarfla - سياسة الخصوصية</h1>
-<p class="updated">تاريخ السريان: 17 نوفمبر 2026</p>
+<p class="updated">تاريخ السريان: 3 ديسمبر 2026</p>
 
 <h2>1. باختصار</h2>
 <p>Zarfla تطبيق أندرويد لإنشاء دعوة رقمية ومشاركتها عبر رابط. باختصار:</p>
@@ -316,6 +322,7 @@
 <li><strong>محتوى الدعوة:</strong> المعلومات التي تُدخلها بنفسك عند إعداد الدعوة: الأسماء، التاريخ والوقت، المكان والعنوان، نص الدعوة، برنامج الحفل، رقم واتساب الخاص بك (إذا أدخلته ليصلك الردّ)، ورابط البث المباشر مع ملاحظته، وبيانات الهدية/IBAN (اسم صاحب الحساب ورقم IBAN والمصرف؛ اختيارية في الدعوات المدفوعة)، والصور التي ترفعها. وتظهر بيانات البث المباشر والهدية/IBAN للضيوف في الدعوة، أي أن كل من يعرف الرابط يستطيع رؤيتها. إذا كانت دعوتك تتضمن أسماء أو صور أشخاص آخرين، فمسؤوليتك أن تحصل على إذنهم بمشاركتها.</li>
 <li><strong>معرّف مجهول:</strong> يستخدم التطبيق تسجيل الدخول المجهول في Firebase Authentication. لا نطلب اسمك ولا بريدك الإلكتروني؛ يُنشأ معرّف عشوائي يُستخدم للتحقق من أن الدعوة تخصّك. ولا تنشئ حسابًا.</li>
 <li><strong>معرّف الإعلانات ومعلومات الجهاز:</strong> عند عرض إعلان قد تعالج برمجيات Google AdMob معرّف الإعلانات ومعلومات تقنية عن الجهاز (القسم 6).</li>
+<li><strong>تقارير الأعطال والأخطاء:</strong> إذا تعطّل التطبيق أو حدث خطأ غير متوقع، يرسل Firebase Crashlytics تقريرًا تقنيًا يتضمن: أسطر الشيفرة التي حدث فيها الخطأ، وإصدار التطبيق، وطراز الجهاز، وإصدار أندرويد، وحالة الذاكرة والتخزين، ومعرّف تثبيت عشوائيًا. لا تُكتب في هذه التقارير أي معلومات شخصية مثل محتوى الدعوة أو الأسماء أو أرقام الهواتف (القسم 6).</li>
 <li><strong>إحصاءات يومية إجمالية:</strong> يستخلص خادمنا من سجلات الدعوات والشراء أعدادًا فقط (مثل عدد الدعوات المنشورة يوميًا والتصميم والتخطيط واللغة المختارة). لا تحتوي هذه الأعداد على معرّف أو اسم أو رقم هاتف أو رابط دعوة أو بيانات طلب، ولا يمكن ربطها بأي شخص (القسم 6).</li>
 <li><strong>الدفع:</strong> تُشترى الدعوة المدفوعة عبر الفوترة في Google Play. بيانات بطاقتك والدفع لدى Google وليست لدينا؛ نعلم فقط أن عملية الشراء تمّت. وللتحقق من عمليات الشراء ومنع استخدام الدفعة نفسها مرتين ومعالجة المبالغ المستردة، يحتفظ خادمنا بسجل شراء: رقم طلب Google Play، ووقت الشراء، والمنتج، ورمز البلد/المنطقة، ومعرّف المستخدم المجهول. لا يُخزَّن رمز الدفع بصيغته الأصلية (نحتفظ ببصمته فقط). يُحفظ هذا السجل طوال مدة الالتزامات القانونية للحفظ ولا يُستخدم لأي غرض آخر. وفي باقة «سلسلة الأعراس» (3 حقوق دعوة) يُحفظ أيضًا سجل رصيد ضمن فئة سجلات الشراء نفسها لنتمكن من تقديم الحقوق التي اشتريتها: عدد الحقوق المتبقية وأي الدعوات استخدمت حقوقًا (مرتبط بمعرّف المستخدم المجهول فقط). ويخضع لمبدأ الحفظ نفسه. وإذا استردّت Google مبلغ الشراء تُزال الحقوق المرتبطة به وتُغلق الدعوات التي دُفعت بهذه الباقة.</li>
 </ul>
@@ -341,6 +348,7 @@
 <ul>
 <li><strong>Google AdMob:</strong> يرى المستخدمون الذين لم يدفعوا إعلانات بانر داخل التطبيق. ولعرض الإعلانات وقياسها ومنع إساءة الاستخدام قد تعالج برمجيات Google معرّف الإعلانات وعنوان IP ومعلومات الجهاز والتفاعل مع التطبيق. يمكنك إعادة ضبط معرّف الإعلانات أو حذفه من إعدادات أندرويد (Google &gt; الإعلانات).</li>
 <li><strong>إحصاءات يومية إجمالية:</strong> لا يتضمن التطبيق أي برمجيات تحليلات (مثل Firebase Analytics). وبدلًا من ذلك يكتب خادمنا مرة واحدة يوميًا مجاميع فقط (أعداد حسب النوع والتصميم والتخطيط واللغة والخطة والمنتج) من سجلات الدعوات والشراء في سجل إحصاءات منفصل. لا يحتوي على بيانات شخصية ولا معرّفات مستخدمين، ولا يمكن ربطه بأحد ولا الوصول إليه من التطبيق.</li>
+<li><strong>Firebase Crashlytics (تقارير الأعطال):</strong> يُستخدم لمراقبة استقرار التطبيق وإصلاح الأخطاء. تُحفظ التقارير على خوادم Google لمدة أقصاها 90 يومًا، ولا تُستخدم للإعلانات أو لبناء الملفات التعريفية، ولا تحتوي على محتوى الدعوة أو أي معلومات شخصية.</li>
 <li><strong>إشعارات التذكير:</strong> يجدول التطبيق تذكيرات تخص دعوتك (مثل الوقت المتبقي للمناسبة) ويعرضها محليًا على جهازك. لا ترسل هذه الإشعارات أي بيانات خارج الجهاز ولا تستخدم خادمًا أو خدمة إشعارات. وعلى أندرويد 13 فما فوق يُطلب إذن الإشعارات بعد أول نشر مجاني لك؛ ويمكنك رفضه أو إيقاف التذكيرات في أي وقت من التطبيق عبر ⋯ &gt; التذكيرات.</li>
 <li><strong>التقييم داخل التطبيق:</strong> قد تظهر من وقت لآخر نافذة التقييم الخاصة بـ Google Play. تتولى Google Play إدارة النافذة، وتقييمك بينك وبين Google؛ ولا يتلقى Zarfla أي بيانات منها.</li>
 <li><strong>الفوترة في Google Play:</strong> لشراء دعوة مدفوعة. وتعالج Google بيانات الدفع.</li>
@@ -351,7 +359,7 @@
 
 <h2>8. الأطراف الثالثة والنقل إلى خارج البلد</h2>
 <ul>
-<li>Google Firebase (Firestore وStorage وAuthentication وCloud Functions وHosting) وGoogle AdMob وGoogle Play: شركتا Google Ireland Limited وGoogle LLC. <a href="https://policies.google.com/privacy">سياسة خصوصية Google</a>.</li>
+<li>Google Firebase (Firestore وStorage وAuthentication وCloud Functions وHosting وCrashlytics) وGoogle AdMob وGoogle Play: شركتا Google Ireland Limited وGoogle LLC. <a href="https://policies.google.com/privacy">سياسة خصوصية Google</a>.</li>
 <li>يُخزَّن محتوى الدعوة في منطقة الاتحاد الأوروبي. وقد تعالج Google بيانات الإعلانات خارج الاتحاد الأوروبي (مثل الولايات المتحدة)؛ وتستند عمليات النقل هذه إلى الضمانات التي تستخدمها Google (مثل البنود التعاقدية النموذجية وإطار خصوصية البيانات بين الاتحاد الأوروبي والولايات المتحدة). ولا نبيع البيانات ولا نمررها إلى أطراف ثالثة لغير غرض الإعلانات.</li>
 </ul>
 
@@ -374,7 +382,7 @@
 <section data-panel="es" lang="es" dir="ltr" data-title="Zarfla - Política de privacidad · Demir Games Studio"><p class="back"><a href="/es/">Volver al estudio</a></p>
 <h1>Zarfla - Política de privacidad</h1>
 <p class="updated"><strong>Traducción</strong> — the Turkish/English version prevails. En caso de discrepancia prevalece la versión en turco/inglés.</p>
-<p class="updated">Fecha de entrada en vigor: 17 de noviembre de 2026</p>
+<p class="updated">Fecha de entrada en vigor: 3 de diciembre de 2026</p>
 
 <h2>1. En resumen</h2>
 <p>Zarfla es una app para Android que sirve para crear una invitación digital y compartirla con un enlace. En resumen:</p>
@@ -395,6 +403,7 @@
 <li><strong>Contenido de la invitación:</strong> la información que escribes al preparar una invitación: nombres, fecha y hora, lugar y dirección, mensaje de la invitación, programa, tu número de WhatsApp (si lo indicas para que las respuestas te lleguen), un enlace y una nota de transmisión en vivo, los datos para regalos o IBAN (nombre del titular, IBAN, banco; opcionales, en invitaciones de pago) y las fotos que subes. Los datos de transmisión en vivo y de regalos o IBAN se muestran a los invitados en la invitación, de modo que cualquiera que tenga el enlace puede verlos. Si tu invitación muestra nombres o fotos de otras personas, eres responsable de contar con su permiso para compartirlos.</li>
 <li><strong>Identidad anónima:</strong> la app usa el inicio de sesión anónimo de Firebase Authentication. No pedimos tu nombre ni tu correo electrónico; se crea un identificador aleatorio que sirve para verificar que una invitación te pertenece. No creas una cuenta.</li>
 <li><strong>Identificador de publicidad e información del dispositivo:</strong> cuando se muestra un anuncio, el software AdMob de Google puede tratar el identificador de publicidad y datos técnicos del dispositivo (apartado 6).</li>
+<li><strong>Informes de fallos y errores:</strong> si la app se bloquea o se produce un error inesperado, Firebase Crashlytics envía un informe técnico: las líneas de código donde ocurrió el error, la versión de la app, el modelo del dispositivo, la versión de Android, el estado de la memoria y del almacenamiento y un identificador de instalación aleatorio. En estos informes no se escribe información personal como el contenido de la invitación, nombres o números de teléfono (sección 6).</li>
 <li><strong>Estadísticas diarias agregadas:</strong> en nuestro servidor solo se obtienen recuentos a partir de los registros de invitaciones y compras (por ejemplo, cuántas invitaciones se publicaron por día y qué diseño, disposición e idioma se eligieron). Estos recuentos no contienen identificadores, nombres, números de teléfono, enlaces de invitaciones ni datos de pedidos, y no se pueden vincular a ninguna persona (apartado 6).</li>
 <li><strong>Pago:</strong> una invitación de pago se compra mediante Google Play Billing. Los datos de tu tarjeta y de pago los conserva Google, no nosotros; solo sabemos que se completó una compra. Para verificar las compras, evitar que un mismo pago se use dos veces y gestionar reembolsos, nuestro servidor guarda un registro de compra: número de pedido de Google Play, hora de la compra, producto, código de país o región y tu identificador de usuario anónimo. El token de pago no se guarda en forma legible (solo un hash). Este registro se conserva durante el tiempo que exijan las obligaciones legales de conservación y no se usa para ningún otro fin. En el paquete «Trío de boda» (3 pases de invitación) se guarda un registro de pases en la misma categoría de registros de compra para poder entregarte los derechos adquiridos: el número de pases restantes y qué invitaciones usaron pases (vinculado solo a tu identificador de usuario anónimo). Sigue el mismo principio de conservación. Si Google reembolsa la compra, se eliminan los pases correspondientes y se cierran las invitaciones pagadas con ese paquete.</li>
 </ul>
@@ -420,6 +429,7 @@
 <ul>
 <li><strong>Google AdMob:</strong> los usuarios que no han pagado ven anuncios de banner en la app. Para mostrar y medir los anuncios y prevenir abusos, el software de Google puede tratar el identificador de publicidad, la dirección IP y datos de interacción con el dispositivo y la app. Puedes restablecer o eliminar el identificador de publicidad en los ajustes de Android (Google &gt; Anuncios).</li>
 <li><strong>Estadísticas diarias agregadas:</strong> la app no incluye software de analítica (como Firebase Analytics). En su lugar, una vez al día nuestro servidor escribe solo totales (recuentos por tipo, diseño, disposición, idioma, plan y producto) a partir de los registros de invitaciones y compras en un registro de estadísticas aparte. No contiene datos personales ni identificadores de usuario, no se puede vincular a nadie y no es accesible desde la app.</li>
+<li><strong>Firebase Crashlytics (informes de fallos):</strong> se usa para supervisar la estabilidad de la app y corregir errores. Los informes se conservan en los servidores de Google un máximo de 90 días; no se usan para publicidad ni para crear perfiles y no contienen el contenido de la invitación ni información personal.</li>
 <li><strong>Notificaciones de recordatorio:</strong> la app programa y muestra de forma local, en tu dispositivo, recordatorios sobre tu invitación (por ejemplo, el tiempo que falta para el evento). Estas notificaciones no envían datos fuera del dispositivo ni usan ningún servidor o servicio push. En Android 13 y versiones posteriores, el permiso de notificaciones se solicita después de tu primera publicación gratuita; puedes rechazarlo o desactivar los recordatorios en cualquier momento en la app, en ⋯ &gt; Recordatorios.</li>
 <li><strong>Reseña dentro de la app:</strong> de vez en cuando puede aparecer el cuadro de reseñas de Google Play. Google Play gestiona ese cuadro y tu calificación es un asunto entre tú y Google; Zarfla no recibe ningún dato de él.</li>
 <li><strong>Google Play Billing:</strong> para comprar una invitación de pago. Google procesa los datos de pago.</li>
@@ -430,7 +440,7 @@
 
 <h2>8. Terceros y transferencias internacionales</h2>
 <ul>
-<li>Google Firebase (Firestore, Storage, Authentication, Cloud Functions, Hosting), Google AdMob y Google Play: Google Ireland Limited y Google LLC. <a href="https://policies.google.com/privacy">Política de privacidad de Google</a>.</li>
+<li>Google Firebase (Firestore, Storage, Authentication, Cloud Functions, Hosting, Crashlytics), Google AdMob y Google Play: Google Ireland Limited y Google LLC. <a href="https://policies.google.com/privacy">Política de privacidad de Google</a>.</li>
 <li>El contenido de las invitaciones se almacena en la región de la UE. Google puede tratar los datos de publicidad fuera de la UE (por ejemplo, en EE. UU.); estas transferencias se apoyan en las garantías que usa Google (por ejemplo, cláusulas contractuales tipo, el Marco de Privacidad de Datos UE-EE. UU.). No vendemos datos ni los cedemos a terceros con fines distintos de la publicidad.</li>
 </ul>
 
@@ -453,7 +463,7 @@
 <section data-panel="pt" lang="pt" dir="ltr" data-title="Zarfla - Política de Privacidade · Demir Games Studio"><p class="back"><a href="/pt/">Voltar ao estúdio</a></p>
 <h1>Zarfla - Política de Privacidade</h1>
 <p class="updated"><strong>Tradução</strong> — the Turkish/English version prevails. Em caso de divergência, prevalece a versão em turco/inglês.</p>
-<p class="updated">Data de vigência: 17 de novembro de 2026</p>
+<p class="updated">Data de vigência: 3 de dezembro de 2026</p>
 
 <h2>1. Em resumo</h2>
 <p>O Zarfla é um app para Android que serve para criar um convite digital e compartilhá-lo por link. Em resumo:</p>
@@ -474,6 +484,7 @@
 <li><strong>Conteúdo do convite:</strong> as informações que você digita ao preparar um convite: nomes, data e horário, local e endereço, mensagem do convite, programação, seu número de WhatsApp (se você o informar para que as respostas cheguem até você), um link e uma observação de transmissão ao vivo, os dados para presentes ou IBAN (nome do titular, IBAN, banco; opcionais, em convites pagos) e as fotos que você envia. Os dados de transmissão ao vivo e de presentes ou IBAN são mostrados aos convidados no convite, portanto qualquer pessoa com o link pode vê-los. Se o seu convite mostrar nomes ou fotos de outras pessoas, você é responsável por ter a permissão delas para compartilhá-los.</li>
 <li><strong>Identidade anônima:</strong> o app usa o login anônimo do Firebase Authentication. Não pedimos seu nome nem seu e-mail; é criado um identificador aleatório, usado para verificar que um convite é seu. Você não cria uma conta.</li>
 <li><strong>ID de publicidade e informações do aparelho:</strong> quando um anúncio é exibido, o software AdMob do Google pode tratar o ID de publicidade e dados técnicos do aparelho (seção 6).</li>
+<li><strong>Relatórios de falhas e erros:</strong> se o app travar ou ocorrer um erro inesperado, o Firebase Crashlytics envia um relatório técnico: as linhas de código onde o erro ocorreu, a versão do app, o modelo do aparelho, a versão do Android, o estado da memória e do armazenamento e um identificador de instalação aleatório. Informações pessoais como o conteúdo do convite, nomes ou números de telefone não são gravadas nesses relatórios (seção 6).</li>
 <li><strong>Estatísticas diárias agregadas:</strong> em nosso servidor, apenas contagens são extraídas dos registros de convites e compras (por exemplo, quantos convites foram publicados por dia e qual design, layout e idioma foram escolhidos). Essas contagens não contêm ID, nome, número de telefone, link de convite nem dados de pedido e não podem ser associadas a nenhuma pessoa (seção 6).</li>
 <li><strong>Pagamento:</strong> um convite pago é comprado pelo Google Play Billing. Os dados do seu cartão e do pagamento ficam com o Google, não conosco; apenas sabemos que uma compra foi concluída. Para verificar compras, impedir que o mesmo pagamento seja usado duas vezes e tratar reembolsos, nosso servidor guarda um registro de compra: número do pedido do Google Play, horário da compra, produto, código do país/região e seu ID de usuário anônimo. O token de pagamento não é armazenado de forma legível (apenas um hash). Esse registro é mantido pelo tempo exigido pelas obrigações legais de guarda e não é usado para nenhuma outra finalidade. No pacote “Trio do Casamento” (3 Passes de Convite), um registro de passes é mantido na mesma categoria de registros de compra para que possamos entregar os direitos que você comprou: o número de passes restantes e quais convites usaram passes (associado apenas ao seu ID de usuário anônimo). Segue o mesmo princípio de guarda. Se o Google reembolsar a compra, os passes correspondentes são removidos e os convites pagos com esse pacote são encerrados.</li>
 </ul>
@@ -499,6 +510,7 @@
 <ul>
 <li><strong>Google AdMob:</strong> os usuários que não pagaram veem anúncios em banner no app. Para exibir e medir os anúncios e prevenir abusos, o software do Google pode tratar o ID de publicidade, o endereço IP e informações de interação com o aparelho e com o app. Você pode redefinir ou excluir o ID de publicidade nas configurações do Android (Google &gt; Anúncios).</li>
 <li><strong>Estatísticas diárias agregadas:</strong> o app não contém software de análise (como o Firebase Analytics). Em vez disso, uma vez por dia nosso servidor grava apenas totais (contagens por tipo, design, layout, idioma, plano e produto) a partir dos registros de convites e compras em um registro de estatísticas separado. Ele não contém dados pessoais nem IDs de usuário, não pode ser associado a ninguém e não pode ser acessado pelo app.</li>
+<li><strong>Firebase Crashlytics (relatórios de falhas):</strong> usado para monitorar a estabilidade do app e corrigir erros. Os relatórios ficam nos servidores do Google por no máximo 90 dias; não são usados para publicidade nem criação de perfis e não contêm o conteúdo do convite nem informações pessoais.</li>
 <li><strong>Notificações de lembrete:</strong> o app agenda e exibe localmente, no seu aparelho, lembretes sobre o seu convite (por exemplo, o tempo que falta para o evento). Essas notificações não enviam dados para fora do aparelho e não usam servidor nem serviço de push. No Android 13 e posteriores, a permissão de notificações é solicitada depois da sua primeira publicação grátis; você pode recusá-la ou desativar os lembretes a qualquer momento no app, em ⋯ &gt; Lembretes.</li>
 <li><strong>Avaliação no app:</strong> de vez em quando a caixa de avaliação do Google Play pode aparecer. O Google Play gerencia essa caixa e a sua nota é um assunto entre você e o Google; o Zarfla não recebe nenhum dado dela.</li>
 <li><strong>Google Play Billing:</strong> para comprar um convite pago. Os dados de pagamento são processados pelo Google.</li>
@@ -509,7 +521,7 @@
 
 <h2>8. Terceiros e transferências internacionais</h2>
 <ul>
-<li>Google Firebase (Firestore, Storage, Authentication, Cloud Functions, Hosting), Google AdMob e Google Play: Google Ireland Limited e Google LLC. <a href="https://policies.google.com/privacy">Política de Privacidade do Google</a>.</li>
+<li>Google Firebase (Firestore, Storage, Authentication, Cloud Functions, Hosting, Crashlytics), Google AdMob e Google Play: Google Ireland Limited e Google LLC. <a href="https://policies.google.com/privacy">Política de Privacidade do Google</a>.</li>
 <li>O conteúdo dos convites é armazenado na região da UE. Os dados de publicidade podem ser tratados pelo Google fora da UE (por exemplo, nos EUA); essas transferências se baseiam nas salvaguardas que o Google utiliza (por exemplo, cláusulas contratuais padrão, o Quadro de Privacidade de Dados UE-EUA). Não vendemos dados nem os repassamos a terceiros para fins diferentes de publicidade.</li>
 </ul>
 
@@ -532,7 +544,7 @@
 <section data-panel="id" lang="id" dir="ltr" data-title="Zarfla - Kebijakan Privasi · Demir Games Studio"><p class="back"><a href="/id/">Kembali ke studio</a></p>
 <h1>Zarfla - Kebijakan Privasi</h1>
 <p class="updated"><strong>Terjemahan</strong> — the Turkish/English version prevails. Jika terdapat perbedaan, versi bahasa Turki/Inggris yang berlaku.</p>
-<p class="updated">Tanggal berlaku: 17 November 2026</p>
+<p class="updated">Tanggal berlaku: 3 Desember 2026</p>
 
 <h2>1. Ringkasan</h2>
 <p>Zarfla adalah aplikasi Android untuk membuat undangan digital dan membagikannya lewat tautan. Singkatnya:</p>
@@ -553,6 +565,7 @@
 <li><strong>Isi undangan:</strong> informasi yang Anda isi sendiri saat menyiapkan undangan: nama, tanggal dan waktu, tempat dan alamat, pesan undangan, susunan acara, nomor WhatsApp Anda (jika Anda mengisinya agar balasan sampai kepada Anda), tautan dan catatan siaran langsung, data hadiah/IBAN (nama pemilik rekening, IBAN, bank; opsional, pada undangan berbayar), serta foto yang Anda unggah. Data siaran langsung dan hadiah/IBAN ditampilkan kepada tamu di dalam undangan, sehingga siapa pun yang memiliki tautan dapat melihatnya. Jika undangan Anda memuat nama atau foto orang lain, Anda bertanggung jawab memastikan Anda sudah mendapat izin mereka untuk membagikannya.</li>
 <li><strong>Identitas anonim:</strong> aplikasi menggunakan login anonim Firebase Authentication. Kami tidak meminta nama atau email Anda; sebuah ID acak dibuat dan digunakan untuk memverifikasi bahwa suatu undangan milik Anda. Anda tidak membuat akun.</li>
 <li><strong>ID iklan dan informasi perangkat:</strong> saat iklan ditampilkan, perangkat lunak AdMob dari Google dapat memproses ID iklan dan informasi teknis perangkat (bagian 6).</li>
+<li><strong>Laporan kerusakan dan kesalahan:</strong> jika aplikasi berhenti mendadak atau terjadi kesalahan yang tidak terduga, Firebase Crashlytics mengirim laporan teknis: baris kode tempat kesalahan terjadi, versi aplikasi, model perangkat, versi Android, status memori dan penyimpanan, serta ID instalasi acak. Informasi pribadi seperti isi undangan, nama, atau nomor telepon tidak ditulis ke dalam laporan ini (bagian 6).</li>
 <li><strong>Statistik harian agregat:</strong> di server kami hanya hitungan yang diturunkan dari catatan undangan dan pembelian (misalnya berapa undangan yang diterbitkan per hari serta desain, tata letak, dan bahasa apa yang dipilih). Hitungan ini tidak berisi ID, nama, nomor telepon, tautan undangan, maupun informasi pesanan, dan tidak dapat dikaitkan dengan orang mana pun (bagian 6).</li>
 <li><strong>Pembayaran:</strong> undangan berbayar dibeli melalui Google Play Billing. Data kartu dan pembayaran Anda disimpan oleh Google, bukan oleh kami; kami hanya mengetahui bahwa suatu pembelian telah selesai. Untuk memverifikasi pembelian, mencegah pembayaran yang sama dipakai dua kali, dan menangani pengembalian dana, server kami menyimpan catatan pembelian: nomor pesanan Google Play, waktu pembelian, produk, kode negara/wilayah, dan ID pengguna anonim Anda. Token pembayaran tidak disimpan dalam bentuk yang dapat dibaca (hanya hash). Catatan ini disimpan selama diwajibkan oleh ketentuan penyimpanan menurut hukum dan tidak digunakan untuk tujuan lain. Untuk paket “Trio Pernikahan” (3 Tiket Undangan), catatan tiket disimpan dalam kategori catatan pembelian yang sama agar kami dapat menyerahkan hak yang Anda beli: jumlah tiket yang tersisa dan undangan mana yang memakai tiket (hanya terkait dengan ID pengguna anonim Anda). Prinsip penyimpanannya sama. Jika Google mengembalikan dana pembelian, tiket terkait dihapus dan undangan yang dibayar dengan paket itu ditutup.</li>
 </ul>
@@ -578,6 +591,7 @@
 <ul>
 <li><strong>Google AdMob:</strong> pengguna yang belum membayar melihat iklan banner di aplikasi. Untuk menayangkan dan mengukur iklan serta mencegah penyalahgunaan, perangkat lunak Google dapat memproses ID iklan, alamat IP, serta informasi interaksi perangkat dan aplikasi. Anda dapat mengatur ulang atau menghapus ID iklan di pengaturan Android (Google &gt; Iklan).</li>
 <li><strong>Statistik harian agregat:</strong> aplikasi tidak memuat perangkat lunak analitik (seperti Firebase Analytics). Sebagai gantinya, sekali sehari server kami menulis hanya total (hitungan per jenis, desain, tata letak, bahasa, paket, dan produk) dari catatan undangan dan pembelian ke dalam catatan statistik terpisah. Catatan itu tidak berisi data pribadi atau ID pengguna, tidak dapat dikaitkan dengan siapa pun, dan tidak dapat diakses dari aplikasi.</li>
+<li><strong>Firebase Crashlytics (laporan kerusakan):</strong> digunakan untuk memantau stabilitas aplikasi dan memperbaiki kesalahan. Laporan disimpan di server Google paling lama 90 hari; tidak digunakan untuk iklan atau pembuatan profil dan tidak berisi isi undangan maupun informasi pribadi.</li>
 <li><strong>Notifikasi pengingat:</strong> aplikasi menjadwalkan dan menampilkan pengingat tentang undangan Anda (misalnya sisa waktu menuju acara) secara lokal di perangkat Anda. Notifikasi ini tidak mengirim data ke luar perangkat dan tidak memakai server atau layanan push. Pada Android 13 ke atas, izin notifikasi diminta setelah publikasi gratis pertama Anda; Anda dapat menolaknya atau mematikan pengingat kapan saja di aplikasi pada ⋯ &gt; Pengingat.</li>
 <li><strong>Ulasan dalam aplikasi:</strong> sesekali kotak ulasan Google Play dapat muncul. Google Play mengelola kotak tersebut dan penilaian Anda adalah urusan antara Anda dan Google; Zarfla tidak menerima data apa pun darinya.</li>
 <li><strong>Google Play Billing:</strong> untuk membeli undangan berbayar. Data pembayaran diproses oleh Google.</li>
@@ -588,7 +602,7 @@
 
 <h2>8. Pihak ketiga dan transfer internasional</h2>
 <ul>
-<li>Google Firebase (Firestore, Storage, Authentication, Cloud Functions, Hosting), Google AdMob, dan Google Play: Google Ireland Limited dan Google LLC. <a href="https://policies.google.com/privacy">Kebijakan Privasi Google</a>.</li>
+<li>Google Firebase (Firestore, Storage, Authentication, Cloud Functions, Hosting, Crashlytics), Google AdMob, dan Google Play: Google Ireland Limited dan Google LLC. <a href="https://policies.google.com/privacy">Kebijakan Privasi Google</a>.</li>
 <li>Isi undangan disimpan di wilayah UE. Data iklan dapat diproses oleh Google di luar UE (misalnya di AS); transfer ini bergantung pada pengamanan yang digunakan Google (misalnya klausul kontrak standar, EU-US Data Privacy Framework). Kami tidak menjual data atau meneruskannya kepada pihak ketiga untuk tujuan selain periklanan.</li>
 </ul>
 
