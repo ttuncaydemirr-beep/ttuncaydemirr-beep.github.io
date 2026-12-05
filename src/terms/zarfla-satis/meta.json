@@ -1,0 +1,11 @@
+{
+  "slug": "zarfla-satis",
+  "name": "Zarfla",
+  "package": "com.demirgamesstudio.zarfla",
+  "titles": {
+    "tr": "Zarfla - Mesafeli Satış Ön Bilgilendirme ve İade Koşulları",
+    "en": "Zarfla - Distance Sales Information and Refund Terms",
+    "de": "Zarfla - Informationen zum Fernabsatz und Erstattungsbedingungen",
+    "ar": "Zarfla - معلومات البيع عن بُعد وشروط الاسترداد"
+  }
+}

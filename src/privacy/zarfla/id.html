@@ -1,6 +1,6 @@
 <h1>Zarfla - Kebijakan Privasi</h1>
 <p class="updated"><strong>Terjemahan</strong> — the Turkish/English version prevails. Jika terdapat perbedaan, versi bahasa Turki/Inggris yang berlaku.</p>
-<p class="updated">Tanggal berlaku: 17 November 2026</p>
+<p class="updated">Tanggal berlaku: 3 Desember 2026</p>
 
 <h2>1. Ringkasan</h2>
 <p>Zarfla adalah aplikasi Android untuk membuat undangan digital dan membagikannya lewat tautan. Singkatnya:</p>
@@ -21,6 +21,7 @@
 <li><strong>Isi undangan:</strong> informasi yang Anda isi sendiri saat menyiapkan undangan: nama, tanggal dan waktu, tempat dan alamat, pesan undangan, susunan acara, nomor WhatsApp Anda (jika Anda mengisinya agar balasan sampai kepada Anda), tautan dan catatan siaran langsung, data hadiah/IBAN (nama pemilik rekening, IBAN, bank; opsional, pada undangan berbayar), serta foto yang Anda unggah. Data siaran langsung dan hadiah/IBAN ditampilkan kepada tamu di dalam undangan, sehingga siapa pun yang memiliki tautan dapat melihatnya. Jika undangan Anda memuat nama atau foto orang lain, Anda bertanggung jawab memastikan Anda sudah mendapat izin mereka untuk membagikannya.</li>
 <li><strong>Identitas anonim:</strong> aplikasi menggunakan login anonim Firebase Authentication. Kami tidak meminta nama atau email Anda; sebuah ID acak dibuat dan digunakan untuk memverifikasi bahwa suatu undangan milik Anda. Anda tidak membuat akun.</li>
 <li><strong>ID iklan dan informasi perangkat:</strong> saat iklan ditampilkan, perangkat lunak AdMob dari Google dapat memproses ID iklan dan informasi teknis perangkat (bagian 6).</li>
+<li><strong>Laporan kerusakan dan kesalahan:</strong> jika aplikasi berhenti mendadak atau terjadi kesalahan yang tidak terduga, Firebase Crashlytics mengirim laporan teknis: baris kode tempat kesalahan terjadi, versi aplikasi, model perangkat, versi Android, status memori dan penyimpanan, serta ID instalasi acak. Informasi pribadi seperti isi undangan, nama, atau nomor telepon tidak ditulis ke dalam laporan ini (bagian 6).</li>
 <li><strong>Statistik harian agregat:</strong> di server kami hanya hitungan yang diturunkan dari catatan undangan dan pembelian (misalnya berapa undangan yang diterbitkan per hari serta desain, tata letak, dan bahasa apa yang dipilih). Hitungan ini tidak berisi ID, nama, nomor telepon, tautan undangan, maupun informasi pesanan, dan tidak dapat dikaitkan dengan orang mana pun (bagian 6).</li>
 <li><strong>Pembayaran:</strong> undangan berbayar dibeli melalui Google Play Billing. Data kartu dan pembayaran Anda disimpan oleh Google, bukan oleh kami; kami hanya mengetahui bahwa suatu pembelian telah selesai. Untuk memverifikasi pembelian, mencegah pembayaran yang sama dipakai dua kali, dan menangani pengembalian dana, server kami menyimpan catatan pembelian: nomor pesanan Google Play, waktu pembelian, produk, kode negara/wilayah, dan ID pengguna anonim Anda. Token pembayaran tidak disimpan dalam bentuk yang dapat dibaca (hanya hash). Catatan ini disimpan selama diwajibkan oleh ketentuan penyimpanan menurut hukum dan tidak digunakan untuk tujuan lain. Untuk paket “Trio Pernikahan” (3 Tiket Undangan), catatan tiket disimpan dalam kategori catatan pembelian yang sama agar kami dapat menyerahkan hak yang Anda beli: jumlah tiket yang tersisa dan undangan mana yang memakai tiket (hanya terkait dengan ID pengguna anonim Anda). Prinsip penyimpanannya sama. Jika Google mengembalikan dana pembelian, tiket terkait dihapus dan undangan yang dibayar dengan paket itu ditutup.</li>
 </ul>
@@ -46,6 +47,7 @@
 <ul>
 <li><strong>Google AdMob:</strong> pengguna yang belum membayar melihat iklan banner di aplikasi. Untuk menayangkan dan mengukur iklan serta mencegah penyalahgunaan, perangkat lunak Google dapat memproses ID iklan, alamat IP, serta informasi interaksi perangkat dan aplikasi. Anda dapat mengatur ulang atau menghapus ID iklan di pengaturan Android (Google &gt; Iklan).</li>
 <li><strong>Statistik harian agregat:</strong> aplikasi tidak memuat perangkat lunak analitik (seperti Firebase Analytics). Sebagai gantinya, sekali sehari server kami menulis hanya total (hitungan per jenis, desain, tata letak, bahasa, paket, dan produk) dari catatan undangan dan pembelian ke dalam catatan statistik terpisah. Catatan itu tidak berisi data pribadi atau ID pengguna, tidak dapat dikaitkan dengan siapa pun, dan tidak dapat diakses dari aplikasi.</li>
+<li><strong>Firebase Crashlytics (laporan kerusakan):</strong> digunakan untuk memantau stabilitas aplikasi dan memperbaiki kesalahan. Laporan disimpan di server Google paling lama 90 hari; tidak digunakan untuk iklan atau pembuatan profil dan tidak berisi isi undangan maupun informasi pribadi.</li>
 <li><strong>Notifikasi pengingat:</strong> aplikasi menjadwalkan dan menampilkan pengingat tentang undangan Anda (misalnya sisa waktu menuju acara) secara lokal di perangkat Anda. Notifikasi ini tidak mengirim data ke luar perangkat dan tidak memakai server atau layanan push. Pada Android 13 ke atas, izin notifikasi diminta setelah publikasi gratis pertama Anda; Anda dapat menolaknya atau mematikan pengingat kapan saja di aplikasi pada ⋯ &gt; Pengingat.</li>
 <li><strong>Ulasan dalam aplikasi:</strong> sesekali kotak ulasan Google Play dapat muncul. Google Play mengelola kotak tersebut dan penilaian Anda adalah urusan antara Anda dan Google; Zarfla tidak menerima data apa pun darinya.</li>
 <li><strong>Google Play Billing:</strong> untuk membeli undangan berbayar. Data pembayaran diproses oleh Google.</li>
@@ -56,7 +58,7 @@
 
 <h2>8. Pihak ketiga dan transfer internasional</h2>
 <ul>
-<li>Google Firebase (Firestore, Storage, Authentication, Cloud Functions, Hosting), Google AdMob, dan Google Play: Google Ireland Limited dan Google LLC. <a href="https://policies.google.com/privacy">Kebijakan Privasi Google</a>.</li>
+<li>Google Firebase (Firestore, Storage, Authentication, Cloud Functions, Hosting, Crashlytics), Google AdMob, dan Google Play: Google Ireland Limited dan Google LLC. <a href="https://policies.google.com/privacy">Kebijakan Privasi Google</a>.</li>
 <li>Isi undangan disimpan di wilayah UE. Data iklan dapat diproses oleh Google di luar UE (misalnya di AS); transfer ini bergantung pada pengamanan yang digunakan Google (misalnya klausul kontrak standar, EU-US Data Privacy Framework). Kami tidak menjual data atau meneruskannya kepada pihak ketiga untuk tujuan selain periklanan.</li>
 </ul>
 
