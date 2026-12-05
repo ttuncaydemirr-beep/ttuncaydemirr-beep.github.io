@@ -38,9 +38,8 @@ apps_by_slug = {a["slug"]: a for a in content["apps"]}
 
 # Sahibin kuralı: sarı ile lacivert hiçbir yerde yan yana gelmez. Aşağıdaki ekran görüntülerinde lacivert zemin üstünde
 # sarı öğe var; dosyalar silinmez ama sitede gösterilmez (uygulamanın kendi arayüzü düzeltilince listeden çıkarılır).
-# LiD Koçu 2 (5 Aralık 2026): mavi yanında sarı çizgi; yeni orkide çekimler gelince değiştirilecek.
 # Biçim: (slug, görüntü numarası) -> src/shots/<slug>/<dil>-<numara>.webp
-SKIP_SHOTS = {("bereket-ciftligi", 1), ("bereket-ciftligi", 2), ("lid-kocu", 1), ("lid-kocu", 2)}
+SKIP_SHOTS = {("bereket-ciftligi", 1), ("bereket-ciftligi", 2)}
 
 # Tema: kayıtlı seçim (ya da ?theme=dark|light) sayfa boyanmadan önce uygulanır.
 THEME_BOOT = ('<script>try{var t=localStorage.getItem("dgs-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}'
