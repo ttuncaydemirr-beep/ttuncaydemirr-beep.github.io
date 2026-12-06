@@ -40,9 +40,9 @@
 
     /* ---------- izometrik ızgara ---------- */
     fayans: { w: 64, h: 32 },   // 2:1 fayans
-    adim: 3.4,                  // iki fabrika yuvası arası (fayans): bina alanı + yol şeridi
+    adim: 3.9,                  // iki fabrika yuvası arası (fayans): bina alanı + yol şeridi
     yolGenis: 0.7,              // yol şeridi genişliği (fayans)
-    adaKenar: 0.9,              // son yuva yolundan ada kenarına boşluk (fayans)
+    adaKenar: 0.7,              // son yuva yolundan ada kenarına boşluk (fayans)
     adaDerinlik: 20,            // adanın toprak kalınlığı (px)
     kenarKalin: 1.3,            // 3 tonlu yüzeylerin ince kenar çizgisi (px)
 
@@ -266,7 +266,7 @@
     /* ---------- bayraklar / ayarlar ---------- */
     sahne: {
       darGenislik: 520,             // bu genişlikten dar kapta: yüksek kutu + başlangıç yakınlaştırması
-      darOran: 0.78, darZoom: 1.3, genisZoom: 1.1,
+      darOran: 0.68, darZoom: 1.0, genisZoom: 1.1,
       zoomMin: 0.8,                 // sığdırma ölçeğine göre
       zoomMax: 4,
       zoomAdim: 1.4,
