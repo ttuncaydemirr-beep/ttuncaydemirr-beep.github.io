@@ -79,7 +79,9 @@
       direk: '#E9E1D8',                      // bayrak direği
       isciRenkleri: ['#E4572E', '#D62839', '#2E9E6B', '#8E8A88', '#F08A24'],   // kırmızı/turuncu/yeşil/gri
       /* Matbaa (Zamanname): krem tuğla duvar + kırmızı çatı + altın süs; mürekkep sıcak koyu kahve (lacivert YOK) */
-      matDuvar: '#EFD9B0', matCati: '#B3102F', kagit: '#FFF6E2', murekkep: '#3A2A24'
+      matDuvar: '#EFD9B0', matCati: '#B3102F', kagit: '#FFF6E2', murekkep: '#3A2A24',
+      /* Stüdyo (YouTube): sıcak krem hangar duvar + parlak kırmızı çatı/oynat düğmesi + altın süs. Lacivert/koyu mavi YOK. */
+      stuDuvar: '#F2DEBB', stuCati: '#C8102E', stuOynat: '#D91E2E', stuRec: '#FF3B30', stuIsik: '#FFF1CF'
     },
 
     /* ---------- gökyüzü ve gündüz/gece ---------- */
@@ -127,6 +129,26 @@
       kagitSayi: 5                      // uçuşan kâğıt adedi (son veri gününde tıklama varsa)
     },
 
+    /* ---------- Stüdyo (YouTube kanalı "Fındık'ın Masal Ormanı") ----------
+       Boy: abone sayısı. <1 → inşaat panosu, 1–99 → seviye 1, 100–999 → 2, ≥1000 → 3 (1000 = YouTube ortaklık eşiği).
+       Veri hiç yoksa (youtube dosyaları 404/boş) stüdyo çizilmez.
+       Canlı: en yeni video son 'canliGun' gün içindeyse çatı ışıkları yanıp söner, ışık demetleri süpürür.
+       Yeri: bayrak meydanından ayrı bir köşede (adanın ekrandaki SOL köşesi), ada o köşeye 'uzat' fayans büyür. */
+    studyo: {
+      ad: 'Fındık',
+      renk: '#C8102E',
+      esikler: [1, 100, 1000],
+      olcu: [
+        null,
+        { w: 1.75, d: 1.4, h: 30, cati: 12 },
+        { w: 2.0, d: 1.6, h: 35, cati: 13 },
+        { w: 2.25, d: 1.8, h: 40, cati: 14 }
+      ],
+      canliGun: 2,                    // en yeni video bu kadar gün içindeyse "canlı yayın" ışıkları
+      alan: { goster: true, kose: 'on', uzat: 2, boyut: 2.7, pay: 0.35 },
+      isikOpaklik: { gece: 0.34, gunduz: 0.2 }
+    },
+
     /* ---------- veri → görsel eşleme sabitleri ---------- */
     esle: {
       /* son 7 günlük günlük kurulum toplamı → duman parçacığı sayısı (en çok 4) */
@@ -159,6 +181,8 @@
       isaretNabiz: 1.3,
       isaretSalinim: 2.8,
       vinc: 7,
+      rec: 1.1,                     // stüdyo "REC" ışığı yanıp sönme döngüsü
+      isikSavur: 4.2,               // stüdyo ışık demetlerinin süpürme döngüsü
       pres: 0.9,                    // matbaa baskı tablası döngüsü
       kagit: 3.4,                   // uçan kâğıt döngüsü
       bulut: [60, 110],
@@ -191,9 +215,11 @@
       yaziGece: '#F6E6BE',          // gecede biraz kısık
       kenar: 0.5,                   // damla kenar: çatı renginin bu oranda koyusu (0..1)
       kenarKay: 0.9,                // damla kenar kayması (px, yazı düzleminde aşağı)
+      cerceve: 0.16,                // dış çerçeve kalınlığı (harf boyunun oranı): harfin çevresi koyu hat → krem duvar/HQ üstünde de okunur
+      cerceveKoyu: 0.62,            // çerçeve rengi: çatı renginin bu oranda koyusu
       enBuyuk: 15,                  // en büyük harf boyu (px)
       enKucuk: 5.5,                 // altına inmez → ad kısaltılır
-      doluluk: 0.88,                // çatı genişliğinin yazıya ayrılan oranı
+      doluluk: 0.96,                // çatı genişliğinin yazıya ayrılan oranı
       harfAralik: 0.012,            // em
       altinYazi: '#FDB912'          // HQ çatısı: altın harf
     },
@@ -264,6 +290,13 @@
       return n < e[0] ? 1 : n < e[1] ? 2 : n < e[2] ? 3 : 4;
     },
 
+    /* Stüdyo seviyesi: abone sayısı (0 = inşaat panosu) */
+    studyoSeviye: function (n) {
+      if (typeof n !== 'number' || !isFinite(n)) return 0;
+      var e = T.studyo.esikler;
+      return n < e[0] ? 0 : n < e[1] ? 1 : n < e[2] ? 2 : 3;
+    },
+
     /* Matbaa seviyesi: son 28 günlük tıklama (0 = veri yok → inşaat alanı) */
     matbaaSeviye: function (n) {
       if (typeof n !== 'number' || !isFinite(n)) return 0;
@@ -306,7 +339,7 @@
       for (k in T.renk) r[k] = T.renk[k];
       var s = T.sezonlar[ad] || {};
       for (k in s) r[k] = s[k];
-      var canli = { bayrakRenk: 1, yesil: 1, sari: 1, kirmizi: 1, gri: 1, altin: 1, cevre: 1, etiketZemin: 1, isciRenkleri: 1, cicek: 1, kar: 1 };
+      var canli = { bayrakRenk: 1, yesil: 1, sari: 1, kirmizi: 1, gri: 1, altin: 1, cevre: 1, etiketZemin: 1, isciRenkleri: 1, cicek: 1, kar: 1, stuRec: 1, stuIsik: 1, stuOynat: 1 };
       var C = { gece: !!gece, sezon: ad, kar: !!r.kar, tema: T };
       var mix = function (h) { return gece ? karistir(h, T.gece.renk, T.gece.karisim) : h; };
       for (k in r) {
@@ -322,6 +355,7 @@
       C.tFabDuvarlar = C.fabDuvarlar.map(ton); C.tFabCatilar = C.fabCatilar.map(ton);
       C.tPlaza = ton(C.plaza);
       C.tMatDuvar = ton(C.matDuvar); C.tMatCati = ton(C.matCati); C.tKagit = ton(C.kagit);
+      C.tStuDuvar = ton(C.stuDuvar); C.tStuCati = ton(C.stuCati); C.tStuOynat = ton(C.stuOynat);
       C.tAltin = ton(C.altin); C.tKapi = ton(C.kapi); C.tMetal = ton(C.metal);
       C.tToprak = ton(C.toprak); C.tYol = ton(C.yol); C.tKutu = ton(C.kutu);
       C.pencere = gece ? T.gece.pencere : C.cam;

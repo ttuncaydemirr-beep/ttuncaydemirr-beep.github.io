@@ -877,11 +877,12 @@ const KPI_APP=[['Şu an yüklü (cihaz)','installed',fN],['Toplam yükleyen','to
 function renderYerleske(){
   try{
     const Y=window.Yerleske;if(!Y||!M)return;
-    Y.goster($('#yerleskeGovde'),Y.modeldenVeri(M,{qual,short,site:siteYerleske()}),{
+    Y.goster($('#yerleskeGovde'),Y.modeldenVeri(M,{qual,short,site:siteYerleske(),yt:ytYerleske()}),{
       bas:$('#yerleskeBas'),ozet:$('#yerleskeOzet'),
       uygulamayaGit:id=>{S.detail=id;go('uygulamalar');try{setTimeout(()=>{const el=$('#appDetail');if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'})},60)}catch(e){}},
       gelireGit:()=>go('gelir'),
-      siteyeGit:()=>go('site')
+      siteyeGit:()=>go('site'),
+      kanalaGit:()=>go('kanal')
     });
   }catch(e){try{console.error('yerleşke hatası:',e&&e.message)}catch(x){}}
 }
@@ -1227,6 +1228,22 @@ function sBucket(ar,a,e,b){const o=[];for(let i=a;i<e;i+=b){let t=0,any=false;fo
 function sLabels(s,a,e,b){const l=[];for(let i=a;i<e;i+=b)l.push(fmtDay(s.S0+i,b===7?{day:'numeric',month:'short',year:'2-digit'}:{day:'numeric',month:'short'}));return l}
 function siteEmptyNote(err){return err&&!/henüz kurulmadı/.test(err)?`<br><span class="muted">Son deneme: ${esc(err.length>140?err.slice(0,139)+'…':err)}</span>`:''}
 
+/* Yerleşke için nötr özet (stüdyo): YouTube verisi hiç yoksa null → stüdyo çizilmez.
+   abone: güncel abone; izlenme7: veri ekseninin son 7 günü; yeniGun: en yeni videonun (en_iyi listelerindeki en büyük tarih)
+   bugünden kaç gün önce yayınlandığı. Liste boşsa yedek: son günde (≤1 gün önce) izlenme varsa 0 (canlı) sayılır. */
+function ytYerleske(){
+  const y=M&&M.yt;
+  if(!y||!y.has)return null;
+  const ab=isNum(obj(y.esik.abone).mevcut)?y.esik.abone.mevcut:(isNum(y.kanal.abone)?y.kanal.abone:null);
+  const bugun=Math.floor(Date.now()/864e5);
+  let enYeni=NaN;
+  y.best.son28.concat(y.best.tum).forEach(v=>{const n=dn(v.tarih);if(!isNaN(n)&&(isNaN(enYeni)||n>enYeni))enYeni=n});
+  let yeniGun=isNaN(enYeni)?null:bugun-enYeni;
+  if(yeniGun===null&&y.hasDaily&&bugun-y.E0<=1&&y.v[y.N-1]>0)yeniGun=0;
+  let i7=null;
+  if(y.hasDaily){i7=0;for(let i=Math.max(0,y.N-7);i<y.N;i++)i7+=y.v[i]||0}
+  return {var:isNum(ab),abone:isNum(ab)?ab:null,izlenme7:i7,yeniGun};
+}
 /* Yerleşke için nötr özet (matbaa): son veri gününe göre */
 function siteYerleske(){
   const s=M&&M.site;

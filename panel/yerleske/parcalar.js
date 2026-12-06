@@ -119,9 +119,15 @@
     var dolgu = o.renk || (C.gece ? th.yaziGece : th.yazi), kenar = o.kenar || T.koyu(o.cati || C.fabCati, th.kenar);
     var ls = ' style="font-family:' + T.yazi.baslik + ';font-weight:600;letter-spacing:' + f(fs * th.harfAralik) + 'px"';
     var tx = '', i;
+    /* okunurluk: harfin çevresinde koyu çerçeve hattı (çatı dışına/krem duvara/HQ'ya taşsa da harf kaybolmaz) */
+    var cerceve = T.koyu(o.cati || C.fabCati, th.cerceveKoyu), cw = f(Math.max(1.4, fs * th.cerceve));
     for (i = 0; i < n; i++) {
       var yb = -tb * Lp - (n - 1 - i) * fs * 1.02 - fs * 0.2;      // taban çizgisi (yerel y, yukarı negatif)
-      tx += '<text x="0" y="' + f(yb + th.kenarKay) + '" font-size="' + f(fs) + '" fill="' + kenar + '">' + esc(best.s[i]) + '</text>';
+      tx += '<text x="0" y="' + f(yb + th.kenarKay) + '" font-size="' + f(fs) + '" fill="' + kenar + '" stroke="' + kenar + '" stroke-width="' + cw + '" stroke-linejoin="round">' + esc(best.s[i]) + '</text>';
+    }
+    for (i = 0; i < n; i++) {
+      var yb3 = -tb * Lp - (n - 1 - i) * fs * 1.02 - fs * 0.2;
+      tx += '<text x="0" y="' + f(yb3) + '" font-size="' + f(fs) + '" fill="' + cerceve + '" stroke="' + cerceve + '" stroke-width="' + cw + '" stroke-linejoin="round">' + esc(best.s[i]) + '</text>';
     }
     for (i = 0; i < n; i++) {
       var yb2 = -tb * Lp - (n - 1 - i) * fs * 1.02 - fs * 0.2;
@@ -149,6 +155,9 @@
         '<polyline points="' + f(x0 + 3.5) + ',-1.6 ' + f(x0 + 6.5) + ',-1.6" stroke="' + pk.yazi + '" stroke-width=".8" fill="none"/>' +
         '<polyline points="' + f(x0 + 3.5) + ',.2 ' + f(x0 + 6.5) + ',.2" stroke="' + pk.yazi + '" stroke-width=".8" fill="none"/>' +
         '<polyline points="' + f(x0 + 3.5) + ',1.9 ' + f(x0 + 5.4) + ',1.9" stroke="' + pk.yazi + '" stroke-width=".8" fill="none"/>';
+    } else if (o.ikon === 'oynat') {
+      ik = '<rect x="' + f(x0 + 1.8) + '" y="-3.5" width="7.2" height="7" rx="2" fill="' + C.stuOynat + '" stroke="' + pk.kenar + '" stroke-width=".8"/>' +
+        '<polygon points="' + f(x0 + 4.3) + ',-1.8 ' + f(x0 + 4.3) + ',1.8 ' + f(x0 + 7) + ',0" fill="' + pk.zemin + '"/>';
     } else if (o.ikon === 'para') {
       ik = '<circle cx="' + f(x0 + 6.4) + '" cy="0" r="3.6" fill="' + pk.altin + '" stroke="' + pk.kenar + '" stroke-width=".9"/>' +
         '<polyline points="' + f(x0 + 6.4) + ',-1.8 ' + f(x0 + 6.4) + ',1.8" stroke="' + pk.kenar + '" stroke-width=".9"/>';
@@ -285,16 +294,18 @@
     var wall = C.tFabDuvarlar[vy % C.tFabDuvarlar.length], roof = C.tFabCatilar[(vy * 5 + Math.floor(vy / 3)) % C.tFabCatilar.length];
     var acc = C.tAltin;                       // çatı şeridi: kırmızı yanında altın (sarı+kırmızı)
     var aksanRenk = C.gece ? T.karistir(o.aksan, T.gece.renk, 0.2) : o.aksan;
-    var s = '', bacalar = [], B, ust, yuz = null, rozet = null, pkM = o.sayi != null ? String(o.sayi) : '';
+    var s = '', late = '', bacalar = [], B, ust, yuz = null, rozet = null, pkM = o.sayi != null ? String(o.sayi) : '';
     /* cihaz sayısı plaketi: ön (sol) duvarda, penceresiz sağ yarıda; duvar düzlemine eğik */
     function duvarPlaket(Bx, u) {
       if (!pkM) return '';
       var p = pt(Bx.x + u * Bx.w, Bx.y + Bx.d, Bx.zb + T.plaket.boy / 2 + 0.6);
-      return plaket(C, { x: p[0], y: p[1], metin: pkM, ikon: 'tel', yon: 'sol', maxW: Bx.w * TW / 2 * 0.62 }).svg;
+      late += plaket(C, { x: p[0], y: p[1], metin: pkM, ikon: 'tel', yon: 'sol', maxW: Bx.w * TW / 2 * 0.62 }).svg;   // plaket + çatı adı sahnenin geç katmanında (önündeki parçalar kapatamaz)
+      return '';
     }
     /* çatı adı (boyalı) */
     function catiAdi(G, t0, t1, s0, s1) {
-      return o.ad ? catiYazi(C, G, o.ad, { cati: roof.sol, t0: t0, t1: t1, s0: s0, s1: s1 }).svg : '';
+      if (o.ad) late += catiYazi(C, G, o.ad, { cati: roof.sol, t0: t0, t1: t1, s0: s0, s1: s1 }).svg;
+      return '';
     }
     /* uygulamanın vurgu rengi yalnızca duvarda ince bir tabela şeridi (büyük yüzeyde kullanılmaz) */
     function tabela(Bx) {
@@ -394,7 +405,7 @@
       rozet = pt(K.x + K.w / 2, K.y + K.d / 2, 58 + 20);
       ust = pt(x + w - 0.3, hy + hd + 0.25, 82);
     }
-    return { svg: s, ust: ust, bacalar: bacalar, ayak: pt(cx + w / 2, cy + d / 2, 0), olcu: m, rozet: rozet || ust, yuz: yuz };
+    return { svg: s, late: late, ust: ust, bacalar: bacalar, ayak: pt(cx + w / 2, cy + d / 2, 0), olcu: m, rozet: rozet || ust, yuz: yuz };
   }
 
   /* Merkez bina (HQ) — çatıda "Demir Games Studio" yazısı, saat kulesi ve bayrak */
@@ -450,11 +461,12 @@
       '<ellipse cx="' + f(tp[0] - 2.5) + '" cy="' + f(tp[1] - 4) + '" rx="5.2" ry="2.6" fill="' + C.altin + '" stroke="' + C.tAltin.kenar + '" stroke-width="1"/>' +
       '<ellipse cx="' + f(tp[0] + 3.2) + '" cy="' + f(tp[1] - 5.8) + '" rx="4.4" ry="2.2" fill="' + C.tAltin.ust + '" stroke="' + C.tAltin.kenar + '" stroke-width="1"/></g>';
     /* hazine plaketi: kasanın ön yüzünde, tabana yaslı küçük pirinç plaka (sayı + altın para simgesi) */
+    var late = '';
     if (metin != null) {
       var pp = pt(x + w * 0.5, y + d, T.plaket.boy / 2 - 1.6);
-      s += plaket(C, { x: pp[0], y: pp[1], metin: metin, ikon: 'para', yon: 'sol' }).svg;
+      late = plaket(C, { x: pp[0], y: pp[1], metin: metin, ikon: 'para', yon: 'sol' }).svg;
     }
-    return { svg: s, ust: [tp[0], tp[1] - 10], ayak: pt(cx + w / 2, cy + d / 2, 0) };
+    return { svg: s, late: late, ust: [tp[0], tp[1] - 10], ayak: pt(cx + w / 2, cy + d / 2, 0) };
   }
 
   /* İnşaat alanı: kum zemin, iskele, yarım bina, vinç (sallanır), koniler, vurgu bayrağı */
@@ -486,7 +498,7 @@
       var tsty = ' text-anchor="middle" font-size="' + f(fsb) + '" style="font-family:' + T.yazi.baslik + ';font-weight:600"';
       s += '<g aria-hidden="true" transform="matrix(1,.5,0,1,' + f(bc[0]) + ',' + f(bc[1]) + ')">' +
         '<text x="0" y="' + f(T.cati.kenarKay * 0.8) + '"' + tsty + ' fill="' + tp.kenar + '">' + esc(bad) + '</text>' +
-        '<text x="0" y="0"' + tsty + ' fill="' + T.plaket.tahtaYazi + '">' + esc(bad) + '</text></g>';
+        '<text x="0" y="0"' + tsty + ' fill="' + (C.gece ? T.cati.yaziGece : T.plaket.tahtaYazi) + '">' + esc(bad) + '</text></g>';
     }
     /* vinç */
     var vx = x + w + 0.05, vy = y - 0.05, base = pt(vx, vy, 0), top = pt(vx, vy, 74);
@@ -522,7 +534,7 @@
      Döndürür {svg, ust, bacalar, ayak, olcu, rozet, yuz, kagitNokta} */
   function matbaa(C, o) {
     var L = o.seviye, m = T.matbaa.olcu[L], cx = o.cx, cy = o.cy, w = m.w, d = m.d, h = m.h, rh = m.cati;
-    var x = cx - w / 2, y = cy - d / 2, wall = C.tMatDuvar, roof = C.tMatCati, acc = C.tAltin, s = '', bacalar = [];
+    var x = cx - w / 2, y = cy - d / 2, wall = C.tMatDuvar, roof = C.tMatCati, acc = C.tAltin, s = '', late = '', bacalar = [];
     var ink = C.murekkep, B = { x: x, y: y, w: w, d: d, zb: 4, h: h - 4 };
     function pf(u, v) { return pt(B.x + u * B.w, B.y + B.d, B.zb + v * B.h); }   // ön (sol) yüz: u yatay, v dikey (0..1)
     s += golge(C, x - 0.05, y - 0.05, w + 0.1, d + 0.1, h + rh * 0.6);
@@ -553,12 +565,12 @@
     /* cihaz sayısı yerine: son 7 gün tıklama plaketi (gazete simgesi), ön duvarda sağ yarı */
     if (o.sayi != null) {
       var pp = pt(B.x + 0.76 * B.w, B.y + B.d, B.zb + T.plaket.boy / 2 + 0.6);
-      s += plaket(C, { x: pp[0], y: pp[1], metin: String(o.sayi), ikon: 'gazete', yon: 'sol', maxW: B.w * TW / 2 * 0.5 }).svg;
+      late += plaket(C, { x: pp[0], y: pp[1], metin: String(o.sayi), ikon: 'gazete', yon: 'sol', maxW: B.w * TW / 2 * 0.5 }).svg;
     }
     /* çatı: kırmızı beşik + altın saçak şeridi + boyalı ad */
     s += catiBesik(x, y, w, d, h, rh, 0.14, roof, acc, 0.09);
     var yuz = { xl: x - 0.14, xr: x + w + 0.14, yb: y + d + 0.14, ym: y + d / 2, zb: h, rh: rh, kn: 1 };
-    s += o.ad ? catiYazi(C, yuz, o.ad, { cati: roof.sol, t0: 0.14, t1: 0.86 }).svg : '';
+    if (o.ad) late += catiYazi(C, yuz, o.ad, { cati: roof.sol, t0: 0.14, t1: 0.86 }).svg;
     /* baca */
     var b1 = baca(C, x + w * 0.72, cy - 0.15, h + rh * 0.78, 0.26, 24);
     s += b1.svg; bacalar.push({ x: b1.x, y: b1.y });
@@ -592,8 +604,117 @@
     var fl = pt(x + w * 0.2, cy, h + rh);
     s += '<line x1="' + f(fl[0]) + '" y1="' + f(fl[1]) + '" x2="' + f(fl[0]) + '" y2="' + f(fl[1] - 15) + '" stroke="' + C.lambaDirek + '" stroke-width="1.4"/>' +
       '<g transform="translate(' + f(fl[0]) + ',' + f(fl[1] - 15) + ')"><g class="yr-bayrak"><polygon points="0,0 11,2.8 0,6.2" fill="' + roof.sol + '" stroke="' + roof.kenar + '" stroke-width=".8"/></g></g>';
-    return { svg: s, ust: [top[0], top[1] - 6], bacalar: bacalar, ayak: pt(cx + w / 2, cy + d / 2, 0), olcu: m, rozet: rz, yuz: yuz,
+    return { svg: s, late: late, ust: [top[0], top[1] - 6], bacalar: bacalar, ayak: pt(cx + w / 2, cy + d / 2, 0), olcu: m, rozet: rz, yuz: yuz,
       kagitNokta: pf(u1, v0 + 0.45) };
+  }
+
+
+  /* ---------- Stüdyo (YouTube kanalı "Fındık'ın Masal Ormanı") ----------
+     Küçük çizgi film hangarı: krem duvar, kırmızı beşik çatı (üstünde boyalı ad), sırtta kırmızı "oynat" tabelası,
+     antenin ucunda REC ışığı, ön yüzde film şeridi + kayar kapı + son 7 gün izlenme plaketi, yan yüzde klaket,
+     zeminde ışıldak kuleleri (seviye 2: 1, seviye 3: 2) ve seviye 3'te altın oynat düğmesi anıtı.
+     o: {cx, cy, seviye 1–3, ad, sayi (plaket metni), canli (bool: en yeni video yeni → REC yanıp söner, ışıklar süpürür), gece}
+     Lacivert/koyu mavi YOK; altın yalnızca kırmızının/kremin yanında.
+     Döndürür {svg, late, ust, bacalar, ayak, olcu, rozet, yuz, ... } */
+  function studyo(C, o) {
+    var L = o.seviye, m = T.studyo.olcu[L], cx = o.cx, cy = o.cy, w = m.w, d = m.d, h = m.h, rh = m.cati;
+    var x = cx - w / 2, y = cy - d / 2, wall = C.tStuDuvar, roof = C.tStuCati, acc = C.tAltin, ink = C.murekkep;
+    var s = '', late = '', canli = !!o.canli, B = { x: x, y: y, w: w, d: d, zb: 4, h: h - 4 }, ym = y + d / 2, k, q;
+    function pf(u, v) { return pt(B.x + u * B.w, B.y + B.d, B.zb + v * B.h); }              // ön (sol) yüz
+    function ps(u, v) { return pt(B.x + B.w, B.y + B.d - u * B.d, B.zb + v * B.h); }        // yan (sağ) yüz
+    var koyuInk = T.koyu(ink, 0.2);
+    s += golge(C, x - 0.05, y - 0.05, w + 0.1, d + 0.1, h + rh * 0.6);
+    s += kutu(x - 0.1, y - 0.1, w + 0.2, d + 0.2, 0, 4, T.ton(C.gece ? '#5A4F55' : '#CBBFAE'));
+    s += kutu(B.x, B.y, B.w, B.d, B.zb, B.h, wall);
+    /* kırmızı alt şerit: yalnız iki yan yüz (üst yüz duvarın önünü kapatır) */
+    var xs = x - 0.03, ys = y - 0.03, ws = w + 0.06, ds = d + 0.06;
+    s += poly([pt(xs, ys + ds, 4), pt(xs + ws, ys + ds, 4), pt(xs + ws, ys + ds, 7), pt(xs, ys + ds, 7)], roof.sol, roof.kenar) +
+      poly([pt(xs + ws, ys + ds, 4), pt(xs + ws, ys, 4), pt(xs + ws, ys, 7), pt(xs + ws, ys + ds, 7)], roof.sag, roof.kenar);
+    s += kutu(x - 0.05, y - 0.05, w + 0.1, d + 0.1, h - 3.6, 3.6, { sol: acc.sol, sag: acc.sag, ust: roof.sag, kenar: acc.kenar });   // altın korniş (üstü çatı kırmızısı: arkadan altın levha görünmez)
+
+    /* ön yüz: film şeridi (kahve bant + krem delikler) */
+    s += poly([pf(0.03, 0.74), pf(0.97, 0.74), pf(0.97, 0.9), pf(0.03, 0.9)], ink, koyuInk);
+    var nh = Math.max(6, Math.round(w * 6)), uw = 0.88 / nh;
+    for (k = 0; k < nh; k++) {
+      var uu = 0.06 + k * uw + uw * 0.18;
+      s += poly([pf(uu, 0.78), pf(uu + uw * 0.6, 0.78), pf(uu + uw * 0.6, 0.86), pf(uu, 0.86)], C.kagit, null);
+    }
+    /* kayar stüdyo kapısı (kahve + ince nervürler) + üstünde "ON AIR" lambası */
+    s += poly([pf(0.08, 0), pf(0.42, 0), pf(0.42, 0.48), pf(0.08, 0.48)], ink, koyuInk);
+    for (k = 1; k < 4; k++) {
+      var vr = 0.48 * k / 4;
+      s += '<polyline points="' + pts([pf(0.1, vr), pf(0.4, vr)]) + '" stroke="' + T.acik(ink, 0.28) + '" stroke-width="1" fill="none"/>';
+    }
+    var lm = pf(0.25, 0.6);
+    s += '<circle cx="' + f(lm[0]) + '" cy="' + f(lm[1]) + '" r="2" fill="' + (canli ? C.stuRec : T.karistir(C.stuRec, '#2A1A1A', 0.55)) + '" stroke="' + T.koyu(C.stuRec, 0.5) + '" stroke-width=".8"/>';
+    if (canli) s += '<circle class="yr-rec" cx="' + f(lm[0]) + '" cy="' + f(lm[1]) + '" r="4.6" fill="' + C.stuRec + '" fill-opacity=".38" style="animation-duration:' + T.zaman.rec + 's"/>';
+    /* son 7 gün izlenme plaketi */
+    if (o.sayi != null) {
+      var pp = pt(B.x + 0.74 * B.w, B.y + B.d, B.zb + T.plaket.boy / 2 + 0.6);
+      late += plaket(C, { x: pp[0], y: pp[1], metin: String(o.sayi), ikon: 'oynat', yon: 'sol', maxW: B.w * TW / 2 * 0.52 }).svg;
+    }
+    /* yan yüz: klaket (kahve gövde, kırmızı-krem çizgili kapak) + küçük pencere */
+    s += poly([ps(0.2, 0.14), ps(0.8, 0.14), ps(0.8, 0.5), ps(0.2, 0.5)], ink, koyuInk);
+    s += '<polyline points="' + pts([ps(0.25, 0.38), ps(0.75, 0.38)]) + '" stroke="' + C.kagit + '" stroke-width="1" fill="none"/>' +
+      '<polyline points="' + pts([ps(0.25, 0.25), ps(0.6, 0.25)]) + '" stroke="' + C.kagit + '" stroke-width="1" fill="none"/>';
+    for (k = 0; k < 6; k++) {
+      var ua = 0.16 + k * 0.1, ub = ua + 0.1;
+      s += poly([ps(ua, 0.5), ps(ub, 0.5), ps(ub + 0.05, 0.68), ps(ua + 0.05, 0.68)], k % 2 ? C.kagit : C.stuOynat, T.koyu(C.stuOynat, 0.45));
+    }
+
+    /* çatı: kırmızı beşik + altın saçak + boyalı ad (sol bölüm); sağ bölümde tabela */
+    s += catiBesik(x, y, w, d, h, rh, 0.14, roof, acc, 0.09);
+    var yuz = { xl: x - 0.14, xr: x + w + 0.14, yb: y + d + 0.14, ym: ym, zb: h, rh: rh, kn: 1 };
+    if (o.ad) late += catiYazi(C, yuz, o.ad, { cati: roof.sol, t0: 0.1, t1: 0.9, s0: 0.02, s1: 0.66 }).svg;
+    /* sırt tabelası: kırmızı yuvarlak dikdörtgen + krem üçgen (oynat düğmesi) */
+    var sx0 = x + w * 0.5, sx1 = x + w * 0.97, zs0 = h + rh + 3.5, sh = 14 + L * 1.5;
+    function pr(u, v, dy) { return pt(sx0 + u * (sx1 - sx0), ym + (dy || 0), zs0 + v * sh); }
+    function rr(dy) {
+      var a = [], r = 0.22, rv = 0.26, i, ang;
+      var cc = [[1 - r, rv, -90, 0], [1 - r, 1 - rv, 0, 90], [r, 1 - rv, 90, 180], [r, rv, 180, 270]];
+      cc.forEach(function (e) { for (i = 0; i <= 3; i++) { ang = (e[2] + (e[3] - e[2]) * i / 3) * Math.PI / 180; a.push(pr(e[0] + r * Math.cos(ang), e[1] + rv * Math.sin(ang), dy)); } });
+      return a;
+    }
+    [0.25, 0.75].forEach(function (u) {
+      var a = pt(sx0 + u * (sx1 - sx0), ym, h + rh - 0.5), b = pt(sx0 + u * (sx1 - sx0), ym, zs0 + 1);
+      s += '<line x1="' + f(a[0]) + '" y1="' + f(a[1]) + '" x2="' + f(b[0]) + '" y2="' + f(b[1]) + '" stroke="' + C.lambaDirek + '" stroke-width="1.8"/>';
+    });
+    s += poly(rr(-0.07), C.tStuOynat.sag, null);                                              // tabela kalınlığı
+    s += poly(rr(0), C.stuOynat, L >= 2 ? C.altin : T.koyu(C.stuOynat, 0.4));
+    s += poly([pr(0.4, 0.25), pr(0.4, 0.75), pr(0.7, 0.5)], C.stuIsik, T.koyu(C.stuOynat, 0.3));
+    if (L >= 3) [0.16, 0.84].forEach(function (u) { var b2 = pr(u, 1.12); s += '<circle cx="' + f(b2[0]) + '" cy="' + f(b2[1]) + '" r="1.5" fill="' + C.altin + '"/>'; });
+
+    /* anten + REC ışığı */
+    var ax = x + w * 0.16, a0 = pt(ax, ym, h + rh - 1), a1 = pt(ax, ym, h + rh + 17);
+    s += '<line x1="' + f(a0[0]) + '" y1="' + f(a0[1]) + '" x2="' + f(a1[0]) + '" y2="' + f(a1[1]) + '" stroke="' + C.lambaDirek + '" stroke-width="1.6" stroke-linecap="round"/>';
+    [[12, 5], [8, 3.6]].forEach(function (e) { var c = pt(ax, ym, h + rh + e[0]); s += '<polyline points="' + f(c[0] - e[1]) + ',' + f(c[1] + 1) + ' ' + f(c[0] + e[1]) + ',' + f(c[1] - 1) + '" stroke="' + C.lambaDirek + '" stroke-width="1.2" stroke-linecap="round" fill="none"/>'; });
+    s += '<circle cx="' + f(a1[0]) + '" cy="' + f(a1[1] - 1.5) + '" r="2" fill="' + (canli ? C.stuRec : T.karistir(C.stuRec, '#2A1A1A', 0.55)) + '" stroke="' + T.koyu(C.stuRec, 0.5) + '" stroke-width=".8"/>';
+    if (canli) s += '<circle class="yr-rec" cx="' + f(a1[0]) + '" cy="' + f(a1[1] - 1.5) + '" r="5.5" fill="' + C.stuRec + '" fill-opacity=".4" style="animation-duration:' + T.zaman.rec + 's"/>';
+
+    /* zemin ışıldakları (kule + lamba başlığı; canlıyken ışık demeti süpürür) */
+    var kuleler = L >= 3 ? [[x - 0.3, y + d + 0.12, -1], [x + w + 0.42, y + 0.25, 1]] : L === 2 ? [[x - 0.3, y + d + 0.12, -1]] : [];
+    var op = C.gece ? T.studyo.isikOpaklik.gece : T.studyo.isikOpaklik.gunduz;
+    kuleler.forEach(function (kt, i) {
+      var b0 = pt(kt[0], kt[1], 0), b1 = pt(kt[0], kt[1], 30), dir = kt[2];
+      s += gol(C, b0[0] + 2, b0[1] + 1, 4.4, 1.8, 0.2);
+      s += '<line x1="' + f(b0[0]) + '" y1="' + f(b0[1]) + '" x2="' + f(b1[0]) + '" y2="' + f(b1[1]) + '" stroke="' + C.lambaDirek + '" stroke-width="2" stroke-linecap="round"/>';
+      if (canli) {
+        s += '<g transform="translate(' + f(b1[0]) + ',' + f(b1[1] - 3) + ')"><g class="yr-savur" style="animation-duration:' + f(T.zaman.isikSavur * (1 + i * 0.25)) + 's;animation-direction:' + (i % 2 ? 'alternate-reverse' : 'alternate') + '">' +
+          '<polygon points="0,0 ' + (-11) + ',-52 ' + 11 + ',-52" fill="' + C.stuIsik + '" fill-opacity="' + op + '"/></g></g>';
+      }
+      s += '<rect x="' + f(b1[0] - 4) + '" y="' + f(b1[1] - 6.4) + '" width="8" height="6" rx="1.8" fill="' + (canli ? C.stuIsik : T.karistir(C.stuIsik, '#2A1A1A', 0.45)) + '" stroke="' + T.koyu(C.lambaDirek, 0.3) + '" stroke-width="1.1"/>';
+    });
+
+    /* seviye 3: altın oynat düğmesi anıtı (taş kaide üstünde) */
+    if (L >= 3) {
+      var mx = x + w + 0.36, my = y + d - 0.12;
+      s += kutu(mx - 0.2, my - 0.2, 0.4, 0.4, 0, 5, T.ton(C.gece ? '#5A4F55' : '#CBBFAE'));
+      var tc = pt(mx, my, 12);
+      s += '<rect x="' + f(tc[0] - 7) + '" y="' + f(tc[1] - 5.2) + '" width="14" height="10.4" rx="3.2" fill="' + C.altin + '" stroke="' + C.tAltin.kenar + '" stroke-width="1.1"/>' +
+        '<polygon points="' + f(tc[0] - 1.8) + ',' + f(tc[1] - 2.6) + ' ' + f(tc[0] - 1.8) + ',' + f(tc[1] + 2.6) + ' ' + f(tc[0] + 3.2) + ',' + f(tc[1]) + '" fill="' + C.stuOynat + '"/>';
+    }
+    var top = pt(cx, cy, h + rh + 18);
+    return { svg: s, late: late, ust: [top[0], top[1] - 6], bacalar: [], ayak: pt(cx + w / 2, cy + d / 2, 0), olcu: m, rozet: top, yuz: yuz };
   }
 
   /* Uçan kâğıtlar: (x,y) pencere kenarı (ekran). n yaprak, sure sn. Yalnızca transform/opacity. */
@@ -902,7 +1023,7 @@
   g.YerleskeParcalar = {
     X: X, Y: Y, pt: pt, pts: pts, poly: poly, kutu: kutu, golge: golge, esc: esc, f: f,
     ada: ada, yolFayans: yolFayans, bant: bant,
-    fabrika: fabrika, hq: hq, kasa: kasa, santiye: santiye, matbaa: matbaa, kagit: kagit,
+    fabrika: fabrika, hq: hq, kasa: kasa, santiye: santiye, matbaa: matbaa, studyo: studyo, kagit: kagit,
     baca: baca, duman: duman, isaret: isaret, isci: isci, kamyon: kamyon, tamirci: tamirci, kivilcim: kivilcim,
     konfeti: konfeti, bayrakCifti: bayrakCifti,
     agac: agac, golet: golet, lamba: lamba, cit: cit, sandik: sandik, varil: varil,
