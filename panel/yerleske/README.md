@@ -7,7 +7,7 @@ Genel ekranın en üstündeki katlanır kart. Play Paneli'nin gerçek verisinden
 | Dosya | Görevi |
 |---|---|
 | `tema.js` | **Tek nesne**: renkler, ölçüler, süreler, eşikler, gündüz/gece paletleri, mevsimler. Görünümü değiştirmek için çoğu zaman yalnızca burası düzenlenir. |
-| `parcalar.js` | Her çizim parçası saf fonksiyondur: `(palet, seçenekler) → SVG metni` (zemin, yol, konveyör, HQ, kasa, fabrika 1–4, inşaat alanı, baca/duman, durum işareti, işçi, kamyon, tamirci, kıvılcım, konfeti, ağaç, lamba, çit, bulut, çatı yazısı, plaket). |
+| `parcalar.js` | Her çizim parçası saf fonksiyondur: `(palet, seçenekler) → SVG metni` (zemin, yol, konveyör, HQ, kasa, fabrika 1–4, matbaa, stüdyo, inşaat alanı, baca/duman, durum işareti, işçi, kamyon, tamirci, kıvılcım, konfeti, ağaç, lamba, çit, bulut, çatı yazısı, plaket). |
 | `yerleske.js` | Motor: **veri→görsel eşleme tablosu (`ESLE`)**, ızgara yerleşimi, yol ağı, derinlik sıralaması, dokunma, kaydırma/yakınlaştırma, duraklatma. |
 | `onizleme-uret.js` | Geliştirme aracı: `node panel/yerleske/onizleme-uret.js çıktı.html` → tek dosyalık, örnek veriyle önizleme. Panel bunu yüklemez. |
 
@@ -46,6 +46,22 @@ Kampüsün özel binası: zamanname.com. Fabrika değil **matbaa** (kırmızı /
 - **Levha:** son 7 gün tıklaması. Çatıda "Zamanname" yazar. Dokununca `ayar.siteyeGit()` çağrılır (panelde Zamanname ekranı `#site`).
 - **Hazine:** AdSense kazancı yalnızca para birimi **TRY** ise hazine toplamına eklenir; başka para birimi hiç toplanmaz.
 - **Kod:** `parcalar.matbaa(C, o)` ve `parcalar.kagit(...)`; eşleme `ESLE.matbaa` / `esleMatbaa`; renkler `tema.renk.mat*`, `kagit`, `murekkep`.
+
+## Stüdyo (YouTube kanalı "Fındık'ın Masal Ormanı")
+
+Kampüsün ikinci özel binası: küçük çizgi film stüdyosu (krem hangar, kırmızı beşik çatı, sırtta kırmızı "oynat" tabelası, anten + REC ışığı, ön yüzde film şeridi + kayar kapı, yan yüzde klaket). Lacivert yok; altın yalnız kırmızı/krem yanında. Uygulama yuvalarına girmez, `ozet.toplam` içinde sayılmaz.
+
+- **Veri:** `veri.yt = { var, abone, izlenme7, yeniGun }` (panelde `ytYerleske()` üretir; kaynak `data/youtube/ozet.json` + `gunluk.json`). YouTube verisi hiç yoksa (404/boş) `veri.yt = null` → **stüdyo çizilmez** ve ada o köşeye büyümez. `var:false` ya da abone 0 → **inşaat panosu** ("Fındık").
+- **Boy (abone):** `tema.studyo.esikler = [1, 100, 1000]` → 1–99 seviye 1, 100–999 seviye 2 (+1 ışıldak kulesi, tabela altın çerçeve), ≥1000 seviye 3 (+2 ışıldak, altın oynat düğmesi anıtı; 1000 = YouTube ortaklık eşiği). Boyutlar `tema.studyo.olcu`.
+- **Canlı:** en yeni video (en_iyi listelerindeki en büyük `tarih`) son `tema.studyo.canliGun` (2) gün içindeyse anten ucu ve kapı üstündeki REC ışığı yanıp söner, ışıldak demetleri süpürür (CSS `yr-rec`, `yr-savur`; durağan modda durur). Listede tarih yoksa yedek: son veri günü ≤1 gün önceyse ve izlenme varsa canlı.
+- **Plaket:** son 7 günün izlenmesi, kısa sayı (`fKisa`: 2150 → 2,2B).
+- **Çatı yazısı:** "Fındık". Dokununca `ayar.kanalaGit()` (panelde `go('kanal')`).
+- **Yeri:** adanın ekrandaki ÖN köşesi (`tema.studyo.alan`: `kose`, `uzat`, `boyut`, `pay`); ada o köşeye 2 fayans büyür, kaldırımlı alan üstüne oturur. Bayrak köşesine (sağ) dokunmaz. Yuvalar (3x3 halka) 8 bina ile dolu olduğu için ayrı alan kullanıldı.
+- **Kod:** `parcalar.studyo(C, o)`; eşleme `ESLE.studyo` / `esleStudyo`; renkler `tema.renk.stu*`. Önizlemede adres parçası: `#abone=150`, `#yeni=9` (canlı değil), `#insaat`, `#ytyok`, `#arrow=1500` (Arrowtile seviyesi).
+
+## Yazı okunurluğu (geç katman)
+
+Çatı adları ve duvar plaketleri (cihaz sayısı, hazine, izlenme) `bina.late` olarak ayrı döner ve `sahne()` içinde **tüm yapı/çevre parçalarından sonra** (yalnız durum rozeti ve ışıklardan önce) çizilir: baca, lamba, kule, ağaç, işçi, konfeti bayrakları yazıyı kapatamaz. Harfin çevresinde koyu çerçeve hattı vardır (`tema.cati.cerceve`, `cerceveKoyu`); krem duvar/HQ üstüne taşsa da okunur. Yazı çatıya göre otomatik sığar (`doluluk` 0,96). İnşaat panosunda gece yazı krem olur.
 
 ## Kurallar
 
