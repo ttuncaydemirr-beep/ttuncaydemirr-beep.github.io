@@ -15,9 +15,17 @@ Fındık stüdyosunun kapısı Arrowtile odasının alt köşesindedir (koridor 
 ## Hareket
 Koridorlar adlandırılmış düğümlerle bir grafik oluşturur. Ekip üyeleri bölümden proje odasına gidip döner, çaycı ve temizlikçi döngü yapar, ziyaretçiler karşılamadan Sekreterya'ya gider, balkon ziyaretçileri ve Miyo kedisi dolaşır. Yürüyenler derinlik kovasına eklenerek mobilyanın önünde/arkasında doğru sıralanır.
 
-Performans: yalnız görünen alandaki yürüyenler çizilir (masaüstü en çok 32, telefon 18, uzaklaşınca 14). Sekme gizliyken, kart ekran dışındayken, kart kapalıyken ve `prefers-reduced-motion` altında döngü durur. Ön katman derinlik dilimlerine bölünür; yürüyen kıpırdayınca yalnız kendi dilimi boyanır. Filtre, bulanıklık ve karışım kipi kullanılmaz.
+Performans: yalnız görünen alandaki yürüyenler çizilir (masaüstü en çok 40, telefon 18, uzaklaşınca 14). Sekme gizliyken, kart ekran dışındayken, kart kapalıyken ve `prefers-reduced-motion` altında döngü durur. Ön katman derinlik dilimlerine bölünür; yürüyen kıpırdayınca yalnız kendi dilimi boyanır. Filtre, bulanıklık ve karışım kipi kullanılmaz.
 
 Bayraklar 16 dikey şeritle dalgalanır (`parcalar.bayrak`, CSS `of-bz`): gönderden uzaklaştıkça genlik artar, gecikmeler 0,1 sn'nin katı olduğundan hepsi aynı anda değişir.
+
+## Veriye bağlı canlılık (7 Aralık 2026)
+Eşikler yerleşkeyle aynıdır (`Yerleske.ESLE`); sahne her oda için `canli` listesi üretir, hareket.js buna göre kişi ekler:
+- **Kalabalık:** kurulum arttıkça odada dolaşan kişi (oda başına en çok 5, toplam `HAREKET.kalabalikEnFazla` = 14). Ekip üyeleri de kalabalık odalara daha sık uğrar.
+- **Yeni sürüm:** en yeni sürüm son 3 günde görüldüyse odanın üstünde balonlu, sallanan pankart + konfeti (`.pk`, `.kf`).
+- **Tamirci:** çökme/ANR sınırı aşıldıysa Teknik Destek'ten (düğüm `d18`) baretli tamirci gelir; durum lambası yanıp söner (`.alarm`). En çok 3.
+- **Kurye:** son 7 günde satış varsa kurye para çantasıyla odadan Hazine'ye (`hazi`) gider. En çok 4.
+Çizim sınırı dolunca önce bu kişiler çizilir. Örnek veriyle deneme: `node panel/ofis/onizleme-uret.js çıktı.html` (Yoğun gün / Sakin gün düğmeleri).
 
 ## Kurallar
 Lacivert yok (gece gökyüzü patlıcan moru, su turkuaz); görünen metin Türkçe; 10 Kasım'da bayraklar yarıya iner.

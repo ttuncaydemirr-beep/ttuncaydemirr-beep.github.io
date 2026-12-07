@@ -70,9 +70,13 @@
     adimSure: .17,          /* yürüyüş evresi değişim süresi (sn) */
     bekle: [2, 6],          /* odalarda bekleme (sn) */
     masaBekle: [3, 8],      /* bölümünde bekleme (sn) */
-    enFazlaMasaustu: 32,    /* aynı anda çizilen en çok yürüyen */
+    enFazlaMasaustu: 40,    /* aynı anda çizilen en çok yürüyen */
     enFazlaTelefon: 18,
-    yaziSure: .55           /* oturanların tuş vuruşu */
+    yaziSure: .55,          /* oturanların tuş vuruşu */
+    /* veriye bağlı canlılık */
+    kalabalikEnFazla: 14,   /* kurulumdan gelen ek kişi (toplam) */
+    tamirciEnFazla: 3,      /* çökmesi sınırı aşan oda başına bir tamirci */
+    kuryeEnFazla: 4         /* son 7 günde satışı olan oda başına bir kurye */
   };
 
   g.OfisTema = {

@@ -71,6 +71,13 @@
       '.of .bzg{opacity:0;animation:of-bzg 1.6s steps(2) infinite}.of .bzi{opacity:0;animation:of-bzi 1.6s steps(2) infinite}',
       '@keyframes of-bzg{0%{opacity:0}25%{opacity:.1}50%{opacity:.2}75%{opacity:.1}100%{opacity:0}}',
       '@keyframes of-bzi{0%{opacity:0}25%{opacity:.06}50%{opacity:.13}75%{opacity:.06}100%{opacity:0}}',
+      /* veriye bağlı canlılık: sorunlu odanın lambası yanıp söner, yeni sürüm pankartı sallanır, konfeti yağar */
+      '.of .alarm{animation:of-alarm 1s steps(1) infinite}@keyframes of-alarm{0%{opacity:1}50%{opacity:0}}',
+      '.of .pk{transform-box:fill-box;transform-origin:50% 0;animation:of-pk 3.2s steps(8) infinite}.of .pk.p1{animation-delay:-1.6s}',
+      '@keyframes of-pk{0%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}100%{transform:rotate(-2.2deg)}}',
+      '.of .kf{transform-box:fill-box;animation:of-kf 2.4s steps(12) infinite;opacity:0}',
+      '.of .k1{animation-delay:-.4s}.of .k2{animation-delay:-.8s}.of .k3{animation-delay:-1.2s}.of .k4{animation-delay:-1.6s}.of .k5{animation-delay:-2s}',
+      '@keyframes of-kf{0%{opacity:0;translate:0 -10px}12%{opacity:1}80%{opacity:.9}100%{opacity:0;translate:8px 70px}}',
       '@media (prefers-reduced-motion:reduce){.of *{animation:none!important}}',
       /* yakınlaştırma düğmeleri: krem zemin, bordo simge */
       '.of-kontrol{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:8px;z-index:2}',
@@ -296,7 +303,7 @@
       S.kok.setAttribute('data-vakit', sh.vakit);
       S.sahneMs = g.performance.now() - t0;
       /* yürüyenler */
-      var bantlar = Array.prototype.slice.call(S.ic.querySelectorAll('.kovalar > g')), msig = sh.ziyaret.join(',') + '|' + sh.kanat;
+      var bantlar = Array.prototype.slice.call(S.ic.querySelectorAll('.kovalar > g')), msig = sh.ziyaret.join(',') + '|' + sh.kanat + '|' + (sh.canliImza || '');
       if (!S.motor || S.motorImza !== msig) {
         S.motor = HR.kur(sh, bantlar, { telefon: S.kay.clientWidth < 700, tohum: 11 }); S.motorImza = msig; S.motor.sar(40);
       } else S.motor.bantAta(bantlar);
