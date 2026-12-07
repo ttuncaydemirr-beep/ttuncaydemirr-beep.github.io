@@ -16,6 +16,15 @@
     var Y = W.Yerleske; if (Y && Y.ESLE && Y.ESLE.durum) { try { return Y.ESLE.durum(a); } catch (e) { } }
     return 'gri';
   }
+  /* veriye bağlı canlılık: kurulum → odadaki kalabalık, çökme → tamirci, yeni sürüm → pankart, satış → kasaya kurye.
+     Eşikler yerleşkeyle aynı (Yerleske.ESLE); yoksa aynı formüller burada. */
+  function canliDe(a) {
+    var Y = W.Yerleske, E = Y && Y.ESLE, isci = 0, kon = false, sat = false, d = durumDe(a);
+    try { if (E) { isci = E.isci(a); kon = E.konfeti(a); sat = E.kamyon(a); } else {
+      isci = a.kurulu > 0 ? Math.min(5, Math.round(Math.sqrt(a.kurulu) / 2)) : 0;
+      kon = typeof a.yeniSurumGun === 'number' && a.yeniSurumGun >= 0 && a.yeniSurumGun <= 3; sat = !!a.satis7; } } catch (e) { }
+    return { id: a.id, ad: String(a.ad || ''), isci: isci | 0, kirmizi: d === 'kirmizi', konfeti: !!kon, yeniGun: kon ? a.yeniSurumGun : null, satis: !!sat };
+  }
 
   function uret(veri, ayar) {
   veri = veri || {}; ayar = ayar || {};
@@ -34,7 +43,8 @@
   const HZ = { yazi: fPara(hz), kisa: fParaKisa(hz) };
   const TAD = !(ODA.mozaik && ODA.mozaik.kurulu != null);
   const SLOT = T.PLAN.yuvalar, KANAT = T.PLAN.kanat;
-  const HIT = [], ZIYARET = [], LAMBA = {};
+  const HIT = [], ZIYARET = [], LAMBA = {}, CANLI = [];
+  let PANK = '', pkN = 0;
   const hit = (tip, id, u, v, w, d, etiket) => { HIT.push({ tip: tip, id: id, u: u, v: v, w: w, d: d, etiket: etiket }); };
 const pick = a => a[Math.floor(R() * a.length)];
 const C = 32, ZS = 38, OX = 1040, OY = 330, U = 48, V = 30;
@@ -367,7 +377,7 @@ OFS(0, 0); (function () { const fl = [[20, 'gs', 200, 96], [21.4, 'tr', 268, 124
   /* ================= YUVA SİSTEMİ: genel proje odaları ================= */
   function durumLamba(u, v, d) { const p = P(u, v, 0), c = { kirmizi: '#E0483A', sari: '#EDB43A', yesil: '#4EAA6A', gri: '#9A9094' }[d] || '#9A9094';
     golge(u - .15, v - .15, .3, .3, .35);
-    put(u + v + .1, rc(p[0] - 1, p[1] - 30, 2, 30, '#3A3034') + ci(p[0], p[1] - 34, 6.8, '#2A2226') + ci(p[0], p[1] - 34, 4.8, c) + (d === 'kirmizi' ? glow(p[0], p[1] - 34, 16, 16, 'r', .7) : '') + tx(p[0], p[1] - 31.6, { kirmizi: '✕', sari: '!', yesil: '✓', gri: '…' }[d] || '…', 7.5, '#FFF6E6', ' class="fr"')); }
+    put(u + v + .1, rc(p[0] - 1, p[1] - 30, 2, 30, '#3A3034') + ci(p[0], p[1] - 34, 6.8, '#2A2226') + ci(p[0], p[1] - 34, 4.8, c) + (d === 'kirmizi' ? '<g class="alarm">' + glow(p[0], p[1] - 34, 30, 30, 'r', .9) + ci(p[0], p[1] - 34, 4.8, '#FF6A5A') + '</g>' : '') + tx(p[0], p[1] - 31.6, { kirmizi: '✕', sari: '!', yesil: '✓', gri: '…' }[d] || '…', 7.5, '#FFF6E6', ' class="fr"')); }
   function genelOda(u, v, a, k, w) {
     w = w || 6; const R0 = R; R = rnd(900 + k * 17); const d = durumDe(a), ad = String(a.ad || 'Proje'), kisa = ad.length > 17 ? ad.slice(0, 16) + '…' : ad;
     ZEM += fq(u, v, w, 6, '#D2AC7C') + fq(u, v, w, 6, 'url(#parke)'); hali(u + .9, v + 1.0, 3.2, 3, '#E9DCC8', '#C9A27A');
@@ -375,18 +385,36 @@ OFS(0, 0); (function () { const fl = [[20, 'gs', 200, 96], [21.4, 'tr', 268, 124
     masa(u + 3.5, v + 3.4, 1.6, .8); put(u + v + 7.6, ekran(u + 3.8, v + 3.5, 'V', '#DCEFE8')); sandalye(u + 4.1, v + 4.2); insan(u + 4.4, v + 4.55, { poz: 'otur', ters: 1, golge: false, h: 62, uzun: 1 });
     B(u + w - 1.2, v + .5, .8, .8, 0, 1.0, '#8A6A4A'); saksi(u + .7, v + .7, 1.1); saksi(u + w - .7, v + 5.2, 1.0, '#5E8A5A');
     const p = P(u + 2.9, v + 5.2, 0), bw = 196, kd = DURUM_YAZI[d] || '', cc = { kirmizi: '#E0483A', sari: '#EDB43A', yesil: '#4EAA6A', gri: '#9A9094' }[d];
-    put(u + v + 8, rc(p[0] - 1.5, p[1] - 86, 3, 86, '#3A3034') + el(p[0], p[1], 10, 4.4, '#3A3034') + rc(p[0] - bw / 2, p[1] - 136, bw, 54, KREM, ' rx="9" stroke="' + BORDO + '" stroke-width="3"') + tx(p[0], p[1] - 112, kisa, kisa.length > 12 ? 15.5 : 19, BORDO, ' class="fr"') + ci(p[0] - 52, p[1] - 94, 5, cc) + tx(p[0] + 8, p[1] - 90, kd, 13.5, '#3A2428', ' class="fr"'));
+    put(u + v + 8, rc(p[0] - 1.5, p[1] - 86, 3, 86, '#3A3034') + el(p[0], p[1], 10, 4.4, '#3A3034') + rc(p[0] - bw / 2, p[1] - 136, bw, 54, KREM, ' rx="9" stroke="' + BORDO + '" stroke-width="3"') + tx(p[0], p[1] - 112, kisa, kisa.length > 12 ? 15.5 : 19, BORDO, ' class="fr"') + ci(p[0] - 52, p[1] - 94, 5, cc) + (d === 'kirmizi' ? '<g class="alarm">' + glow(p[0] - 52, p[1] - 94, 22, 22, 'r', .9) + ci(p[0] - 52, p[1] - 94, 5, '#FF6A5A') + '</g>' : '') + tx(p[0] + 8, p[1] - 90, kd, 13.5, '#3A2428', ' class="fr"'));
     lamba(u + 3, v + 3, 2.4); R = R0; }
-  function slotCiz(i) { const s = SLOT[i], a = GENEL[i]; if (a) { genelOda(s[0], s[1], a, i); ZIYARET.push('slot' + i); hit('app', a.id, s[0], s[1], 6, 6, a.ad); } else yeniSlot(s[0], s[1], i + 1); }
+  /* yeni sürüm pankartı: odanın üstünde, balonlarla asılı, hafifçe sallanır; altında konfeti yağar (üst katmanda çizilir) */
+  function pankart(u, v, w, c) {
+    const p = P(u + w / 2, v + 3, 2.35), x = p[0], y = p[1], n = pkN++, ad = c.ad.length > 14 ? c.ad.slice(0, 13) + '…' : c.ad;
+    const gun = c.yeniGun === 0 ? 'bugün yayında' : c.yeniGun === 1 ? 'dün yayında' : c.yeniGun + ' gün önce yayında';
+    const BAL = [['#C8102E', -78, -96], ['#2E7A70', -60, -112], ['#FFF3DC', -92, -116], ['#C8102E', 80, -100], ['#FFF3DC', 62, -114], ['#C8703A', 94, -118]];
+    let s = '<g transform="translate(' + f(x) + ',' + f(y) + ')"><g class="pk p' + (n % 2) + '">';
+    BAL.forEach(b => { s += '<path d="M' + (b[1] < 0 ? -66 : 66) + ' -40Q' + f(b[1] * .9) + ' ' + f(b[2] * .55) + ' ' + b[1] + ' ' + (b[2] + 13) + '" stroke="#3A2428" stroke-width="1" fill="none" opacity=".7"/>' +
+      '<ellipse cx="' + b[1] + '" cy="' + b[2] + '" rx="11" ry="13.5" fill="' + b[0] + '" stroke="#3A2428" stroke-width="1" stroke-opacity=".35"/><ellipse cx="' + (b[1] - 4) + '" cy="' + (b[2] - 5) + '" rx="3" ry="4.4" fill="#FFF" opacity=".45"/>'; });
+    s += rc(-72, -44, 144, 50, KREM, ' rx="7" stroke="' + KIR + '" stroke-width="3"') + rc(-72, -44, 144, 13, KIR, ' rx="6"') +
+      tx(0, -34.5, '★ YENİ SÜRÜM ★', 11.5, KREM, ' class="an" letter-spacing="1.6"') + tx(0, -14, ad, ad.length > 11 ? 15 : 17, BORDO, ' class="fr"') + tx(0, 1, gun, 10.5, '#5A3A28', ' class="fr"') + '</g></g>';
+    const KR = [KIR, '#2E7A70', '#FFF3DC', '#C8703A', '#E06A8A'];
+    for (let i = 0; i < 12; i++) { const kx = x - 90 + (i * 47) % 180, ky = y - 20 - (i * 29) % 40;
+      s += '<rect class="kf k' + (i % 6) + '" x="' + f(kx) + '" y="' + f(ky) + '" width="' + (5 + i % 3) + '" height="' + (3 + i % 2) + '" fill="' + KR[i % 5] + '" transform="rotate(' + (i * 37 % 90) + ' ' + f(kx) + ' ' + f(ky) + ')"/>'; }
+    PANK += s;
+  }
+  function canliEkle(oda, a, u, v, w) { const c = canliDe(a); c.oda = oda; CANLI.push(c); if (c.konfeti) pankart(u, v, w || 6, c); }
+  function slotCiz(i) { const s = SLOT[i], a = GENEL[i]; if (a) { genelOda(s[0], s[1], a, i); ZIYARET.push('slot' + i); hit('app', a.id, s[0], s[1], 6, 6, a.ad); canliEkle('slot' + i, a, s[0], s[1]); } else yeniSlot(s[0], s[1], i + 1); }
   /* genişleme kanadı: yuvalar bitince kalan genel projeler kanada geçer */
   const KANAT_ODA = GENEL.slice(SLOT.length, SLOT.length + KANAT.adet), TASMA = Math.max(0, GENEL.length - SLOT.length - KANAT.adet);
   const KU0 = KANAT.u + 1.2, KUH = KANAT.u + KANAT.genis;
+  /* taşan projeler çizilmez ama tamirci/kurye yine gelir: son kanat odasına ("+N proje daha" tabelasının yanı) gider */
+  if (TASMA) GENEL.slice(SLOT.length + KANAT.adet).forEach(function (a) { const c = canliDe(a); c.oda = 'kanat' + (KANAT.adet - 1); c.isci = 0; c.konfeti = false; CANLI.push(c); });
   OFS(0, 0);
   if (KANAT_ODA.length) {
     const H = KANAT_ODA.length * KANAT.yuk, e = (a, b, z) => P(a, b, z);
     ZEM += fq(KANAT.u, 0, KANAT.genis, H, '#B8AEA4') + fq(KANAT.u, 0, KANAT.genis, H, 'url(#beton)') + fq(KANAT.u, 0, 1.2, H, '#A8A09A');
     put(KUH + H / 2 - 3, q([e(KUH, 0, 0), e(KUH, H, 0), e(KUH, H, -.35), e(KUH, 0, -.35)], '#B8AC9C') + q([e(KANAT.u, H, 0), e(KUH, H, 0), e(KUH, H, -.35), e(KANAT.u, H, -.35)], '#D9CDBC'));
-    KANAT_ODA.forEach(function (a, i) { const v0 = i * KANAT.yuk; genelOda(KU0, v0, a, 10 + i, KANAT.genis - 1.2); ZIYARET.push('kanat' + i); hit('app', a.id, KU0, v0, KANAT.genis - 1.2, KANAT.yuk, a.ad); if (i) duvar('V', v0, KU0, KUH, 1.5, '#EFE4D2'); });
+    KANAT_ODA.forEach(function (a, i) { const v0 = i * KANAT.yuk; genelOda(KU0, v0, a, 10 + i, KANAT.genis - 1.2); ZIYARET.push('kanat' + i); hit('app', a.id, KU0, v0, KANAT.genis - 1.2, KANAT.yuk, a.ad); canliEkle('kanat' + i, a, KU0, v0, KANAT.genis - 1.2); if (i) duvar('V', v0, KU0, KUH, 1.5, '#EFE4D2'); });
     duvar('U', KU0, 0, H, 1.5, '#EFE4D2', { kapi: KANAT_ODA.map((_, i) => i * KANAT.yuk + 2.5).length ? [2.5, 3.5] : null });
     duvar('U', KUH, 0, H, 1.0, 'cam', { op: .1 }); duvar('V', 0, KANAT.u, KUH, 1.0, 'cam', { op: .1 });
   }
@@ -396,7 +424,7 @@ OFS(0, 0); (function () { const fl = [[20, 'gs', 200, 96], [21.4, 'tr', 268, 124
     hit('site', 'site', S.zamanname[0], S.zamanname[1], 6, 6, 'Zamanname sitesi'); hit('hq', 'hq', S.hazine[0], S.hazine[1], 6, 6, 'Hazine: gelir ekranı');
     const L = { lid: [6.6, 13.9], zarfla: [6.6, 19.9], arrowtile: [11.7, 6.45], tidy: [17.65, 6.45], miyo: [41.85, 11.3], bereket: [41.85, 17.4], mozaik: [41.85, 18.7] };
     ['lid', 'zarfla', 'arrowtile', 'tidy', 'miyo', 'bereket', 'mozaik'].forEach(function (k) { const a = ODA[k]; ZIYARET.push(k);
-      if (a) { hit('app', a.id, S[k][0], S[k][1], 6, 6, a.ad); durumLamba(L[k][0], L[k][1], durumDe(a)); } else durumLamba(L[k][0], L[k][1], 'gri'); });
+      if (a) { hit('app', a.id, S[k][0], S[k][1], 6, 6, a.ad); durumLamba(L[k][0], L[k][1], durumDe(a)); canliEkle(k, a, S[k][0], S[k][1]); } else durumLamba(L[k][0], L[k][1], 'gri'); });
     ZIYARET.push('zamanname'); ZIYARET.push('hazine'); ZIYARET.push('findik'); durumLamba(6.6, 7.9, ZM.var ? 'yesil' : 'gri'); durumLamba(6.6, 25.8, hz == null ? 'gri' : 'yesil'); })();
 
   /* ================= BİRLEŞTİR ================= */
@@ -454,7 +482,7 @@ OFS(0, 0); (function () { const fl = [[20, 'gs', 200, 96], [21.4, 'tr', 268, 124
     const w0 = P(U, 0), w1 = P(U + 7, 0), w2 = P(U + 7, V), w3 = P(U, V);
     taban += q([w0, w1, w2, w3], '#FFF6E6', ' opacity=".12"') + q([w0, w1, w2, w3], 'none', ' stroke="#FFF3DC" stroke-width="3.4" stroke-dasharray="16 11" opacity=".9"') + [6, 12, 18, 24].map(v => { const a2 = P(U, v), b2 = P(U + 7, v); return ln(a2[0], a2[1], b2[0], b2[1], '#FFF3DC', 2.4, ' stroke-dasharray="10 9" opacity=".7"'); }).join('') + [3, 9, 15, 21, 27].map(v => { const c2 = P(U + 3.5, v); return tx(c2[0], c2[1] + 12, '+', 40, '#FFF3DC', ' class="fr" opacity=".8"'); }).join(''); }
   taban += ZEM + '<g opacity=".72">' + GLG + '</g>' + '<g clip-path="url(#zc)" opacity="' + f(Math.min(1, K.isik)) + '">' + ISK + '</g>';
-  let ust = '';
+  let ust = PANK;
   if (!KANAT_ODA.length) { const c2 = P(U + 4.4, 9, 0); ust += rc(c2[0] - 200, c2[1] - 144, 400, 78, '#2A2226', ' rx="12" opacity=".92"') + rc(c2[0] - 200, c2[1] - 144, 9, 78, KIR, ' rx="4"') + tx(c2[0] + 4, c2[1] - 110, 'GENİŞLEME KANADI', 25, KREM, ' class="an" letter-spacing="3"') + tx(c2[0] + 4, c2[1] - 83, 'ileride yeni proje odaları buraya eklenir', 16.5, '#FFE2B0', ' class="fr"') + ln(c2[0], c2[1] - 66, c2[0], c2[1] - 6, KREM, 2.4, ' stroke-dasharray="6 5"'); }
   if (TASMA) { const c2 = P(KUH + 1, 15, 0); ust += rc(c2[0] - 120, c2[1] - 40, 240, 40, '#2A2226', ' rx="10" opacity=".92"') + tx(c2[0], c2[1] - 14, '+' + TASMA + ' proje daha', 19, KREM, ' class="fr"'); }
   /* tıklama alanları: fayans zeminine şeffaf çokgen */
@@ -464,7 +492,8 @@ OFS(0, 0); (function () { const fl = [[20, 'gs', 200, 96], [21.4, 'tr', 268, 124
     vb: { x: vb[0], y: vb[1], w: vb[2], h: vb[3] }, vakit: K.ad, palet: K, yari: YARI,
     bg: pre('<defs>' + BGDEFS + '</defs>' + BG_A), am: pre(AM), bg2: pre(bg), fgDefs: pre(FGDEFS), taban: pre(taban), kovalar: KOVALAR.map(pre), ust: pre(ust), hitSvg: pre(hitSvg),
     kovaAdet: NKOVA, kova: kova, hit: HIT, ziyaret: ZIYARET, odalar: ODA, genel: GENEL, tasma: TASMA, kanat: KANAT_ODA.length, tad: TAD, feri: FERI, marti: MARTI,
-    proj: P, giy: GIY, ten: TEN, sac: SAC, hazine: hz, fn: FN, zm: ZM, ekranRenk: K.ort
+    proj: P, giy: GIY, ten: TEN, sac: SAC, hazine: hz, fn: FN, zm: ZM, ekranRenk: K.ort,
+    canli: CANLI, canliImza: CANLI.map(c => c.oda + ':' + c.isci + (c.kirmizi ? 'k' : '') + (c.satis ? 's' : '')).join(',')
   };
   }
 

@@ -177,6 +177,43 @@
     /* dolaşanlar */
     for (i = 0; i < 5; i++) (function (i) { var gy = giyim(); gy.poz = i % 2 ? 'yuru' : 'canta'; gy.kutu = '#C9925A'; yurr.push(new Y('gezgin', { home: pick(gezi), giy: gy, plan: function () { return [{ dugum: pick(ilgi), bekle: H.bekle }, { dugum: pick(gezi), bekle: [1, 3] }]; } })); })(i);
 
+    /* ---- veriye bağlı canlılık (sahne.canli) ----
+       Yukarıdaki yürüyenlerin rastgele sırası değişmesin diye hepsi en sonda eklenir. */
+    var CN = (sahne.canli || []).map(function (c) { return Object.assign({ dugum: /^kanat/.test(c.oda) ? 'wi' + c.oda.slice(5) : ODA_DUGUM[c.oda] }, c); })
+      .filter(function (c) { return c.dugum && ag.nodes[c.dugum]; });
+    /* kurulum → odadaki kalabalık: her odaya isci kadar kişi (en çok 5), toplamda en çok H.kalabalikEnFazla */
+    var topIsci = CN.reduce(function (t, c) { return t + c.isci; }, 0), olc = topIsci > H.kalabalikEnFazla ? H.kalabalikEnFazla / topIsci : 1;
+    var kalSay = 0;
+    CN.forEach(function (c) {
+      var n = c.isci > 0 ? Math.max(1, Math.round(c.isci * olc)) : 0, j; n = Math.min(n, H.kalabalikEnFazla - kalSay); kalSay += n;
+      for (j = 0; j < n; j++) (function (j) {
+        var gy = giyim(); gy.poz = j % 3 === 2 ? 'canta' : 'yuru'; gy.kutu = '#C9925A';
+        var gez = gezi.concat(['cay', 'din']);
+        var y = new Y('kalabalik', { home: c.dugum, giy: gy, ofs: [rs(-.55, .55), rs(-.55, .55)],
+          plan: function () { return R() < .7 ? [{ dugum: c.dugum, bekle: [5, 11] }, { dugum: pick(gez), bekle: [1, 3] }] : [{ dugum: c.dugum, bekle: [8, 14] }]; } });
+        y.bekle = rs(0, 6); yurr.push(y);
+      })(j);
+    });
+    /* ekip üyeleri kalabalık odalara daha sık uğrar */
+    var agirlikli = []; CN.forEach(function (c) { for (var j = 0; j < c.isci; j++) agirlikli.push(c.dugum); });
+    if (agirlikli.length) odalar = odalar.concat(agirlikli);
+    /* çökme sınırı aşıldı → Teknik Destek'ten tamirci (baret + alet çantası) gelir, odada çalışır, döner */
+    var anahtar = '<path d="M-10 -40l-6 9" stroke="#8A8E92" stroke-width="2.6" stroke-linecap="round"/><circle cx="-17" cy="-29" r="3.2" fill="none" stroke="#8A8E92" stroke-width="2"/>';
+    CN.filter(function (c) { return c.kirmizi; }).slice(0, H.tamirciEnFazla).forEach(function (c, i) {
+      var y = new Y('tamirci', { home: 'd18', hiz: 1.15, ek: anahtar,
+        giy: { poz: 'tasi', bos: 'isaret', ust: '#E9963A', alt: '#4A3A30', ten: TEN[i % TEN.length], sac: SAC[0], h: 67, sapka: '#E9963A', kutu: '#B5341E', uzun: false },
+        plan: function () { return [{ dugum: c.dugum, bekle: [9, 15] }, { dugum: 'd18', bekle: [3, 6] }]; } });
+      y.bekle = rs(0, 3); yurr.push(y);
+    });
+    /* son 7 günde satış → kurye o odadan para çantasıyla Hazine'ye koşar */
+    var cuval = '<g transform="translate(14,-44)"><path d="M-7 0q-3 -9 3 -12h8q6 3 3 12q-1 6 -7 6t-7 -6Z" fill="#C9963A" stroke="#7A5230" stroke-width="1.2"/><path d="M-4 -12l-2 -4h12l-2 4" fill="#B5841E"/><circle cx="0" cy="-3" r="3.4" fill="#F2D8A0"/></g>';
+    CN.filter(function (c) { return c.satis; }).slice(0, H.kuryeEnFazla).forEach(function (c, i) {
+      var y = new Y('kurye', { home: 'hazi', hiz: 1.7, ek: cuval,
+        giy: { poz: 'yuru', ust: '#2E7A70', alt: '#2A2428', ten: TEN[(i + 1) % TEN.length], sac: SAC[1], h: 66, sapka: '#2E7A70', uzun: i % 2 === 1 },
+        plan: function () { return [{ dugum: c.dugum, bekle: [2, 4] }, { dugum: 'hazi', bekle: [3, 6] }]; } });
+      y.bekle = 1 + i * 4; yurr.push(y);
+    });
+
     /* ---- DOM ---- */
     var NK = sahne.kovaAdet;
     yurr.forEach(function (y) {
@@ -184,7 +221,7 @@
       y.g = g; y.kareler = g.children; y.kareEk = y.o.kedi ? 0 : 0; g.setAttribute('display', 'none');
     });
     function yerles(y, ters) {
-      var p = P(y.u, y.v, 0), s = 'translate(' + p[0].toFixed(1) + ',' + p[1].toFixed(1) + ')' + (y.ters ? ' scale(-1,1)' : '');
+      var of = y.o.ofs, p = of ? P(y.u + of[0], y.v + of[1], 0) : P(y.u, y.v, 0), s ='translate(' + p[0].toFixed(1) + ',' + p[1].toFixed(1) + ')' + (y.ters ? ' scale(-1,1)' : '');
       y.g.setAttribute('transform', s); y.cx = p[0]; y.cy = p[1];
       var kv = sahne.kova(y.u + y.v + .2); if (kv !== y.band) { y.band = kv; m.bant[kv].appendChild(y.g); }
     }
@@ -196,13 +233,16 @@
       if (idx !== y.kare) { y.kareler[y.kare].setAttribute('display', 'none'); y.kareler[idx].setAttribute('display', 'inline'); y.kare = idx; }
     }
 
+    /* çizim sırası: sınır (en çok N kişi) dolduğunda önce veriye bağlı kişiler (tamirci, kurye, kalabalık) görünsün */
+    var ONCE = { tamirci: 1, kurye: 1, kalabalik: 1 };
+    var SIRA = yurr.filter(function (y) { return ONCE[y.tip]; }).concat(yurr.filter(function (y) { return !ONCE[y.tip]; }));
     var m = {
       yurr: yurr, ag: ag, sayi: yurr.length, bant: bantlar,
       bantAta: function (b) { m.bant = b; yurr.forEach(function (y) { y.band = -1; y.gorsel = false; y.g.setAttribute('display', 'none'); }); },
       /* dt: sn; gor: {x0,y0,x1,y1, en} görünür dikdörtgen (viewBox) ve çizilecek en çok yürüyen; ciz=false → yalnız benzet */
       adim: function (dt, gor, ciz) {
         if (dt > .12) dt = .12; var gorulen = 0, i, y;
-        for (i = 0; i < yurr.length; i++) { y = yurr[i]; y.adim(dt);
+        for (i = 0; i < SIRA.length; i++) { y = SIRA[i]; y.adim(dt);
           if (ciz === false) continue;
           var vis = !y.gizli;
           if (vis && gor) { var p = P(y.u, y.v, 0); vis = p[0] > gor.x0 && p[0] < gor.x1 && p[1] > gor.y0 && p[1] < gor.y1; if (vis && gorulen >= gor.en) vis = false; if (vis) gorulen++; }
