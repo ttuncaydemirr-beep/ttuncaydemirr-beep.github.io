@@ -183,8 +183,9 @@
       .filter(function (c) { return c.dugum && ag.nodes[c.dugum]; });
     /* kurulum → odadaki kalabalık: her odaya isci kadar kişi (en çok 5), toplamda en çok H.kalabalikEnFazla */
     var topIsci = CN.reduce(function (t, c) { return t + c.isci; }, 0), olc = topIsci > H.kalabalikEnFazla ? H.kalabalikEnFazla / topIsci : 1;
+    var kalSay = 0;
     CN.forEach(function (c) {
-      var n = c.isci > 0 ? Math.max(1, Math.round(c.isci * olc)) : 0, j;
+      var n = c.isci > 0 ? Math.max(1, Math.round(c.isci * olc)) : 0, j; n = Math.min(n, H.kalabalikEnFazla - kalSay); kalSay += n;
       for (j = 0; j < n; j++) (function (j) {
         var gy = giyim(); gy.poz = j % 3 === 2 ? 'canta' : 'yuru'; gy.kutu = '#C9925A';
         var gez = gezi.concat(['cay', 'din']);

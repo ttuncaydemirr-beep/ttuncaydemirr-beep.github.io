@@ -385,7 +385,7 @@ OFS(0, 0); (function () { const fl = [[20, 'gs', 200, 96], [21.4, 'tr', 268, 124
     masa(u + 3.5, v + 3.4, 1.6, .8); put(u + v + 7.6, ekran(u + 3.8, v + 3.5, 'V', '#DCEFE8')); sandalye(u + 4.1, v + 4.2); insan(u + 4.4, v + 4.55, { poz: 'otur', ters: 1, golge: false, h: 62, uzun: 1 });
     B(u + w - 1.2, v + .5, .8, .8, 0, 1.0, '#8A6A4A'); saksi(u + .7, v + .7, 1.1); saksi(u + w - .7, v + 5.2, 1.0, '#5E8A5A');
     const p = P(u + 2.9, v + 5.2, 0), bw = 196, kd = DURUM_YAZI[d] || '', cc = { kirmizi: '#E0483A', sari: '#EDB43A', yesil: '#4EAA6A', gri: '#9A9094' }[d];
-    put(u + v + 8, rc(p[0] - 1.5, p[1] - 86, 3, 86, '#3A3034') + el(p[0], p[1], 10, 4.4, '#3A3034') + rc(p[0] - bw / 2, p[1] - 136, bw, 54, KREM, ' rx="9" stroke="' + BORDO + '" stroke-width="3"') + tx(p[0], p[1] - 112, kisa, kisa.length > 12 ? 15.5 : 19, BORDO, ' class="fr"') + ci(p[0] - 52, p[1] - 94, 5, cc) + tx(p[0] + 8, p[1] - 90, kd, 13.5, '#3A2428', ' class="fr"'));
+    put(u + v + 8, rc(p[0] - 1.5, p[1] - 86, 3, 86, '#3A3034') + el(p[0], p[1], 10, 4.4, '#3A3034') + rc(p[0] - bw / 2, p[1] - 136, bw, 54, KREM, ' rx="9" stroke="' + BORDO + '" stroke-width="3"') + tx(p[0], p[1] - 112, kisa, kisa.length > 12 ? 15.5 : 19, BORDO, ' class="fr"') + ci(p[0] - 52, p[1] - 94, 5, cc) + (d === 'kirmizi' ? '<g class="alarm">' + glow(p[0] - 52, p[1] - 94, 22, 22, 'r', .9) + ci(p[0] - 52, p[1] - 94, 5, '#FF6A5A') + '</g>' : '') + tx(p[0] + 8, p[1] - 90, kd, 13.5, '#3A2428', ' class="fr"'));
     lamba(u + 3, v + 3, 2.4); R = R0; }
   /* yeni sürüm pankartı: odanın üstünde, balonlarla asılı, hafifçe sallanır; altında konfeti yağar (üst katmanda çizilir) */
   function pankart(u, v, w, c) {
@@ -407,6 +407,8 @@ OFS(0, 0); (function () { const fl = [[20, 'gs', 200, 96], [21.4, 'tr', 268, 124
   /* genişleme kanadı: yuvalar bitince kalan genel projeler kanada geçer */
   const KANAT_ODA = GENEL.slice(SLOT.length, SLOT.length + KANAT.adet), TASMA = Math.max(0, GENEL.length - SLOT.length - KANAT.adet);
   const KU0 = KANAT.u + 1.2, KUH = KANAT.u + KANAT.genis;
+  /* taşan projeler çizilmez ama tamirci/kurye yine gelir: son kanat odasına ("+N proje daha" tabelasının yanı) gider */
+  if (TASMA) GENEL.slice(SLOT.length + KANAT.adet).forEach(function (a) { const c = canliDe(a); c.oda = 'kanat' + (KANAT.adet - 1); c.isci = 0; c.konfeti = false; CANLI.push(c); });
   OFS(0, 0);
   if (KANAT_ODA.length) {
     const H = KANAT_ODA.length * KANAT.yuk, e = (a, b, z) => P(a, b, z);
