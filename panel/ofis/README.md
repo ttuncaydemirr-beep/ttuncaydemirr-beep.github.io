@@ -38,3 +38,6 @@ Ofisteki herkes kadındır; yalnız CEO figürü (Tuncay Demir) `erkek: 1` ile e
 
 ## Parıldayan su (7 Aralık 2026)
 `sahne.js` arka planda (`am` katmanı) güneş/ay yolunda yoğun, suyun geri kalanında seyrek göz kırpan ışıltılar (`.pr .p0–p5`) ve kayan dalga şeritleri (`.sd0–sd3`) üretir; animasyonlar `ofis.js` CSS'inde (`of-pr`, `of-sd`). Renk vakte göre (gündüz beyaz, akşam altın, gece ay ışığı). Filtre yok; hareket azaltılınca durur.
+
+## Boğaz manzarası (7 Aralık 2026)
+`manzara/gunduz.jpg`, `aksam.jpg`, `gece.jpg`: ElevenLabs/Seedream 5.5 ile boyanmış panoramalar (gündüz ve gece akşamdan türetildi, kıyı aynı yerde). `sahne.js` vaktin görselini çizilmiş gökyüzü/karşı kıyının üstüne serer; kıyı görsel yüksekliğinin %94,7'sinde ve ufka (HZN) oturur. `window.OFIS_MANZARA` ile yollar değiştirilebilir (önizlemede data URI). Görsel yüklenmezse çizim görünür.
