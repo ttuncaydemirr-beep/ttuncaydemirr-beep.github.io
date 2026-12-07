@@ -29,3 +29,9 @@ Eşikler yerleşkeyle aynıdır (`Yerleske.ESLE`); sahne her oda için `canli` l
 
 ## Kurallar
 Lacivert yok (gece gökyüzü patlıcan moru, su turkuaz); görünen metin Türkçe; 10 Kasım'da bayraklar yarıya iner.
+
+## Çalışanlar (7 Aralık 2026, CEO kararı)
+Ofisteki herkes kadındır; yalnız CEO figürü (Tuncay Demir) `erkek: 1` ile erkek çizilir. `parcalar.kisi` kıyafeti (elbise, etek, blazer, ceketli etek, tulum) ve saç modelini (uzun, dalgalı, at kuyruğu, topuz, kısa küt) kişinin renklerinden türetir; böylece aynı kişinin tüm yürüyüş kareleri aynı kalır. `kstil` / `ksac` ile elle seçilebilir. Saç renkleri `SAC` listesinde: sarışın, bal, platin, esmer, siyah, kumral, kızıl, bakır.
+
+## Sesler (7 Aralık 2026)
+`ses.js` + `ses/` (ofis.mp3 kesintisiz döngü, vapur.mp3, marti.mp3; ElevenLabs ses efekti). Varsayılan kapalı; ofisin sağ altındaki hoparlör düğmesiyle açılır, tercih `pp_ofis_ses` olarak saklanır. Yalnız ofis ekranda görünürken çalar; vakte göre (gece) kısılır. iPhone için tercih açıksa ilk dokunuşta başlar.
