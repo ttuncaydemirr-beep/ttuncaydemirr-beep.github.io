@@ -1264,7 +1264,8 @@ function buildSite(raw){
     if(any)ad.push({n,e,pv,im,cl})});
   const st={scO,adO,cur,ayrim,hasSc:sc.length>0,hasAd:ad.length>0,hasScOz:Object.keys(scO).length>0,
     q:arr(scO.sorgular).filter(x=>x&&typeof x==='object'),pg:arr(scO.sayfalar).filter(x=>x&&typeof x==='object'),ul:arr(scO.ulkeler).filter(x=>x&&typeof x==='object'),
-    scErr:String(obj(dk.site_arama).hata||''),adErr:String(obj(dk.adsense).hata||''),N:0,S0:0,E0:0,scEnd:0,adEnd:0};
+    scErr:String(obj(dk.site_arama).hata||''),adErr:String(obj(dk.adsense).hata||''),
+    adOk:obj(dk.adsense).ok===true&&!!cur,N:0,S0:0,E0:0,scEnd:0,adEnd:0};
   const all=sc.concat(ad);
   if(!all.length)return st;
   let mn=Infinity,mx=-Infinity;all.forEach(r=>{if(r.n<mn)mn=r.n;if(r.n>mx)mx=r.n});
@@ -1412,13 +1413,13 @@ function renderSiteSummary(){
   const ico='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 12h7M7 15h4"/></svg>';
   const sc=s&&s.hasSc?scAgg(s,7,0):null,ad=s&&s.hasAd?adAgg(s,7,0):null;
   el.innerHTML=`<div class="yh"><div class="ri">${ico}</div><b>${SITE_NAME} · ${SITE_HOST}</b><span class="ch">›</span></div>
-  <div class="ys"><div><b>${sc?fN(sc.c):'—'}</b>${sc?'son 7 gün tıklama':'Search Console bağlantısı bekleniyor'}</div><div><b>${ad?fSM(ad.earn):'—'}</b>${ad?'son 7 gün kazanç':'AdSense bağlantısı bekleniyor'}</div></div>`;
+  <div class="ys"><div><b>${sc?fN(sc.c):'—'}</b>${sc?'son 7 gün tıklama':'Search Console bağlantısı bekleniyor'}</div><div><b>${ad?fSM(ad.earn):'—'}</b>${ad?'son 7 gün kazanç':(s&&s.adOk?'AdSense bağlı · henüz kazanç yok':'AdSense bağlantısı bekleniyor')}</div></div>`;
 }
 
 function renderSiteGelir(){
   const el=$('#siteGelir'),s=M.site;
   const note=(S.app!=='all'||S.country!=='all')?'<p class="mnote">Uygulama/ülke filtreleri Zamanname verisine uygulanmaz.</p>':'';
-  if(!s||!s.hasAd){el.innerHTML=`<h3>${SITE_AD_NAME}</h3><p class="emp" style="padding:6px 4px">AdSense bağlantısı bekleniyor</p>`+note;return}
+  if(!s||!s.hasAd){el.innerHTML=`<h3>${SITE_AD_NAME}</h3><p class="emp" style="padding:6px 4px">${s&&s.adOk?'AdSense bağlı, henüz kazanç kaydı yok. Zamanname\'de reklam gösterilip gelir oluşunca burada görünür.':'AdSense bağlantısı bekleniyor'}</p>`+note;return}
   const a=adAgg(s,sRg(s),0),all=sumA(s.e,0,s.N),c=s.cur||'—';
   const cn=s.cur==='TRY'?'Türk lirası olduğu için Yerleşke hazinesine eklenir.':`AdSense'in bildirdiği tahmini gelir, ${esc(c)} cinsinden. Türk lirası toplamlarına eklenmez.`;
   el.innerHTML=`<h3>${SITE_AD_NAME} (tahmini, ${esc(c)})</h3>
@@ -1434,7 +1435,7 @@ function renderSite(){
   const scEmpty=!s.hasSc&&!s.hasScOz,adEmpty=!s.hasAd;
   const e1=$('#siteScEmpty'),e2=$('#siteAdEmpty');
   e1.hidden=!scEmpty;e1.innerHTML=scEmpty?'Search Console bağlantısı bekleniyor'+siteEmptyNote(s.scErr):'';
-  e2.hidden=!adEmpty;e2.innerHTML=adEmpty?'AdSense bağlantısı bekleniyor'+siteEmptyNote(s.adErr):'';
+  e2.hidden=!adEmpty;e2.innerHTML=adEmpty?(s.adOk?'AdSense bağlı, henüz kazanç kaydı yok. Zamanname\'de reklam gösterilip gelir oluşunca burada görünür.':'AdSense bağlantısı bekleniyor'+siteEmptyNote(s.adErr)):'';
   $('#siteAraBody').hidden=scEmpty;$('#siteAdBody').hidden=adEmpty;$('#siteTabloBody').hidden=scEmpty;
   const rg=hasAny?sRg(s):0;
   $('#siteSub').textContent=hasAny?`${SITE_HOST} · ${fmtDay(s.E0-rg+1)} – ${fmtDay(s.E0)} · `+(S.all?'ilk veriden bugüne':`önceki ${rg} günle karşılaştırma`)+(sBK(s)===7?' · grafikler haftalık':'')+' · Google verileri 2–3 gün geriden gelir':`${SITE_HOST} · henüz veri yok`;
