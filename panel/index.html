@@ -104,6 +104,7 @@ nav.tabs svg{width:21px;height:21px}
 .alert.warn{background:rgba(255,181,71,.1);border-color:rgba(255,181,71,.45);color:var(--warn)}
 .alert .more{font-weight:500;font-size:12px;opacity:.85}
 .odaserit{position:sticky;top:calc(var(--hh,0px) + 6px);z-index:9;display:flex;align-items:center;gap:10px;background:rgba(30,39,64,.97);border:1px solid var(--line);border-left:5px solid var(--c,var(--accent));border-radius:12px;padding:8px 10px;margin:0 0 12px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.gtop .gt{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}.gtop .gt b{font-size:30px;line-height:1.1}.gtop .gd{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.gtop .gd span{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:13px}.gtop .gd b{font-size:13px}
 .odaserit .ico{width:34px;height:34px;font-size:16px}
 .odaserit .ot{flex:1;min-width:0}.odaserit .ot small{display:block;font-size:11px;color:var(--muted);font-weight:600}.odaserit .ot b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .odaserit .od{border:1px solid var(--line);background:var(--surface);color:var(--accent);font:700 12px inherit;font-family:inherit;padding:9px 11px;border-radius:10px;cursor:pointer;white-space:nowrap}
@@ -310,18 +311,9 @@ body[data-st=auth] #btnRef,body[data-st=auth] #updTxt{display:none}
   <!-- GELİR -->
   <section class="view" id="v-gelir">
     <h2>Gelir</h2>
-    <p class="sub" id="gelirSub">Uygulama içi satış (Google Play)</p>
+    <p class="sub" id="gelirSub">Tüm gelir kaynakları</p>
     <div class="chips" id="curChips" hidden></div>
-    <div class="card emp" id="gelirEmpty" hidden>Henüz veri yok — Google satış ve kazanç raporları geldiğinde burada görünecek.</div>
-    <div class="kpis" id="kpiGelir"></div>
-    <div class="card" id="ytGelir"></div>
-    <div class="card" id="siteGelir"></div>
-    <div class="card"><h3 id="hRev">Günlük satış</h3><div class="chart" id="w_cRev"><canvas id="cRev"></canvas></div><p class="emp" id="e_cRev" hidden></p></div>
-    <div class="grid2">
-      <div class="card"><h3>Uygulamaya göre pay</h3><div class="chart" id="w_cRevApp"><canvas id="cRevApp"></canvas></div><p class="emp" id="e_cRevApp" hidden></p></div>
-      <div class="card"><h3>Uygulamaya göre gelir</h3><div class="tbl" id="tRevApps"></div></div>
-    </div>
-    <div class="card"><h3>Ülkeye göre gelir</h3><div class="tbl" id="tRevCountries"></div></div>
+    <div class="card gtop" id="gelirToplam"></div>
     <h3 class="sec">Reklam geliri (AdMob)</h3>
     <p class="sub" id="amSub"></p>
     <div class="card emp" id="amEmpty" hidden>AdMob bağlantısı bekleniyor.</div>
@@ -333,17 +325,33 @@ body[data-st=auth] #btnRef,body[data-st=auth] #updTxt{display:none}
         <div class="card"><h3>Ülkeye göre reklam geliri <span style="color:var(--muted);font-weight:500">(son 28 gün)</span></h3><div class="tbl" id="tAmCountries"></div></div>
       </div>
     </div>
-    <h3 class="sec">Ürün bazında satışlar</h3>
-    <p class="sub" id="prodSub"></p>
-    <div class="card"><h3>Ürüne göre brüt satış</h3><div class="chart tall" id="w_cProd"><canvas id="cProd"></canvas></div><p class="emp" id="e_cProd" hidden></p></div>
-    <div class="card"><h3>Ürünler</h3><div class="tbl" id="tProd"></div></div>
-    <h3 class="sec">Kesin kazanç</h3>
-    <p class="sub" id="netSub"></p>
-    <div class="card"><h3>Aylık net kazanç (Google Play satışı)</h3><div class="chart" id="w_cNet"><canvas id="cNet"></canvas></div><p class="emp" id="e_cNet" hidden></p></div>
-    <div class="card"><h3>Aylık döküm</h3><div class="tbl" id="tNet"></div></div>
-    <h3 class="sec">Abonelikler</h3>
-    <div class="kpis" id="kpiSub"></div>
-    <div class="card"><h3>Aktif abone sayısı</h3><div class="chart" id="w_cSub"><canvas id="cSub"></canvas></div><p class="emp" id="e_cSub" hidden></p></div>
+    <h3 class="sec">Uygulamaya göre toplam gelir</h3>
+    <div class="grid2">
+      <div class="card"><h3>Gelirin dağılımı</h3><div class="chart" id="w_cRevApp"><canvas id="cRevApp"></canvas></div><p class="emp" id="e_cRevApp" hidden></p></div>
+      <div class="card"><h3>Uygulamaya göre gelir <span style="color:var(--muted);font-weight:500">(satış + reklam)</span></h3><div class="tbl" id="tRevApps"></div></div>
+    </div>
+    <div class="card" id="ytGelir"></div>
+    <div class="card" id="siteGelir"></div>
+    <h3 class="sec">Google Play satışları</h3>
+    <p class="sub" id="playNote"></p>
+    <div id="playBody">
+      <div class="kpis" id="kpiGelir"></div>
+      <div class="card"><h3 id="hRev">Günlük satış</h3><div class="chart" id="w_cRev"><canvas id="cRev"></canvas></div><p class="emp" id="e_cRev" hidden></p></div>
+      <div class="card"><h3>Ülkeye göre satış</h3><div class="tbl" id="tRevCountries"></div></div>
+      <h3 class="sec">Ürün bazında satışlar</h3>
+      <p class="sub" id="prodSub"></p>
+      <div class="card"><h3>Ürüne göre brüt satış</h3><div class="chart tall" id="w_cProd"><canvas id="cProd"></canvas></div><p class="emp" id="e_cProd" hidden></p></div>
+      <div class="card"><h3>Ürünler</h3><div class="tbl" id="tProd"></div></div>
+      <h3 class="sec">Kesin kazanç</h3>
+      <p class="sub" id="netSub"></p>
+      <div class="card"><h3>Aylık net kazanç (Google Play satışı)</h3><div class="chart" id="w_cNet"><canvas id="cNet"></canvas></div><p class="emp" id="e_cNet" hidden></p></div>
+      <div class="card"><h3>Aylık döküm</h3><div class="tbl" id="tNet"></div></div>
+    </div>
+    <div id="subWrap">
+      <h3 class="sec">Abonelikler</h3>
+      <div class="kpis" id="kpiSub"></div>
+      <div class="card"><h3>Aktif abone sayısı</h3><div class="chart" id="w_cSub"><canvas id="cSub"></canvas></div><p class="emp" id="e_cSub" hidden></p></div>
+    </div>
   </section>
 
   <!-- DİĞER -->
@@ -485,7 +493,7 @@ body[data-st=auth] #btnRef,body[data-st=auth] #updTxt{display:none}
     <p class="sub" id="goalSub"></p>
     <div id="goalList"></div>
   </section>
-  <p class="note">Veriler her sabah 06:00'da güncellenir. Satış rakamları Google'ın tahmini satış raporlarına dayanır.</p>
+  <p class="note">Veriler her akşam 18:00 civarında güncellenir; Google rakamları birkaç gün geriden gelir. Satış ve reklam rakamları Google'ın tahmini raporlarına dayanır.</p>
   </div>
 </main>
 
@@ -1010,8 +1018,9 @@ function renderGelir(){
   const ch=$('#curChips');ch.hidden=M.curs.length<2;
   ch.innerHTML=M.curs.length<2?'':M.curs.map(c=>`<button class="chip ${S.cur===c?'on':''}" data-a="cur" data-c="${esc(c)}">${esc(c)}</button>`).join('');
   const anyRev=M.sales.length>0||M.aylik.length>0;
-  $('#gelirEmpty').hidden=anyRev;
-  $('#gelirSub').textContent='Uygulama içi satış (Google Play, tahmini) · para birimi: '+S.cur+(M.curs.length>1?' · diğer para birimleri için yukarıdan seç':'');
+  $('#playBody').hidden=!anyRev;
+  $('#playNote').textContent=anyRev?'Uygulama içi satın alma ve ücretli satış (Google Play, tahmini) · para birimi: '+S.cur:'Henüz Google Play satışı yok. İlk satış olduğunda ayrıntıları burada görünecek.';
+  $('#gelirSub').textContent='Satış, reklam ve Zamanname gelirleri bir arada · para birimi: '+S.cur+(M.curs.length>1?' · diğer para birimleri için yukarıdan seç':'');
   const cur=salesAgg(apps,cs,rg,0),prev=S.all?'all':(M.N-2*rg>=0?salesAgg(apps,cs,rg,rg):{ok:false});
   if(prev&&prev!=='all'&&prev.ok!==false)prev.ok=true;
   kpis('#kpiGelir',cur,prev,[['Net satış','net',fM],['Brüt satış','gross',fM],['İade','refund',fM,true],['Günlük ortalama','daily',fM],['Satış adedi','qty',fN]]);
@@ -1024,18 +1033,18 @@ function renderGelir(){
       {label:'Brüt satış',data:g1,backgroundColor:'#3DD9B4',stack:'s',borderRadius:2},
       {label:'İade',data:r1,backgroundColor:'#FF6B6B',stack:'s',borderRadius:2}]},
     options:{interaction:{mode:'index',intersect:false},scales:{x:{...xAxis,stacked:true},y:{...yAxis(fM),beginAtZero:true,stacked:true}},plugins:{legend:legendBottom,tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${fM(Math.abs(c.raw))}`}}}}},M.sales.length>0,'Henüz satış verisi yok — Google satış raporları geldiğinde burada görünecek.');
-  const rows=apps.map(a=>{const g=salesAgg([a],cs,rg,0);return{name:a.name,app:a,gross:g.gross,refund:g.refund,net:g.net,qty:g.qty}});
+  const amw=amPencere(),amOk=amw&&amw.cur===S.cur&&cs==='all';
+  const rows=apps.map(a=>{const g=salesAgg([a],cs,rg,0),r=amOk?amUygulama(a,amw):0,sn=isNum(g.net)?g.net:0;return{name:a.name,app:a,sale:isNum(g.net)?g.net:null,ad:amOk?r:null,net:sn+r}});
+  if(amOk&&apps.length===M.apps.length){const d=amDiger(amw);if(d>0)rows.push({name:'Diğer (AdMob, eşlenemeyen)',app:{name:'Diğer',color:'#8E99B0'},sale:null,ad:d,net:d})}
   /* Zamanname (AdSense): yalnızca para birimi seçili para birimiyle aynıysa uygulamaların yanına eklenir; farklı para birimleri asla toplanmaz */
   const sg=siteAdForGelir();
-  if(sg&&sg.cur===S.cur&&S.app==='all'&&cs==='all')rows.push({name:SITE_AD_NAME,app:{name:SITE_AD_NAME,color:SITE_COLOR},gross:sg.earn,refund:0,net:sg.earn,qty:null});
-  /* AdMob: aynı para birimiyse tek satır (seçili uygulamaların reklam geliri); ülke filtresinde eklenmez */
-  const ag=amForGelir(apps);
-  if(ag&&ag.cur===S.cur&&cs==='all'&&ag.earn>0)rows.push({name:AM_NAME,app:{name:AM_NAME,color:AM_COLOR},gross:ag.earn,refund:0,net:ag.earn,qty:null});
+  if(sg&&sg.cur===S.cur&&S.app==='all'&&cs==='all')rows.push({name:SITE_AD_NAME,app:{name:SITE_AD_NAME,color:SITE_COLOR},sale:null,ad:sg.earn,net:sg.earn});
   const tn=rows.reduce((t,r)=>t+(isNum(r.net)?r.net:0),0);rows.forEach(r=>r.share=tn>0&&isNum(r.net)?r.net/tn*100:null);
   const pie=rows.filter(r=>isNum(r.net)&&r.net>0);
   chart('cRevApp',{type:'doughnut',data:{labels:pie.map(r=>short(r.app)),datasets:[{data:pie.map(r=>r.net),backgroundColor:pie.map(r=>r.app.color),borderColor:'#161D2D',borderWidth:3}]},
-    options:{cutout:'62%',plugins:{legend:legendBottom,tooltip:{callbacks:{label:c=>` ${c.label}: ${fM(c.raw)}`}}}}},pie.length>0,'Bu aralıkta satış yok.');
-  table('#tRevApps',[{k:'name',l:'Uygulama',h:r=>`${dotH(r.app)}${esc(r.name)}`},{k:'gross',l:'Brüt',num:1,f:fM},{k:'refund',l:'İade',num:1,f:fM},{k:'net',l:'Net',num:1,f:fM},{k:'share',l:'Pay',num:1,f:fP}],rows,'net','Henüz satış verisi yok.');
+    options:{cutout:'62%',plugins:{legend:legendBottom,tooltip:{callbacks:{label:c=>` ${c.label}: ${fM2(c.raw)}`}}}}},pie.length>0,'Bu aralıkta gelir yok.');
+  table('#tRevApps',[{k:'name',l:'Uygulama',h:r=>`${dotH(r.app)}${esc(r.name)}`},{k:'sale',l:'Satış',num:1,f:fM2},{k:'ad',l:'Reklam',num:1,f:fM2},{k:'net',l:'Toplam',num:1,f:fM2},{k:'share',l:'Pay',num:1,f:fP}],rows.filter(r=>r.net>0||isNum(r.sale)&&r.sale!==0),'net','Bu aralıkta gelir yok.');
+  renderGelirToplam(rows,cs,amOk,sg);
   const crow=M.countries.map(c=>{const g=salesAgg(apps,c,rg,0);return{name:cfull(c),gross:g.gross,refund:g.refund,net:g.net,qty:g.qty}}).filter(r=>(r.qty||0)>0||(r.gross||0)!==0||(r.refund||0)!==0);
   const tc=crow.reduce((t,r)=>t+(isNum(r.net)?r.net:0),0);crow.forEach(r=>r.share=tc>0&&isNum(r.net)?r.net/tc*100:null);
   table('#tRevCountries',[{k:'name',l:'Ülke'},{k:'gross',l:'Brüt',num:1,f:fM},{k:'refund',l:'İade',num:1,f:fM},{k:'net',l:'Net',num:1,f:fM},{k:'qty',l:'Adet',num:1,f:fN},{k:'share',l:'Pay',num:1,f:fP}],crow,'net','Henüz satış verisi yok.');
@@ -1059,6 +1068,7 @@ function renderGelir(){
   table('#tNet',[{k:'ay',l:'Ay',h:r=>esc(mlbl(r.ay))},{k:'brut',l:'Brüt satış',num:1,f:fM},{k:'iade',l:'İadeler',num:1,f:fM},{k:'ucret',l:'Google hizmet ücreti',num:1,f:fM},{k:'vergi',l:'Vergi',num:1,f:fM},{k:'net',l:'Net kazanç',num:1,f:fM},{k:'toplam',l:'Toplam (vergi dahil)',num:1,f:fM}],nr,'ay','Henüz kesin kazanç verisi yok — Google aylık kazanç raporu geldiğinde burada görünecek.');
   /* abonelik */
   const subs=apps.map(a=>a.sub).filter(Boolean);
+  $('#subWrap').hidden=!subs.length;
   if(!subs.length){$('#kpiSub').innerHTML='';chart('cSub',{},false,'Abonelik verisi yok — uygulamalarda henüz abonelik ürünü bulunmuyor ya da rapor gelmedi.');return}
   const L=Math.min(rg,M.N),st=M.N-L,[ss,se]=win(rg,0),[ps,pe]=win(rg,rg);
   const act=new Array(L).fill(0);subs.forEach(sb=>{for(let i=0;i<L;i++)act[i]+=sb.act[st+i]||0});
@@ -1374,6 +1384,24 @@ function renderAdmob(){
   const crow=Object.keys(am.ul).filter(c=>cs==='all'||c===cs).map(c=>{let e2=0,im=0;Object.keys(am.ul[c]).forEach(gid=>{if(ids.has(gid)){e2+=am.ul[c][gid].e;im+=am.ul[c][gid].im}});return{name:cfull(c),earn:e2,imp:im}}).filter(r=>r.earn>0||r.imp>0);
   const tc=crow.reduce((t,r)=>t+r.earn,0);crow.forEach(r=>r.share=tc>0?r.earn/tc*100:null);
   table('#tAmCountries',[{k:'name',l:'Ülke'},{k:'earn',l:'Gelir',num:1,f:fAM},{k:'imp',l:'Gösterim',num:1,f:fN},{k:'share',l:'Pay',num:1,f:fP}],crow,'earn','Son 28 günde ülke verisi yok.');
+}
+
+/* Gelir sayfası: AdMob'un seçili aralığı ve uygulama payları; toplam gelir kartı */
+function amPencere(){const am=M&&M.am;if(!am||!am.has)return null;const [a,e]=sWin(am.adEnd,sRg(am),0);return {cur:am.cur,a,e}}
+function amUygulama(app,w){const g=M.am.gr[app.pkg];return g?sumA(g.e,w.a,w.e):0}
+function amDiger(w){let t=0;Object.values(M.am.gr).forEach(g=>{if(!g.app)t+=sumA(g.e,w.a,w.e)});return t}
+function renderGelirToplam(rows,cs,amOk,sg){
+  const el=$('#gelirToplam');let sat=0,rek=0,site=0;
+  rows.forEach(r=>{if(r.name===SITE_AD_NAME)site+=r.ad||0;else{sat+=isNum(r.sale)?r.sale:0;rek+=isNum(r.ad)?r.ad:0}});
+  const top=sat+rek+site,per=S.all?'tüm dönem':'son '+S.range+' gün';
+  const parca=(c,ad,v,yok)=>`<span><i class="dot" style="background:${c}"></i>${esc(ad)} <b>${yok?'—':fM2(v)}</b></span>`;
+  const notlar=[];
+  if(!amOk&&M.am&&M.am.has)notlar.push(cs!=='all'?'Ülke filtresi seçiliyken reklam geliri toplama katılmaz.':'Reklam geliri farklı para biriminde, toplama katılmadı.');
+  if(sg&&sg.cur!==S.cur)notlar.push('Zamanname geliri farklı para biriminde, toplama katılmadı.');
+  el.innerHTML=`<h3>Toplam gelir <span style="color:var(--muted);font-weight:500">(${esc(per)}, tahmini)</span></h3>
+  <div class="gt"><b>${fM2(top)}</b></div>
+  <div class="gd">${parca('#3DD9B4','Play satışları',sat)}${parca(AM_COLOR,'Reklam (AdMob)',rek,!amOk)}${parca(SITE_COLOR,'Zamanname (AdSense)',site,!(sg&&sg.cur===S.cur&&S.app==='all'&&cs==='all'))}</div>`+
+  (notlar.length?`<p class="mnote">${esc(notlar.join(' '))}</p>`:'');
 }
 
 function renderSiteSummary(){
