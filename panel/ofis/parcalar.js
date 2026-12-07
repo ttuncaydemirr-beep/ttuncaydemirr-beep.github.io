@@ -24,9 +24,15 @@ const GLOW_DEFS =
   '<radialGradient id="glc"><stop offset="0" stop-color="#FFF4E0" stop-opacity=".85"/><stop offset="1" stop-color="#FFE8C8" stop-opacity="0"/></radialGradient>';
 
 /* ---- insan: yandan, doğal duruşlar. (x,y)=ayak; h=boy(px) ---- */
-const TEN = ['#E8B892', '#D9A27A', '#F1C9A8', '#C68A62'], SAC = ['#2A1A16', '#4A2E20', '#1A1414', '#7A5A3A', '#B8B0A8', '#5A3424'];
+const TEN = ['#E8B892', '#D9A27A', '#F1C9A8', '#C68A62'];
+/* saç renkleri (7 Aralık 2026, CEO isteği: sarışın, esmer, kumral, kızıl… hepsi farklı) */
+const SAC = ['#E6C98A', '#D9B26A', '#EFE0B8', '#2A1A16', '#1A1414', '#7A5A3A', '#8A6440', '#B5482A', '#C8602E', '#5A3424', '#4A2E20', '#A0703A'];
+/* ofisteki herkes kadın (CEO hariç: o.erkek). Kıyafet ve saç modeli, kişinin renklerinden türetilir: aynı kişinin tüm yürüyüş kareleri aynı görünür */
+const KSTIL = ['elbise', 'etek', 'blazer', 'tulum', 'elbise', 'etek', 'blazerEtek'], KSAC = ['uzun', 'at', 'topuz', 'kisa', 'dalga', 'uzun', 'at'];
+const KAKS = ['#E9C27A', '#F6EEDE', '#C8102E', '#D9A0B0', '#9AD0C8'], KAYAK = ['#1E1418', '#6E1024', '#2A2024', '#B5442E', '#E9DCC4'];
+function hsh(t) { let h = 7; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) >>> 0; return h; }
 function kisi(x, y, o) {
-  o = o || {}; const k = (o.h || 100) / 100, p = o.poz || 'dur', sk = o.ten || TEN[0], sh = o.ust || '#B5442E', pn = o.alt || '#3A2E38', hr = o.sac || SAC[0];
+  o = o || {}; const k = (o.h || 100) / 100, p = o.poz || 'dur', sk = o.ten || TEN[0], sh = o.ust || '#B5442E', hr = o.sac || SAC[0]; let pn = o.alt || '#3A2E38';
   const L = (pts, w, c) => '<polyline points="' + pts.map(q => q.join(',')).join(' ') + '" fill="none" stroke="' + c + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"/>';
   let hip = -47, sho = -77, lean = 0, legs, armB, armF, extra = '', shoe = '#1E1418';
   if (p === 'dur') { legs = [[[-3, hip], [-4, -24], [-4, -1]], [[3, hip], [5, -24], [5, -1]]]; armB = [[-8, sho + 3], [-10, -58], [-8, -42]]; armF = [[8, sho + 3], [10, -58], [9, -42]]; }
@@ -43,12 +49,31 @@ function kisi(x, y, o) {
     if (o.faz === 2) { legs = [[[-2, hip], [8, -25], [14, -1]], [[2, hip], [-6, -23], [-14, -3]]]; if (p === 'yuru') { const t = armB; armB = armF.map(q => q.slice()); armF = t; armB[0] = [-7, sho + 3]; armF[0] = [7, sho + 3]; } }
     else { legs = [[[-2, hip], [-3, -24], [-3, -1]], [[2, hip], [3, -24], [4, -1]]]; if (p === 'yuru') { armB = [[-7, sho + 3], [-7, -58], [-6, -44]]; armF = [[7, sho + 3], [7, -58], [6, -44]]; } } }
 
-  const torso = '<path d="M-8 ' + (sho) + 'Q0 ' + (sho - 4) + ' 8 ' + sho + 'L7.5 ' + (hip + 2) + 'Q0 ' + (hip + 5) + ' -7.5 ' + (hip + 2) + 'Z" fill="' + sh + '"/><path d="M-8 ' + sho + 'L-7.5 ' + (hip + 2) + 'Q-4 ' + (hip + 4) + ' -2 ' + (hip + 4) + 'L-3 ' + (sho - 1) + 'Z" fill="#1E1218" opacity=".22"/>';
-  const head = '<rect x="-2.6" y="' + (sho - 6) + '" width="5.2" height="7" fill="' + dk(sk, 0.15) + '"/><circle cx="1" cy="' + (sho - 13) + '" r="8" fill="' + sk + '"/>' +
-    (o.sapka ? '<path d="M-8 ' + (sho - 14) + 'a9 8.6 0 0 1 18 0h4v2.4h-22Z" fill="' + o.sapka + '"/>' : o.uzun ? '<path d="M-7.5 ' + (sho - 12) + 'a8.6 8.6 0 0 1 16 -4q-9 -1 -9 6q0 8 -3 14q-5 -4 -4 -16Z" fill="' + hr + '"/>' : '<path d="M-7 ' + (sho - 12) + 'a8.4 8.4 0 0 1 16.4 -2.6q-8 -3.4 -12 0.6q-2 3 -1.6 6Z" fill="' + hr + '"/>');
-  const up = L(armB, 5.2, dk(sh, 0.25)) + (p === 'hamal' ? '<rect x="-30" y="' + (sho - 22) + '" width="26" height="32" rx="2" fill="' + (o.kutu || '#B88A54') + '" stroke="#6A4A2A" stroke-width="1.5"/><path d="M-30 ' + (sho - 8) + 'h26M-17 ' + (sho - 22) + 'v32" stroke="#6A4A2A" stroke-width="1.2"/>' : '') + torso + head + L(armF, 5.2, sh) + '<circle cx="' + armF[2][0] + '" cy="' + armF[2][1] + '" r="2.8" fill="' + sk + '"/>' + extra;
-  const body = L(legs[0], 6.4, dk(pn, 0.25)) + L(legs[1], 6.4, pn) + '<ellipse cx="' + (legs[0][2][0] + 2) + '" cy="-1" rx="4.6" ry="2.4" fill="' + shoe + '"/><ellipse cx="' + (legs[1][2][0] + 2) + '" cy="-1" rx="4.6" ry="2.4" fill="' + shoe + '"/>' +
-    (o.etek ? '<path d="M-8 ' + (hip - 2) + 'h16l5 26h-26Z" fill="' + o.etek + '"/>' : '') + (lean ? '<g transform="rotate(' + lean + ' 0 ' + hip + ')">' + up + '</g>' : up);
+  const kad = !o.erkek, hs = hsh(String(sh) + String(hr) + String(pn) + String(o.h || '') + String(o.etek || ''));
+  const kst = kad ? (o.kstil || KSTIL[hs % KSTIL.length]) : null, ksc = kad ? (o.ksac || (o.sapka ? 'at' : KSAC[(hs >>> 4) % KSAC.length])) : null;
+  const aks = KAKS[(hs >>> 8) % KAKS.length], etekR = o.etek || (kst === 'elbise' || kst === 'tulum' ? sh : kst === 'blazerEtek' ? dk(sh, .18) : kst === 'etek' ? pn : null);
+  const etekli = kad && (kst === 'elbise' || kst === 'etek' || kst === 'blazerEtek' || !!o.etek), eboy = 21 + (hs >>> 12) % 9;
+  if (kad) { shoe = KAYAK[(hs >>> 6) % KAYAK.length]; if (etekli) pn = (hs >>> 10) % 3 === 0 ? '#2A2024' : sk; else if (kst === 'tulum') pn = sh; }
+  const torso = '<path d="M-8 ' + (sho) + 'Q0 ' + (sho - 4) + ' 8 ' + sho + 'L7.5 ' + (hip + 2) + 'Q0 ' + (hip + 5) + ' -7.5 ' + (hip + 2) + 'Z" fill="' + sh + '"/><path d="M-8 ' + sho + 'L-7.5 ' + (hip + 2) + 'Q-4 ' + (hip + 4) + ' -2 ' + (hip + 4) + 'L-3 ' + (sho - 1) + 'Z" fill="#1E1218" opacity=".22"/>' +
+    (!kad ? '' : (kst === 'blazer' || kst === 'blazerEtek' ? '<path d="M-2.6 ' + (sho - 1) + 'L3.6 ' + (sho - 1) + 'L0.5 ' + (sho + 11) + 'Z" fill="' + (sh === '#F2E6D0' ? '#B5442E' : '#FBF3E4') + '"/><path d="M-2.6 ' + (sho - 1) + 'L-0.6 ' + (sho + 9) + 'M3.6 ' + (sho - 1) + 'L1.6 ' + (sho + 9) + '" stroke="' + dk(sh, .35) + '" stroke-width="1.1"/>' : '') +
+      (kst === 'elbise' || kst === 'tulum' ? '<path d="M-7.6 ' + (hip - 7) + 'h15.2" stroke="' + (kst === 'tulum' ? '#E9C27A' : dk(sh, .35)) + '" stroke-width="2.2"/>' : '') +
+      (kst === 'etek' ? '<path d="M-7.6 ' + (hip + 1) + 'h15.2" stroke="' + dk(pn === sk ? (o.etek || '#3A2E38') : pn, .2) + '" stroke-width="2"/>' : '') +
+      '<circle cx="1.2" cy="' + (sho + 2.4) + '" r="1.5" fill="' + aks + '"/>');
+  const yuz = kad ? '<circle cx="5.6" cy="' + (sho - 11) + '" r="1.1" fill="' + aks + '"/><path d="M5 ' + (sho - 9.6) + 'q1.6 .8 3 0" stroke="#B5442E" stroke-width="1" fill="none" stroke-linecap="round"/>' : '';
+  const sacArka = !kad ? '' : ksc === 'uzun' ? '<path d="M-8.4 ' + (sho - 15) + 'Q-11 ' + (sho - 2) + ' -8 ' + (sho + 8) + 'Q-1 ' + (sho + 11) + ' 3 ' + (sho + 4) + 'L3 ' + (sho - 12) + 'Z" fill="' + dk(hr, .12) + '"/>'
+    : ksc === 'dalga' ? '<path d="M-8.4 ' + (sho - 15) + 'Q-13 ' + (sho - 6) + ' -9 ' + (sho) + 'Q-13 ' + (sho + 6) + ' -6 ' + (sho + 9) + 'Q-1 ' + (sho + 7) + ' 3 ' + (sho + 3) + 'L3 ' + (sho - 12) + 'Z" fill="' + dk(hr, .12) + '"/>'
+    : ksc === 'at' ? '<path d="M-7 ' + (sho - 17) + 'Q-15 ' + (sho - 15) + ' -14 ' + (sho - 4) + 'Q-12 ' + (sho + 4) + ' -9 ' + (sho + 6) + 'Q-10 ' + (sho - 4) + ' -5 ' + (sho - 12) + 'Z" fill="' + dk(hr, .12) + '"/>'
+    : ksc === 'topuz' ? '<circle cx="-5.5" cy="' + (sho - 22) + '" r="4.6" fill="' + dk(hr, .1) + '"/>'
+    : '<path d="M-8.6 ' + (sho - 15) + 'Q-10 ' + (sho - 7) + ' -8 ' + (sho - 3) + 'L3 ' + (sho - 3) + 'L3 ' + (sho - 12) + 'Z" fill="' + dk(hr, .12) + '"/>';
+  const sacOn = kad ? '<path d="M-8 ' + (sho - 12) + 'a8.8 8.8 0 0 1 17.4 -3.4q-4.6 -2.6 -9 1.2q-2.6 2.4 -3 7.2q-3.6 -1.6 -5.4 -5Z" fill="' + hr + '"/><path d="M-3 ' + (sho - 20) + 'q4 -2.2 8.6 0" stroke="' + lt(hr, .25) + '" stroke-width="1.2" fill="none" stroke-linecap="round" opacity=".7"/>' : '';
+  const head = sacArka + '<rect x="-2.6" y="' + (sho - 6) + '" width="5.2" height="7" fill="' + dk(sk, 0.15) + '"/><circle cx="1" cy="' + (sho - 13) + '" r="8" fill="' + sk + '"/>' + yuz +
+    (o.sapka ? (kad ? sacOn : '') + '<path d="M-8 ' + (sho - 14) + 'a9 8.6 0 0 1 18 0h4v2.4h-22Z" fill="' + o.sapka + '"/>' : kad ? sacOn : o.uzun ? '<path d="M-7.5 ' + (sho - 12) + 'a8.6 8.6 0 0 1 16 -4q-9 -1 -9 6q0 8 -3 14q-5 -4 -4 -16Z" fill="' + hr + '"/>' : '<path d="M-7 ' + (sho - 12) + 'a8.4 8.4 0 0 1 16.4 -2.6q-8 -3.4 -12 0.6q-2 3 -1.6 6Z" fill="' + hr + '"/>');
+  const etekSvg = !etekli ? '' : p === 'otur' ? '<path d="M-8 ' + (hip - 3) + 'L-7.5 ' + (hip + 4) + 'L' + (eboy - 6) + ' ' + (hip + 5) + 'L' + (eboy - 5) + ' ' + (hip - 2) + 'Z" fill="' + etekR + '"/>'
+    : '<path d="M-8 ' + (hip - 2) + 'h16l' + (4 + eboy / 7) + ' ' + eboy + 'h-' + (16 + 2 * (4 + eboy / 7)) + 'Z" fill="' + etekR + '"/><path d="M-3 ' + (hip + 2) + 'l-2 ' + (eboy - 3) + 'M3 ' + (hip + 2) + 'l2 ' + (eboy - 3) + '" stroke="' + dk(etekR, .22) + '" stroke-width="1" opacity=".6"/>';
+  const up = L(armB, kad ? 4.6 : 5.2, dk(sh, 0.25)) + (p === 'hamal' ? '<rect x="-30" y="' + (sho - 22) + '" width="26" height="32" rx="2" fill="' + (o.kutu || '#B88A54') + '" stroke="#6A4A2A" stroke-width="1.5"/><path d="M-30 ' + (sho - 8) + 'h26M-17 ' + (sho - 22) + 'v32" stroke="#6A4A2A" stroke-width="1.2"/>' : '') + torso + head + L(armF, kad ? 4.6 : 5.2, sh) + '<circle cx="' + armF[2][0] + '" cy="' + armF[2][1] + '" r="2.8" fill="' + sk + '"/>' + extra;
+  const bw = kad ? (etekli ? 4.4 : 5.6) : 6.4, ayak = (q) => kad ? '<path d="M' + (q[0] - 2) + ' -1.2h7l-1 -2.6h-4.2Z" fill="' + shoe + '"/><path d="M' + (q[0] - 1.6) + ' -1.6v1.8" stroke="' + shoe + '" stroke-width="1.4"/>' : '<ellipse cx="' + (q[0] + 2) + '" cy="-1" rx="4.6" ry="2.4" fill="' + shoe + '"/>';
+  const body = L(legs[0], bw, dk(pn, 0.25)) + L(legs[1], bw, pn) + ayak(legs[0][2]) + ayak(legs[1][2]) +
+    (kad ? etekSvg : o.etek ? '<path d="M-8 ' + (hip - 2) + 'h16l5 26h-26Z" fill="' + o.etek + '"/>' : '') + (lean ? '<g transform="rotate(' + lean + ' 0 ' + hip + ')">' + up + '</g>' : up);
   const bob = (o.faz === 1 || o.faz === 3) ? -1.6 : 0;
   return '<g transform="translate(' + f(x) + ',' + f(y) + ') scale(' + f((o.ters ? -1 : 1) * k * 100) / 100 + ',' + f(k * 100) / 100 + ')">' + (o.golge === false ? '' : '<ellipse cx="2" cy="1" rx="15" ry="3.6" fill="#120A10" opacity=".32"/>') + (bob ? '<g transform="translate(0,' + bob + ')">' + body + '</g>' : body) + '</g>';
 }

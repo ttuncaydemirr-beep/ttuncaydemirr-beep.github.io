@@ -102,7 +102,7 @@
     var gezi = ['a7', 'a14', 'a25', 'bu11', 'b18', 'h3a', 'h3b', 'c14', 'c22', 'd14', 'd25', 'e12', 'e233', 'cay', 'din', 'l31'];
 
     function sprite(o) { /* kareler: 0 = dururken, 1..3 = yürüyüş evreleri */
-      var fr = [], i, base = { ust: o.ust, alt: o.alt, ten: o.ten, sac: o.sac, h: o.h, uzun: o.uzun, sapka: o.sapka, kutu: o.kutu, etek: o.etek, golge: true };
+      var fr = [], i, base = { ust: o.ust, alt: o.alt, ten: o.ten, sac: o.sac, h: o.h, uzun: o.uzun, sapka: o.sapka, kutu: o.kutu, etek: o.etek, kstil: o.kstil, ksac: o.ksac, erkek: o.erkek, golge: true };
       var yp = o.poz || 'yuru', idle = o.bos || 'dur';
       var mk = function (poz, faz) { return PR.kisi(0, 0, Object.assign({}, base, { poz: poz, faz: faz })); };
       fr.push(mk(idle, idle === 'tepsi' ? 1 : 0)); fr.push(mk(yp, 0)); fr.push(mk(yp, 1)); fr.push(mk(yp, 2));

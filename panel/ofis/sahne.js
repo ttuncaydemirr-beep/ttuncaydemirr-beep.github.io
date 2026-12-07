@@ -54,7 +54,7 @@ const P = (u, v, z) => [OX + ((u + ou) - (v + ov)) * C, OY + ((u + ou) + (v + ov
 const pp = a => a.map(p => f(p[0]) + ',' + f(p[1])).join(' ');
 const q = (pts, fill, ex) => '<polygon points="' + pp(pts) + '" fill="' + fill + '"' + (ex || '') + '/>';
 const fq = (u, v, w, d, fill, ex, z) => q([P(u, v, z), P(u + w, v, z), P(u + w, v + d, z), P(u, v + d, z)], fill, ex);
-const GIY = ['#3A4A44', '#A85A6A', '#C9B8A0', '#6A5A7A', '#B5442E', '#2E7A70', '#D9A27A', '#7A2E3A', '#E9DCC4', '#5E7F4E', '#C8703A', '#8A5A7A', '#4A6A6A', '#D9B26A', '#F2E6D0'];
+const GIY = ['#A85A6A', '#C8102E', '#6E1024', '#2E7A70', '#E9DCC4', '#8A5A7A', '#C8703A', '#D98AA0', '#5E7F4E', '#B5442E', '#F2E6D0', '#7A2E3A', '#4A6A6A', '#B88AC8', '#E9963A', '#3A4A44', '#9AD0C8', '#2A2428'];
 const PK = o => Object.assign({ ust: pick(GIY), alt: pick(['#3A2E38', '#4A3A30', '#2E3A38', '#5A4A44', '#6A5A50', '#2A2428']), ten: pick(TEN), sac: pick(SAC), h: 62 + R() * 9, uzun: R() < .4, sapka: R() < .04 ? pick(['#3A2E38', '#7A2E3A']) : null }, o || {});
 const KIR = '#C8102E', KREM = '#FFF3DC', BORDO = '#6E1024', MESE = '#B88A5A';
 
@@ -254,7 +254,7 @@ OFS(0, 0); duvar('U', 18, 0, 8, 2.4, '#8A5E3C'); duvar('V', 8, 18, 28, 2.4, 'cam
     /* çay bardağı + telefon + minik bayrak */ (() => { const p = P(18.2, 12, .8); return el(p[0], p[1], 7, 3.4, '#F6EEDE') + rc(p[0] - 2.4, p[1] - 9, 4.8, 9, '#B5341E', ' rx="2"') + bh(p[0], p[1] - 10, 1); })() + (() => { const p = P(16.25, 12.1, .8); return rc(p[0] - 1, p[1] - 22, 2, 22, '#D9C8A0') + rc(p[0] + 1, p[1] - 22, 13, 9, '#E30A17') + ci(p[0] + 6, p[1] - 17.5, 2.4, '#fff') + ci(p[0] + 6.8, p[1] - 17.5, 1.9, '#E30A17'); })());
   /* CEO: masasında, 3/4 arkadan */
   golge(16.9, 10.3, .8, .8, .4); put(17.3 + 10.7 + .2, kutu(17.0, 10.35, .75, .7, .42, .1, '#5A1E1A') + kutu(17.0, 10.25, .75, .12, .52, .95, '#5A1E1A'));
-  insan(17.4, 11.0, { poz: 'otur', ters: 1, golge: false, h: 70, ust: '#2E2A30', alt: '#2A2428', sac: '#2A1A16', ten: TEN[1] });
+  insan(17.4, 11.0, { poz: 'otur', ters: 1, golge: false, h: 70, ust: '#2E2A30', alt: '#2A2428', sac: '#2A1A16', ten: TEN[1], erkek: 1 });
   /* misafir koltukları + sehpa */
   sandalye(16.6, 13); sandalye(17.8, 13); insan(18.05, 13.4, { poz: 'otur', golge: false, h: 62, ters: 1, uzun: 1, ust: '#C8703A' });
   saksi(19.4, 9.5, 1.3);
