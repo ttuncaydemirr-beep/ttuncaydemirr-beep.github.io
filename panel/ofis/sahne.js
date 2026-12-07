@@ -168,13 +168,13 @@ OFS(0, 3.5); /* Hazine / Kasa */
   B(4.6, 21.6, .8, .6, 0, .5, '#C9A27A'); B(4.7, 22.4, .6, .5, 0, .4, '#C9A27A'); insan(4.9, 24.4, { poz: 'tasi', ters: 1, ust: '#7A2E3A', kutu: '#C9925A' }); lamba(3, 23.5, 2.4); })();
 
 /* ================= ÜST SIRA: Arrowtile, Tidy Nook, Çay Ocağı, Dinlenme, Toplantı ================= */
-OFS(0, 0); [12, 42].forEach(u => duvar('U', u, 0, 6, 1.5, '#EFE4D2')); duvar('U', 35, 0, 6.5, 2.2, '#EFE4D2'); duvar('U', 6, 0, 6, 3, '#E9DDCB');
+OFS(0, 0); [12, 42].forEach(u => duvar('U', u, 0, 6, 1.5, '#EFE4D2')); duvar('U', 35, 0, 6.5, 2.2, '#EFE4D2'); duvar('U', 6, 0, 6, 3, '#E9DDCB', { kapi: [5, 6] }); /* Fındık stüdyosu kapısı: Arrowtile odasının köşesinden koridora */
 duvar('V', 6, 6, 18, .16, '#D9CDBC', { sup: false }); duvar('V', 6, 35, 42, 2.2, 'cam', { kapi: [36, 37.4], bant: 1 }); duvar('V', 6, 42, 48, 2.2, 'cam', { kapi: [44.3, 45.7], bant: 1 }); slotCiz(0);
 duvar('V', 12.5, 17.5, 28.5, 1.5, '#EFE4D2'); duvar('U', 17.5, 12.5, 17.5, 1.5, '#EFE4D2'); duvar('U', 21.5, 12.5, 17.5, 1.5, '#EFE4D2');
 OFS(0, .5); /* Arrowtile */
 (function () { const oc = [KIR, '#D9A64A', '#2E7A70', '#C8703A', '#F2E6D0']; let s = panoU(6.03, .5, 3.9, .8, 2.7, '#3A2E34');
   for (let j = 0; j < 4; j++) for (let i = 0; i < 7; i++) { if ((i * 5 + j * 3) % 9 === 0) continue; const v = .68 + i * .46, z = .95 + j * .43, c = oc[(i * 2 + j * 3) % 5], p = P(6.04, v + .19, z + .19); s += panoU(6.04, v, v + .38, z, z + .38, c) + '<g transform="matrix(1,-.5,0,1,' + f(p[0]) + ',' + f(p[1]) + ') rotate(' + [0, 90, 180, 270][(i + j * 3 + i * j) % 4] + ')"><path d="M0 -5L4.6 0H1.8V5H-1.8V0H-4.6Z" fill="' + (c === '#F2E6D0' ? KIR : '#FFF6E6') + '"/></g>'; }
-  dek('U', 6, s + yaziU(6.04, 4.5, 2.2, 'Arrow', 16, KIR, 'fr') + yaziU(6.04, 4.5, 1.9, 'tile', 16, KIR, 'fr'));
+  dek('U', 6, s + yaziU(6.04, 2.25, 2.76, 'Arrowtile', 13, KIR, 'fr'));
   kume(7.6, 1.6, 2, { ekr: ['#F2DCD0', '#DCEFE8'] }); B(10.9, .5, .7, .7, 0, 1.7, '#7A2E3A'); const p = P(11.6, .85, 1.2); put(12.6, panoU(11.61, .58, 1.12, 1.0, 1.5, '#2E7A70') + glow(p[0], p[1], 26, 24, 't', .6)); insan(11.2, 1.7, { poz: 'dur', ters: 1, ust: '#2E7A70' }); saksi(11.4, 4.4); lamba(9, 2.5, 2.6); })();
 OFS(0, .5); /* Tidy Nook */
 (function () { raf('U', 12.03, .5, 3.2, 1.45, ['#E9DCC4', '#C8A27A', '#8AA08A', '#D9B8A0', '#B5644A', '#F2E6D0'], { kutu: 1, c: '#B88A5A', bos: 0 }); dek('U', 12, yaziU(12.04, 4.1, 1.05, 'Tidy Nook', 15, '#5A6A4A', 'fr'));
@@ -397,7 +397,7 @@ OFS(0, 0); (function () { const fl = [[20, 'gs', 200, 96], [21.4, 'tr', 268, 124
     const L = { lid: [6.6, 13.9], zarfla: [6.6, 19.9], arrowtile: [11.7, 6.45], tidy: [17.65, 6.45], miyo: [41.85, 11.3], bereket: [41.85, 17.4], mozaik: [41.85, 18.7] };
     ['lid', 'zarfla', 'arrowtile', 'tidy', 'miyo', 'bereket', 'mozaik'].forEach(function (k) { const a = ODA[k]; ZIYARET.push(k);
       if (a) { hit('app', a.id, S[k][0], S[k][1], 6, 6, a.ad); durumLamba(L[k][0], L[k][1], durumDe(a)); } else durumLamba(L[k][0], L[k][1], 'gri'); });
-    ZIYARET.push('zamanname'); ZIYARET.push('hazine'); durumLamba(6.6, 7.9, ZM.var ? 'yesil' : 'gri'); durumLamba(6.6, 25.8, hz == null ? 'gri' : 'yesil'); })();
+    ZIYARET.push('zamanname'); ZIYARET.push('hazine'); ZIYARET.push('findik'); durumLamba(6.6, 7.9, ZM.var ? 'yesil' : 'gri'); durumLamba(6.6, 25.8, hz == null ? 'gri' : 'yesil'); })();
 
   /* ================= BİRLEŞTİR ================= */
   OFS(0, 0); WALLS.forEach(w => duvarCiz.apply(null, w));

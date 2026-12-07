@@ -65,11 +65,18 @@ function bez(tip, w, h) {
     return rc(0, 0, w, h, '#E30A17') + ci(cx, cy, r, '#fff') + ci(cx + h * 0.0625, cy, r * 0.8, '#E30A17') + pa(st + 'Z', '#fff'); }
   if (tip === 'gs') return rc(0, 0, w / 2, h, '#FDB912') + rc(w / 2, 0, w / 2, h, '#A90432');
   return rc(0, 0, w, h, '#2A2224') + rc(0, h * 0.84, w, h * 0.16, '#C8102E') + pa('M' + f(w / 2) + ' ' + f(h * 0.14) + 'L' + f(w * 0.74) + ' ' + f(h * 0.45) + 'L' + f(w / 2) + ' ' + f(h * 0.76) + 'L' + f(w * 0.26) + ' ' + f(h * 0.45) + 'Z', '#FDB912') + tx(w / 2, h * 0.52, 'DGS', f(h * 0.2), '#2A2224', ' class="fr"'); }
-/* dalgalanan bayrak: bez + kıvrım gölgeleri */
-function bayrak(tip, x, y, yuk, w, o) { o = o || {}; const h = w * 2 / 3, by = o.yari ? y - yuk * 0.52 - h / 2 : y - yuk + 5, id = 'bz' + tip + Math.round(x);
-  const wave = 'M0 0C' + f(w * 0.25) + ' ' + f(-h * 0.07) + ' ' + f(w * 0.45) + ' ' + f(h * 0.08) + ' ' + f(w * 0.7) + ' ' + f(h * 0.02) + 'S' + f(w * 0.95) + ' ' + f(-h * 0.04) + ' ' + w + ' ' + f(h * 0.05) + 'V' + f(h * 1.04) + 'C' + f(w * 0.9) + ' ' + f(h * 0.96) + ' ' + f(w * 0.75) + ' ' + f(h * 1.08) + ' ' + f(w * 0.5) + ' ' + f(h * 1.03) + 'S' + f(w * 0.2) + ' ' + f(h * 0.95) + ' 0 ' + h + 'Z';
-  return rc(x - (o.kal || 3), y - yuk, (o.kal || 3) * 2, yuk, o.direk || '#E9E1D6') + rc(x - (o.kal || 3), y - yuk, (o.kal || 3) * 0.8, yuk, '#1E1218', ' opacity=".25"') + ci(x, y - yuk - 4, (o.kal || 3) * 1.9, '#D9A64A') +
-    '<clipPath id="' + id + '"><path d="' + wave + '"/></clipPath><g transform="translate(' + f(x + 3) + ',' + f(by) + ')"><g class="dalga" style="transform-box:fill-box;transform-origin:0 0"><g clip-path="url(#' + id + ')">' + bez(tip, w, h * 1.08) + rc(w * 0.2, -5, w * 0.16, h * 1.2, '#000', ' opacity=".13"') + rc(w * 0.62, -5, w * 0.14, h * 1.2, '#000', ' opacity=".11"') + rc(w * 0.4, -5, w * 0.12, h * 1.2, '#fff', ' opacity=".12"') + rc(w * 0.82, -5, w * 0.1, h * 1.2, '#fff', ' opacity=".1"') + '</g></g></g>'; }
+/* dalgalanan bayrak: bez dikey şeritlere bölünür; her şerit gönderden uzaklaştıkça artan genlikle, sırayla gecikmeli
+   aşağı-yukarı salınır (kumaş dalgası) ve üstündeki gölge/ışık aynı dalgayla koyulaşıp açılır. Gecikmeler adım süresinin
+   katı olduğundan tüm şeritler aynı anda yer değiştirir (az yeniden boyama). Gönder tarafı sabit kalır. */
+function bayrak(tip, x, y, yuk, w, o) { o = o || {}; const h = w * 2 / 3, by = o.yari ? y - yuk * 0.52 - h / 2 : y - yuk + 5, id = 'bz' + tip + Math.round(x), n = 16, sw = w / n, kal = o.kal || 3;
+  let s = '';
+  for (let i = 0; i < n; i++) { const t = i / (n - 1), a = (h * 0.075 * Math.pow(t, 0.85) + 0.4).toFixed(2), d = -(i * 0.1).toFixed(1), x0 = i * sw;
+    s += '<clipPath id="' + id + i + '"><rect x="' + f(x0 - 0.35) + '" y="-6" width="' + f(sw + 0.7) + '" height="' + f(h + 12) + '"/></clipPath>' +
+      '<g class="bzs" style="--a:' + a + ';animation-delay:' + d + 's"><g clip-path="url(#' + id + i + ')">' + bez(tip, w, h) +
+      '<rect class="bzg" x="' + f(x0 - 0.35) + '" y="0" width="' + f(sw + 0.7) + '" height="' + f(h) + '" fill="#000" style="animation-delay:' + (d - 0.4).toFixed(1) + 's"/>' +
+      '<rect class="bzi" x="' + f(x0 - 0.35) + '" y="0" width="' + f(sw + 0.7) + '" height="' + f(h) + '" fill="#fff" style="animation-delay:' + (d - 1.2).toFixed(1) + 's"/></g></g>'; }
+  return rc(x - kal, y - yuk, kal * 2, yuk, o.direk || '#E9E1D6') + rc(x - kal, y - yuk, kal * 0.8, yuk, '#1E1218', ' opacity=".25"') + ci(x, y - yuk - 4, kal * 1.9, '#D9A64A') +
+    '<g transform="translate(' + f(x + 3) + ',' + f(by) + ')">' + s + '</g>'; }
   W.OfisParcalar = { f: f, mix: mix, dk: dk, lt: lt, rnd: rnd, rc: rc, pa: pa, ci: ci, el: el, ln: ln, tx: tx, g: g, glow: glow, kisi: kisi, kedi: kedi, marti: marti, marti2: marti2, bayrak: bayrak, bez: bez, TEN: TEN, SAC: SAC, GLOW_DEFS: GLOW_DEFS };
   if (typeof module !== 'undefined' && module.exports) module.exports = W.OfisParcalar;
 })(typeof window !== 'undefined' ? window : globalThis);

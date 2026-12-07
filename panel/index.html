@@ -103,6 +103,11 @@ nav.tabs svg{width:21px;height:21px}
 .alert.bad{background:rgba(255,107,107,.12);border-color:rgba(255,107,107,.5);color:#FFB0B0}
 .alert.warn{background:rgba(255,181,71,.1);border-color:rgba(255,181,71,.45);color:var(--warn)}
 .alert .more{font-weight:500;font-size:12px;opacity:.85}
+.odaserit{position:sticky;top:calc(var(--hh,0px) + 6px);z-index:9;display:flex;align-items:center;gap:10px;background:rgba(30,39,64,.97);border:1px solid var(--line);border-left:5px solid var(--c,var(--accent));border-radius:12px;padding:8px 10px;margin:0 0 12px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.odaserit .ico{width:34px;height:34px;font-size:16px}
+.odaserit .ot{flex:1;min-width:0}.odaserit .ot small{display:block;font-size:11px;color:var(--muted);font-weight:600}.odaserit .ot b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.odaserit .od{border:1px solid var(--line);background:var(--surface);color:var(--accent);font:700 12px inherit;font-family:inherit;padding:9px 11px;border-radius:10px;cursor:pointer;white-space:nowrap}
+#appDetail,#yerleskeKart{scroll-margin-top:calc(var(--hh,0px) + 8px)}
 .back{border:0;background:none;color:var(--accent);font:600 14px inherit;font-family:inherit;padding:4px 0 8px;cursor:pointer;display:block}
 .sec{font-size:15px;font-weight:700;margin:22px 0 10px;letter-spacing:-.01em}
 .row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:10px;color:inherit;font-family:inherit;cursor:pointer}
@@ -261,6 +266,7 @@ body[data-st=auth] #btnRef,body[data-st=auth] #updTxt{display:none}
 
   <div id="app">
   <div class="card emp" id="renderErr" hidden>Bu ekran gösterilirken bir sorun oluştu. Yenile'ye dokunup tekrar dene.</div>
+  <div class="odaserit" id="ofisSerit" hidden></div>
 
   <!-- GENEL BAKIŞ -->
   <section class="view" id="v-genel">
@@ -281,6 +287,7 @@ body[data-st=auth] #btnRef,body[data-st=auth] #updTxt{display:none}
     <p class="sub">Bir uygulamaya dokun, ayrıntısı aşağıda açılır.</p>
     <div class="apps" id="appCards"></div>
     <div id="appDetail">
+      <div class="odaserit" id="appSerit"></div>
       <div class="kpis" id="kpiApp"></div>
       <div class="grid2">
         <div class="card"><h3>Kurulum ve aktif cihaz</h3><div class="chart" id="w_cAppUse"><canvas id="cAppUse"></canvas></div><p class="emp" id="e_cAppUse" hidden></p></div>
@@ -721,7 +728,7 @@ function buildModel(raw){
 }
 
 /* ---------- durum ---------- */
-const S={kPer:'w',kTop:'son28',range:30,all:false,app:'all',country:'all',view:'genel',detail:null,metric:'installed',cur:null,repK:null,rStar:'all',rLang:'all'};
+const S={kPer:'w',kTop:'son28',range:30,all:false,app:'all',country:'all',view:'genel',ofisten:null,detail:null,metric:'installed',cur:null,repK:null,rStar:'all',rLang:'all'};
 const appById=id=>M&&M.byId[id];
 const selApps=()=>{if(!M)return [];if(S.app==='all'||!M.byId[S.app])return M.apps;return [M.byId[S.app]]};
 const R=()=>S.all?M.N:S.range;
@@ -894,10 +901,10 @@ function renderYerleske(){
   const kap=$('#yerleskeGovde');
   const ortak={
     bas:$('#yerleskeBas'),ozet:$('#yerleskeOzet'),
-    uygulamayaGit:id=>{S.detail=id;go('uygulamalar');try{setTimeout(()=>{const el=$('#appDetail');if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'})},60)}catch(e){}},
-    gelireGit:()=>go('gelir'),
-    siteyeGit:()=>go('site'),
-    kanalaGit:()=>go('kanal')
+    uygulamayaGit:id=>{S.detail=id;S.ofisten='uygulamalar';go('uygulamalar');try{setTimeout(()=>{const el=$('#appDetail');if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'})},60)}catch(e){}},
+    gelireGit:()=>{S.ofisten='gelir';go('gelir')},
+    siteyeGit:()=>{S.ofisten='site';go('site')},
+    kanalaGit:()=>{S.ofisten='kanal';go('kanal')}
   };
   const baslik=ad=>{try{const b=document.querySelector('#yerleskeBas b');if(b&&b.textContent!==ad)b.textContent=ad}catch(e){}};
   if(!SAHNE_ESKI&&window.Ofis&&M){
@@ -950,6 +957,7 @@ function renderUygulamalar(){
     <div class="h"><div class="ico" style="background:${esc(a.color)}">${esc(short(a).charAt(0).toUpperCase())}</div><div><div class="n">${esc(a.name)}</div><div class="ver">Sürüm ${esc(a.ver)} · <span class="track ${trackCls(a.track)}">${esc(a.track)}</span></div></div></div>
     <div class="s"><div><b>${fN(g.installed)}</b>şu an yüklü</div><div><b>${fN(g.users)}</b>aktif cihaz (ort.)</div><div><b>${fM(g.rev)}</b>satış</div><div><b style="color:${isNum(g.crash)&&g.crash>LIM.crash?'var(--bad)':'var(--text)'}">${fP(g.crash)}</b>çökme</div></div></button>`}).join('');
   const a=M.byId[S.detail],cur=agg([a],cs,rg),prev=prevOf([a],cs);
+  renderAppSerit(a);
   kpis('#kpiApp',cur,prev,KPI_APP);
   chart('cAppUse',{data:{labels:labels(),datasets:[
       {type:'bar',label:per()+' kurulum',data:bucket(series([a],cs,rg,'inst')),backgroundColor:a.color+'99',borderRadius:3,yAxisID:'y1',order:2},
@@ -1623,6 +1631,12 @@ function renderVeri(){
     <p>${isNum(s.kayit)?fN(s.kayit)+' kayıt':'Kayıt sayısı yok'}</p>${msgs.map(x=>`<p>${esc(x)}</p>`).join('')}${notes.map(x=>`<p>Not: ${esc(x)}</p>`).join('')}</div>`}).join('');
 }
 
+/* ---------- oda şeridi: hangi uygulamanın/odanın verisine bakıldığı (ofisten gelince "Ofise dön") ---------- */
+const OFIS_ODA={site:{c:'#C8703A',h:'Z',u:'Ofisten geldin · Zamanname odası',a:'Zamanname sitesi'},kanal:{c:'#4E9A62',h:'F',u:'Ofisten geldin · Fındık stüdyosu · YouTube',a:'Fındık’ın Masal Ormanı'},gelir:{c:'#B5341E',h:'₺',u:'Ofisten geldin · Hazine',a:'Gelir · tüm uygulamalar'}};
+function seritHtml(c,h,u,a){return`<div class="ico" style="background:${esc(c)}">${esc(h)}</div><div class="ot"><small>${esc(u)}</small><b>${esc(a)}</b></div>`+(S.ofisten?'<button class="od" type="button" data-a="ofisedon">← Ofise dön</button>':'')}
+function renderOfisSerit(){const el=$('#ofisSerit');if(!el)return;const o=S.ofisten===S.view?OFIS_ODA[S.view]:null;el.hidden=!o;if(!o){el.innerHTML='';return}el.style.setProperty('--c',o.c);el.innerHTML=seritHtml(o.c,o.h,o.u,o.a)}
+function renderAppSerit(a){const el=$('#appSerit');if(!el||!a)return;el.style.setProperty('--c',a.color);el.innerHTML=seritHtml(a.color,short(a).charAt(0).toUpperCase(),(S.ofisten==='uygulamalar'?'Ofisten geldin · bu odadasın':'Gösterilen uygulama')+' · sürüm '+a.ver,short(a))}
+
 /* ---------- gezinme ---------- */
 const VIEWS={genel:renderGenel,uygulamalar:renderUygulamalar,ulkeler:renderUlkeler,gelir:renderGelir,diger:()=>{},kalite:renderKalite,magaza:renderMagaza,yorumlar:renderYorumlar,rapor:renderRapor,hedefler:renderHedefler,veri:renderVeri,kanal:renderKanal,site:renderSite};
 const VIEW_IDS=Object.keys(VIEWS);
@@ -1636,10 +1650,12 @@ function render(){
   TAB_IDS.forEach(t=>$('#t_'+t).classList.toggle('on',t===tab));
   ['7','30','90','365','all'].forEach(r=>$('#r_'+r).classList.toggle('on',S.all?r==='all':String(S.range)===r));
   $('#renderErr').hidden=true;
+  try{const hd=document.querySelector('header');document.documentElement.style.setProperty('--hh',(hd?hd.offsetHeight:0)+'px')}catch(e){}
+  renderOfisSerit();
   try{renderAlert();VIEWS[S.view]()}
   catch(e){$('#renderErr').hidden=false;try{console.error('render hatası:',e&&e.message)}catch(x){}}
 }
-function go(v){if(!VIEWS[v])v='genel';S.view=v;try{if(location.hash!=='#'+v)history.replaceState(null,'','#'+v)}catch(e){}render();try{window.scrollTo(0,0)}catch(e){}}
+function go(v){if(!VIEWS[v])v='genel';if(S.ofisten&&S.ofisten!==v)S.ofisten=null;S.view=v;try{if(location.hash!=='#'+v)history.replaceState(null,'','#'+v)}catch(e){}render();try{window.scrollTo(0,0)}catch(e){}}
 function initUI(){
   S.cur=M.curs.includes(S.cur)?S.cur:(M.curs[0]||'TRY');
   if(S.app!=='all'&&!M.byId[S.app])S.app='all';
@@ -1703,6 +1719,7 @@ function act(a,d){
     case 'fresh':{const n=$('#freshNote');n.hidden=!n.hidden;setExp(!n.hidden);return}
     case 'logout':logout();return;
     case 'tab':case 'go':if(M)go(d.v);return;
+    case 'ofisedon':if(M){S.ofisten=null;go('genel');try{setTimeout(()=>{const k=$('#yerleskeKart');if(k&&k.scrollIntoView)k.scrollIntoView({behavior:'smooth',block:'start'})},60)}catch(e){}}return;
     case 'range':if(!M)return;S.all=d.r==='all';S.range=S.all?30:+d.r;render();return;
     case 'sort':{const st=TS[d.t];if(!st)return;if(st.k===d.k)st.d*=-1;else{st.k=d.k;st.d=-1}const T=TT[d.t];if(T)table(d.t,T.cols,T.rows,T.def);return}
     case 'appcard':if(M){S.detail=d.id;render();try{$('#appDetail').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}}return;

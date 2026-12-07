@@ -65,8 +65,12 @@
       '.of .yaz{animation:of-yaz .55s steps(1) infinite}.of .y1{animation-delay:-.2s}.of .y2{animation-delay:-.38s}',
       '@keyframes of-yaz{0%{transform:translateY(0)}50%{transform:translateY(-1.3px)}}',
       '.of .rec{animation:of-rec 1.3s steps(1) infinite}@keyframes of-rec{0%{opacity:1}50%{opacity:.15}}',
-      '.of .dalga{animation:of-dalga 4.8s steps(28) infinite}',
-      '@keyframes of-dalga{0%{transform:skewY(0deg) scaleX(1)}50%{transform:skewY(-2.6deg) scaleX(.965)}100%{transform:skewY(0deg) scaleX(1)}}',
+      /* bayrak dalgası: 1,6 sn'lik sinüs 8 noktayla, her aralık 2 adım → 0,1 sn'de bir; şerit gecikmeleri 0,1 sn'nin katı */
+      '.of .bzs{animation:of-bz 1.6s steps(2) infinite}',
+      '@keyframes of-bz{0%{transform:translateY(calc(var(--a) * -1px))}12.5%{transform:translateY(calc(var(--a) * -.71px))}25%{transform:translateY(0)}37.5%{transform:translateY(calc(var(--a) * .71px))}50%{transform:translateY(calc(var(--a) * 1px))}62.5%{transform:translateY(calc(var(--a) * .71px))}75%{transform:translateY(0)}87.5%{transform:translateY(calc(var(--a) * -.71px))}100%{transform:translateY(calc(var(--a) * -1px))}}',
+      '.of .bzg{opacity:0;animation:of-bzg 1.6s steps(2) infinite}.of .bzi{opacity:0;animation:of-bzi 1.6s steps(2) infinite}',
+      '@keyframes of-bzg{0%{opacity:0}25%{opacity:.1}50%{opacity:.2}75%{opacity:.1}100%{opacity:0}}',
+      '@keyframes of-bzi{0%{opacity:0}25%{opacity:.06}50%{opacity:.13}75%{opacity:.06}100%{opacity:0}}',
       '@media (prefers-reduced-motion:reduce){.of *{animation:none!important}}',
       /* yakınlaştırma düğmeleri: krem zemin, bordo simge */
       '.of-kontrol{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:8px;z-index:2}',

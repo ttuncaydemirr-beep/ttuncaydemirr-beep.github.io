@@ -26,6 +26,7 @@
     /* çay ocağı / dinlenme / yatay koridor v≈18.4 */
     cay: [19.5, 17.0], h3a: [19.5, 18.4], din: [25.0, 17.2], h3b: [25.0, 18.4], yaz: [15.0, 20.6],
     /* odalar */
+    fk1: [6.6, 5.5], fkd: [6.0, 5.5], fki: [5.4, 3.7],
     zamd: [6.0, 9.0], zami: [4.6, 9.7], lidd: [6.0, 15.0], lidi: [4.9, 15.4], zard: [6.0, 21.0], zari: [4.8, 21.5], hazd: [6.0, 27.0], hazi: [4.9, 28.4],
     arri: [9.5, 4.9], tidyi: [15.4, 4.9],
     miyd: [42.0, 6.9], miyi: [44.2, 7.5], y1m: [45.0, 6.7], y1d: [45.0, 6.1], y1i: [45.0, 3.8],
@@ -49,6 +50,7 @@
     ['c12', 'd12', 'e12'], ['c16', 'd16', 'e16'],
     ['b18', 'h3a', 'h3b', 'c18'], ['h3a', 'cay'], ['h3b', 'din'], ['b21', 'yaz'],
     ['b238', 'y3m', 'y3n', 'c238'], ['y3m', 'y3d', 'y3i'],
+    ['a7', 'fk1', 'fkd', 'fki'],
     ['a9', 'zamd', 'zami'], ['a15', 'lidd', 'lidi'], ['a21', 'zard', 'zari'], ['a27', 'hazd', 'hazi'],
     ['arrc', 'arri'], ['tidyc', 'tidyi'],
     ['e7', 'miyd', 'miyi', 'y1m', 'y1d', 'y1i'], ['e16', 'berd', 'beri'], ['e233', 'mozd', 'mozi'],
@@ -56,7 +58,7 @@
     ['ento', 'l31', 'c28'], ['l31', 'lobb', 'recep', 'rc2']
   ];
   /* oda → varış düğümü */
-  var ODA_DUGUM = { zamanname: 'zami', lid: 'lidi', zarfla: 'zari', hazine: 'hazi', arrowtile: 'arri', tidy: 'tidyi', miyo: 'miyi', bereket: 'beri', mozaik: 'mozi', slot0: 'y1i', slot1: 'y2i', slot2: 'y3i' };
+  var ODA_DUGUM = { findik: 'fki', zamanname: 'zami', lid: 'lidi', zarfla: 'zari', hazine: 'hazi', arrowtile: 'arri', tidy: 'tidyi', miyo: 'miyi', bereket: 'beri', mozaik: 'mozi', slot0: 'y1i', slot1: 'y2i', slot2: 'y3i' };
   var EKIPLER = ['a10', 'a14', 'a18', 'a22', 'yaz', 'c10', 'c14', 'c18', 'c22', 'd10', 'd14', 'd18'];
 
   function agKur(kanat) {
