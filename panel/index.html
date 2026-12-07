@@ -322,8 +322,17 @@ body[data-st=auth] #btnRef,body[data-st=auth] #updTxt{display:none}
       <div class="card"><h3>Uygulamaya göre gelir</h3><div class="tbl" id="tRevApps"></div></div>
     </div>
     <div class="card"><h3>Ülkeye göre gelir</h3><div class="tbl" id="tRevCountries"></div></div>
-    <h3 class="sec">AdMob ayrıntısı</h3>
-    <div class="card emp">AdMob henüz bağlı değil. Bağlandığında reklam geliri burada görünecek.</div>
+    <h3 class="sec">Reklam geliri (AdMob)</h3>
+    <p class="sub" id="amSub"></p>
+    <div class="card emp" id="amEmpty" hidden>AdMob bağlantısı bekleniyor.</div>
+    <div id="amBody">
+      <div class="kpis" id="kpiAm"></div>
+      <div class="card"><h3 id="hAm">Günlük reklam geliri</h3><div class="chart" id="w_cAm"><canvas id="cAm"></canvas></div><p class="emp" id="e_cAm" hidden></p></div>
+      <div class="grid2">
+        <div class="card"><h3>Uygulamaya göre reklam geliri</h3><div class="tbl" id="tAmApps"></div></div>
+        <div class="card"><h3>Ülkeye göre reklam geliri <span style="color:var(--muted);font-weight:500">(son 28 gün)</span></h3><div class="tbl" id="tAmCountries"></div></div>
+      </div>
+    </div>
     <h3 class="sec">Ürün bazında satışlar</h3>
     <p class="sub" id="prodSub"></p>
     <div class="card"><h3>Ürüne göre brüt satış</h3><div class="chart tall" id="w_cProd"><canvas id="cProd"></canvas></div><p class="emp" id="e_cProd" hidden></p></div>
@@ -562,9 +571,9 @@ async function getFile(path,tok){
 const safePkg=p=>typeof p==='string'&&/^[A-Za-z0-9._]+$/.test(p);
 async function loadAll(tok){
   const g=p=>getFile('data/'+p,tok);
-  const names=['durum.json','uygulamalar.json','surumler.json','surum_gecmisi.json','yorumlar.json','panel/istatistik.json','panel/gelir.json','youtube/ozet.json','youtube/gunluk.json','site/arama_gunluk.json','site/arama_ozet.json','site/adsense_gunluk.json','site/adsense_ozet.json'];
+  const names=['durum.json','uygulamalar.json','surumler.json','surum_gecmisi.json','yorumlar.json','panel/istatistik.json','panel/gelir.json','youtube/ozet.json','youtube/gunluk.json','site/arama_gunluk.json','site/arama_ozet.json','site/adsense_gunluk.json','site/adsense_ozet.json','admob/gunluk.json','admob/ozet.json','admob/ulke28.json'];
   const r=await Promise.all(names.map(g));
-  const raw={durum:r[0],apps:r[1],surum:r[2],gecmis:r[3],yorum:r[4],ist:r[5],gelir:r[6],ytOzet:r[7],ytGunluk:r[8],siteSc:r[9],siteScOz:r[10],siteAd:r[11],siteAdOz:r[12],kal:{},hat:{}};
+  const raw={durum:r[0],apps:r[1],surum:r[2],gecmis:r[3],yorum:r[4],ist:r[5],gelir:r[6],ytOzet:r[7],ytGunluk:r[8],siteSc:r[9],siteScOz:r[10],siteAd:r[11],siteAdOz:r[12],amG:r[13],amOz:r[14],amUl:r[15],kal:{},hat:{}};
   const pk=new Set();
   arr(raw.apps).forEach(a=>{if(a&&safePkg(a.paket))pk.add(a.paket)});
   [raw.surum,raw.gecmis,raw.ist].forEach(o=>Object.keys(obj(o)).forEach(k=>{if(safePkg(k))pk.add(k)}));
@@ -724,6 +733,7 @@ function buildModel(raw){
   m.ist=ist;
   m.yt=buildYT(raw.ytOzet,raw.ytGunluk);
   m.site=buildSite(raw);
+  try{m.am=buildAdmob(raw,m)}catch(e){m.am={has:false,N:0}}
   return m;
 }
 
@@ -912,7 +922,7 @@ function renderYerleske(){
       const O=window.Ofis;
       baslik('Demir Games Studio Ofisi');
       if(kap.__yr){try{kap.__yr.yokEt&&kap.__yr.yokEt()}catch(e){}kap.__yr=null;kap.innerHTML=''}
-      O.goster(kap,O.modeldenVeri(M,{qual,short,site:siteYerleske(),yt:ytYerleske()}),ortak);
+      O.goster(kap,amYerleske(O.modeldenVeri(M,{qual,short,site:siteYerleske(),yt:ytYerleske()})),ortak);
       return;
     }catch(e){
       try{console.error('ofis hatası:',e&&e.message)}catch(x){}
@@ -923,7 +933,7 @@ function renderYerleske(){
   try{
     const Y=window.Yerleske;if(!Y||!M)return;
     baslik('Yerleşke');
-    Y.goster(kap,Y.modeldenVeri(M,{qual,short,site:siteYerleske(),yt:ytYerleske()}),ortak);
+    Y.goster(kap,amYerleske(Y.modeldenVeri(M,{qual,short,site:siteYerleske(),yt:ytYerleske()})),ortak);
   }catch(e){try{console.error('yerleşke hatası:',e&&e.message)}catch(x){}}
 }
 function renderGenel(){
@@ -1007,6 +1017,7 @@ function renderGelir(){
   kpis('#kpiGelir',cur,prev,[['Net satış','net',fM],['Brüt satış','gross',fM],['İade','refund',fM,true],['Günlük ortalama','daily',fM],['Satış adedi','qty',fN]]);
   renderYtGelir();
   renderSiteGelir();
+  renderAdmob();
   $('#hRev').textContent=per()+' satış';
   const g1=bucket(salesSeries(apps,cs,rg,'gross')),r1=bucket(salesSeries(apps,cs,rg,'ref')).map(v=>-v);
   chart('cRev',{type:'bar',data:{labels:labels(),datasets:[
@@ -1017,6 +1028,9 @@ function renderGelir(){
   /* Zamanname (AdSense): yalnızca para birimi seçili para birimiyle aynıysa uygulamaların yanına eklenir; farklı para birimleri asla toplanmaz */
   const sg=siteAdForGelir();
   if(sg&&sg.cur===S.cur&&S.app==='all'&&cs==='all')rows.push({name:SITE_AD_NAME,app:{name:SITE_AD_NAME,color:SITE_COLOR},gross:sg.earn,refund:0,net:sg.earn,qty:null});
+  /* AdMob: aynı para birimiyse tek satır (seçili uygulamaların reklam geliri); ülke filtresinde eklenmez */
+  const ag=amForGelir(apps);
+  if(ag&&ag.cur===S.cur&&cs==='all'&&ag.earn>0)rows.push({name:AM_NAME,app:{name:AM_NAME,color:AM_COLOR},gross:ag.earn,refund:0,net:ag.earn,qty:null});
   const tn=rows.reduce((t,r)=>t+(isNum(r.net)?r.net:0),0);rows.forEach(r=>r.share=tn>0&&isNum(r.net)?r.net/tn*100:null);
   const pie=rows.filter(r=>isNum(r.net)&&r.net>0);
   chart('cRevApp',{type:'doughnut',data:{labels:pie.map(r=>short(r.app)),datasets:[{data:pie.map(r=>r.net),backgroundColor:pie.map(r=>r.app.color),borderColor:'#161D2D',borderWidth:3}]},
@@ -1296,6 +1310,70 @@ function siteYerleske(){
 function siteAdForGelir(){
   const s=M&&M.site;if(!s||!s.hasAd)return null;
   return {cur:s.cur,earn:adAgg(s,sRg(s),0).earn};
+}
+
+/* ---------- AdMob (uygulama reklam geliri) ----------
+   Veri: data/admob/gunluk.json {tarih:{anahtar:{kazanc,gosterim,tiklama,...}}}, ozet.json {para_birimi, uygulamalar:{anahtar:{ad}}}, ulke28.json {anahtar:{ulke:{kazanc,gosterim}}}.
+   Anahtar Play paket adıdır; AdMob'da mağazaya bağlanmamış uygulamalarda AdMob kimliğidir → ada göre paneldeki uygulamayla eşlenir. */
+const AM_NAME='Reklam (AdMob)',AM_COLOR='#2E9E8A';
+const amAscii=t=>String(t||'').toLocaleLowerCase('tr-TR').replace(/ı/g,'i').replace(/ç/g,'c').replace(/ş/g,'s').replace(/ğ/g,'g').replace(/ö/g,'o').replace(/ü/g,'u').replace(/[^a-z0-9]+/g,' ').trim();
+function amEsle(key,ad,m){
+  if(m.byId[key])return m.byId[key];
+  const n=amAscii(ad);if(!n)return null;
+  let best=null;
+  m.apps.forEach(a=>{const s=amAscii(short(a)),f=amAscii(a.name);if(!s)return;if(n===s||n===f||n.startsWith(s+' ')||s.startsWith(n+' ')||f.startsWith(n))best=best||a});
+  return best;
+}
+function buildAdmob(raw,m){
+  const G=obj(raw.amG),Oz=obj(raw.amOz),U=obj(raw.amUl),dk=obj(obj(obj(raw.durum).kaynaklar));
+  const cur=typeof Oz.para_birimi==='string'&&/^[A-Za-z]{3}$/.test(Oz.para_birimi)?Oz.para_birimi.toUpperCase():null;
+  const adlar=obj(Oz.uygulamalar);
+  const am={cur,has:false,N:0,S0:0,E0:0,adEnd:0,gr:{},err:String(obj(dk.admob).hata||''),ul:{}};
+  const grup=key=>{const ad=String(obj(adlar[key]).ad||key),a=amEsle(key,ad,m),gid=a?a.pkg:'ad:'+amAscii(ad);
+    return am.gr[gid]||(am.gr[gid]={gid,app:a,name:a?short(a):ad,color:a?a.color:'#8E99B0',rows:[]})};
+  let mn=Infinity,mx=-Infinity;
+  Object.keys(G).forEach(d=>{const n=dn(d);if(isNaN(n))return;const o=obj(G[d]);Object.keys(o).forEach(k=>{const v=obj(o[k]),g=grup(k);g.rows.push({n,e:nzS(v.kazanc),im:nzS(v.gosterim),cl:nzS(v.tiklama)});if(n<mn)mn=n;if(n>mx)mx=n})});
+  Object.keys(U).forEach(k=>{const g=grup(k),o=obj(U[k]);Object.keys(o).forEach(c=>{if(!/^[A-Z]{2}$/.test(c))return;const v=obj(o[c]),t=am.ul[c]||(am.ul[c]={});const x=t[g.gid]||(t[g.gid]={e:0,im:0});x.e+=nzS(v.kazanc);x.im+=nzS(v.gosterim)})});
+  if(!isFinite(mn))return am;
+  am.has=true;am.E0=Math.max(mx,Math.floor(Date.now()/864e5)-1);am.S0=Math.max(mn,am.E0-3649);am.N=am.E0-am.S0+1;am.adEnd=am.N;
+  Object.values(am.gr).forEach(g=>{g.e=new Float64Array(am.N);g.im=new Float64Array(am.N);g.cl=new Float64Array(am.N);
+    g.rows.forEach(r=>{const i=r.n-am.S0;if(i<0||i>=am.N)return;g.e[i]+=r.e;g.im[i]+=r.im;g.cl[i]+=r.cl});delete g.rows});
+  return am;
+}
+const fAM=v=>{const c=M&&M.am&&M.am.cur;return isNum(v)?(c?mfmt(c,2).format(v):v.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})):'—'};
+/* seçili uygulamalara ait gruplar; tüm uygulamalar seçiliyse eşlenemeyenler de dahil */
+function amGruplar(apps){const am=M.am,ids=new Set(apps.map(a=>a.pkg)),hepsi=apps.length===M.apps.length;return Object.values(am.gr).filter(g=>g.app?ids.has(g.app.pkg):hepsi)}
+function amTop(gs,a,e){const t={earn:0,imp:0,clk:0};gs.forEach(g=>{t.earn+=sumA(g.e,a,e);t.imp+=sumA(g.im,a,e);t.clk+=sumA(g.cl,a,e)});t.ecpm=t.imp>0?t.earn/t.imp*1000:null;return t}
+function amForGelir(apps){const am=M&&M.am;if(!am||!am.has)return null;const [a,e]=sWin(am.adEnd,sRg(am),0);return {cur:am.cur,earn:amTop(amGruplar(apps),a,e).earn}}
+/* ofis / yerleşke: TL ise toplam reklam geliri hazineye eklenir; son 7 günde reklam geliri olan uygulamaya kurye gelir */
+function amYerleske(v){
+  try{const am=M&&M.am;if(!am||!am.has||!v)return v;
+    const t7=g=>sumA(g.e,Math.max(0,am.N-7),am.N);
+    (v.apps||[]).forEach(x=>{const g=am.gr[x.id];if(g&&t7(g)>0)x.satis7=true});
+    if(am.cur==='TRY'&&v.hazine){let t=0;Object.values(am.gr).forEach(g=>{t+=sumA(g.e,0,am.N)});if(t>0)v.hazine.tutar=(isNum(v.hazine.tutar)?v.hazine.tutar:0)+t}
+  }catch(e){}
+  return v;
+}
+function renderAdmob(){
+  const am=M.am,apps=selApps();
+  const bos=!am||!am.has;
+  $('#amEmpty').hidden=!bos;$('#amBody').hidden=bos;
+  if(bos){$('#amEmpty').innerHTML='AdMob bağlantısı bekleniyor'+siteEmptyNote(am&&am.err);$('#amSub').textContent='';return}
+  const rg=sRg(am),[a,e]=sWin(am.adEnd,rg,0),[pa,pe]=sWin(am.adEnd,rg,rg),gs=amGruplar(apps);
+  const cur=amTop(gs,a,e),prev=S.all?'all':(am.adEnd-2*rg>=0?amTop(gs,pa,pe):{ok:false});
+  const hepsi=amTop(gs,0,am.N);
+  $('#amSub').textContent=`Google AdMob tahmini reklam geliri · para birimi ${am.cur||'—'} · kayıtlı dönemin toplamı ${fAM(hepsi.earn)}`+(am.cur==='TRY'?' · ofisteki Hazine toplamına eklenir':'')+(S.country!=='all'?' · ülke filtresi yalnız ülke tablosuna uygulanır':'');
+  kpis('#kpiAm',cur,prev,[['Reklam geliri','earn',fAM],['Gösterim','imp',fN],['Tıklama','clk',fN],['1000 gösterim başına','ecpm',fAM]]);
+  const b=sBK(am),lab=sLabels(am,a,e,b);
+  const sirali=[...gs].sort((x,y)=>sumA(y.e,a,e)-sumA(x.e,a,e));
+  chart('cAm',{type:'bar',data:{labels:lab,datasets:sirali.map(g=>({label:g.name,data:sBucket(g.e,a,e,b),backgroundColor:g.color,stack:'s',borderRadius:2}))},
+    options:{interaction:{mode:'index',intersect:false},scales:{x:{...xAxis,stacked:true},y:{...yAxis(fAM),beginAtZero:true,stacked:true}},plugins:{legend:legendBottom,tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${fAM(c.raw)}`}}}}},cur.earn>0,'Bu aralıkta reklam geliri yok.');
+  const rows=sirali.map(g=>{const t=amTop([g],a,e);return{name:g.name,app:{name:g.name,color:g.color},earn:t.earn,imp:t.imp,clk:t.clk,ecpm:t.ecpm,share:cur.earn>0?t.earn/cur.earn*100:null}}).filter(r=>r.earn>0||r.imp>0);
+  table('#tAmApps',[{k:'name',l:'Uygulama',h:r=>`${dotH(r.app)}${esc(r.name)}`},{k:'earn',l:'Gelir',num:1,f:fAM},{k:'imp',l:'Gösterim',num:1,f:fN},{k:'ecpm',l:'1000 gösterim',num:1,f:fAM},{k:'share',l:'Pay',num:1,f:fP}],rows,'earn','Bu aralıkta reklam geliri yok.');
+  const ids=new Set(gs.map(g=>g.gid)),cs=S.country;
+  const crow=Object.keys(am.ul).filter(c=>cs==='all'||c===cs).map(c=>{let e2=0,im=0;Object.keys(am.ul[c]).forEach(gid=>{if(ids.has(gid)){e2+=am.ul[c][gid].e;im+=am.ul[c][gid].im}});return{name:cfull(c),earn:e2,imp:im}}).filter(r=>r.earn>0||r.imp>0);
+  const tc=crow.reduce((t,r)=>t+r.earn,0);crow.forEach(r=>r.share=tc>0?r.earn/tc*100:null);
+  table('#tAmCountries',[{k:'name',l:'Ülke'},{k:'earn',l:'Gelir',num:1,f:fAM},{k:'imp',l:'Gösterim',num:1,f:fN},{k:'share',l:'Pay',num:1,f:fP}],crow,'earn','Son 28 günde ülke verisi yok.');
 }
 
 function renderSiteSummary(){
