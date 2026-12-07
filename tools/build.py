@@ -32,6 +32,11 @@ EMAIL = "destek@demirgamesstudio.com"
 
 import hashlib
 ASSET_V = hashlib.sha1(b"".join((SRC / f).read_bytes() for f in ("tokens.css", "site.css", "js/flags.js", "js/site.js"))).hexdigest()[:8]
+
+def fv(rel):
+    """Görsel dosyasının içeriğine göre ?v= ekler; görsel değişince tarayıcı eskisini önbellekten göstermez."""
+    f = SRC / rel
+    return "?v=" + hashlib.sha1(f.read_bytes()).hexdigest()[:8] if f.exists() else ""
 content = json.loads((SRC / "content.json").read_text(encoding="utf-8"))
 apps_cfg = json.loads((SRC / "apps.json").read_text(encoding="utf-8"))
 apps_by_slug = {a["slug"]: a for a in content["apps"]}
@@ -154,7 +159,7 @@ def app_icon(a, size, eager=False):
     if not icon:
         return '<span class="app-icon app-icon--empty" aria-hidden="true"></span>'
     load = "" if eager else ' loading="lazy"'
-    return f'<img class="app-icon" src="/assets/icons/{esc(icon)}" alt="" width="{size}" height="{size}"{load} decoding="async">'
+    return f'<img class="app-icon" src="/assets/icons/{esc(icon)}{fv("icons/" + icon)}" alt="" width="{size}" height="{size}"{load} decoding="async">'
 
 
 def app_shots(lang, a):
@@ -170,7 +175,7 @@ def app_shots(lang, a):
     for i, (n, f) in enumerate(files, 1):
         with Image.open(sdir / f) as im:
             w, h = im.size
-        out.append(f'<figure class="phone"><img src="/assets/shots/{esc(a["slug"])}/{f}" alt="{esc(a[lang]["name"])} – {i}" '
+        out.append(f'<figure class="phone"><img src="/assets/shots/{esc(a["slug"])}/{f}{fv("shots/" + a["slug"] + "/" + f)}" alt="{esc(a[lang]["name"])} – {i}" '
                    f'width="{w}" height="{h}" loading="lazy" decoding="async"></figure>')
     return "".join(out)
 
