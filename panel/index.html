@@ -485,6 +485,11 @@ body[data-st=auth] #btnRef,body[data-st=auth] #updTxt{display:none}
 <script src="yerleske/tema.js"></script>
 <script src="yerleske/parcalar.js"></script>
 <script src="yerleske/yerleske.js"></script>
+<script src="ofis/parcalar.js"></script>
+<script src="ofis/tema.js"></script>
+<script src="ofis/sahne.js"></script>
+<script src="ofis/hareket.js"></script>
+<script src="ofis/ofis.js"></script>
 <script>
 'use strict';
 /* =====================================================================
@@ -873,17 +878,45 @@ const lvl=(v,l)=>v>l?2:v>=.75*l?1:0;
 const LV=[['İyi','t-prod'],['Sınıra yakın','t-rev'],['Sınırı aştı','t-bad']];
 const lvBadge=n=>`<span class="track ${LV[n][1]}">${LV[n][0]}</span>`;
 const KPI_APP=[['Şu an yüklü (cihaz)','installed',fN],['Toplam yükleyen','total',fN],['Yeni kurulum','inst',fN],['Kaldırma','un',fN,true],['Aktif cihaz (ort.)','users',fN],['Satış geliri (tahmini)','rev',fM],['Çökme oranı','crash',fP,true],['Ortalama puan','rate',fR]];
-/* Yerleşke: yüklenmiş modelden kampüs sahnesi (hata olsa da panel çalışmaya devam eder) */
+/* Genel ekran sahnesi: varsayılan "Demir Games Studio Ofisi" (panel/ofis/); eski izometrik "Yerleşke" kampüsü depoda duruyor.
+   Eskiye dönmek için adrese #yerleske=eski (ya da ?yerleske=eski) ekle; seçim cihazda saklanır. Yeniye dönmek: #yerleske=yeni.
+   Ofis çizilirken hata olursa kampüse kendiliğinden dönülür. */
+const SAHNE_ESKI=(()=>{
+  try{
+    const u=String(location.hash||'')+'&'+String(location.search||'');
+    if(/yerleske=eski/.test(u)){try{localStorage.setItem('pp_sahne','eski')}catch(e){}return true}
+    if(/yerleske=(yeni|ofis)/.test(u)){try{localStorage.removeItem('pp_sahne')}catch(e){}return false}
+    return localStorage.getItem('pp_sahne')==='eski';
+  }catch(e){return /yerleske=eski/.test(String(location.hash||''))}
+})();
+/* yüklenmiş modelden sahne (hata olsa da panel çalışmaya devam eder) */
 function renderYerleske(){
+  const kap=$('#yerleskeGovde');
+  const ortak={
+    bas:$('#yerleskeBas'),ozet:$('#yerleskeOzet'),
+    uygulamayaGit:id=>{S.detail=id;go('uygulamalar');try{setTimeout(()=>{const el=$('#appDetail');if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'})},60)}catch(e){}},
+    gelireGit:()=>go('gelir'),
+    siteyeGit:()=>go('site'),
+    kanalaGit:()=>go('kanal')
+  };
+  const baslik=ad=>{try{const b=document.querySelector('#yerleskeBas b');if(b&&b.textContent!==ad)b.textContent=ad}catch(e){}};
+  if(!SAHNE_ESKI&&window.Ofis&&M){
+    try{
+      const O=window.Ofis;
+      baslik('Demir Games Studio Ofisi');
+      if(kap.__yr){try{kap.__yr.yokEt&&kap.__yr.yokEt()}catch(e){}kap.__yr=null;kap.innerHTML=''}
+      O.goster(kap,O.modeldenVeri(M,{qual,short,site:siteYerleske(),yt:ytYerleske()}),ortak);
+      return;
+    }catch(e){
+      try{console.error('ofis hatası:',e&&e.message)}catch(x){}
+      /* yarım kalmış ofis kurulumunu temizle; kampüse dön */
+      try{if(kap.__of){kap.__of.yokEt&&kap.__of.yokEt();kap.__of=null}kap.innerHTML=''}catch(x){}
+    }
+  }
   try{
     const Y=window.Yerleske;if(!Y||!M)return;
-    Y.goster($('#yerleskeGovde'),Y.modeldenVeri(M,{qual,short,site:siteYerleske(),yt:ytYerleske()}),{
-      bas:$('#yerleskeBas'),ozet:$('#yerleskeOzet'),
-      uygulamayaGit:id=>{S.detail=id;go('uygulamalar');try{setTimeout(()=>{const el=$('#appDetail');if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'})},60)}catch(e){}},
-      gelireGit:()=>go('gelir'),
-      siteyeGit:()=>go('site'),
-      kanalaGit:()=>go('kanal')
-    });
+    baslik('Yerleşke');
+    Y.goster(kap,Y.modeldenVeri(M,{qual,short,site:siteYerleske(),yt:ytYerleske()}),ortak);
   }catch(e){try{console.error('yerleşke hatası:',e&&e.message)}catch(x){}}
 }
 function renderGenel(){
