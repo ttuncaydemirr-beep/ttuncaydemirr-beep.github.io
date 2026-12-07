@@ -129,6 +129,8 @@ nav.tabs svg{width:21px;height:21px}
 .btn{border:0;background:var(--accent);color:var(--accent-ink);font:700 13px inherit;font-family:inherit;padding:9px 14px;border-radius:10px;cursor:pointer}
 .btn.ghost{background:var(--surface2);color:var(--text)}
 .btn.sm{padding:7px 12px;font-size:12px}
+.topbtn{display:flex;gap:8px;align-items:center}.btn[disabled]{opacity:.6;cursor:default}
+.runline{margin-top:6px;font-size:12.5px;font-weight:600;color:var(--text);background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:8px 11px;line-height:1.45}.runline a{color:var(--accent)}.runline.bad{border-color:var(--bad)}
 input[type=number],input[type=password],textarea{background:var(--bg);border:1px solid var(--line);color:var(--text);font:500 14px inherit;font-family:inherit;border-radius:10px;padding:9px 11px;width:100%}
 input[type=number]{flex:1;min-width:0;font-family:var(--num)}
 input[type=password]{font-size:16px;padding:12px 13px}
@@ -232,9 +234,10 @@ body[data-st=auth] #btnRef,body[data-st=auth] #updTxt{display:none}
   <div class="wrap">
     <div class="top">
       <div class="brand"><div class="logo">P</div><div><h1>Play Paneli</h1><small>Demir Games Studio</small></div></div>
-      <button class="btn ghost sm" id="btnRef" data-a="refresh">Yenile</button>
+      <div class="topbtn"><button class="btn sm" id="btnRun" data-a="calistir" title="Google'dan verileri şimdi yeniden çek (2-3 dakika sürer)">Şimdi güncelle</button><button class="btn ghost sm" id="btnRef" data-a="refresh">Yenile</button></div>
     </div>
     <div class="updline" id="updTxt">Son güncelleme: —</div>
+    <div class="runline" id="runTxt" role="status" aria-live="polite" hidden></div>
     <button class="freshline" id="freshTxt" data-a="fresh" aria-expanded="false" hidden></button>
     <div class="freshnote" id="freshNote" hidden>Google istatistik raporlarını 3–4 gün geriden yayınlar; sürümler, yorumlar ve hatalar her gün güncellenir.</div>
     <div class="filters" id="filters">
@@ -1816,12 +1819,55 @@ function logout(){
   resetLogoutBtn();clrTok();M=null;LID++;GOALS=null;showAuth();
 }
 
+/* ---------- elle güncelleme: veri toplama iş akışını panelden başlatır ----------
+   Anahtarın play-paneli-veri deposunda "Actions: okuma ve yazma" izni olmalı. Çalışma bitince veri kendiliğinden yeniden yüklenir. */
+const GHA='https://api.github.com/repos/'+REPO+'/actions/workflows/topla.yml';
+let RUN=null;
+function runMsg(t,bad){const el=$('#runTxt');el.hidden=!t;el.classList.toggle('bad',!!bad);el.innerHTML=t||''}
+function runBtn(on){const b=$('#btnRun');b.disabled=!on;b.textContent=on?'Şimdi güncelle':'Güncelleniyor…'}
+const ghH=tok=>({Authorization:'Bearer '+tok,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'});
+const IZIN_YOK='Panel anahtarının güncelleme başlatma izni yok. Bir kez ayarlamak gerekiyor: GitHub\'da <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">anahtar ayarları</a> → <b>play-paneli-okuma</b> → <b>Edit</b> → Repository permissions → <b>Actions: Read and write</b> → <b>Update</b>. Anahtar değişmez, panele yeniden girmeniz gerekmez.';
+async function calistir(){
+  if(RUN)return;
+  const tok=getTok();if(!tok){showAuth();return}
+  runBtn(false);runMsg('Güncelleme başlatılıyor…');
+  const t0=Date.now();
+  let r;
+  try{r=await fetch(GHA+'/dispatches',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},ghH(tok)),body:JSON.stringify({ref:'main'})})}
+  catch(e){runBtn(true);runMsg('Bağlantı kurulamadı. İnternetinizi kontrol edip tekrar deneyin.',true);return}
+  if(r.status===403||r.status===404||r.status===401){runBtn(true);runMsg(IZIN_YOK,true);return}
+  if(r.status!==204&&!r.ok){runBtn(true);runMsg('Güncelleme başlatılamadı (GitHub yanıtı: '+r.status+'). Biraz sonra tekrar deneyin.',true);return}
+  RUN={t0,n:0};
+  runMsg('Güncelleme başladı. Google\'dan veriler çekiliyor, genelde 2-3 dakika sürer. Bu sayfayı açık bırakabilirsiniz.');
+  izle(tok);
+}
+async function izle(tok){
+  if(!RUN)return;
+  const bitir=(t,bad)=>{RUN=null;runBtn(true);runMsg(t,bad)};
+  RUN.n++;
+  if(Date.now()-RUN.t0>12*60e3){bitir('Güncelleme beklenenden uzun sürdü. Birkaç dakika sonra Yenile\'ye dokunun.',true);return}
+  let run=null,izinYok=false;
+  try{const r=await fetch(GHA+'/runs?event=workflow_dispatch&per_page=3',{headers:ghH(tok),cache:'no-store'});
+    if(r.status===403||r.status===404)izinYok=true;
+    else if(r.ok){const j=await r.json();run=(j.workflow_runs||[]).find(x=>Date.parse(x.created_at)>=RUN.t0-90e3)||null}}
+  catch(e){}
+  if(izinYok){ /* durum okunamıyorsa: 4 dakika bekleyip veriyi yeniden yükle */
+    if(Date.now()-RUN.t0>=4*60e3){bitir('Güncelleme tamamlanmış olmalı, veriler yükleniyor.');load();return}
+    setTimeout(()=>izle(tok),20e3);return}
+  if(run&&run.status==='completed'){
+    if(run.conclusion==='success'){bitir('Güncelleme tamamlandı, yeni veriler yükleniyor.');setTimeout(()=>{load();setTimeout(()=>runMsg(''),6000)},8000);return}
+    bitir('Güncelleme tamamlanamadı. <a href="'+esc(String(run.html_url||'').replace(/^(?!https:\/\/github\.com\/).*/,''))+'" target="_blank" rel="noopener">Ayrıntıyı GitHub\'da görün</a>.',true);return}
+  if(run)runMsg('Güncelleniyor… '+(run.status==='queued'?'(sırada bekliyor)':'(veriler çekiliyor)')+' · genelde 2-3 dakika sürer.');
+  setTimeout(()=>izle(tok),15e3);
+}
+
 /* ---------- olaylar (tek yerden) ---------- */
 function act(a,d){
   if(a!=='logout'&&outArmed)resetLogoutBtn();
   switch(a){
     case 'login':return;
     case 'refresh':case 'retry':load();return;
+    case 'calistir':calistir();return;
     case 'fresh':{const n=$('#freshNote');n.hidden=!n.hidden;setExp(!n.hidden);return}
     case 'logout':logout();return;
     case 'tab':case 'go':if(M)go(d.v);return;
