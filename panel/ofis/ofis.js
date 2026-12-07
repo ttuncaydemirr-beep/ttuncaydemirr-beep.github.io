@@ -60,6 +60,12 @@
       '@keyframes of-ekr{0%{opacity:1}30%{opacity:.78}52%{opacity:.95}78%{opacity:.68}}',
       '.of .led{animation:of-led 1.6s steps(1) infinite}.of .l1{animation-delay:-.5s}.of .l2{animation-delay:-1.1s}',
       '@keyframes of-led{0%{opacity:1}50%{opacity:.18}}',
+      /* parıldayan su: ışıltılar sırayla göz kırpar (6 gruba bölünmüş gecikme), dalga şeritleri yavaşça kayar */
+      '.of .pr{opacity:0;transform-box:fill-box;transform-origin:center;animation:of-pr 3.2s steps(8) infinite}',
+      '.of .p1{animation-delay:-.55s;animation-duration:2.7s}.of .p2{animation-delay:-1.1s;animation-duration:3.6s}.of .p3{animation-delay:-1.6s;animation-duration:2.9s}.of .p4{animation-delay:-2.2s;animation-duration:3.9s}.of .p5{animation-delay:-2.7s;animation-duration:3.3s}',
+      '@keyframes of-pr{0%{opacity:0;transform:scale(.4)}14%{opacity:1;transform:scale(1.15)}30%{opacity:.7;transform:scale(.9)}44%{opacity:0;transform:scale(.5)}100%{opacity:0;transform:scale(.4)}}',
+      '.of .sd{animation:of-sd 9s ease-in-out infinite alternate}.of .sd1{animation-duration:12s;animation-delay:-3s}.of .sd2{animation-duration:7.5s;animation-delay:-5s}.of .sd3{animation-duration:14s;animation-delay:-8s}',
+      '@keyframes of-sd{0%{transform:translateX(-22px)}100%{transform:translateX(22px)}}',
       '.of .buhar{animation:of-buhar 2.6s steps(7) infinite}.of .b1{animation-delay:-.9s}.of .b2{animation-delay:-1.7s}',
       '@keyframes of-buhar{0%{transform:translateY(0);opacity:.65}100%{transform:translateY(-6px);opacity:0}}',
       '.of .yaz{animation:of-yaz .55s steps(1) infinite}.of .y1{animation-delay:-.2s}.of .y2{animation-delay:-.38s}',

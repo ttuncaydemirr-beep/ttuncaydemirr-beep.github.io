@@ -464,6 +464,18 @@ OFS(0, 0); (function () { const fl = [[20, 'gs', 200, 96], [21.4, 'tr', 268, 124
   const vapurIc = () => pa('M-90 0L-74 22H80L100 0Z', '#F2E8D8') + pa('M-80 14L-74 22H80L88 14Z', '#B82A2A') + rc(-60, -24, 130, 24, '#F6EEDE', ' rx="3"') + Array.from({ length: 9 }, (_, i) => rc(-54 + i * 14, -19, 9, 11, K.pen[1] < 1 ? '#CFC6B4' : '#FFD9A0', ' rx="1.5"')).join('') + rc(-40, -42, 90, 18, '#F6EEDE', ' rx="3"') + rc(-4, -62, 18, 22, '#B82A2A') + rc(-64, -27, 138, 3, '#B82A2A') + pa('M-110 22q14 -8 28 0M96 22q14 -8 28 0t28 0', null, ' stroke="#D8F0E8" stroke-width="3" opacity=".7"');
   const FERI = [[w * .3, HZN + 70, 1.1, 0, 4.2], [w * .64, HZN + 150, 1.5, 1, 3.1], [w * .9, HZN + 40, .7, 0, 5.4]].map(a => ({ x: x0 + a[0], y: a[1], k: a[2], ters: a[3], hiz: a[4] }));
   const BG_A = bg; bg = '';
+  /* ---- parıldayan su (7 Aralık 2026): kayan dalga şeritleri + güneş/ay yolunda ve suyun her yerinde göz kırpan ışıltılar.
+     Yalnız CSS opaklık/kaydırma animasyonu (filtre yok); 'prefers-reduced-motion' altında durur. ---- */
+  { const gece = K.ad === 'gece', aks = K.ad === 'aksam', pc = gece ? '#FFF1DE' : aks ? '#FFE2B8' : '#FFFFFF', sy = Math.max(.5, K.yans || 1);
+    let su = '';
+    for (let j = 0; j < 4; j++) { let s2 = ''; for (let i = 0; i < 16; i++) { const wx = x0 + R() * w, wy = HZN + 18 + R() * 360, ln = 40 + R() * 90; s2 += pa('M' + f(wx) + ' ' + f(wy) + 'q' + f(ln / 4) + ' -3 ' + f(ln / 2) + ' 0t' + f(ln / 2) + ' 0', null, ' stroke="#E6FBF4" stroke-width="2.6" fill="none" stroke-linecap="round" opacity="' + f(.18 + R() * .16) + '"'); }
+      su += '<g class="sd sd' + j + '">' + s2 + '</g>'; }
+    const yild = (x, y, r, k) => '<path class="pr p' + k + '" d="M' + f(x - r) + ' ' + f(y) + 'Q' + f(x) + ' ' + f(y) + ' ' + f(x) + ' ' + f(y - r * .55) + 'Q' + f(x) + ' ' + f(y) + ' ' + f(x + r) + ' ' + f(y) + 'Q' + f(x) + ' ' + f(y) + ' ' + f(x) + ' ' + f(y + r * .55) + 'Q' + f(x) + ' ' + f(y) + ' ' + f(x - r) + ' ' + f(y) + 'Z" fill="' + pc + '"/>';
+    /* güneş/ay yolu: yansımanın üstünde yoğun ışıltı */
+    for (let i = 0; i < 54; i++) { const t = R(), yy = HZN + 8 + t * 280, xx = x0 + w * .72 + (R() - .5) * (90 + t * 320); su += yild(xx, yy, (6 + R() * 7) * (1 + t * .5), i % 6); }
+    /* suyun geri kalanında seyrek ışıltı */
+    for (let i = 0; i < (gece ? 22 : 40); i++) su += yild(x0 + R() * w, HZN + 20 + R() * 320, 4.5 + R() * 5.5, (i + 3) % 6);
+    bg += '<g class="parilti" opacity="' + f(Math.min(1, .55 + .3 * sy)) + '">' + su + '</g>'; }
   FERI.forEach((a, i) => { bg += '<g class="vapur" data-i="' + i + '" transform="translate(' + f(a.x) + ',' + f(a.y) + ') scale(' + (a.ters ? -a.k : a.k) + ',' + a.k + ')">' + vapurIc() + '</g>'; });
   const MARTI = []; for (let i = 0; i < 9; i++) { const m = { x: x0 + R() * w, y: y0 + 60 + R() * 260, s: .5 + R() * .7 }; MARTI.push(m); bg += '<g class="marti" data-i="' + i + '" transform="translate(' + f(m.x) + ',' + f(m.y) + ')"><g class="kanat k' + (i % 3) + '">' + marti(0, 0, m.s, '#F2DCD0') + '</g></g>'; }
   const AM = bg; bg = '';
