@@ -1893,6 +1893,39 @@ function act(a,d){
     case 'goalsave':saveGoal(d.k);return;
   }
 }
+/* ---------- yeni sürüm denetimi: panel dosyaları sitede değiştiyse kendini yeniler ----------
+   Önbellekteki kopyanın sürüm işareti (ETag / Last-Modified) sunucudakiyle karşılaştırılır; fark varsa önbellek tazelenip sayfa yeniden yüklenir.
+   Açılışta, uygulamaya her dönüşte ve 15 dakikada bir bakar. Döngüye girmesin diye 5 dakikada en çok bir kez yeniler; güncelleme sürerken yenilemez. */
+(function(){
+  const YK='pp_surum_yenileme';
+  const dosyalar=()=>{const l=[location.pathname];try{Array.from(document.scripts).forEach(sc=>{if(sc.src){const u=new URL(sc.src,location.href);if(u.origin===location.origin)l.push(u.pathname)}})}catch(e){}return l};
+  const isaret=r=>r&&r.ok?(r.headers.get('etag')||r.headers.get('last-modified')||''):'';
+  let bakiyor=false;
+  async function bak(){
+    if(bakiyor||typeof fetch!=='function'||location.protocol==='file:')return;
+    if(typeof RUN!=='undefined'&&RUN)return;
+    bakiyor=true;
+    try{
+      const l=dosyalar();let degisti=false;
+      for(const f of l){
+        const [eski,yeni]=await Promise.all([fetch(f,{cache:'force-cache'}).catch(()=>null),fetch(f,{cache:'no-store'}).catch(()=>null)]);
+        const a=isaret(eski),b=isaret(yeni);
+        if(a&&b&&a!==b){degisti=true;break}
+      }
+      if(!degisti)return;
+      let son=0;try{son=+sessionStorage.getItem(YK)||0}catch(e){}
+      if(Date.now()-son<5*60e3)return;
+      try{sessionStorage.setItem(YK,String(Date.now()))}catch(e){}
+      try{runMsg('Panelin yeni sürümü var, yenileniyor…')}catch(e){}
+      await Promise.all(l.map(f=>fetch(f,{cache:'reload'}).catch(()=>null)));
+      location.reload();
+    }catch(e){}finally{bakiyor=false}
+  }
+  window.ppSurumBak=bak;
+  setTimeout(bak,4000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(bak,800)});
+  setInterval(bak,15*60e3);
+})();
 document.addEventListener('click',e=>{const t=e.target&&e.target.closest?e.target.closest('[data-a]'):null;if(!t)return;act(t.dataset.a,t.dataset||{})});
 document.addEventListener('submit',e=>{if(e.preventDefault)e.preventDefault();if(e.target&&e.target.id==='authForm')doLogin()});
 document.addEventListener('change',e=>{
