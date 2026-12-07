@@ -21,7 +21,10 @@ const ORNEK = {
   ],
   hazine: { tutar: 18450, para: 'TRY' },
   /* Zamanname (Matbaa): tik28 -> bina seviyesi (30/300/3000), tik1>0 -> baski makinesi + ucan kagit */
-  site: { var: true, tik7: 412, tik28: 1560, tik1: 63, adToplam: 0, adPara: null }
+  site: { var: true, tik7: 412, tik28: 1560, tik1: 63, adToplam: 0, adPara: null },
+  /* YouTube (Stüdyo): abone -> seviye (1 / 100 / 1000), izlenme7 -> plaket, yeniGun<=2 -> REC ışığı yanıp söner.
+     Önizlemede adres parçasıyla değişir: #abone=150  #yeni=9 (canlı değil)  #insaat (abone 0)  #ytyok (stüdyo çizilmez) */
+  yt: { var: true, abone: 15, izlenme7: 2150, yeniGun: 1 }
 };
 
 const html = `<!DOCTYPE html>
@@ -64,12 +67,21 @@ h1{font:600 20px 'Fredoka','Nunito',sans-serif;margin:4px 0 4px}
 ${js}
 ;(function(){
   var veri=${JSON.stringify(ORNEK)};
+  (function(){var h=location.hash||'',m;
+    if((m=/abone=(\\d+)/.exec(h)))veri.yt.abone=+m[1];
+    if((m=/yeni=(\\d+)/.exec(h)))veri.yt.yeniGun=+m[1];
+    if(/insaat/.test(h))veri.yt.abone=0;
+    if(/ytyok/.test(h))veri.yt=null;
+    if(/sitesiz/.test(h))veri.site=null;
+    if((m=/arrow=(\\d+)/.exec(h)))veri.apps[0].kurulu=+m[1];   // Arrowtile bina seviyesini denemek için
+  })();
   var kap=document.getElementById('kap'),msg=document.getElementById('msg'),ozet=document.getElementById('ozet');
   var saat=new Date().getHours();
   var inst=Yerleske.goster(kap,veri,{
     ozet:ozet,rozet:'Örnek veri — önizleme',gece:(saat<6||saat>=18),
     uygulamayaGit:function(id){msg.textContent='Dokunuldu: '+id+' → Uygulamalar ekranı açılacak.'},
     siteyeGit:function(){msg.textContent='Dokunuldu: Matbaa → Zamanname (site) ekranı açılacak.'},
+    kanalaGit:function(){msg.textContent='Dokunuldu: Stüdyo → YouTube kanalı ekranı açılacak.'},
     gelireGit:function(){msg.textContent='Dokunuldu: Hazine → Gelir ekranı açılacak.'}
   });
   function sec(g){document.getElementById('bg').classList.toggle('on',!g);document.getElementById('bn').classList.toggle('on',g);inst.gece(g)}

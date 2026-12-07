@@ -103,6 +103,12 @@ nav.tabs svg{width:21px;height:21px}
 .alert.bad{background:rgba(255,107,107,.12);border-color:rgba(255,107,107,.5);color:#FFB0B0}
 .alert.warn{background:rgba(255,181,71,.1);border-color:rgba(255,181,71,.45);color:var(--warn)}
 .alert .more{font-weight:500;font-size:12px;opacity:.85}
+.odaserit{position:sticky;top:calc(var(--hh,0px) + 6px);z-index:9;display:flex;align-items:center;gap:10px;background:rgba(30,39,64,.97);border:1px solid var(--line);border-left:5px solid var(--c,var(--accent));border-radius:12px;padding:8px 10px;margin:0 0 12px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.gtop .gt{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}.gtop .gt b{font-size:30px;line-height:1.1}.gtop .gd{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.gtop .gd span{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:13px}.gtop .gd b{font-size:13px}
+.odaserit .ico{width:34px;height:34px;font-size:16px}
+.odaserit .ot{flex:1;min-width:0}.odaserit .ot small{display:block;font-size:11px;color:var(--muted);font-weight:600}.odaserit .ot b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.odaserit .od{border:1px solid var(--line);background:var(--surface);color:var(--accent);font:700 12px inherit;font-family:inherit;padding:9px 11px;border-radius:10px;cursor:pointer;white-space:nowrap}
+#appDetail,#yerleskeKart{scroll-margin-top:calc(var(--hh,0px) + 8px)}
 .back{border:0;background:none;color:var(--accent);font:600 14px inherit;font-family:inherit;padding:4px 0 8px;cursor:pointer;display:block}
 .sec{font-size:15px;font-weight:700;margin:22px 0 10px;letter-spacing:-.01em}
 .row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:10px;color:inherit;font-family:inherit;cursor:pointer}
@@ -123,6 +129,8 @@ nav.tabs svg{width:21px;height:21px}
 .btn{border:0;background:var(--accent);color:var(--accent-ink);font:700 13px inherit;font-family:inherit;padding:9px 14px;border-radius:10px;cursor:pointer}
 .btn.ghost{background:var(--surface2);color:var(--text)}
 .btn.sm{padding:7px 12px;font-size:12px}
+.topbtn{display:flex;gap:8px;align-items:center}.btn[disabled]{opacity:.6;cursor:default}
+.runline{margin-top:6px;font-size:12.5px;font-weight:600;color:var(--text);background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:8px 11px;line-height:1.45}.runline a{color:var(--accent)}.runline .onay{display:flex;gap:8px;margin-top:9px}.runline .onay .btn{min-height:40px;padding:9px 16px}.runline .onay .btn.ghost{border:1px solid var(--line);background:var(--surface)}.runline.bad{border-color:var(--bad)}
 input[type=number],input[type=password],textarea{background:var(--bg);border:1px solid var(--line);color:var(--text);font:500 14px inherit;font-family:inherit;border-radius:10px;padding:9px 11px;width:100%}
 input[type=number]{flex:1;min-width:0;font-family:var(--num)}
 input[type=password]{font-size:16px;padding:12px 13px}
@@ -226,9 +234,10 @@ body[data-st=auth] #btnRef,body[data-st=auth] #updTxt{display:none}
   <div class="wrap">
     <div class="top">
       <div class="brand"><div class="logo">P</div><div><h1>Play Paneli</h1><small>Demir Games Studio</small></div></div>
-      <button class="btn ghost sm" id="btnRef" data-a="refresh">Yenile</button>
+      <div class="topbtn"><button class="btn sm" id="btnRun" data-a="calistir" title="Google'dan verileri şimdi yeniden çek (2-3 dakika sürer)">Şimdi güncelle</button><button class="btn ghost sm" id="btnRef" data-a="refresh">Yenile</button></div>
     </div>
     <div class="updline" id="updTxt">Son güncelleme: —</div>
+    <div class="runline" id="runTxt" role="status" aria-live="polite" hidden></div>
     <button class="freshline" id="freshTxt" data-a="fresh" aria-expanded="false" hidden></button>
     <div class="freshnote" id="freshNote" hidden>Google istatistik raporlarını 3–4 gün geriden yayınlar; sürümler, yorumlar ve hatalar her gün güncellenir.</div>
     <div class="filters" id="filters">
@@ -261,6 +270,7 @@ body[data-st=auth] #btnRef,body[data-st=auth] #updTxt{display:none}
 
   <div id="app">
   <div class="card emp" id="renderErr" hidden>Bu ekran gösterilirken bir sorun oluştu. Yenile'ye dokunup tekrar dene.</div>
+  <div class="odaserit" id="ofisSerit" hidden></div>
 
   <!-- GENEL BAKIŞ -->
   <section class="view" id="v-genel">
@@ -281,6 +291,7 @@ body[data-st=auth] #btnRef,body[data-st=auth] #updTxt{display:none}
     <p class="sub">Bir uygulamaya dokun, ayrıntısı aşağıda açılır.</p>
     <div class="apps" id="appCards"></div>
     <div id="appDetail">
+      <div class="odaserit" id="appSerit"></div>
       <div class="kpis" id="kpiApp"></div>
       <div class="grid2">
         <div class="card"><h3>Kurulum ve aktif cihaz</h3><div class="chart" id="w_cAppUse"><canvas id="cAppUse"></canvas></div><p class="emp" id="e_cAppUse" hidden></p></div>
@@ -303,31 +314,47 @@ body[data-st=auth] #btnRef,body[data-st=auth] #updTxt{display:none}
   <!-- GELİR -->
   <section class="view" id="v-gelir">
     <h2>Gelir</h2>
-    <p class="sub" id="gelirSub">Uygulama içi satış (Google Play)</p>
+    <p class="sub" id="gelirSub">Tüm gelir kaynakları</p>
     <div class="chips" id="curChips" hidden></div>
-    <div class="card emp" id="gelirEmpty" hidden>Henüz veri yok — Google satış ve kazanç raporları geldiğinde burada görünecek.</div>
-    <div class="kpis" id="kpiGelir"></div>
+    <div class="card gtop" id="gelirToplam"></div>
+    <h3 class="sec">Reklam geliri (AdMob)</h3>
+    <p class="sub" id="amSub"></p>
+    <div class="card emp" id="amEmpty" hidden>AdMob bağlantısı bekleniyor.</div>
+    <div id="amBody">
+      <div class="kpis" id="kpiAm"></div>
+      <div class="card"><h3 id="hAm">Günlük reklam geliri</h3><div class="chart" id="w_cAm"><canvas id="cAm"></canvas></div><p class="emp" id="e_cAm" hidden></p></div>
+      <div class="grid2">
+        <div class="card"><h3>Uygulamaya göre reklam geliri</h3><div class="tbl" id="tAmApps"></div></div>
+        <div class="card"><h3>Ülkeye göre reklam geliri <span style="color:var(--muted);font-weight:500">(son 28 gün)</span></h3><div class="tbl" id="tAmCountries"></div></div>
+      </div>
+    </div>
+    <h3 class="sec">Uygulamaya göre toplam gelir</h3>
+    <div class="grid2">
+      <div class="card"><h3>Gelirin dağılımı</h3><div class="chart" id="w_cRevApp"><canvas id="cRevApp"></canvas></div><p class="emp" id="e_cRevApp" hidden></p></div>
+      <div class="card"><h3>Uygulamaya göre gelir <span style="color:var(--muted);font-weight:500">(satış + reklam)</span></h3><div class="tbl" id="tRevApps"></div></div>
+    </div>
     <div class="card" id="ytGelir"></div>
     <div class="card" id="siteGelir"></div>
-    <div class="card"><h3 id="hRev">Günlük satış</h3><div class="chart" id="w_cRev"><canvas id="cRev"></canvas></div><p class="emp" id="e_cRev" hidden></p></div>
-    <div class="grid2">
-      <div class="card"><h3>Uygulamaya göre pay</h3><div class="chart" id="w_cRevApp"><canvas id="cRevApp"></canvas></div><p class="emp" id="e_cRevApp" hidden></p></div>
-      <div class="card"><h3>Uygulamaya göre gelir</h3><div class="tbl" id="tRevApps"></div></div>
+    <h3 class="sec">Google Play satışları</h3>
+    <p class="sub" id="playNote"></p>
+    <div id="playBody">
+      <div class="kpis" id="kpiGelir"></div>
+      <div class="card"><h3 id="hRev">Günlük satış</h3><div class="chart" id="w_cRev"><canvas id="cRev"></canvas></div><p class="emp" id="e_cRev" hidden></p></div>
+      <div class="card"><h3>Ülkeye göre satış</h3><div class="tbl" id="tRevCountries"></div></div>
+      <h3 class="sec">Ürün bazında satışlar</h3>
+      <p class="sub" id="prodSub"></p>
+      <div class="card"><h3>Ürüne göre brüt satış</h3><div class="chart tall" id="w_cProd"><canvas id="cProd"></canvas></div><p class="emp" id="e_cProd" hidden></p></div>
+      <div class="card"><h3>Ürünler</h3><div class="tbl" id="tProd"></div></div>
+      <h3 class="sec">Kesin kazanç</h3>
+      <p class="sub" id="netSub"></p>
+      <div class="card"><h3>Aylık net kazanç (Google Play satışı)</h3><div class="chart" id="w_cNet"><canvas id="cNet"></canvas></div><p class="emp" id="e_cNet" hidden></p></div>
+      <div class="card"><h3>Aylık döküm</h3><div class="tbl" id="tNet"></div></div>
     </div>
-    <div class="card"><h3>Ülkeye göre gelir</h3><div class="tbl" id="tRevCountries"></div></div>
-    <h3 class="sec">AdMob ayrıntısı</h3>
-    <div class="card emp">AdMob henüz bağlı değil. Bağlandığında reklam geliri burada görünecek.</div>
-    <h3 class="sec">Ürün bazında satışlar</h3>
-    <p class="sub" id="prodSub"></p>
-    <div class="card"><h3>Ürüne göre brüt satış</h3><div class="chart tall" id="w_cProd"><canvas id="cProd"></canvas></div><p class="emp" id="e_cProd" hidden></p></div>
-    <div class="card"><h3>Ürünler</h3><div class="tbl" id="tProd"></div></div>
-    <h3 class="sec">Kesin kazanç</h3>
-    <p class="sub" id="netSub"></p>
-    <div class="card"><h3>Aylık net kazanç (Google Play satışı)</h3><div class="chart" id="w_cNet"><canvas id="cNet"></canvas></div><p class="emp" id="e_cNet" hidden></p></div>
-    <div class="card"><h3>Aylık döküm</h3><div class="tbl" id="tNet"></div></div>
-    <h3 class="sec">Abonelikler</h3>
-    <div class="kpis" id="kpiSub"></div>
-    <div class="card"><h3>Aktif abone sayısı</h3><div class="chart" id="w_cSub"><canvas id="cSub"></canvas></div><p class="emp" id="e_cSub" hidden></p></div>
+    <div id="subWrap">
+      <h3 class="sec">Abonelikler</h3>
+      <div class="kpis" id="kpiSub"></div>
+      <div class="card"><h3>Aktif abone sayısı</h3><div class="chart" id="w_cSub"><canvas id="cSub"></canvas></div><p class="emp" id="e_cSub" hidden></p></div>
+    </div>
   </section>
 
   <!-- DİĞER -->
@@ -469,7 +496,7 @@ body[data-st=auth] #btnRef,body[data-st=auth] #updTxt{display:none}
     <p class="sub" id="goalSub"></p>
     <div id="goalList"></div>
   </section>
-  <p class="note">Veriler her sabah 06:00'da güncellenir. Satış rakamları Google'ın tahmini satış raporlarına dayanır.</p>
+  <p class="note">Veriler her gün kendiliğinden güncellenir; istediğinizde üstteki "Şimdi güncelle" düğmesiyle de güncelleyebilirsiniz; Google rakamları birkaç gün geriden gelir. Satış ve reklam rakamları Google'ın tahmini raporlarına dayanır.</p>
   </div>
 </main>
 
@@ -485,6 +512,12 @@ body[data-st=auth] #btnRef,body[data-st=auth] #updTxt{display:none}
 <script src="yerleske/tema.js"></script>
 <script src="yerleske/parcalar.js"></script>
 <script src="yerleske/yerleske.js"></script>
+<script src="ofis/parcalar.js"></script>
+<script src="ofis/tema.js"></script>
+<script src="ofis/sahne.js"></script>
+<script src="ofis/hareket.js"></script>
+<script src="ofis/ses.js"></script>
+<script src="ofis/ofis.js"></script>
 <script>
 'use strict';
 /* =====================================================================
@@ -550,9 +583,9 @@ async function getFile(path,tok){
 const safePkg=p=>typeof p==='string'&&/^[A-Za-z0-9._]+$/.test(p);
 async function loadAll(tok){
   const g=p=>getFile('data/'+p,tok);
-  const names=['durum.json','uygulamalar.json','surumler.json','surum_gecmisi.json','yorumlar.json','panel/istatistik.json','panel/gelir.json','youtube/ozet.json','youtube/gunluk.json','site/arama_gunluk.json','site/arama_ozet.json','site/adsense_gunluk.json','site/adsense_ozet.json'];
+  const names=['durum.json','uygulamalar.json','surumler.json','surum_gecmisi.json','yorumlar.json','panel/istatistik.json','panel/gelir.json','youtube/ozet.json','youtube/gunluk.json','site/arama_gunluk.json','site/arama_ozet.json','site/adsense_gunluk.json','site/adsense_ozet.json','admob/gunluk.json','admob/ozet.json','admob/ulke28.json'];
   const r=await Promise.all(names.map(g));
-  const raw={durum:r[0],apps:r[1],surum:r[2],gecmis:r[3],yorum:r[4],ist:r[5],gelir:r[6],ytOzet:r[7],ytGunluk:r[8],siteSc:r[9],siteScOz:r[10],siteAd:r[11],siteAdOz:r[12],kal:{},hat:{}};
+  const raw={durum:r[0],apps:r[1],surum:r[2],gecmis:r[3],yorum:r[4],ist:r[5],gelir:r[6],ytOzet:r[7],ytGunluk:r[8],siteSc:r[9],siteScOz:r[10],siteAd:r[11],siteAdOz:r[12],amG:r[13],amOz:r[14],amUl:r[15],kal:{},hat:{}};
   const pk=new Set();
   arr(raw.apps).forEach(a=>{if(a&&safePkg(a.paket))pk.add(a.paket)});
   [raw.surum,raw.gecmis,raw.ist].forEach(o=>Object.keys(obj(o)).forEach(k=>{if(safePkg(k))pk.add(k)}));
@@ -712,11 +745,12 @@ function buildModel(raw){
   m.ist=ist;
   m.yt=buildYT(raw.ytOzet,raw.ytGunluk);
   m.site=buildSite(raw);
+  try{m.am=buildAdmob(raw,m)}catch(e){m.am={has:false,N:0}}
   return m;
 }
 
 /* ---------- durum ---------- */
-const S={kPer:'w',kTop:'son28',range:30,all:false,app:'all',country:'all',view:'genel',detail:null,metric:'installed',cur:null,repK:null,rStar:'all',rLang:'all'};
+const S={kPer:'w',kTop:'son28',range:30,all:false,app:'all',country:'all',view:'genel',ofisten:null,detail:null,metric:'installed',cur:null,repK:null,rStar:'all',rLang:'all'};
 const appById=id=>M&&M.byId[id];
 const selApps=()=>{if(!M)return [];if(S.app==='all'||!M.byId[S.app])return M.apps;return [M.byId[S.app]]};
 const R=()=>S.all?M.N:S.range;
@@ -873,16 +907,45 @@ const lvl=(v,l)=>v>l?2:v>=.75*l?1:0;
 const LV=[['İyi','t-prod'],['Sınıra yakın','t-rev'],['Sınırı aştı','t-bad']];
 const lvBadge=n=>`<span class="track ${LV[n][1]}">${LV[n][0]}</span>`;
 const KPI_APP=[['Şu an yüklü (cihaz)','installed',fN],['Toplam yükleyen','total',fN],['Yeni kurulum','inst',fN],['Kaldırma','un',fN,true],['Aktif cihaz (ort.)','users',fN],['Satış geliri (tahmini)','rev',fM],['Çökme oranı','crash',fP,true],['Ortalama puan','rate',fR]];
-/* Yerleşke: yüklenmiş modelden kampüs sahnesi (hata olsa da panel çalışmaya devam eder) */
+/* Genel ekran sahnesi: varsayılan "Demir Games Studio Ofisi" (panel/ofis/); eski izometrik "Yerleşke" kampüsü depoda duruyor.
+   Eskiye dönmek için adrese #yerleske=eski (ya da ?yerleske=eski) ekle; seçim cihazda saklanır. Yeniye dönmek: #yerleske=yeni.
+   Ofis çizilirken hata olursa kampüse kendiliğinden dönülür. */
+const SAHNE_ESKI=(()=>{
+  try{
+    const u=String(location.hash||'')+'&'+String(location.search||'');
+    if(/yerleske=eski/.test(u)){try{localStorage.setItem('pp_sahne','eski')}catch(e){}return true}
+    if(/yerleske=(yeni|ofis)/.test(u)){try{localStorage.removeItem('pp_sahne')}catch(e){}return false}
+    return localStorage.getItem('pp_sahne')==='eski';
+  }catch(e){return /yerleske=eski/.test(String(location.hash||''))}
+})();
+/* yüklenmiş modelden sahne (hata olsa da panel çalışmaya devam eder) */
 function renderYerleske(){
+  const kap=$('#yerleskeGovde');
+  const ortak={
+    bas:$('#yerleskeBas'),ozet:$('#yerleskeOzet'),
+    uygulamayaGit:id=>{S.detail=id;S.ofisten='uygulamalar';go('uygulamalar');try{setTimeout(()=>{const el=$('#appDetail');if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'})},60)}catch(e){}},
+    gelireGit:()=>{S.ofisten='gelir';go('gelir')},
+    siteyeGit:()=>{S.ofisten='site';go('site')},
+    kanalaGit:()=>{S.ofisten='kanal';go('kanal')}
+  };
+  const baslik=ad=>{try{const b=document.querySelector('#yerleskeBas b');if(b&&b.textContent!==ad)b.textContent=ad}catch(e){}};
+  if(!SAHNE_ESKI&&window.Ofis&&M){
+    try{
+      const O=window.Ofis;
+      baslik('Demir Games Studio Ofisi');
+      if(kap.__yr){try{kap.__yr.yokEt&&kap.__yr.yokEt()}catch(e){}kap.__yr=null;kap.innerHTML=''}
+      O.goster(kap,amYerleske(O.modeldenVeri(M,{qual,short,site:siteYerleske(),yt:ytYerleske()})),ortak);
+      return;
+    }catch(e){
+      try{console.error('ofis hatası:',e&&e.message)}catch(x){}
+      /* yarım kalmış ofis kurulumunu temizle; kampüse dön */
+      try{if(kap.__of){kap.__of.yokEt&&kap.__of.yokEt();kap.__of=null}kap.innerHTML=''}catch(x){}
+    }
+  }
   try{
     const Y=window.Yerleske;if(!Y||!M)return;
-    Y.goster($('#yerleskeGovde'),Y.modeldenVeri(M,{qual,short,site:siteYerleske()}),{
-      bas:$('#yerleskeBas'),ozet:$('#yerleskeOzet'),
-      uygulamayaGit:id=>{S.detail=id;go('uygulamalar');try{setTimeout(()=>{const el=$('#appDetail');if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'})},60)}catch(e){}},
-      gelireGit:()=>go('gelir'),
-      siteyeGit:()=>go('site')
-    });
+    baslik('Yerleşke');
+    Y.goster(kap,amYerleske(Y.modeldenVeri(M,{qual,short,site:siteYerleske(),yt:ytYerleske()})),ortak);
   }catch(e){try{console.error('yerleşke hatası:',e&&e.message)}catch(x){}}
 }
 function renderGenel(){
@@ -916,6 +979,7 @@ function renderUygulamalar(){
     <div class="h"><div class="ico" style="background:${esc(a.color)}">${esc(short(a).charAt(0).toUpperCase())}</div><div><div class="n">${esc(a.name)}</div><div class="ver">Sürüm ${esc(a.ver)} · <span class="track ${trackCls(a.track)}">${esc(a.track)}</span></div></div></div>
     <div class="s"><div><b>${fN(g.installed)}</b>şu an yüklü</div><div><b>${fN(g.users)}</b>aktif cihaz (ort.)</div><div><b>${fM(g.rev)}</b>satış</div><div><b style="color:${isNum(g.crash)&&g.crash>LIM.crash?'var(--bad)':'var(--text)'}">${fP(g.crash)}</b>çökme</div></div></button>`}).join('');
   const a=M.byId[S.detail],cur=agg([a],cs,rg),prev=prevOf([a],cs);
+  renderAppSerit(a);
   kpis('#kpiApp',cur,prev,KPI_APP);
   chart('cAppUse',{data:{labels:labels(),datasets:[
       {type:'bar',label:per()+' kurulum',data:bucket(series([a],cs,rg,'inst')),backgroundColor:a.color+'99',borderRadius:3,yAxisID:'y1',order:2},
@@ -958,28 +1022,33 @@ function renderGelir(){
   const ch=$('#curChips');ch.hidden=M.curs.length<2;
   ch.innerHTML=M.curs.length<2?'':M.curs.map(c=>`<button class="chip ${S.cur===c?'on':''}" data-a="cur" data-c="${esc(c)}">${esc(c)}</button>`).join('');
   const anyRev=M.sales.length>0||M.aylik.length>0;
-  $('#gelirEmpty').hidden=anyRev;
-  $('#gelirSub').textContent='Uygulama içi satış (Google Play, tahmini) · para birimi: '+S.cur+(M.curs.length>1?' · diğer para birimleri için yukarıdan seç':'');
+  $('#playBody').hidden=!anyRev;
+  $('#playNote').textContent=anyRev?'Uygulama içi satın alma ve ücretli satış (Google Play, tahmini) · para birimi: '+S.cur:'Henüz Google Play satışı yok. İlk satış olduğunda ayrıntıları burada görünecek.';
+  $('#gelirSub').textContent='Satış, reklam ve Zamanname gelirleri bir arada · para birimi: '+S.cur+(M.curs.length>1?' · diğer para birimleri için yukarıdan seç':'');
   const cur=salesAgg(apps,cs,rg,0),prev=S.all?'all':(M.N-2*rg>=0?salesAgg(apps,cs,rg,rg):{ok:false});
   if(prev&&prev!=='all'&&prev.ok!==false)prev.ok=true;
   kpis('#kpiGelir',cur,prev,[['Net satış','net',fM],['Brüt satış','gross',fM],['İade','refund',fM,true],['Günlük ortalama','daily',fM],['Satış adedi','qty',fN]]);
   renderYtGelir();
   renderSiteGelir();
+  renderAdmob();
   $('#hRev').textContent=per()+' satış';
   const g1=bucket(salesSeries(apps,cs,rg,'gross')),r1=bucket(salesSeries(apps,cs,rg,'ref')).map(v=>-v);
   chart('cRev',{type:'bar',data:{labels:labels(),datasets:[
       {label:'Brüt satış',data:g1,backgroundColor:'#3DD9B4',stack:'s',borderRadius:2},
       {label:'İade',data:r1,backgroundColor:'#FF6B6B',stack:'s',borderRadius:2}]},
     options:{interaction:{mode:'index',intersect:false},scales:{x:{...xAxis,stacked:true},y:{...yAxis(fM),beginAtZero:true,stacked:true}},plugins:{legend:legendBottom,tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${fM(Math.abs(c.raw))}`}}}}},M.sales.length>0,'Henüz satış verisi yok — Google satış raporları geldiğinde burada görünecek.');
-  const rows=apps.map(a=>{const g=salesAgg([a],cs,rg,0);return{name:a.name,app:a,gross:g.gross,refund:g.refund,net:g.net,qty:g.qty}});
+  const amw=amPencere(),amOk=amw&&amw.cur===S.cur&&cs==='all';
+  const rows=apps.map(a=>{const g=salesAgg([a],cs,rg,0),r=amOk?amUygulama(a,amw):0,sn=isNum(g.net)?g.net:0;return{name:a.name,app:a,sale:isNum(g.net)?g.net:null,ad:amOk?r:null,net:sn+r}});
+  if(amOk&&apps.length===M.apps.length){const d=amDiger(amw);if(d>0)rows.push({name:'Diğer (AdMob, eşlenemeyen)',app:{name:'Diğer',color:'#8E99B0'},sale:null,ad:d,net:d})}
   /* Zamanname (AdSense): yalnızca para birimi seçili para birimiyle aynıysa uygulamaların yanına eklenir; farklı para birimleri asla toplanmaz */
   const sg=siteAdForGelir();
-  if(sg&&sg.cur===S.cur&&S.app==='all'&&cs==='all')rows.push({name:SITE_AD_NAME,app:{name:SITE_AD_NAME,color:SITE_COLOR},gross:sg.earn,refund:0,net:sg.earn,qty:null});
+  if(sg&&sg.cur===S.cur&&S.app==='all'&&cs==='all')rows.push({name:SITE_AD_NAME,app:{name:SITE_AD_NAME,color:SITE_COLOR},sale:null,ad:sg.earn,net:sg.earn});
   const tn=rows.reduce((t,r)=>t+(isNum(r.net)?r.net:0),0);rows.forEach(r=>r.share=tn>0&&isNum(r.net)?r.net/tn*100:null);
   const pie=rows.filter(r=>isNum(r.net)&&r.net>0);
   chart('cRevApp',{type:'doughnut',data:{labels:pie.map(r=>short(r.app)),datasets:[{data:pie.map(r=>r.net),backgroundColor:pie.map(r=>r.app.color),borderColor:'#161D2D',borderWidth:3}]},
-    options:{cutout:'62%',plugins:{legend:legendBottom,tooltip:{callbacks:{label:c=>` ${c.label}: ${fM(c.raw)}`}}}}},pie.length>0,'Bu aralıkta satış yok.');
-  table('#tRevApps',[{k:'name',l:'Uygulama',h:r=>`${dotH(r.app)}${esc(r.name)}`},{k:'gross',l:'Brüt',num:1,f:fM},{k:'refund',l:'İade',num:1,f:fM},{k:'net',l:'Net',num:1,f:fM},{k:'share',l:'Pay',num:1,f:fP}],rows,'net','Henüz satış verisi yok.');
+    options:{cutout:'62%',plugins:{legend:legendBottom,tooltip:{callbacks:{label:c=>` ${c.label}: ${fM2(c.raw)}`}}}}},pie.length>0,'Bu aralıkta gelir yok.');
+  table('#tRevApps',[{k:'name',l:'Uygulama',h:r=>`${dotH(r.app)}${esc(r.name)}`},{k:'sale',l:'Satış',num:1,f:fM2},{k:'ad',l:'Reklam',num:1,f:fM2},{k:'net',l:'Toplam',num:1,f:fM2},{k:'share',l:'Pay',num:1,f:fP}],rows.filter(r=>r.net>0||isNum(r.sale)&&r.sale!==0),'net','Bu aralıkta gelir yok.');
+  renderGelirToplam(rows,cs,amOk,sg);
   const crow=M.countries.map(c=>{const g=salesAgg(apps,c,rg,0);return{name:cfull(c),gross:g.gross,refund:g.refund,net:g.net,qty:g.qty}}).filter(r=>(r.qty||0)>0||(r.gross||0)!==0||(r.refund||0)!==0);
   const tc=crow.reduce((t,r)=>t+(isNum(r.net)?r.net:0),0);crow.forEach(r=>r.share=tc>0&&isNum(r.net)?r.net/tc*100:null);
   table('#tRevCountries',[{k:'name',l:'Ülke'},{k:'gross',l:'Brüt',num:1,f:fM},{k:'refund',l:'İade',num:1,f:fM},{k:'net',l:'Net',num:1,f:fM},{k:'qty',l:'Adet',num:1,f:fN},{k:'share',l:'Pay',num:1,f:fP}],crow,'net','Henüz satış verisi yok.');
@@ -1003,6 +1072,7 @@ function renderGelir(){
   table('#tNet',[{k:'ay',l:'Ay',h:r=>esc(mlbl(r.ay))},{k:'brut',l:'Brüt satış',num:1,f:fM},{k:'iade',l:'İadeler',num:1,f:fM},{k:'ucret',l:'Google hizmet ücreti',num:1,f:fM},{k:'vergi',l:'Vergi',num:1,f:fM},{k:'net',l:'Net kazanç',num:1,f:fM},{k:'toplam',l:'Toplam (vergi dahil)',num:1,f:fM}],nr,'ay','Henüz kesin kazanç verisi yok — Google aylık kazanç raporu geldiğinde burada görünecek.');
   /* abonelik */
   const subs=apps.map(a=>a.sub).filter(Boolean);
+  $('#subWrap').hidden=!subs.length;
   if(!subs.length){$('#kpiSub').innerHTML='';chart('cSub',{},false,'Abonelik verisi yok — uygulamalarda henüz abonelik ürünü bulunmuyor ya da rapor gelmedi.');return}
   const L=Math.min(rg,M.N),st=M.N-L,[ss,se]=win(rg,0),[ps,pe]=win(rg,rg);
   const act=new Array(L).fill(0);subs.forEach(sb=>{for(let i=0;i<L;i++)act[i]+=sb.act[st+i]||0});
@@ -1195,7 +1265,8 @@ function buildSite(raw){
     if(any)ad.push({n,e,pv,im,cl})});
   const st={scO,adO,cur,ayrim,hasSc:sc.length>0,hasAd:ad.length>0,hasScOz:Object.keys(scO).length>0,
     q:arr(scO.sorgular).filter(x=>x&&typeof x==='object'),pg:arr(scO.sayfalar).filter(x=>x&&typeof x==='object'),ul:arr(scO.ulkeler).filter(x=>x&&typeof x==='object'),
-    scErr:String(obj(dk.site_arama).hata||''),adErr:String(obj(dk.adsense).hata||''),N:0,S0:0,E0:0,scEnd:0,adEnd:0};
+    scErr:String(obj(dk.site_arama).hata||''),adErr:String(obj(dk.adsense).hata||''),
+    adOk:obj(dk.adsense).ok===true&&!!cur,N:0,S0:0,E0:0,scEnd:0,adEnd:0};
   const all=sc.concat(ad);
   if(!all.length)return st;
   let mn=Infinity,mx=-Infinity;all.forEach(r=>{if(r.n<mn)mn=r.n;if(r.n>mx)mx=r.n});
@@ -1227,6 +1298,22 @@ function sBucket(ar,a,e,b){const o=[];for(let i=a;i<e;i+=b){let t=0,any=false;fo
 function sLabels(s,a,e,b){const l=[];for(let i=a;i<e;i+=b)l.push(fmtDay(s.S0+i,b===7?{day:'numeric',month:'short',year:'2-digit'}:{day:'numeric',month:'short'}));return l}
 function siteEmptyNote(err){return err&&!/henüz kurulmadı/.test(err)?`<br><span class="muted">Son deneme: ${esc(err.length>140?err.slice(0,139)+'…':err)}</span>`:''}
 
+/* Yerleşke için nötr özet (stüdyo): YouTube verisi hiç yoksa null → stüdyo çizilmez.
+   abone: güncel abone; izlenme7: veri ekseninin son 7 günü; yeniGun: en yeni videonun (en_iyi listelerindeki en büyük tarih)
+   bugünden kaç gün önce yayınlandığı. Liste boşsa yedek: son günde (≤1 gün önce) izlenme varsa 0 (canlı) sayılır. */
+function ytYerleske(){
+  const y=M&&M.yt;
+  if(!y||!y.has)return null;
+  const ab=isNum(obj(y.esik.abone).mevcut)?y.esik.abone.mevcut:(isNum(y.kanal.abone)?y.kanal.abone:null);
+  const bugun=Math.floor(Date.now()/864e5);
+  let enYeni=NaN;
+  y.best.son28.concat(y.best.tum).forEach(v=>{const n=dn(v.tarih);if(!isNaN(n)&&(isNaN(enYeni)||n>enYeni))enYeni=n});
+  let yeniGun=isNaN(enYeni)?null:bugun-enYeni;
+  if(yeniGun===null&&y.hasDaily&&bugun-y.E0<=1&&y.v[y.N-1]>0)yeniGun=0;
+  let i7=null;
+  if(y.hasDaily){i7=0;for(let i=Math.max(0,y.N-7);i<y.N;i++)i7+=y.v[i]||0}
+  return {var:isNum(ab),abone:isNum(ab)?ab:null,izlenme7:i7,yeniGun};
+}
 /* Yerleşke için nötr özet (matbaa): son veri gününe göre */
 function siteYerleske(){
   const s=M&&M.site;
@@ -1240,18 +1327,100 @@ function siteAdForGelir(){
   return {cur:s.cur,earn:adAgg(s,sRg(s),0).earn};
 }
 
+/* ---------- AdMob (uygulama reklam geliri) ----------
+   Veri: data/admob/gunluk.json {tarih:{anahtar:{kazanc,gosterim,tiklama,...}}}, ozet.json {para_birimi, uygulamalar:{anahtar:{ad}}}, ulke28.json {anahtar:{ulke:{kazanc,gosterim}}}.
+   Anahtar Play paket adıdır; AdMob'da mağazaya bağlanmamış uygulamalarda AdMob kimliğidir → ada göre paneldeki uygulamayla eşlenir. */
+const AM_NAME='Reklam (AdMob)',AM_COLOR='#2E9E8A';
+const amAscii=t=>String(t||'').toLocaleLowerCase('tr-TR').replace(/ı/g,'i').replace(/ç/g,'c').replace(/ş/g,'s').replace(/ğ/g,'g').replace(/ö/g,'o').replace(/ü/g,'u').replace(/[^a-z0-9]+/g,' ').trim();
+function amEsle(key,ad,m){
+  if(m.byId[key])return m.byId[key];
+  const n=amAscii(ad);if(!n)return null;
+  let best=null;
+  m.apps.forEach(a=>{const s=amAscii(short(a)),f=amAscii(a.name);if(!s)return;if(n===s||n===f||n.startsWith(s+' ')||s.startsWith(n+' ')||f.startsWith(n))best=best||a});
+  return best;
+}
+function buildAdmob(raw,m){
+  const G=obj(raw.amG),Oz=obj(raw.amOz),U=obj(raw.amUl),dk=obj(obj(obj(raw.durum).kaynaklar));
+  const cur=typeof Oz.para_birimi==='string'&&/^[A-Za-z]{3}$/.test(Oz.para_birimi)?Oz.para_birimi.toUpperCase():null;
+  const adlar=obj(Oz.uygulamalar);
+  const am={cur,has:false,N:0,S0:0,E0:0,adEnd:0,gr:{},err:String(obj(dk.admob).hata||''),ul:{}};
+  const grup=key=>{const ad=String(obj(adlar[key]).ad||key),a=amEsle(key,ad,m),gid=a?a.pkg:'ad:'+amAscii(ad);
+    return am.gr[gid]||(am.gr[gid]={gid,app:a,name:a?short(a):ad,color:a?a.color:'#8E99B0',rows:[]})};
+  let mn=Infinity,mx=-Infinity;
+  Object.keys(G).forEach(d=>{const n=dn(d);if(isNaN(n))return;const o=obj(G[d]);Object.keys(o).forEach(k=>{const v=obj(o[k]),g=grup(k);g.rows.push({n,e:nzS(v.kazanc),im:nzS(v.gosterim),cl:nzS(v.tiklama)});if(n<mn)mn=n;if(n>mx)mx=n})});
+  Object.keys(U).forEach(k=>{const g=grup(k),o=obj(U[k]);Object.keys(o).forEach(c=>{if(!/^[A-Z]{2}$/.test(c))return;const v=obj(o[c]),t=am.ul[c]||(am.ul[c]={});const x=t[g.gid]||(t[g.gid]={e:0,im:0});x.e+=nzS(v.kazanc);x.im+=nzS(v.gosterim)})});
+  if(!isFinite(mn))return am;
+  am.has=true;am.E0=Math.max(mx,Math.floor(Date.now()/864e5)-1);am.S0=Math.max(mn,am.E0-3649);am.N=am.E0-am.S0+1;am.adEnd=am.N;
+  Object.values(am.gr).forEach(g=>{g.e=new Float64Array(am.N);g.im=new Float64Array(am.N);g.cl=new Float64Array(am.N);
+    g.rows.forEach(r=>{const i=r.n-am.S0;if(i<0||i>=am.N)return;g.e[i]+=r.e;g.im[i]+=r.im;g.cl[i]+=r.cl});delete g.rows});
+  return am;
+}
+const fAM=v=>{const c=M&&M.am&&M.am.cur;return isNum(v)?(c?mfmt(c,2).format(v):v.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})):'—'};
+/* seçili uygulamalara ait gruplar; tüm uygulamalar seçiliyse eşlenemeyenler de dahil */
+function amGruplar(apps){const am=M.am,ids=new Set(apps.map(a=>a.pkg)),hepsi=apps.length===M.apps.length;return Object.values(am.gr).filter(g=>g.app?ids.has(g.app.pkg):hepsi)}
+function amTop(gs,a,e){const t={earn:0,imp:0,clk:0};gs.forEach(g=>{t.earn+=sumA(g.e,a,e);t.imp+=sumA(g.im,a,e);t.clk+=sumA(g.cl,a,e)});t.ecpm=t.imp>0?t.earn/t.imp*1000:null;return t}
+function amForGelir(apps){const am=M&&M.am;if(!am||!am.has)return null;const [a,e]=sWin(am.adEnd,sRg(am),0);return {cur:am.cur,earn:amTop(amGruplar(apps),a,e).earn}}
+/* ofis / yerleşke: TL ise toplam reklam geliri hazineye eklenir; son 7 günde reklam geliri olan uygulamaya kurye gelir */
+function amYerleske(v){
+  try{const am=M&&M.am;if(!am||!am.has||!v)return v;
+    const t7=g=>sumA(g.e,Math.max(0,am.N-7),am.N);
+    (v.apps||[]).forEach(x=>{const g=am.gr[x.id];if(g&&t7(g)>0)x.satis7=true});
+    if(am.cur==='TRY'&&v.hazine){let t=0;Object.values(am.gr).forEach(g=>{t+=sumA(g.e,0,am.N)});if(t>0)v.hazine.tutar=(isNum(v.hazine.tutar)?v.hazine.tutar:0)+t}
+  }catch(e){}
+  return v;
+}
+function renderAdmob(){
+  const am=M.am,apps=selApps();
+  const bos=!am||!am.has;
+  $('#amEmpty').hidden=!bos;$('#amBody').hidden=bos;
+  if(bos){$('#amEmpty').innerHTML='AdMob bağlantısı bekleniyor'+siteEmptyNote(am&&am.err);$('#amSub').textContent='';return}
+  const rg=sRg(am),[a,e]=sWin(am.adEnd,rg,0),[pa,pe]=sWin(am.adEnd,rg,rg),gs=amGruplar(apps);
+  const cur=amTop(gs,a,e),prev=S.all?'all':(am.adEnd-2*rg>=0?amTop(gs,pa,pe):{ok:false});
+  const hepsi=amTop(gs,0,am.N);
+  $('#amSub').textContent=`Google AdMob tahmini reklam geliri · para birimi ${am.cur||'—'} · kayıtlı dönemin toplamı ${fAM(hepsi.earn)}`+(am.cur==='TRY'?' · ofisteki Hazine toplamına eklenir':'')+(S.country!=='all'?' · ülke filtresi yalnız ülke tablosuna uygulanır':'');
+  kpis('#kpiAm',cur,prev,[['Reklam geliri','earn',fAM],['Gösterim','imp',fN],['Tıklama','clk',fN],['1000 gösterim başına','ecpm',fAM]]);
+  const b=sBK(am),lab=sLabels(am,a,e,b);
+  const sirali=[...gs].sort((x,y)=>sumA(y.e,a,e)-sumA(x.e,a,e));
+  chart('cAm',{type:'bar',data:{labels:lab,datasets:sirali.map(g=>({label:g.name,data:sBucket(g.e,a,e,b),backgroundColor:g.color,stack:'s',borderRadius:2}))},
+    options:{interaction:{mode:'index',intersect:false},scales:{x:{...xAxis,stacked:true},y:{...yAxis(fAM),beginAtZero:true,stacked:true}},plugins:{legend:legendBottom,tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${fAM(c.raw)}`}}}}},cur.earn>0,'Bu aralıkta reklam geliri yok.');
+  const rows=sirali.map(g=>{const t=amTop([g],a,e);return{name:g.name,app:{name:g.name,color:g.color},earn:t.earn,imp:t.imp,clk:t.clk,ecpm:t.ecpm,share:cur.earn>0?t.earn/cur.earn*100:null}}).filter(r=>r.earn>0||r.imp>0);
+  table('#tAmApps',[{k:'name',l:'Uygulama',h:r=>`${dotH(r.app)}${esc(r.name)}`},{k:'earn',l:'Gelir',num:1,f:fAM},{k:'imp',l:'Gösterim',num:1,f:fN},{k:'ecpm',l:'1000 gösterim',num:1,f:fAM},{k:'share',l:'Pay',num:1,f:fP}],rows,'earn','Bu aralıkta reklam geliri yok.');
+  const ids=new Set(gs.map(g=>g.gid)),cs=S.country;
+  const crow=Object.keys(am.ul).filter(c=>cs==='all'||c===cs).map(c=>{let e2=0,im=0;Object.keys(am.ul[c]).forEach(gid=>{if(ids.has(gid)){e2+=am.ul[c][gid].e;im+=am.ul[c][gid].im}});return{name:cfull(c),earn:e2,imp:im}}).filter(r=>r.earn>0||r.imp>0);
+  const tc=crow.reduce((t,r)=>t+r.earn,0);crow.forEach(r=>r.share=tc>0?r.earn/tc*100:null);
+  table('#tAmCountries',[{k:'name',l:'Ülke'},{k:'earn',l:'Gelir',num:1,f:fAM},{k:'imp',l:'Gösterim',num:1,f:fN},{k:'share',l:'Pay',num:1,f:fP}],crow,'earn','Son 28 günde ülke verisi yok.');
+}
+
+/* Gelir sayfası: AdMob'un seçili aralığı ve uygulama payları; toplam gelir kartı */
+function amPencere(){const am=M&&M.am;if(!am||!am.has)return null;const [a,e]=sWin(am.adEnd,sRg(am),0);return {cur:am.cur,a,e}}
+function amUygulama(app,w){const g=M.am.gr[app.pkg];return g?sumA(g.e,w.a,w.e):0}
+function amDiger(w){let t=0;Object.values(M.am.gr).forEach(g=>{if(!g.app)t+=sumA(g.e,w.a,w.e)});return t}
+function renderGelirToplam(rows,cs,amOk,sg){
+  const el=$('#gelirToplam');let sat=0,rek=0,site=0;
+  rows.forEach(r=>{if(r.name===SITE_AD_NAME)site+=r.ad||0;else{sat+=isNum(r.sale)?r.sale:0;rek+=isNum(r.ad)?r.ad:0}});
+  const top=sat+rek+site,per=S.all?'tüm dönem':'son '+S.range+' gün';
+  const parca=(c,ad,v,yok)=>`<span><i class="dot" style="background:${c}"></i>${esc(ad)} <b>${yok?'—':fM2(v)}</b></span>`;
+  const notlar=[];
+  if(!amOk&&M.am&&M.am.has)notlar.push(cs!=='all'?'Ülke filtresi seçiliyken reklam geliri toplama katılmaz.':'Reklam geliri farklı para biriminde, toplama katılmadı.');
+  if(sg&&sg.cur!==S.cur)notlar.push('Zamanname geliri farklı para biriminde, toplama katılmadı.');
+  el.innerHTML=`<h3>Toplam gelir <span style="color:var(--muted);font-weight:500">(${esc(per)}, tahmini)</span></h3>
+  <div class="gt"><b>${fM2(top)}</b></div>
+  <div class="gd">${parca('#3DD9B4','Play satışları',sat)}${parca(AM_COLOR,'Reklam (AdMob)',rek,!amOk)}${parca(SITE_COLOR,'Zamanname (AdSense)',site,!(sg&&sg.cur===S.cur&&S.app==='all'&&cs==='all'))}</div>`+
+  (notlar.length?`<p class="mnote">${esc(notlar.join(' '))}</p>`:'');
+}
+
 function renderSiteSummary(){
   const el=$('#siteSum'),s=M.site;
   const ico='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 12h7M7 15h4"/></svg>';
   const sc=s&&s.hasSc?scAgg(s,7,0):null,ad=s&&s.hasAd?adAgg(s,7,0):null;
   el.innerHTML=`<div class="yh"><div class="ri">${ico}</div><b>${SITE_NAME} · ${SITE_HOST}</b><span class="ch">›</span></div>
-  <div class="ys"><div><b>${sc?fN(sc.c):'—'}</b>${sc?'son 7 gün tıklama':'Search Console bağlantısı bekleniyor'}</div><div><b>${ad?fSM(ad.earn):'—'}</b>${ad?'son 7 gün kazanç':'AdSense bağlantısı bekleniyor'}</div></div>`;
+  <div class="ys"><div><b>${sc?fN(sc.c):'—'}</b>${sc?'son 7 gün tıklama':'Search Console bağlantısı bekleniyor'}</div><div><b>${ad?fSM(ad.earn):'—'}</b>${ad?'son 7 gün kazanç':(s&&s.adOk?'AdSense bağlı · henüz kazanç yok':'AdSense bağlantısı bekleniyor')}</div></div>`;
 }
 
 function renderSiteGelir(){
   const el=$('#siteGelir'),s=M.site;
   const note=(S.app!=='all'||S.country!=='all')?'<p class="mnote">Uygulama/ülke filtreleri Zamanname verisine uygulanmaz.</p>':'';
-  if(!s||!s.hasAd){el.innerHTML=`<h3>${SITE_AD_NAME}</h3><p class="emp" style="padding:6px 4px">AdSense bağlantısı bekleniyor</p>`+note;return}
+  if(!s||!s.hasAd){el.innerHTML=`<h3>${SITE_AD_NAME}</h3><p class="emp" style="padding:6px 4px">${s&&s.adOk?'AdSense bağlı, henüz kazanç kaydı yok. Zamanname\'de reklam gösterilip gelir oluşunca burada görünür.':'AdSense bağlantısı bekleniyor'}</p>`+note;return}
   const a=adAgg(s,sRg(s),0),all=sumA(s.e,0,s.N),c=s.cur||'—';
   const cn=s.cur==='TRY'?'Türk lirası olduğu için Yerleşke hazinesine eklenir.':`AdSense'in bildirdiği tahmini gelir, ${esc(c)} cinsinden. Türk lirası toplamlarına eklenmez.`;
   el.innerHTML=`<h3>${SITE_AD_NAME} (tahmini, ${esc(c)})</h3>
@@ -1267,7 +1436,7 @@ function renderSite(){
   const scEmpty=!s.hasSc&&!s.hasScOz,adEmpty=!s.hasAd;
   const e1=$('#siteScEmpty'),e2=$('#siteAdEmpty');
   e1.hidden=!scEmpty;e1.innerHTML=scEmpty?'Search Console bağlantısı bekleniyor'+siteEmptyNote(s.scErr):'';
-  e2.hidden=!adEmpty;e2.innerHTML=adEmpty?'AdSense bağlantısı bekleniyor'+siteEmptyNote(s.adErr):'';
+  e2.hidden=!adEmpty;e2.innerHTML=adEmpty?(s.adOk?'AdSense bağlı, henüz kazanç kaydı yok. Zamanname\'de reklam gösterilip gelir oluşunca burada görünür.':'AdSense bağlantısı bekleniyor'+siteEmptyNote(s.adErr)):'';
   $('#siteAraBody').hidden=scEmpty;$('#siteAdBody').hidden=adEmpty;$('#siteTabloBody').hidden=scEmpty;
   const rg=hasAny?sRg(s):0;
   $('#siteSub').textContent=hasAny?`${SITE_HOST} · ${fmtDay(s.E0-rg+1)} – ${fmtDay(s.E0)} · `+(S.all?'ilk veriden bugüne':`önceki ${rg} günle karşılaştırma`)+(sBK(s)===7?' · grafikler haftalık':'')+' · Google verileri 2–3 gün geriden gelir':`${SITE_HOST} · henüz veri yok`;
@@ -1573,6 +1742,12 @@ function renderVeri(){
     <p>${isNum(s.kayit)?fN(s.kayit)+' kayıt':'Kayıt sayısı yok'}</p>${msgs.map(x=>`<p>${esc(x)}</p>`).join('')}${notes.map(x=>`<p>Not: ${esc(x)}</p>`).join('')}</div>`}).join('');
 }
 
+/* ---------- oda şeridi: hangi uygulamanın/odanın verisine bakıldığı (ofisten gelince "Ofise dön") ---------- */
+const OFIS_ODA={site:{c:'#C8703A',h:'Z',u:'Ofisten geldin · Zamanname odası',a:'Zamanname sitesi'},kanal:{c:'#4E9A62',h:'F',u:'Ofisten geldin · Fındık stüdyosu · YouTube',a:'Fındık’ın Masal Ormanı'},gelir:{c:'#B5341E',h:'₺',u:'Ofisten geldin · Hazine',a:'Gelir · tüm uygulamalar'}};
+function seritHtml(c,h,u,a){return`<div class="ico" style="background:${esc(c)}">${esc(h)}</div><div class="ot"><small>${esc(u)}</small><b>${esc(a)}</b></div>`+(S.ofisten?'<button class="od" type="button" data-a="ofisedon">← Ofise dön</button>':'')}
+function renderOfisSerit(){const el=$('#ofisSerit');if(!el)return;const o=S.ofisten===S.view?OFIS_ODA[S.view]:null;el.hidden=!o;if(!o){el.innerHTML='';return}el.style.setProperty('--c',o.c);el.innerHTML=seritHtml(o.c,o.h,o.u,o.a)}
+function renderAppSerit(a){const el=$('#appSerit');if(!el||!a)return;el.style.setProperty('--c',a.color);el.innerHTML=seritHtml(a.color,short(a).charAt(0).toUpperCase(),(S.ofisten==='uygulamalar'?'Ofisten geldin · bu odadasın':'Gösterilen uygulama')+' · sürüm '+a.ver,short(a))}
+
 /* ---------- gezinme ---------- */
 const VIEWS={genel:renderGenel,uygulamalar:renderUygulamalar,ulkeler:renderUlkeler,gelir:renderGelir,diger:()=>{},kalite:renderKalite,magaza:renderMagaza,yorumlar:renderYorumlar,rapor:renderRapor,hedefler:renderHedefler,veri:renderVeri,kanal:renderKanal,site:renderSite};
 const VIEW_IDS=Object.keys(VIEWS);
@@ -1586,10 +1761,12 @@ function render(){
   TAB_IDS.forEach(t=>$('#t_'+t).classList.toggle('on',t===tab));
   ['7','30','90','365','all'].forEach(r=>$('#r_'+r).classList.toggle('on',S.all?r==='all':String(S.range)===r));
   $('#renderErr').hidden=true;
+  try{const hd=document.querySelector('header');document.documentElement.style.setProperty('--hh',(hd?hd.offsetHeight:0)+'px')}catch(e){}
+  renderOfisSerit();
   try{renderAlert();VIEWS[S.view]()}
   catch(e){$('#renderErr').hidden=false;try{console.error('render hatası:',e&&e.message)}catch(x){}}
 }
-function go(v){if(!VIEWS[v])v='genel';S.view=v;try{if(location.hash!=='#'+v)history.replaceState(null,'','#'+v)}catch(e){}render();try{window.scrollTo(0,0)}catch(e){}}
+function go(v){if(!VIEWS[v])v='genel';if(S.ofisten&&S.ofisten!==v)S.ofisten=null;S.view=v;try{if(location.hash!=='#'+v)history.replaceState(null,'','#'+v)}catch(e){}render();try{window.scrollTo(0,0)}catch(e){}}
 function initUI(){
   S.cur=M.curs.includes(S.cur)?S.cur:(M.curs[0]||'TRY');
   if(S.app!=='all'&&!M.byId[S.app])S.app='all';
@@ -1644,15 +1821,68 @@ function logout(){
   resetLogoutBtn();clrTok();M=null;LID++;GOALS=null;showAuth();
 }
 
+/* ---------- elle güncelleme: veri toplama iş akışını panelden başlatır ----------
+   Anahtarın play-paneli-veri deposunda "Actions: okuma ve yazma" izni olmalı. Çalışma bitince veri kendiliğinden yeniden yüklenir. */
+const GHA='https://api.github.com/repos/'+REPO+'/actions/workflows/topla.yml';
+let RUN=null;
+function runMsg(t,bad){const el=$('#runTxt');el.hidden=!t;el.classList.toggle('bad',!!bad);el.innerHTML=t||''}
+function runBtn(on){const b=$('#btnRun');b.disabled=!on;b.textContent=on?'Şimdi güncelle':'Güncelleniyor…'}
+const ghH=tok=>({Authorization:'Bearer '+tok,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'});
+const IZIN_YOK='Panel anahtarının güncelleme başlatma izni yok. Bir kez ayarlamak gerekiyor: GitHub\'da <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">anahtar ayarları</a> → <b>play-paneli-okuma</b> → <b>Edit</b> → Repository permissions → <b>Actions: Read and write</b> → <b>Update</b>. Anahtar değişmez, panele yeniden girmeniz gerekmez.';
+/* önce onay: kullanım uyarısı + Evet / Hayır */
+function calistirSor(){
+  if(RUN)return;
+  runMsg('<b>Emin misiniz?</b> Güncelleme GitHub\'ın aylık ücretsiz çalışma süresinden yaklaşık 3 dakika kullanır (sınır ayda 2.000 dakika). Google rakamları zaten birkaç gün geriden geldiği için sık basmanız gerekmez.'+
+    '<div class="onay"><button class="btn sm" type="button" data-a="calistirEvet">Evet, güncelle</button><button class="btn ghost sm" type="button" data-a="calistirHayir">Hayır</button></div>');
+  try{const b=document.querySelector('#runTxt [data-a="calistirEvet"]');if(b)b.focus()}catch(e){}
+}
+async function calistir(){
+  if(RUN)return;
+  const tok=getTok();if(!tok){showAuth();return}
+  runBtn(false);runMsg('Güncelleme başlatılıyor…');
+  const t0=Date.now();
+  let r;
+  try{r=await fetch(GHA+'/dispatches',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},ghH(tok)),body:JSON.stringify({ref:'main'})})}
+  catch(e){runBtn(true);runMsg('Bağlantı kurulamadı. İnternetinizi kontrol edip tekrar deneyin.',true);return}
+  if(r.status===403||r.status===404||r.status===401){runBtn(true);runMsg(IZIN_YOK,true);return}
+  if(r.status!==204&&!r.ok){runBtn(true);runMsg('Güncelleme başlatılamadı (GitHub yanıtı: '+r.status+'). Biraz sonra tekrar deneyin.',true);return}
+  RUN={t0,n:0};
+  runMsg('Güncelleme başladı. Google\'dan veriler çekiliyor, genelde 2-3 dakika sürer. Bu sayfayı açık bırakabilirsiniz.');
+  izle(tok);
+}
+async function izle(tok){
+  if(!RUN)return;
+  const bitir=(t,bad)=>{RUN=null;runBtn(true);runMsg(t,bad)};
+  RUN.n++;
+  if(Date.now()-RUN.t0>12*60e3){bitir('Güncelleme beklenenden uzun sürdü. Birkaç dakika sonra Yenile\'ye dokunun.',true);return}
+  let run=null,izinYok=false;
+  try{const r=await fetch(GHA+'/runs?event=workflow_dispatch&per_page=3',{headers:ghH(tok),cache:'no-store'});
+    if(r.status===403||r.status===404)izinYok=true;
+    else if(r.ok){const j=await r.json();run=(j.workflow_runs||[]).find(x=>Date.parse(x.created_at)>=RUN.t0-90e3)||null}}
+  catch(e){}
+  if(izinYok){ /* durum okunamıyorsa: 4 dakika bekleyip veriyi yeniden yükle */
+    if(Date.now()-RUN.t0>=4*60e3){bitir('Güncelleme tamamlanmış olmalı, veriler yükleniyor.');load();return}
+    setTimeout(()=>izle(tok),20e3);return}
+  if(run&&run.status==='completed'){
+    if(run.conclusion==='success'){bitir('Güncelleme tamamlandı, yeni veriler yükleniyor.');setTimeout(()=>{load();setTimeout(()=>runMsg(''),6000)},8000);return}
+    bitir('Güncelleme tamamlanamadı. <a href="'+esc(String(run.html_url||'').replace(/^(?!https:\/\/github\.com\/).*/,''))+'" target="_blank" rel="noopener">Ayrıntıyı GitHub\'da görün</a>.',true);return}
+  if(run)runMsg('Güncelleniyor… '+(run.status==='queued'?'(sırada bekliyor)':'(veriler çekiliyor)')+' · genelde 2-3 dakika sürer.');
+  setTimeout(()=>izle(tok),15e3);
+}
+
 /* ---------- olaylar (tek yerden) ---------- */
 function act(a,d){
   if(a!=='logout'&&outArmed)resetLogoutBtn();
   switch(a){
     case 'login':return;
     case 'refresh':case 'retry':load();return;
+    case 'calistir':calistirSor();return;
+    case 'calistirEvet':calistir();return;
+    case 'calistirHayir':if(!RUN){runMsg('');runBtn(true)}return;
     case 'fresh':{const n=$('#freshNote');n.hidden=!n.hidden;setExp(!n.hidden);return}
     case 'logout':logout();return;
     case 'tab':case 'go':if(M)go(d.v);return;
+    case 'ofisedon':if(M){S.ofisten=null;go('genel');try{setTimeout(()=>{const k=$('#yerleskeKart');if(k&&k.scrollIntoView)k.scrollIntoView({behavior:'smooth',block:'start'})},60)}catch(e){}}return;
     case 'range':if(!M)return;S.all=d.r==='all';S.range=S.all?30:+d.r;render();return;
     case 'sort':{const st=TS[d.t];if(!st)return;if(st.k===d.k)st.d*=-1;else{st.k=d.k;st.d=-1}const T=TT[d.t];if(T)table(d.t,T.cols,T.rows,T.def);return}
     case 'appcard':if(M){S.detail=d.id;render();try{$('#appDetail').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}}return;
@@ -1665,6 +1895,39 @@ function act(a,d){
     case 'goalsave':saveGoal(d.k);return;
   }
 }
+/* ---------- yeni sürüm denetimi: panel dosyaları sitede değiştiyse kendini yeniler ----------
+   Önbellekteki kopyanın sürüm işareti (ETag / Last-Modified) sunucudakiyle karşılaştırılır; fark varsa önbellek tazelenip sayfa yeniden yüklenir.
+   Açılışta, uygulamaya her dönüşte ve 15 dakikada bir bakar. Döngüye girmesin diye 5 dakikada en çok bir kez yeniler; güncelleme sürerken yenilemez. */
+(function(){
+  const YK='pp_surum_yenileme';
+  const dosyalar=()=>{const l=[location.pathname];try{Array.from(document.scripts).forEach(sc=>{if(sc.src){const u=new URL(sc.src,location.href);if(u.origin===location.origin)l.push(u.pathname)}})}catch(e){}return l};
+  const isaret=r=>r&&r.ok?(r.headers.get('etag')||r.headers.get('last-modified')||''):'';
+  let bakiyor=false;
+  async function bak(){
+    if(bakiyor||typeof fetch!=='function'||location.protocol==='file:')return;
+    if(typeof RUN!=='undefined'&&RUN)return;
+    bakiyor=true;
+    try{
+      const l=dosyalar();let degisti=false;
+      for(const f of l){
+        const [eski,yeni]=await Promise.all([fetch(f,{cache:'force-cache'}).catch(()=>null),fetch(f,{cache:'no-store'}).catch(()=>null)]);
+        const a=isaret(eski),b=isaret(yeni);
+        if(a&&b&&a!==b){degisti=true;break}
+      }
+      if(!degisti)return;
+      let son=0;try{son=+sessionStorage.getItem(YK)||0}catch(e){}
+      if(Date.now()-son<5*60e3)return;
+      try{sessionStorage.setItem(YK,String(Date.now()))}catch(e){}
+      try{runMsg('Panelin yeni sürümü var, yenileniyor…')}catch(e){}
+      await Promise.all(l.map(f=>fetch(f,{cache:'reload'}).catch(()=>null)));
+      location.reload();
+    }catch(e){}finally{bakiyor=false}
+  }
+  window.ppSurumBak=bak;
+  setTimeout(bak,4000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(bak,800)});
+  setInterval(bak,15*60e3);
+})();
 document.addEventListener('click',e=>{const t=e.target&&e.target.closest?e.target.closest('[data-a]'):null;if(!t)return;act(t.dataset.a,t.dataset||{})});
 document.addEventListener('submit',e=>{if(e.preventDefault)e.preventDefault();if(e.target&&e.target.id==='authForm')doLogin()});
 document.addEventListener('change',e=>{
