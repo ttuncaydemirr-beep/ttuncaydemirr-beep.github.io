@@ -458,6 +458,10 @@ OFS(0, 0); (function () { const fl = [[20, 'gs', 200, 96], [21.4, 'tr', 268, 124
   [[x0 + w * .2, 1], [x0 + w * .58, .7]].forEach(c => { bg += g(c[0], HZN - 34, pa('M-90 0v-34h26v-20a50 46 0 0 1 100 0v20h26v34Z', K.siluet) + [-128, 120].map(d => rc(d, -170, 7, 170, K.siluet) + pa('M' + (d - 3) + ' -170l6.5 -26l6.5 26Z', K.siluet)).join(''), c[1]); });
   bg += g(x0 + w * .86, HZN - 30, rc(-14, -110, 28, 110, K.siluet) + pa('M-18 -110h36l-18 -46Z', K.siluet));
   for (let i = 0; i < 80; i++) { const wx = x0 + R() * w, wy = HZN - 40 + R() * 34; bg += rc(wx, wy, 4, 5, K.pen[0], ' opacity="' + f(.8 * (K.pen[1] > 1 ? 1 : K.pen[1])) + '"'); }
+  /* boyalı Boğaz manzarası (7 Aralık 2026, ElevenLabs/Seedream): o vaktin görseli varsa çizilmiş gökyüzü ve karşı kıyının üstüne serilir.
+     Görselde kıyı çizgisi yüksekliğin %94,7'sinde; ufka (HZN) oturur. Görsel yoksa çizim olduğu gibi kalır. */
+  { const MZ = W.OFIS_MANZARA || { aksam: 'ofis/manzara/aksam.jpg' }, src = MZ[K.ad];
+    if (src) { const ih = w * 456 / 2400; bg += '<image href="' + src + '" x="' + f(x0) + '" y="' + f(HZN - .947 * ih) + '" width="' + f(w) + '" height="' + f(ih) + '" preserveAspectRatio="none"/>'; } }
   bg += rc(x0, HZN, w, y1 - HZN, 'url(#su)');
   for (let i = 0; i < 90; i++) { const wx = x0 + R() * w, wy = HZN + 10 + R() * 700; bg += rc(wx, wy, 30 + R() * 90, 2, '#D8F6EC', ' rx="1" opacity="' + f(.07 + R() * .08) + '"'); }
   for (let i = 0; i < 26; i++) { const yy = HZN + 6 + i * 9; bg += rc(x0 + w * .72 - 60 - i * 5 + (R() - .5) * 40, yy, 120 + i * 10, 3, '#FFD9A0', ' rx="1.5" opacity="' + f((.5 - i * .016) * K.yans) + '"'); }
