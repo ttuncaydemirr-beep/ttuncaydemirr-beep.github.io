@@ -130,7 +130,7 @@ nav.tabs svg{width:21px;height:21px}
 .btn.ghost{background:var(--surface2);color:var(--text)}
 .btn.sm{padding:7px 12px;font-size:12px}
 .topbtn{display:flex;gap:8px;align-items:center}.btn[disabled]{opacity:.6;cursor:default}
-.runline{margin-top:6px;font-size:12.5px;font-weight:600;color:var(--text);background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:8px 11px;line-height:1.45}.runline a{color:var(--accent)}.runline.bad{border-color:var(--bad)}
+.runline{margin-top:6px;font-size:12.5px;font-weight:600;color:var(--text);background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:8px 11px;line-height:1.45}.runline a{color:var(--accent)}.runline .onay{display:flex;gap:8px;margin-top:9px}.runline .onay .btn{min-height:40px;padding:9px 16px}.runline .onay .btn.ghost{border:1px solid var(--line);background:var(--surface)}.runline.bad{border-color:var(--bad)}
 input[type=number],input[type=password],textarea{background:var(--bg);border:1px solid var(--line);color:var(--text);font:500 14px inherit;font-family:inherit;border-radius:10px;padding:9px 11px;width:100%}
 input[type=number]{flex:1;min-width:0;font-family:var(--num)}
 input[type=password]{font-size:16px;padding:12px 13px}
@@ -1827,6 +1827,13 @@ function runMsg(t,bad){const el=$('#runTxt');el.hidden=!t;el.classList.toggle('b
 function runBtn(on){const b=$('#btnRun');b.disabled=!on;b.textContent=on?'Şimdi güncelle':'Güncelleniyor…'}
 const ghH=tok=>({Authorization:'Bearer '+tok,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'});
 const IZIN_YOK='Panel anahtarının güncelleme başlatma izni yok. Bir kez ayarlamak gerekiyor: GitHub\'da <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">anahtar ayarları</a> → <b>play-paneli-okuma</b> → <b>Edit</b> → Repository permissions → <b>Actions: Read and write</b> → <b>Update</b>. Anahtar değişmez, panele yeniden girmeniz gerekmez.';
+/* önce onay: kullanım uyarısı + Evet / Hayır */
+function calistirSor(){
+  if(RUN)return;
+  runMsg('<b>Emin misiniz?</b> Güncelleme GitHub\'ın aylık ücretsiz çalışma süresinden yaklaşık 3 dakika kullanır (sınır ayda 2.000 dakika). Google rakamları zaten birkaç gün geriden geldiği için sık basmanız gerekmez.'+
+    '<div class="onay"><button class="btn sm" type="button" data-a="calistirEvet">Evet, güncelle</button><button class="btn ghost sm" type="button" data-a="calistirHayir">Hayır</button></div>');
+  try{const b=document.querySelector('#runTxt [data-a="calistirEvet"]');if(b)b.focus()}catch(e){}
+}
 async function calistir(){
   if(RUN)return;
   const tok=getTok();if(!tok){showAuth();return}
@@ -1867,7 +1874,9 @@ function act(a,d){
   switch(a){
     case 'login':return;
     case 'refresh':case 'retry':load();return;
-    case 'calistir':calistir();return;
+    case 'calistir':calistirSor();return;
+    case 'calistirEvet':calistir();return;
+    case 'calistirHayir':if(!RUN){runMsg('');runBtn(true)}return;
     case 'fresh':{const n=$('#freshNote');n.hidden=!n.hidden;setExp(!n.hidden);return}
     case 'logout':logout();return;
     case 'tab':case 'go':if(M)go(d.v);return;
