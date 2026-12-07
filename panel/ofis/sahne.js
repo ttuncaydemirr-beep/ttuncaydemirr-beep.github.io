@@ -487,7 +487,7 @@ OFS(0, 0); (function () { const fl = [[20, 'gs', 200, 96], [21.4, 'tr', 268, 124
   if (TASMA) { const c2 = P(KUH + 1, 15, 0); ust += rc(c2[0] - 120, c2[1] - 40, 240, 40, '#2A2226', ' rx="10" opacity=".92"') + tx(c2[0], c2[1] - 14, '+' + TASMA + ' proje daha', 19, KREM, ' class="fr"'); }
   /* tıklama alanları: fayans zeminine şeffaf çokgen */
   const hitSvg = HIT.map(h => '<polygon data-yr="' + h.tip + '"' + (h.tip === 'app' ? ' data-id="' + String(h.id).replace(/"/g, '') + '"' : '') + ' tabindex="0" role="button" aria-label="' + String(h.etiket || '').replace(/"/g, '') + '" points="' + pp([P(h.u, h.v, 0), P(h.u + h.w, h.v, 0), P(h.u + h.w, h.v + h.d, 0), P(h.u, h.v + h.d, 0)]) + '" fill="rgba(255,246,230,0)"/>').join('');
-  const pre = s => s.replace(/id="([^"]+)"/g, 'id="of-$1"').replace(/url\(#([^)]+)\)/g, 'url(#of-$1)');
+  const pre = s => s.replace(/ id="([^"]+)"/g, ' id="of-$1"').replace(/url\(#([^)]+)\)/g, 'url(#of-$1)');
   return {
     vb: { x: vb[0], y: vb[1], w: vb[2], h: vb[3] }, vakit: K.ad, palet: K, yari: YARI,
     bg: pre('<defs>' + BGDEFS + '</defs>' + BG_A), am: pre(AM), bg2: pre(bg), fgDefs: pre(FGDEFS), taban: pre(taban), kovalar: KOVALAR.map(pre), ust: pre(ust), hitSvg: pre(hitSvg),
