@@ -75,6 +75,35 @@ def dir_of(lang):
     return "rtl" if lang == "ar" else "ltr"
 
 
+# Paylaşım önizlemesi (WhatsApp, Instagram, X, Facebook) ve telefon ana ekranı simgesi (CEO kararı, 13 Aralık 2026).
+OG_LOCALE = {"tr": "tr_TR", "en": "en_US", "de": "de_DE", "ar": "ar_AR",
+             "es": "es_ES", "pt": "pt_BR", "ru": "ru_RU", "id": "id_ID"}
+ICON_LINKS = ('<link rel="icon" href="/assets/img/icon-192.png" type="image/png" sizes="192x192">\n'
+              '<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">\n'
+              '<link rel="manifest" href="/assets/img/site.webmanifest">\n')
+
+
+def social_meta(lang, title, description, path):
+    img = f"{SITE_URL}/assets/img/og.jpg"
+    d = (description or "").strip()
+    if d.endswith(":"):  # "…sunuluyor:" gibi dil listesine bağlanan son cümleyi önizlemede at
+        cut = max(d.rfind(". "), d.rfind("。"))
+        d = d[:cut + 1] if cut > 0 else d.rstrip(":")
+    description = d
+    return (f'<meta property="og:type" content="website">\n'
+            f'<meta property="og:site_name" content="Demir Games Studio">\n'
+            f'<meta property="og:title" content="{esc(title)}">\n'
+            + (f'<meta property="og:description" content="{esc(description)}">\n' if description else "")
+            + f'<meta property="og:url" content="{SITE_URL}{esc(path)}">\n'
+            f'<meta property="og:locale" content="{OG_LOCALE.get(lang, "en_US")}">\n'
+            f'<meta property="og:image" content="{img}">\n'
+            f'<meta property="og:image:type" content="image/jpeg">\n'
+            f'<meta property="og:image:width" content="1200">\n'
+            f'<meta property="og:image:height" content="630">\n'
+            f'<meta property="og:image:alt" content="Demir Games Studio">\n'
+            f'<meta name="twitter:card" content="summary_large_image">\n')
+
+
 def page(lang, title, body, *, path, alternates=None, noindex=False, description="", head_extra=""):
     """path: sitenin kökünden itibaren bu sayfanın adresi (ör. /tr/)."""
     alt = ""
@@ -84,6 +113,7 @@ def page(lang, title, body, *, path, alternates=None, noindex=False, description
         alt += f'<link rel="alternate" hreflang="x-default" href="{SITE_URL}{alternates.get("en", path)}">\n'
     robots = '<meta name="robots" content="noindex, nofollow">\n' if noindex else ""
     desc = f'<meta name="description" content="{esc(description)}">\n' if description else ""
+    social = "" if noindex else social_meta(lang, title, description, path)
     lang_links = ""
     if alternates:
         items = []
@@ -103,7 +133,7 @@ def page(lang, title, body, *, path, alternates=None, noindex=False, description
 <title>{esc(title)}</title>
 {desc}{robots}{alt}{THEME_BOOT}
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+{ICON_LINKS}{social}<link rel="preload" href="/assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css?v={ASSET_V}">
 <script src="/assets/js/flags.js?v={ASSET_V}" defer></script>
 <script src="/assets/js/site.js?v={ASSET_V}" defer></script>
@@ -545,7 +575,7 @@ def build_root_and_404():
 <link rel="alternate" hreflang="x-default" href="{SITE_URL}/en/">
 {THEME_BOOT}
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/site.css?v={ASSET_V}">
+{ICON_LINKS}{social_meta("en", "Demir Games Studio", content['studio']['en']['intro'], "/")}<link rel="stylesheet" href="/assets/css/site.css?v={ASSET_V}">
 <script>
 (function(){{var L=["tr","en","de","ar","es","pt","ru","id"],n=navigator.languages||[navigator.language||"en"],p="en";
 for(var i=0;i<n.length;i++){{var c=(n[i]||"").slice(0,2).toLowerCase();if(L.indexOf(c)>=0){{p=c;break;}}}}
