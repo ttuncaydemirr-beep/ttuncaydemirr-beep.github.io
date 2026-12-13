@@ -182,7 +182,10 @@ def app_shots(lang, a):
 
 def play_button(lang, a):
     # Yalnız yazılı düğme (Google Play logosu yok; sahibin isteği: logodaki sarı-mavi yan yana gelmesin).
-    return (f'<a class="play" href="https://play.google.com/store/apps/details?id={esc(a["package"])}" rel="noopener">'
+    # Kaynak etiketi: Play Console'da stüdyo sitesinden gelen kurulumlar ayrı görünsün (CEO kararı, 13 Aralık 2026).
+    url = (f'https://play.google.com/store/apps/details?id={a["package"]}'
+           '&referrer=utm_source=studyo-sitesi%26utm_medium=anasayfa')
+    return (f'<a class="play" href="{esc(url)}" rel="noopener">'
             f'{esc(ui(lang, "get_on_google_play"))}</a>')
 
 
