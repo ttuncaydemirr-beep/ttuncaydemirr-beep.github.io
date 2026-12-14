@@ -81,6 +81,11 @@ figure,blockquote{margin:0}
 .tile.wide{grid-column:span 2;aspect-ratio:auto;padding:.8rem;color:var(--primary-contrast);background:var(--primary);border:0;text-align:center}
 .tile.wide strong{font-family:var(--font-display);font-size:clamp(1.6rem,4.4vw,2.6rem);line-height:1;display:block}
 .tile.wide span{font-size:.85rem}
+.tile.wide.full{grid-column:1/-1;padding:.7rem 1rem}
+.tile.wide.full>div{display:flex;align-items:baseline;justify-content:center;gap:.9rem;flex-wrap:wrap}
+.tile.wide.full .stat{font-size:clamp(1rem,2.4vw,1.25rem);font-weight:600}
+.tile.wide.full .stat strong{display:inline;font-size:clamp(1.5rem,4vw,2.2rem);margin-inline-end:.15em}
+.tile.wide.full .dot{opacity:.6;font-size:1.4rem}
 .app-icon--empty{display:block;background:repeating-linear-gradient(45deg,var(--surface-2) 0 6px,var(--border) 6px 7px)}
 
 /* bölüm başlıkları */

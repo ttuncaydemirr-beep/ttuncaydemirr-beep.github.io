@@ -243,7 +243,7 @@ SPRITE = """<svg width="0" height="0" style="position:absolute" aria-hidden="tru
 </svg>"""
 
 # Mozaik yerleşimi (4 sütun): A = sıradaki uygulama, M = sıradaki motif, W = geniş "uygulama · dil sayısı" karosu.
-MOSAIC = "AMAM" "AAWW" "AMAA" "MAAM" "AMAM"
+MOSAIC = "WWWW" "AMAM" "AAMA" "MAAA" "AMAA"
 MOTIFS = ["star", "tulip", "four", "rose", "tulip", "star", "four"]
 
 
@@ -252,15 +252,40 @@ def web_tile(lang, w):
             f'<img src="/assets/photos/{esc(w["logo"])}" alt="" width="96" height="96" loading="lazy"></a>')
 
 
+
+def stat_line(lang, n_apps, n_langs):
+    """Mozaikteki tam boy sayaç: "10 uygulama · 8 dilde" (her dilde doğru çoğul ekiyle)."""
+    a, l = n_apps, n_langs
+    def ru(n, one, few, many):
+        n10, n100 = n % 10, n % 100
+        return one if n10 == 1 and n100 != 11 else few if 2 <= n10 <= 4 and not 12 <= n100 <= 14 else many
+    def ar(n, few, many):  # 3–10: çoğul; 11 ve üzeri: tekil temyiz
+        return few if 3 <= n % 100 <= 10 else many
+    parts = {
+        "tr": (f"{a}", "uygulama", "", f"{l}", "dilde"),
+        "en": (f"{a}", "app" if a == 1 else "apps", "in", f"{l}", "language" if l == 1 else "languages"),
+        "de": (f"{a}", "App" if a == 1 else "Apps", "in", f"{l}", "Sprache" if l == 1 else "Sprachen"),
+        "ar": (f"{a}", ar(a, "تطبيقات", "تطبيقًا"), "بـ", f"{l}", ar(l, "لغات", "لغة")),
+        "es": (f"{a}", "app" if a == 1 else "apps", "en", f"{l}", "idioma" if l == 1 else "idiomas"),
+        "pt": (f"{a}", "app" if a == 1 else "apps", "em", f"{l}", "idioma" if l == 1 else "idiomas"),
+        "ru": (f"{a}", ru(a, "приложение", "приложения", "приложений"), "на", f"{l}", "языке" if l % 10 == 1 and l % 100 != 11 else "языках"),
+        "id": (f"{a}", "aplikasi", "dalam", f"{l}", "bahasa"),
+    }[lang]
+    n1, w1, pre, n2, w2 = parts
+    pre = esc(pre) + ("" if pre in ("", "بـ") else " ")
+    return (f'<span class="stat"><strong>{esc(n1)}</strong> {esc(w1)}</span>'
+            f'<span class="dot" aria-hidden="true">·</span>'
+            f'<span class="stat">{pre}<strong>{esc(n2)}</strong> {esc(w2)}</span>')
+
+
 def mosaic(lang):
     apps = [apps_by_slug[c["slug"]] for c in apps_cfg["apps"]]
     webs = [w for w in (content.get("web") or []) if w.get("logo")]
     ai, mi, tiles = 0, 0, []
     for ch in MOSAIC:
         if ch == "W":
-            if not tiles or 'class="tile wide"' not in tiles[-1]:
-                tiles.append(f'<div class="tile wide"><div><strong>{len(apps)} · {len(LANGS)}</strong>'
-                             f'<span>{esc(ui(lang, "nav_apps"))} · {esc(ui(lang, "app_languages"))}</span></div></div>')
+            if not tiles or 'class="tile wide' not in tiles[-1]:
+                tiles.append(f'<div class="tile wide full"><div>{stat_line(lang, len(apps), len(LANGS))}</div></div>')
             continue
         if ch == "A" and ai < len(apps):
             a = apps[ai]; ai += 1
