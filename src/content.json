@@ -461,6 +461,186 @@
         "category": "Game - Teka-teki",
         "audience": "Usia 13+"
       }
+    },
+    {
+      "slug": "zamanname-gunun-tarihi",
+      "package": "com.demirgamesstudio.gununtarihi",
+      "status": "coming_soon",
+      "status_note": "ADAY-005; kendi sohbetinde gelistiriliyor. Simge henuz yok.",
+      "category": "Game - Trivia",
+      "audience": "Everyone",
+      "icon_192": "",
+      "icon_placeholder": true,
+      "langs": [
+        "tr",
+        "en",
+        "de",
+        "ar",
+        "es",
+        "pt",
+        "ru",
+        "id"
+      ],
+      "tr": {
+        "name": "Zamanname: Günün Tarihi",
+        "tagline": "Her gün bir tarih sahnesi: hangi yıldı?",
+        "description": "Her gün yeni bir tarihî an; ipuçlarından yılı tahmin et. Günlük bulmaca, haftalık meydan okuma ve koleksiyon albümleriyle tarih, oyun gibi."
+      },
+      "en": {
+        "name": "Zamanname: Daily History",
+        "tagline": "A moment from history every day: which year was it?",
+        "description": "Each day brings a new moment from history; guess the year from the clues. A daily puzzle, a weekly challenge and collectible albums make history feel like a game."
+      },
+      "de": {
+        "name": "Zamanname: Geschichte des Tages",
+        "tagline": "Jeden Tag ein Moment der Geschichte: Welches Jahr war es?",
+        "description": "Jeden Tag ein neuer historischer Moment – errate das Jahr anhand der Hinweise. Tägliches Rätsel, wöchentliche Herausforderung und Sammelalben machen Geschichte zum Spiel."
+      },
+      "ar": {
+        "name": "Zamanname: تاريخ اليوم",
+        "tagline": "لحظة من التاريخ كل يوم: في أي عام كانت؟",
+        "description": "كل يوم لحظة تاريخية جديدة؛ خمّن السنة من التلميحات. لغز يومي وتحدٍّ أسبوعي وألبومات للجمع تجعل التاريخ لعبة ممتعة."
+      },
+      "es": {
+        "name": "Zamanname: Historia del día",
+        "tagline": "Un momento de la historia cada día: ¿en qué año fue?",
+        "description": "Cada día, un nuevo momento histórico: adivina el año a partir de las pistas. Un reto diario, un desafío semanal y álbumes coleccionables convierten la historia en un juego."
+      },
+      "pt": {
+        "name": "Zamanname: História do Dia",
+        "tagline": "Um momento da história todo dia: em que ano foi?",
+        "description": "Todo dia um novo momento histórico: adivinhe o ano pelas dicas. Desafio diário, desafio semanal e álbuns colecionáveis transformam a história em jogo."
+      },
+      "ru": {
+        "name": "Zamanname: История дня",
+        "tagline": "Каждый день — момент истории: какой это был год?",
+        "description": "Каждый день новый исторический момент — угадайте год по подсказкам. Ежедневная загадка, еженедельный вызов и коллекционные альбомы превращают историю в игру."
+      },
+      "id": {
+        "name": "Zamanname: Sejarah Hari Ini",
+        "tagline": "Satu momen sejarah setiap hari: tahun berapa itu?",
+        "description": "Setiap hari ada momen sejarah baru; tebak tahunnya dari petunjuk. Teka-teki harian, tantangan mingguan, dan album koleksi membuat sejarah terasa seperti permainan."
+      }
+    },
+    {
+      "slug": "kurye-kazanc-defteri",
+      "package": "",
+      "status": "coming_soon",
+      "status_note": "ADAY-008; kendi sohbetinde gelistiriliyor. Simge henuz yok.",
+      "category": "Finance",
+      "audience": "Everyone",
+      "icon_192": "",
+      "icon_placeholder": true,
+      "langs": [
+        "tr",
+        "en",
+        "de",
+        "ar",
+        "es",
+        "pt",
+        "ru",
+        "id"
+      ],
+      "tr": {
+        "name": "Kurye Kazanç Defteri",
+        "tagline": "Kuryeler için kazanç ve gider defteri",
+        "description": "Günlük kazancını, yakıt ve diğer giderlerini kaydet; haftalık ve aylık özetini gör. Hesap açmadan çalışır, bilgilerin yalnızca telefonunda kalır."
+      },
+      "en": {
+        "name": "Courier Earnings Log",
+        "tagline": "An earnings and expense log for couriers",
+        "description": "Record your daily earnings, fuel and other expenses, and see weekly and monthly summaries. Works without an account; your data stays on your phone."
+      },
+      "de": {
+        "name": "Kurier-Einnahmenbuch",
+        "tagline": "Ein Einnahmen- und Ausgabenbuch für Kuriere",
+        "description": "Erfasse deine täglichen Einnahmen, Sprit und andere Ausgaben und sieh wöchentliche und monatliche Übersichten. Funktioniert ohne Konto; deine Daten bleiben auf deinem Handy."
+      },
+      "ar": {
+        "name": "دفتر أرباح المندوب",
+        "tagline": "دفتر للأرباح والمصاريف لمندوبي التوصيل",
+        "description": "سجّل أرباحك اليومية ومصاريف الوقود وغيرها، وشاهد ملخصات أسبوعية وشهرية. يعمل بدون حساب، وتبقى بياناتك على هاتفك فقط."
+      },
+      "es": {
+        "name": "Libro de Ganancias del Repartidor",
+        "tagline": "Un registro de ingresos y gastos para repartidores",
+        "description": "Anota tus ingresos diarios, la gasolina y otros gastos, y consulta resúmenes semanales y mensuales. Funciona sin cuenta; tus datos se quedan en tu teléfono."
+      },
+      "pt": {
+        "name": "Caderno de Ganhos do Entregador",
+        "tagline": "Um registro de ganhos e despesas para entregadores",
+        "description": "Registre seus ganhos diários, combustível e outras despesas e veja resumos semanais e mensais. Funciona sem conta; seus dados ficam no seu celular."
+      },
+      "ru": {
+        "name": "Журнал доходов курьера",
+        "tagline": "Учёт доходов и расходов для курьеров",
+        "description": "Записывайте дневной доход, расходы на топливо и другое, смотрите сводки за неделю и месяц. Работает без аккаунта; данные остаются на вашем телефоне."
+      },
+      "id": {
+        "name": "Buku Pendapatan Kurir",
+        "tagline": "Catatan pendapatan dan pengeluaran untuk kurir",
+        "description": "Catat pendapatan harian, bensin, dan pengeluaran lainnya, lalu lihat ringkasan mingguan dan bulanan. Tanpa akun; datamu tetap di ponselmu."
+      }
+    },
+    {
+      "slug": "apartman-aidat-defteri",
+      "package": "",
+      "status": "coming_soon",
+      "status_note": "ADAY-009; dusuk oncelik, kendi sohbetinde. Simge henuz yok.",
+      "category": "Finance",
+      "audience": "Everyone",
+      "icon_192": "",
+      "icon_placeholder": true,
+      "langs": [
+        "tr",
+        "en",
+        "de",
+        "ar",
+        "es",
+        "pt",
+        "ru",
+        "id"
+      ],
+      "tr": {
+        "name": "Apartman Aidat Defteri",
+        "tagline": "Apartman yöneticileri için aidat ve gider defteri",
+        "description": "Aidatları, giderleri ve makbuz fotoğraflarını tek yerde tut; aylık raporu PDF olarak WhatsApp grubuna paylaş. Kat maliklerinin uygulama indirmesi gerekmez, bilgiler yalnızca yöneticinin telefonunda kalır."
+      },
+      "en": {
+        "name": "Building Dues Log",
+        "tagline": "A dues and expense log for building managers",
+        "description": "Keep dues, expenses and receipt photos in one place and share the monthly report as a PDF in your WhatsApp group. Residents don't need to install anything; the data stays on the manager's phone."
+      },
+      "de": {
+        "name": "Hausgeld-Buch",
+        "tagline": "Ein Hausgeld- und Ausgabenbuch für Hausverwalter",
+        "description": "Halte Hausgeld, Ausgaben und Belegfotos an einem Ort fest und teile den Monatsbericht als PDF in der WhatsApp-Gruppe. Bewohner müssen nichts installieren; die Daten bleiben auf dem Handy des Verwalters."
+      },
+      "ar": {
+        "name": "دفتر رسوم العمارة",
+        "tagline": "دفتر للرسوم والمصاريف لمديري العمارات",
+        "description": "احتفظ بالرسوم والمصاريف وصور الإيصالات في مكان واحد، وشارك التقرير الشهري بصيغة PDF في مجموعة واتساب. لا يحتاج السكان إلى تثبيت أي شيء، وتبقى البيانات على هاتف المدير."
+      },
+      "es": {
+        "name": "Libro de Cuotas de la Comunidad",
+        "tagline": "Un registro de cuotas y gastos para administradores de edificios",
+        "description": "Guarda cuotas, gastos y fotos de recibos en un solo lugar y comparte el informe mensual en PDF en el grupo de WhatsApp. Los vecinos no necesitan instalar nada; los datos se quedan en el teléfono del administrador."
+      },
+      "pt": {
+        "name": "Caderno de Condomínio",
+        "tagline": "Um registro de taxas e despesas para síndicos",
+        "description": "Guarde taxas, despesas e fotos de recibos em um só lugar e compartilhe o relatório mensal em PDF no grupo do WhatsApp. Os moradores não precisam instalar nada; os dados ficam no celular do síndico."
+      },
+      "ru": {
+        "name": "Журнал взносов дома",
+        "tagline": "Учёт взносов и расходов для управляющих домом",
+        "description": "Храните взносы, расходы и фото чеков в одном месте и отправляйте ежемесячный отчёт в PDF в группу WhatsApp. Жильцам ничего не нужно устанавливать; данные остаются на телефоне управляющего."
+      },
+      "id": {
+        "name": "Buku Iuran Apartemen",
+        "tagline": "Catatan iuran dan pengeluaran untuk pengelola gedung",
+        "description": "Simpan iuran, pengeluaran, dan foto kuitansi di satu tempat, lalu bagikan laporan bulanan dalam PDF ke grup WhatsApp. Penghuni tidak perlu memasang apa pun; data tetap di ponsel pengelola."
+      }
     }
   ],
   "studio": {

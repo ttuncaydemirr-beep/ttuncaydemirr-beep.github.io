@@ -6,6 +6,9 @@
     {"slug": "tidy-nook", "status": "testing"},
     {"slug": "bereket-ciftligi", "status": "soon"},
     {"slug": "zarfla", "status": "soon"},
-    {"slug": "mozaik-mantik", "status": "soon"}
+    {"slug": "mozaik-mantik", "status": "soon"},
+    {"slug": "zamanname-gunun-tarihi", "status": "soon"},
+    {"slug": "kurye-kazanc-defteri", "status": "soon"},
+    {"slug": "apartman-aidat-defteri", "status": "soon"}
   ]
 }

@@ -179,7 +179,11 @@ def status_label(lang, status):
 def app_langs_line(lang, slug):
     d = SRC / "privacy" / slug
     if not d.is_dir():
-        return ""
+        planned = next((x.get("langs") for x in content["apps"] if x["slug"] == slug), None)
+        if not planned:
+            return ""
+        codes = " · ".join(l.upper() for l in planned)
+        return f'<p class="app-langs"><span>{esc(ui(lang, "app_languages"))}:</span> <bdi>{codes}</bdi></p>'
     codes = " · ".join(l.upper() for l in DOC_LANGS if (d / f"{l}.html").is_file())
     return f'<p class="app-langs"><span>{esc(ui(lang, "app_languages"))}:</span> <bdi>{codes}</bdi></p>'
 
@@ -220,6 +224,8 @@ def play_button(lang, a):
 
 
 def privacy_link(lang, a):
+    if not (SRC / "privacy" / a["slug"]).is_dir():  # gizlilik sayfası henüz yoksa kırık bağlantı gösterme
+        return ""
     return f'<a class="link" href="/privacy/{esc(a["slug"])}/?lang={lang}">{esc(ui(lang, "privacy_policy"))}</a>'
 
 
@@ -237,7 +243,7 @@ SPRITE = """<svg width="0" height="0" style="position:absolute" aria-hidden="tru
 </svg>"""
 
 # Mozaik yerleşimi (4 sütun): A = sıradaki uygulama, M = sıradaki motif, W = geniş "uygulama · dil sayısı" karosu.
-MOSAIC = "AMAM" "MAWW" "AMAA" "MAMA"
+MOSAIC = "AMAM" "AAWW" "AMAA" "MAAM" "AMAM"
 MOTIFS = ["star", "tulip", "four", "rose", "tulip", "star", "four"]
 
 
