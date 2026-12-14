@@ -1,0 +1,16 @@
+{
+  "slug": "vardiya-cebi",
+  "name": "Vardiya Cebi",
+  "package": "com.demirgamesstudio.vardiyacebi",
+  "titles": {
+    "tr": "Vardiya Cebi – Gizlilik Politikası",
+    "en": "Vardiya Cebi – Privacy Policy",
+    "de": "Vardiya Cebi – Datenschutzerklärung",
+    "ar": "Vardiya Cebi – سياسة الخصوصية",
+    "es": "Vardiya Cebi - Política de privacidad",
+    "pt": "Vardiya Cebi - Política de Privacidade",
+    "ru": "Vardiya Cebi - Политика конфиденциальности",
+    "id": "Vardiya Cebi - Kebijakan Privasi"
+  },
+  "data_safety_notes": "Vardiya Cebi (com.demirgamesstudio.vardiyacebi), current version: no account, no server, no cloud sync, no ads, no purchases, no analytics/crash SDK. All user entries (income/expense amounts, currency, platform and vehicle names typed by the user, shift times, km, notes) stay on the device only; Android auto backup disabled (allowBackup=false); no location permission, no GPS, no extra permissions. Backup/CSV only via user-initiated Android share sheet; restore from a user-picked file. Data collected/shared: none by the developer. Planned for a future version (update this policy and the Play Data safety form BEFORE release): Google AdMob banner ads on Today/Records/Reports screens with Google UMP consent form before ads (Device or other IDs / advertising ID, approximate location from IP, app interactions, diagnostics - purposes: advertising; shared with Google as service provider); Google Play Billing for Pro (monthly, yearly, lifetime) - payment handled by Google Play, app receives entitlement only. Record contents are never sent to ad or diagnostics services. Not directed at under-13s."
+}
