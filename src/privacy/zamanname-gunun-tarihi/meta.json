@@ -1,0 +1,16 @@
+{
+  "slug": "zamanname-gunun-tarihi",
+  "name": "Zamanname: Günün Tarihi",
+  "package": "com.demirgamesstudio.gununtarihi",
+  "titles": {
+    "tr": "Zamanname: Günün Tarihi – Gizlilik Politikası",
+    "en": "Zamanname: Günün Tarihi – Privacy Policy",
+    "de": "Zamanname: Günün Tarihi – Datenschutzerklärung",
+    "ar": "Zamanname: Günün Tarihi – سياسة الخصوصية",
+    "es": "Zamanname: Günün Tarihi - Política de privacidad",
+    "pt": "Zamanname: Günün Tarihi - Política de Privacidade",
+    "ru": "Zamanname: Günün Tarihi - Политика конфиденциальности",
+    "id": "Zamanname: Günün Tarihi - Kebijakan Privasi"
+  },
+  "data_safety_notes": "Zamanname: Günün Tarihi (com.demirgamesstudio.gununtarihi). No data collected, no data shared. No ads, no analytics, no Crashlytics, no account, no server; no Android permissions (not even INTERNET). Progress/settings stored only on device (shared_preferences), included in Android auto backup. Share uses system share sheet (user-initiated). 'Read more' opens zamanname.com in external browser. Data safety form: 'Does your app collect or share any of the required user data types?' = No."
+}
