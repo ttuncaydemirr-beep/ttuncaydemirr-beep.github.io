@@ -1,0 +1,16 @@
+{
+  "slug": "apartman-aidat-defteri",
+  "name": "Aidat Kutusu",
+  "package": "com.demirgamesstudio.aidatkutusu",
+  "titles": {
+    "tr": "Aidat Kutusu – Gizlilik Politikası",
+    "en": "Aidat Kutusu – Privacy Policy",
+    "de": "Aidat Kutusu – Datenschutzerklärung",
+    "ar": "Aidat Kutusu – سياسة الخصوصية",
+    "es": "Aidat Kutusu - Política de privacidad",
+    "pt": "Aidat Kutusu - Política de Privacidade",
+    "ru": "Aidat Kutusu - Политика конфиденциальности",
+    "id": "Aidat Kutusu - Kebijakan Privasi"
+  },
+  "data_safety_notes": "Aidat Kutusu (com.demirgamesstudio.aidatkutusu), current version: no account, no server, no cloud sync, no ads, no in-app purchases, no analytics/crash SDK. All user entries (apartment codes such as A-3, optional owner names, dues, payment and expense amounts, notes, currency and language settings) stay on the device only in the app's own storage. Receipt photos are added only through the system picker when the user chooses to attach one; only the selected photo is brought into the app and it stays on the device. Android auto backup disabled (allowBackup=false); no location permission, no extra permissions. Backup file (contains all records) and monthly PDF report (totals, cash balance and expense items only; no apartment codes, names, apartment debts or photos) are created and shared only by the user through the Android share sheet; restore from a user-picked file. Data collected/shared: none by the developer. No internet connection needed for any feature. If ads or a paid Pro option are added in a future version, update this policy and the Play Data safety form BEFORE release. Not directed at under-18s."
+}
