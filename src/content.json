@@ -469,7 +469,7 @@
       "status_note": "ADAY-005; kendi sohbetinde gelistiriliyor. Simge henuz yok.",
       "category": "Game - Trivia",
       "audience": "Everyone",
-      "icon_192": "",
+      "icon_192": "icons/zamanname-gunun-tarihi-192.webp",
       "icon_placeholder": true,
       "langs": [
         "tr",
@@ -529,7 +529,7 @@
       "status_note": "ADAY-008; calisma adi Kurye Kazanc Defteri, magaza adi Vardiya Cebi (14 Aralik 2026). Simge henuz yok.",
       "category": "Finance",
       "audience": "Everyone",
-      "icon_192": "",
+      "icon_192": "icons/vardiya-cebi-192.webp",
       "icon_placeholder": true,
       "langs": [
         "tr",
