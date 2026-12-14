@@ -243,7 +243,7 @@ SPRITE = """<svg width="0" height="0" style="position:absolute" aria-hidden="tru
 </svg>"""
 
 # Mozaik yerleşimi (4 sütun): A = sıradaki uygulama, M = sıradaki motif, W = geniş "uygulama · dil sayısı" karosu.
-MOSAIC = "WWWW" "AMAM" "AAMA" "MAAA" "AMAA"
+MOSAIC = "WWWW" "AMAA" "AAMA" "MAAA" "AMAA"
 MOTIFS = ["star", "tulip", "four", "rose", "tulip", "star", "four"]
 
 
@@ -253,29 +253,32 @@ def web_tile(lang, w):
 
 
 
-def stat_line(lang, n_apps, n_langs):
-    """Mozaikteki tam boy sayaç: "10 uygulama · 8 dilde" (her dilde doğru çoğul ekiyle)."""
-    a, l = n_apps, n_langs
+def stat_line(lang, n_apps, n_sites, n_yt, n_langs):
+    """Mozaikteki tam boy sayaç: "10 uygulama · 1 internet sitesi · 1 YouTube kanalı · 8 dil" (doğru çoğul ekleriyle)."""
     def ru(n, one, few, many):
         n10, n100 = n % 10, n % 100
         return one if n10 == 1 and n100 != 11 else few if 2 <= n10 <= 4 and not 12 <= n100 <= 14 else many
-    def ar(n, few, many):  # 3–10: çoğul; 11 ve üzeri: tekil temyiz
-        return few if 3 <= n % 100 <= 10 else many
-    parts = {
-        "tr": (f"{a}", "uygulama", "", f"{l}", "dilde"),
-        "en": (f"{a}", "app" if a == 1 else "apps", "in", f"{l}", "language" if l == 1 else "languages"),
-        "de": (f"{a}", "App" if a == 1 else "Apps", "in", f"{l}", "Sprache" if l == 1 else "Sprachen"),
-        "ar": (f"{a}", ar(a, "تطبيقات", "تطبيقًا"), "بـ", f"{l}", ar(l, "لغات", "لغة")),
-        "es": (f"{a}", "app" if a == 1 else "apps", "en", f"{l}", "idioma" if l == 1 else "idiomas"),
-        "pt": (f"{a}", "app" if a == 1 else "apps", "em", f"{l}", "idioma" if l == 1 else "idiomas"),
-        "ru": (f"{a}", ru(a, "приложение", "приложения", "приложений"), "на", f"{l}", "языке" if l % 10 == 1 and l % 100 != 11 else "языках"),
-        "id": (f"{a}", "aplikasi", "dalam", f"{l}", "bahasa"),
+    def ar(n, one, few, many):
+        return one if n <= 2 else few if 3 <= n % 100 <= 10 else many
+    def en(n, one, other):
+        return one if n == 1 else other
+    W = {
+        "tr": lambda k, n: {"a": "uygulama", "s": "internet sitesi", "y": "YouTube kanalı", "l": "dil"}[k],
+        "en": lambda k, n: {"a": en(n, "app", "apps"), "s": en(n, "website", "websites"), "y": en(n, "YouTube channel", "YouTube channels"), "l": en(n, "language", "languages")}[k],
+        "de": lambda k, n: {"a": en(n, "App", "Apps"), "s": en(n, "Website", "Websites"), "y": en(n, "YouTube-Kanal", "YouTube-Kanäle"), "l": en(n, "Sprache", "Sprachen")}[k],
+        "ar": lambda k, n: {"a": ar(n, "تطبيق", "تطبيقات", "تطبيقًا"), "s": ar(n, "موقع", "مواقع", "موقعًا"), "y": ar(n, "قناة يوتيوب", "قنوات يوتيوب", "قناة يوتيوب"), "l": ar(n, "لغة", "لغات", "لغة")}[k],
+        "es": lambda k, n: {"a": en(n, "app", "apps"), "s": en(n, "sitio web", "sitios web"), "y": en(n, "canal de YouTube", "canales de YouTube"), "l": en(n, "idioma", "idiomas")}[k],
+        "pt": lambda k, n: {"a": en(n, "app", "apps"), "s": en(n, "site", "sites"), "y": en(n, "canal no YouTube", "canais no YouTube"), "l": en(n, "idioma", "idiomas")}[k],
+        "ru": lambda k, n: {"a": ru(n, "приложение", "приложения", "приложений"), "s": ru(n, "сайт", "сайта", "сайтов"), "y": ru(n, "YouTube-канал", "YouTube-канала", "YouTube-каналов"), "l": ru(n, "язык", "языка", "языков")}[k],
+        "id": lambda k, n: {"a": "aplikasi", "s": "situs web", "y": "kanal YouTube", "l": "bahasa"}[k],
     }[lang]
-    n1, w1, pre, n2, w2 = parts
-    pre = esc(pre) + ("" if pre in ("", "بـ") else " ")
-    return (f'<span class="stat"><strong>{esc(n1)}</strong> {esc(w1)}</span>'
-            f'<span class="dot" aria-hidden="true">·</span>'
-            f'<span class="stat">{pre}<strong>{esc(n2)}</strong> {esc(w2)}</span>')
+    items = [("a", n_apps), ("s", n_sites), ("y", n_yt), ("l", n_langs)]
+    out = [f'<span class="stat"><strong>{n}</strong> {esc(W(k, n))}</span>' for k, n in items if n]
+    dot = '<span class="dot" aria-hidden="true">·</span>'
+    if len(out) <= 2:
+        return f'<span class="line">{dot.join(out)}</span>'
+    half = (len(out) + 1) // 2   # iki dengeli satır: noktalar satır sonunda kalmasın
+    return f'<span class="line">{dot.join(out[:half])}</span><span class="line">{dot.join(out[half:])}</span>'
 
 
 def mosaic(lang):
@@ -285,7 +288,9 @@ def mosaic(lang):
     for ch in MOSAIC:
         if ch == "W":
             if not tiles or 'class="tile wide' not in tiles[-1]:
-                tiles.append(f'<div class="tile wide full"><div>{stat_line(lang, len(apps), len(LANGS))}</div></div>')
+                n_yt = sum(1 for w in (content.get("web") or []) if w.get("kind") == "youtube")
+                n_sites = len(content.get("web") or []) - n_yt
+                tiles.append(f'<div class="tile wide full"><div>{stat_line(lang, len(apps), n_sites, n_yt, len(LANGS))}</div></div>')
             continue
         if ch == "A" and ai < len(apps):
             a = apps[ai]; ai += 1
@@ -347,7 +352,7 @@ def web_card(lang, w):
     web_langs = (f'<p class="app-langs"><span>{esc(ui(lang, "app_languages"))}:</span> <bdi>{" · ".join(x.upper() for x in w["langs"])}</bdi></p>'
                  if w.get("langs") else "")
     if w.get("status") == "live" and w.get("url"):
-        act = f'<a class="play" href="{esc(w["url"])}" rel="noopener">{esc(ui(lang, "visit_site"))} <span aria-hidden="true">↗</span></a>'
+        act = f'<a class="play" href="{esc(w["url"])}" rel="noopener">{esc(ui(lang, w.get("action", "visit_site")))} <span aria-hidden="true">↗</span></a>'
         badge = ""
     else:
         act = ""

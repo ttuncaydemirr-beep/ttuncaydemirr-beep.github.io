@@ -82,7 +82,8 @@ figure,blockquote{margin:0}
 .tile.wide strong{font-family:var(--font-display);font-size:clamp(1.6rem,4.4vw,2.6rem);line-height:1;display:block}
 .tile.wide span{font-size:.85rem}
 .tile.wide.full{grid-column:1/-1;padding:.7rem 1rem}
-.tile.wide.full>div{display:flex;align-items:baseline;justify-content:center;gap:.9rem;flex-wrap:wrap}
+.tile.wide.full>div{display:flex;flex-direction:column;align-items:center;gap:.15rem}
+.tile.wide.full .line{display:flex;align-items:baseline;justify-content:center;gap:.8rem;flex-wrap:wrap}
 .tile.wide.full .stat{font-size:clamp(1rem,2.4vw,1.25rem);font-weight:600}
 .tile.wide.full .stat strong{display:inline;font-size:clamp(1.5rem,4vw,2.2rem);margin-inline-end:.15em}
 .tile.wide.full .dot{opacity:.6;font-size:1.4rem}

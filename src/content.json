@@ -709,8 +709,9 @@
       "doc_lang_note": "Bu metin henüz Türkçe olarak yok; İngilizce sürümü gösteriliyor.",
       "hero_kicker": "Mobil oyunlar ve uygulamalar",
       "theme": "Açık/koyu tema",
-      "web_projects": "Web projelerimiz",
-      "visit_site": "Siteye git"
+      "web_projects": "Web ve video",
+      "visit_site": "Siteye git",
+      "watch_youtube": "YouTube'da izle"
     },
     "en": {
       "nav_apps": "Apps",
@@ -743,8 +744,9 @@
       "doc_lang_note": "This text is not yet available in English.",
       "hero_kicker": "Mobile games & apps",
       "theme": "Light/dark theme",
-      "web_projects": "Our web projects",
-      "visit_site": "Visit site"
+      "web_projects": "Web and video",
+      "visit_site": "Visit site",
+      "watch_youtube": "Watch on YouTube"
     },
     "de": {
       "nav_apps": "Apps",
@@ -777,8 +779,9 @@
       "doc_lang_note": "Dieser Text ist noch nicht auf Deutsch verfügbar; die englische Fassung wird angezeigt.",
       "hero_kicker": "Mobile Spiele & Apps",
       "theme": "Helles/dunkles Design",
-      "web_projects": "Unsere Webprojekte",
-      "visit_site": "Zur Website"
+      "web_projects": "Web und Video",
+      "visit_site": "Zur Website",
+      "watch_youtube": "Auf YouTube ansehen"
     },
     "ar": {
       "nav_apps": "التطبيقات",
@@ -811,8 +814,9 @@
       "doc_lang_note": "هذا النص غير متوفر بالعربية بعد؛ تُعرض النسخة الإنجليزية.",
       "hero_kicker": "ألعاب وتطبيقات للهواتف",
       "theme": "الوضع الفاتح/الداكن",
-      "web_projects": "مشاريعنا على الويب",
-      "visit_site": "زيارة الموقع"
+      "web_projects": "الويب والفيديو",
+      "visit_site": "زيارة الموقع",
+      "watch_youtube": "شاهد على يوتيوب"
     },
     "es": {
       "nav_apps": "Apps",
@@ -845,8 +849,9 @@
       "doc_lang_note": "Este texto aún no está disponible en español; se muestra la versión en inglés.",
       "hero_kicker": "Juegos y apps móviles",
       "theme": "Tema claro/oscuro",
-      "web_projects": "Nuestros proyectos web",
-      "visit_site": "Ir al sitio"
+      "web_projects": "Web y vídeo",
+      "visit_site": "Ir al sitio",
+      "watch_youtube": "Ver en YouTube"
     },
     "pt": {
       "nav_apps": "Apps",
@@ -879,8 +884,9 @@
       "doc_lang_note": "Este texto ainda não está disponível em português; mostramos a versão em inglês.",
       "hero_kicker": "Jogos e apps para celular",
       "theme": "Tema claro/escuro",
-      "web_projects": "Nossos projetos web",
-      "visit_site": "Visitar o site"
+      "web_projects": "Web e vídeo",
+      "visit_site": "Visitar o site",
+      "watch_youtube": "Assistir no YouTube"
     },
     "ru": {
       "nav_apps": "Приложения",
@@ -913,8 +919,9 @@
       "doc_lang_note": "Этот текст пока недоступен на русском языке; показана английская версия.",
       "hero_kicker": "Мобильные игры и приложения",
       "theme": "Светлая/тёмная тема",
-      "web_projects": "Наши веб-проекты",
-      "visit_site": "Перейти на сайт"
+      "web_projects": "Веб и видео",
+      "visit_site": "Перейти на сайт",
+      "watch_youtube": "Смотреть на YouTube"
     },
     "id": {
       "nav_apps": "Aplikasi",
@@ -947,8 +954,9 @@
       "doc_lang_note": "Teks ini belum tersedia dalam bahasa Indonesia; versi bahasa Inggris ditampilkan.",
       "hero_kicker": "Game dan aplikasi seluler",
       "theme": "Tema terang/gelap",
-      "web_projects": "Proyek web kami",
-      "visit_site": "Kunjungi situs"
+      "web_projects": "Web dan video",
+      "visit_site": "Kunjungi situs",
+      "watch_youtube": "Tonton di YouTube"
     }
   },
   "web": [
@@ -1067,6 +1075,97 @@
         "ar"
       ],
       "logo": "zamanname-192.webp"
+    },
+    {
+      "slug": "findik-masal-ormani",
+      "kind": "youtube",
+      "status": "live",
+      "url": "https://www.youtube.com/channel/UCI_Xm6-cKgaYXUtGaHE9k2w",
+      "langs": [
+        "tr"
+      ],
+      "logo": "findik-192.webp",
+      "action": "watch_youtube",
+      "tr": {
+        "name": "Fındık'ın Masal Ormanı",
+        "tagline": "Fındık ve arkadaşlarıyla masal zamanı",
+        "description": "Klasik ve özgün masallar, Fındık ile orman arkadaşlarının sesiyle anlatılan renkli animasyonlarda. Uyku öncesi ya da aile vakti için sakin, güzel hikâyeler.",
+        "topics": [
+          "Klasik masallar",
+          "Özgün masallar",
+          "Animasyon"
+        ]
+      },
+      "en": {
+        "name": "Fındık's Fairy-Tale Forest",
+        "tagline": "Story time with Fındık and friends",
+        "description": "Classic and original fairy tales in colourful animations, told in the voices of Fındık and his forest friends. Calm, gentle stories for bedtime or family time.",
+        "topics": [
+          "Classic tales",
+          "Original tales",
+          "Animation"
+        ]
+      },
+      "de": {
+        "name": "Fındıks Märchenwald",
+        "tagline": "Märchenzeit mit Fındık und seinen Freunden",
+        "description": "Klassische und eigene Märchen in bunten Animationen, erzählt mit den Stimmen von Fındık und seinen Waldfreunden. Ruhige, schöne Geschichten zum Einschlafen oder für die Familienzeit.",
+        "topics": [
+          "Klassische Märchen",
+          "Eigene Märchen",
+          "Animation"
+        ]
+      },
+      "ar": {
+        "name": "غابة حكايات فندق",
+        "tagline": "وقت الحكايات مع فندق وأصدقائه",
+        "description": "حكايات كلاسيكية وأصلية في رسوم متحركة ملوّنة، تُروى بأصوات فندق وأصدقائه في الغابة. قصص هادئة وجميلة لوقت النوم أو للعائلة.",
+        "topics": [
+          "حكايات كلاسيكية",
+          "حكايات أصلية",
+          "رسوم متحركة"
+        ]
+      },
+      "es": {
+        "name": "El Bosque de Cuentos de Fındık",
+        "tagline": "La hora del cuento con Fındık y sus amigos",
+        "description": "Cuentos clásicos y originales en animaciones coloridas, narrados con las voces de Fındık y sus amigos del bosque. Historias tranquilas para la hora de dormir o en familia.",
+        "topics": [
+          "Cuentos clásicos",
+          "Cuentos originales",
+          "Animación"
+        ]
+      },
+      "pt": {
+        "name": "A Floresta de Contos do Fındık",
+        "tagline": "Hora da história com o Fındık e seus amigos",
+        "description": "Contos clássicos e originais em animações coloridas, narrados com as vozes do Fındık e seus amigos da floresta. Histórias calmas para a hora de dormir ou em família.",
+        "topics": [
+          "Contos clássicos",
+          "Contos originais",
+          "Animação"
+        ]
+      },
+      "ru": {
+        "name": "Сказочный лес Фындыка",
+        "tagline": "Время сказок с Фындыком и его друзьями",
+        "description": "Классические и авторские сказки в ярких мультфильмах, рассказанные голосами Фындыка и его лесных друзей. Спокойные добрые истории перед сном или для всей семьи.",
+        "topics": [
+          "Классические сказки",
+          "Авторские сказки",
+          "Мультфильмы"
+        ]
+      },
+      "id": {
+        "name": "Hutan Dongeng Fındık",
+        "tagline": "Waktu dongeng bersama Fındık dan teman-temannya",
+        "description": "Dongeng klasik dan orisinal dalam animasi penuh warna, diceritakan dengan suara Fındık dan teman-teman hutannya. Cerita tenang untuk sebelum tidur atau waktu keluarga.",
+        "topics": [
+          "Dongeng klasik",
+          "Dongeng orisinal",
+          "Animasi"
+        ]
+      }
     }
   ]
 }
