@@ -641,6 +641,64 @@
         "tagline": "Catatan iuran dan pengeluaran untuk pengelola gedung",
         "description": "Simpan iuran, pengeluaran, dan foto kuitansi di satu tempat, lalu bagikan laporan bulanan dalam PDF ke grup WhatsApp. Penghuni tidak perlu memasang apa pun; data tetap di ponsel pengelola."
       }
+    },
+    {
+      "slug": "apex-12-racing",
+      "package": "com.demirgamesstudio.apex12",
+      "status": "coming_soon",
+      "status_note": "Unity ile gercekci 3D yaris oyunu (15 Aralik 2026). Play adi 'APEX / 12 - Araba Yarisi'. Paket adi gecici. Simge henuz yok.",
+      "category": "Racing",
+      "icon_192": "",
+      "langs": [
+        "tr",
+        "en",
+        "de",
+        "ar",
+        "es",
+        "pt",
+        "ru",
+        "id"
+      ],
+      "tr": {
+        "name": "APEX / 12",
+        "tagline": "Gerçekçi 3D araba yarışı",
+        "description": "Gerçekçi grafikler ve sürüş hissiyle telefonunda pist yarışları. Oyun geliştirme aşamasında; ayrıntılar yakında burada."
+      },
+      "en": {
+        "name": "APEX / 12",
+        "tagline": "Realistic 3D car racing",
+        "description": "Track racing on your phone with realistic graphics and a true driving feel. The game is in development; details coming here soon."
+      },
+      "de": {
+        "name": "APEX / 12",
+        "tagline": "Realistische 3D-Autorennen",
+        "description": "Rennstrecken-Action auf dem Handy mit realistischer Grafik und echtem Fahrgefühl. Das Spiel ist in Entwicklung; Details folgen bald hier."
+      },
+      "ar": {
+        "name": "APEX / 12",
+        "tagline": "سباق سيارات واقعي ثلاثي الأبعاد",
+        "description": "سباقات على الحلبة في هاتفك برسومات واقعية وإحساس قيادة حقيقي. اللعبة قيد التطوير، والتفاصيل قريبًا هنا."
+      },
+      "es": {
+        "name": "APEX / 12",
+        "tagline": "Carreras de coches realistas en 3D",
+        "description": "Carreras en circuito en tu teléfono con gráficos realistas y una conducción auténtica. El juego está en desarrollo; pronto, más detalles aquí."
+      },
+      "pt": {
+        "name": "APEX / 12",
+        "tagline": "Corridas de carro realistas em 3D",
+        "description": "Corridas em pista no seu celular com gráficos realistas e sensação real de direção. O jogo está em desenvolvimento; detalhes em breve aqui."
+      },
+      "ru": {
+        "name": "APEX / 12",
+        "tagline": "Реалистичные 3D-гонки",
+        "description": "Кольцевые гонки на телефоне с реалистичной графикой и настоящим ощущением вождения. Игра в разработке; подробности скоро появятся здесь."
+      },
+      "id": {
+        "name": "APEX / 12",
+        "tagline": "Balap mobil 3D yang realistis",
+        "description": "Balapan di sirkuit lewat ponselmu dengan grafis realistis dan rasa mengemudi yang nyata. Game sedang dikembangkan; detailnya segera hadir di sini."
+      }
     }
   ],
   "studio": {
