@@ -646,9 +646,9 @@
       "slug": "apex-12-racing",
       "package": "com.demirgamesstudio.apex12",
       "status": "coming_soon",
-      "status_note": "Unity ile gercekci 3D yaris oyunu (15 Aralik 2026). Play adi 'APEX / 12 - Araba Yarisi'. Paket adi gecici. Simge henuz yok.",
+      "status_note": "Unity ile gercekci 3D yaris oyunu (15 Aralik 2026). Play adi 'APEX / 12 - Araba Yarisi'. Paket adi gecici. Simge ve gorseller CEO'dan (16 Aralik 2026).",
       "category": "Racing",
-      "icon_192": "",
+      "icon_192": "icons/apex-12-racing-192.webp",
       "langs": [
         "tr",
         "en",

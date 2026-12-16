@@ -332,12 +332,29 @@ def app_card(lang, a, status):
 </article>"""
 
 
+def app_gallery(lang, a):
+    """Çok yakında kartı için isteğe bağlı görseller: shots/<slug>/feature.webp (geniş tanıtım) ve scene-1..3.webp (yatay oyun görüntüleri)."""
+    from PIL import Image
+    sdir = SRC / "shots" / a["slug"]
+    files = [f for f in ["feature.webp"] + [f"scene-{n}.webp" for n in (1, 2, 3)] if (sdir / f).is_file()]
+    if not files:
+        return ""
+    out = []
+    for i, f in enumerate(files, 1):
+        with Image.open(sdir / f) as im:
+            w, h = im.size
+        cls = "wide" if f == "feature.webp" else "scene"
+        out.append(f'<img class="{cls}" src="/assets/shots/{esc(a["slug"])}/{f}{fv("shots/" + a["slug"] + "/" + f)}" '
+                   f'alt="{esc(a[lang]["name"])} – {i}" width="{w}" height="{h}" loading="lazy" decoding="async">')
+    return f'<div class="gallery">{"".join(out)}</div>'
+
+
 def app_mini(lang, a, status):
     t = a[lang]
     return f"""<article class="mini" id="{esc(a['slug'])}">{app_icon(a, 60)}
   <h3>{esc(t['name'])} <span class="badge">{esc(status_label(lang, status))}</span></h3>
   <p class="tagline">{esc(t['tagline'])}</p><p>{esc(t['description'])}</p>
-  <div class="row">{app_langs_line(lang, a['slug'])}{privacy_link(lang, a)}</div>
+  {app_gallery(lang, a)}<div class="row">{app_langs_line(lang, a['slug'])}{privacy_link(lang, a)}</div>
 </article>"""
 
 

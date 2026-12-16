@@ -1,0 +1,16 @@
+{
+  "slug": "apex-12-racing",
+  "name": "APEX / 12",
+  "package": "com.demirgamesstudio.apex12",
+  "titles": {
+    "tr": "APEX / 12 – Gizlilik Politikası",
+    "en": "APEX / 12 – Privacy Policy",
+    "de": "APEX / 12 – Datenschutzerklärung",
+    "ar": "APEX / 12 – سياسة الخصوصية",
+    "es": "APEX / 12 – Política de privacidad",
+    "pt": "APEX / 12 – Política de Privacidade",
+    "ru": "APEX / 12 – Политика конфиденциальности",
+    "id": "APEX / 12 – Kebijakan Privasi"
+  },
+  "data_safety_notes": "APEX / 12 (com.demirgamesstudio.apex12), Unity 6, Unity Personal. Developer collects no user data: no account, ads, IAP, analytics or crash SDK (Packages/manifest.json has only core Unity modules; UnityConnectSettings: Analytics/CrashReporting/Performance off). Progress (season day, player count, scores) stored locally via PlayerPrefs. Unity engine hardware statistics (PlayerSettings.submitAnalytics=1; cannot be disabled on Personal) may send device model, OS, CPU/memory/screen, app ID and IP to Unity Technologies. For the Play Data safety form, check whether to declare 'App info and performance > Diagnostics' / 'Device or other IDs' as collected by the Unity SDK (Unity as data controller, not shared, encrypted in transit). Target audience assumed 13+ (not for children). Update this policy before adding ads, purchases, analytics or online features."
+}
