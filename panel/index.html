@@ -257,6 +257,11 @@ body[data-st=auth] #btnRef,body[data-st=auth] #updTxt{display:none}
 .tal pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;font:12px/1.5 ui-monospace,Menlo,monospace;max-height:420px;overflow:auto;margin-top:6px}
 .cpy{border:1px solid var(--line);background:var(--surface2);color:var(--text);font:600 12px inherit;font-family:inherit;border-radius:8px;padding:6px 10px;cursor:pointer;margin-top:8px}
 .apple{opacity:.75}
+#pjFiltre{flex-wrap:wrap;overflow:visible}
+.pcard,.uyari,.kv b,#pjDetay h2,#pjDetay .muted,#pjSub,.dlist a{overflow-wrap:anywhere}
+#pjDetay .pl,#pjDetay .pt>div{min-width:0}
+#pjDetay td{white-space:normal}
+#pjDetay td small{display:block;color:var(--muted);font-size:11px}
 </style>
 </head>
 <body data-st="loading">
@@ -1530,7 +1535,7 @@ function errRows(apps,s,e,filt){
 const PJ_TUR={oyun:'Oyun',uygulama:'Uygulama',site:'Site',kanal:'YouTube',arac:'Araç',yonetim:'Yönetim'};
 const PJ_SEV={uretim:['Üretimde','t-prod'],test:['Testte','t-test'],taslak:['Taslak','t-draft'],dur:['Durduruldu','t-bad'],yok:['Play\'de sürüm yok','t-draft']};
 const PJ_RENK=['#3DD9B4','#7AA2FF','#F27BBD','#B49BFF','#FF8A5B','#5CD6FF','#E9EDF5'];
-const PJ_F=[['hepsi','Hepsi'],['uretim','Üretimde'],['test','Testte'],['diger','Site · kanal · araç'],['arsiv','Arşiv']];
+const PJ_F=[['hepsi','Hepsi'],['uretim','Üretimde'],['test','Testte'],['diger','Diğer'],['arsiv','Arşiv']];
 const TAL={},KOPYA={};
 const gUrl=u=>/^https:\/\/(github\.com|play\.google\.com)\//.test(String(u||''))?String(u):'';
 const hUrl=u=>/^https:\/\/[^\s"'<>]+$/.test(String(u||''))?String(u):'';
@@ -1586,12 +1591,13 @@ function renderProje(){
   if(uy.length)h+=`<div class="card"><h3>Dikkat edilecekler</h3>${uy.map(u=>uyariH(u,0)).join('')}</div>`;
   if(p.paket){
     const satir=arr(y.kanallar).map(k=>({k:k.ad,s:k.surum,c:k.kod,d:k.durum_ad+(isNum(k.oran)?' (%'+Math.round(k.oran*100)+')':''),raw:k.durum}));
+    const svH=r=>`${esc(r.s||'—')}${isNum(Number(r.c))&&r.c>0&&!String(r.s||'').includes(String(r.c))?`<small>kod ${esc(r.c)}</small>`:''}`;
     h+=`<div class="card"><h3>Yayın durumu</h3><div class="tbl" id="tPjYayin"></div><p class="muted" style="margin-top:10px">🍎 App Store: henüz yok — Apple geliştirici hesabı açılınca bu tabloya kendiliğinden eklenecek.</p>${y.ozet&&y.ozet.seviye==='uretim'?`<a class="link" href="${esc(gUrl(an.magaza))}" target="_blank" rel="noopener noreferrer">Play Store'da aç ›</a>`:''}</div>`;
     h+=`<div class="card"><h3>Sürüm geçmişi</h3><div class="tbl" id="tPjGecmis"></div><p class="muted" style="margin-top:8px">Tarih, panelin sürümü Play'de ilk gördüğü gündür.</p></div>`;
     el.innerHTML=h+pjDepoH(p,d)+pjTalimatH(p);
-    table('#tPjYayin',[{k:'k',l:'Kanal'},{k:'s',l:'Sürüm'},{k:'c',l:'Kod',num:1,f:fN},{k:'d',l:'Durum',h:r=>`<span class="track ${statCls(statLbl(r.raw))}">${esc(r.d)}</span>`}],satir,'c','Play\'de bu uygulama için sürüm yok.');
+    table('#tPjYayin',[{k:'k',l:'Kanal'},{k:'c',l:'Sürüm',h:svH},{k:'d',l:'Durum',h:r=>`<span class="track ${statCls(statLbl(r.raw))}">${esc(r.d)}</span>`}],satir,'c','Play\'de bu uygulama için sürüm yok.');
     const g=arr(p.surum_gecmisi).map(r=>({t:r.ilk,ts:dn(r.ilk),k:r.kanal_ad,s:r.surum,c:r.kod,son:r.son}));
-    table('#tPjGecmis',[{k:'ts',l:'Tarih',num:1,h:r=>esc(fDiso(r.t))},{k:'k',l:'Kanal'},{k:'s',l:'Sürüm'},{k:'c',l:'Kod',num:1,f:fN},{k:'son',l:'Son görülme',h:r=>esc(fDiso(r.son))}],g,'ts','Henüz sürüm geçmişi yok.');
+    table('#tPjGecmis',[{k:'ts',l:'Tarih',h:r=>esc(fDiso(r.t))},{k:'k',l:'Kanal'},{k:'c',l:'Sürüm',h:svH}],g,'ts','Henüz sürüm geçmişi yok.');
   }else{
     if(p.adres)h+=`<div class="card"><h3>Adres</h3><a class="link" style="padding:0" href="${esc(hUrl(p.adres))}" target="_blank" rel="noopener noreferrer">${esc(p.adres)}</a></div>`;
     el.innerHTML=h+pjDepoH(p,d)+pjTalimatH(p);
