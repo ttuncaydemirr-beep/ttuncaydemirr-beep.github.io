@@ -177,6 +177,11 @@ def status_label(lang, status):
 
 
 def app_langs_line(lang, slug):
+    # Oyunun kendi dil listesi gizlilik sayfası dillerinden farklıysa (ör. Pistora: FR, IT) "game_langs" kullanılır.
+    own = next((x.get("game_langs") for x in content["apps"] if x["slug"] == slug), None)
+    if own:
+        return (f'<p class="app-langs"><span>{esc(ui(lang, "app_languages"))}:</span> '
+                f'<bdi>{" · ".join(l.upper() for l in own)}</bdi></p>')
     d = SRC / "privacy" / slug
     if not d.is_dir():
         planned = next((x.get("langs") for x in content["apps"] if x["slug"] == slug), None)
@@ -243,7 +248,7 @@ SPRITE = """<svg width="0" height="0" style="position:absolute" aria-hidden="tru
 </svg>"""
 
 # Mozaik yerleşimi (4 sütun): A = sıradaki uygulama, M = sıradaki motif, W = geniş "uygulama · dil sayısı" karosu.
-MOSAIC = "WWWW" "AMAA" "AAMA" "MAAA" "AAAA"
+MOSAIC = "WWWW" "AAAA" "AAMA" "MAAA" "AAAA"
 MOTIFS = ["star", "tulip", "four", "rose", "tulip", "star", "four"]
 
 

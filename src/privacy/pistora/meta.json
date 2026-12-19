@@ -1,0 +1,16 @@
+{
+  "slug": "pistora",
+  "name": "Pistora",
+  "package": "com.demirgamesstudio.yakamoz",
+  "titles": {
+    "tr": "Pistora – Gizlilik Politikası",
+    "en": "Pistora – Privacy Policy",
+    "de": "Pistora – Datenschutzerklärung",
+    "ar": "Pistora – سياسة الخصوصية",
+    "es": "Pistora – Política de privacidad",
+    "pt": "Pistora – Política de Privacidade",
+    "ru": "Pistora – Политика конфиденциальности",
+    "id": "Pistora – Kebijakan Privasi"
+  },
+  "data_safety_notes": "Pistora Athletics Manager (formerly Yakamoz), package com.demirgamesstudio.yakamoz, closed test. Based on the CEO-approved Turkish text at /privacy/yakamoz/ (17 Dec 2026, Android 0.130.1 (131)). No ads, analytics or remote crash reporting; saves stored locally; export/import via Android file picker. No data collected or shared. Update before adding ads, purchases, analytics or online features."
+}

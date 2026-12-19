@@ -699,6 +699,74 @@
         "tagline": "Balap mobil 3D yang realistis",
         "description": "Balapan di sirkuit lewat ponselmu dengan grafis realistis dan rasa mengemudi yang nyata. Game sedang dikembangkan; detailnya segera hadir di sini."
       }
+    },
+    {
+      "slug": "pistora",
+      "package": "com.demirgamesstudio.yakamoz",
+      "status": "testing",
+      "status_note": "Pistora Athletics Manager (onceki adi Yakamoz). ChatGPT gelistiriyor; kapali test, paket adi korunuyor. Metin ve gorseller depo dali codex/pistora-marka (84c363a).",
+      "category": "Sports",
+      "icon_192": "icons/pistora-192.webp",
+      "langs": [
+        "tr",
+        "en",
+        "de",
+        "es",
+        "fr",
+        "pt",
+        "ar",
+        "it"
+      ],
+      "tr": {
+        "name": "Pistora",
+        "tagline": "Atletizm kulübünü yönet, kadronu seç ve Pist Kupası için yarış.",
+        "description": "Altı yarışlık Pist Kupası'nda hangi sporcuyu ne zaman dinlendireceğine karar ver. Kadınlar veya erkekler takımını seç, yarış haftasını planla ve puan durumunu takip et. Kulüp bütçeni antrenman, transfer ve tesis yatırımları arasında paylaştır."
+      },
+      "en": {
+        "name": "Pistora",
+        "tagline": "Manage your athletics club, pick your team and race for the Track Cup.",
+        "description": "Who should race and who needs rest? Choose a women's or men's team and plan each week of the six-race Track Cup. Follow the standings and decide how much to spend on training, transfers and facilities."
+      },
+      "de": {
+        "name": "Pistora",
+        "tagline": "Leite deinen Leichtathletikverein und wähle dein Team für den Pokal.",
+        "description": "Wer startet, wer pausiert? Plane mit deinem Frauen- oder Männerteam die sechs Rennen des Pokals. Behalte die Tabelle im Blick und verteile dein Budget auf Training, Transfers und Anlagen."
+      },
+      "ar": {
+        "name": "Pistora",
+        "tagline": "أدر ناديك لألعاب القوى واختر فريقك للمنافسة على الكأس.",
+        "description": "من سيشارك في السباق ومن يحتاج إلى الراحة؟ اختر فريق السيدات أو الرجال وخطط لسباقات الكأس الستة. تابع الترتيب ووزّع ميزانية النادي بين التدريب والتعاقدات وتطوير المرافق."
+      },
+      "es": {
+        "name": "Pistora",
+        "tagline": "Dirige tu club de atletismo y elige quién compite en la copa.",
+        "description": "¿Quién corre y quién descansa? Elige un equipo femenino o masculino y prepara las seis carreras de la copa. Sigue la clasificación y reparte el presupuesto entre entrenamientos, fichajes e instalaciones."
+      },
+      "pt": {
+        "name": "Pistora",
+        "tagline": "Gerencie seu clube de atletismo e escale a equipe para a copa.",
+        "description": "Quem vai correr e quem precisa descansar? Escolha uma equipe feminina ou masculina e planeje as seis corridas da copa. Acompanhe a classificação e divida o orçamento entre treinos, contratações e instalações."
+      },
+      "ru": {
+        "name": "Pistora",
+        "tagline": "Управляй легкоатлетическим клубом, выбирай состав и борись за Кубок.",
+        "description": "Кто бежит, а кому нужен отдых? Выбери женскую или мужскую команду и спланируй шесть гонок Кубка. Следи за таблицей и распределяй бюджет между тренировками, трансферами и стадионом."
+      },
+      "id": {
+        "name": "Pistora",
+        "tagline": "Kelola klub atletikmu, pilih timmu, dan berlomba di Piala Lintasan.",
+        "description": "Siapa yang berlari dan siapa yang perlu istirahat? Pilih tim putri atau putra dan rencanakan enam lomba Piala Lintasan. Pantau klasemen dan bagi anggaran klub untuk latihan, transfer, dan fasilitas."
+      },
+      "game_langs": [
+        "tr",
+        "en",
+        "de",
+        "es",
+        "fr",
+        "pt",
+        "ar",
+        "it"
+      ]
     }
   ],
   "studio": {
