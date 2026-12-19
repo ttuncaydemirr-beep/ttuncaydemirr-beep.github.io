@@ -767,6 +767,64 @@
         "ar",
         "it"
       ]
+    },
+    {
+      "slug": "gladyator",
+      "package": "",
+      "status": "coming_soon",
+      "status_note": "Yatay tek rakipli gladyator duellosu. 18 Aralik 2026'da yeniden acildi, gelistirme ChatGPT GM'de (v0.12 web prototipi, dal codex/gladyator-v05). Play kaydi, magaza adi ve gizlilik sayfasi yok. Simge chatgpt/gorsel-simge-uretim, gorseller sohbet/v12-inceleme.",
+      "category": "Action",
+      "icon_192": "icons/gladyator-192.webp",
+      "langs": [
+        "tr",
+        "en",
+        "de",
+        "ar",
+        "es",
+        "pt",
+        "ru",
+        "id"
+      ],
+      "tr": {
+        "name": "Gladyatör",
+        "tagline": "Arenada bire bir kılıç düellosu",
+        "description": "Rakibinin hamlesini oku: hafif saldırıya karşı savun, ağır saldırıdan kaç, açık bulunca vur. Yatay ekranda tek rakipli bir gladyatör düellosu. Oyun geliştirme aşamasında; ayrıntılar yakında burada."
+      },
+      "en": {
+        "name": "Gladyatör",
+        "tagline": "One-on-one sword duels in the arena",
+        "description": "Read your opponent's move: block light attacks, dodge heavy ones and strike when you see an opening. A one-opponent gladiator duel in landscape. The game is in development; details coming here soon."
+      },
+      "de": {
+        "name": "Gladyatör",
+        "tagline": "Schwertduelle Mann gegen Mann in der Arena",
+        "description": "Lies den Zug deines Gegners: Blocke leichte Angriffe, weiche schweren aus und schlag zu, wenn sich eine Lücke zeigt. Ein Gladiatorenduell gegen einen Gegner im Querformat. Das Spiel ist in Entwicklung; Details folgen bald hier."
+      },
+      "ar": {
+        "name": "Gladyatör",
+        "tagline": "مبارزة بالسيف وجهًا لوجه في الحلبة",
+        "description": "اقرأ حركة خصمك: صدّ الهجمات الخفيفة، وتفادَ الثقيلة، واضرب حين تجد ثغرة. مبارزة مصارعين ضد خصم واحد على الشاشة الأفقية. اللعبة قيد التطوير، والتفاصيل قريبًا هنا."
+      },
+      "es": {
+        "name": "Gladyatör",
+        "tagline": "Duelos de espada cara a cara en la arena",
+        "description": "Lee el movimiento de tu rival: bloquea los ataques ligeros, esquiva los pesados y golpea cuando veas una apertura. Un duelo de gladiadores contra un solo rival en horizontal. El juego está en desarrollo; pronto, más detalles aquí."
+      },
+      "pt": {
+        "name": "Gladyatör",
+        "tagline": "Duelos de espada cara a cara na arena",
+        "description": "Leia o movimento do adversário: defenda os ataques leves, desvie dos pesados e golpeie quando surgir uma brecha. Um duelo de gladiadores contra um só rival na horizontal. O jogo está em desenvolvimento; detalhes em breve aqui."
+      },
+      "ru": {
+        "name": "Gladyatör",
+        "tagline": "Дуэли на мечах один на один на арене",
+        "description": "Читай ход соперника: блокируй лёгкие атаки, уклоняйся от тяжёлых и бей, когда видишь брешь. Гладиаторская дуэль с одним противником в горизонтальном режиме. Игра в разработке; подробности скоро появятся здесь."
+      },
+      "id": {
+        "name": "Gladyatör",
+        "tagline": "Duel pedang satu lawan satu di arena",
+        "description": "Baca gerakan lawanmu: tangkis serangan ringan, hindari serangan berat, dan serang saat ada celah. Duel gladiator melawan satu lawan dalam mode lanskap. Game sedang dikembangkan; detailnya segera hadir di sini."
+      }
     }
   ],
   "studio": {

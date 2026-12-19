@@ -248,7 +248,7 @@ SPRITE = """<svg width="0" height="0" style="position:absolute" aria-hidden="tru
 </svg>"""
 
 # Mozaik yerleşimi (4 sütun): A = sıradaki uygulama, M = sıradaki motif, W = geniş "uygulama · dil sayısı" karosu.
-MOSAIC = "WWWW" "AAAA" "AAMA" "MAAA" "AAAA"
+MOSAIC = "WWWW" "AAAA" "AAMA" "AAAA" "AAAA"
 MOTIFS = ["star", "tulip", "four", "rose", "tulip", "star", "four"]
 
 
