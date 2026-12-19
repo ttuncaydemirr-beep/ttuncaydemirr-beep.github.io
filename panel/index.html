@@ -1591,7 +1591,7 @@ function renderProje(){
   if(uy.length)h+=`<div class="card"><h3>Dikkat edilecekler</h3>${uy.map(u=>uyariH(u,0)).join('')}</div>`;
   if(p.paket){
     const satir=arr(y.kanallar).map(k=>({k:k.ad,s:k.surum,c:k.kod,d:k.durum_ad+(isNum(k.oran)?' (%'+Math.round(k.oran*100)+')':''),raw:k.durum}));
-    const svH=r=>`${esc(r.s||'—')}${isNum(Number(r.c))&&r.c>0&&!String(r.s||'').includes(String(r.c))?`<small>kod ${esc(r.c)}</small>`:''}`;
+    const svH=r=>`${esc(r.s||'—')}${isNum(Number(r.c))&&r.c>0&&!new RegExp('(^|\\()'+Number(r.c)+'(\\)|\\s|$)').test(String(r.s||''))?`<small>kod ${esc(r.c)}</small>`:''}`;
     h+=`<div class="card"><h3>Yayın durumu</h3><div class="tbl" id="tPjYayin"></div><p class="muted" style="margin-top:10px">🍎 App Store: henüz yok — Apple geliştirici hesabı açılınca bu tabloya kendiliğinden eklenecek.</p>${y.ozet&&y.ozet.seviye==='uretim'?`<a class="link" href="${esc(gUrl(an.magaza))}" target="_blank" rel="noopener noreferrer">Play Store'da aç ›</a>`:''}</div>`;
     h+=`<div class="card"><h3>Sürüm geçmişi</h3><div class="tbl" id="tPjGecmis"></div><p class="muted" style="margin-top:8px">Tarih, panelin sürümü Play'de ilk gördüğü gündür.</p></div>`;
     el.innerHTML=h+pjDepoH(p,d)+pjTalimatH(p);
