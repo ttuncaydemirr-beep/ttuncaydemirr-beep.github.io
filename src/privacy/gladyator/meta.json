@@ -1,0 +1,16 @@
+{
+  "slug": "gladyator",
+  "name": "Gladyatör",
+  "package": "",
+  "titles": {
+    "tr": "Gladyatör – Gizlilik Politikası",
+    "en": "Gladyatör – Privacy Policy",
+    "de": "Gladyatör – Datenschutzerklärung",
+    "ar": "Gladyatör – سياسة الخصوصية",
+    "es": "Gladyatör – Política de privacidad",
+    "pt": "Gladyatör – Política de Privacidade",
+    "ru": "Gladyatör – Политика конфиденциальности",
+    "id": "Gladyatör – Kebijakan Privasi"
+  },
+  "data_safety_notes": "Gladyatör, development stage (v0.12 web prototype, branch codex/gladyator-v05). Code checked: only localStorage key glad_set3 (settings); AudioContext for sound; no network calls, no ads, analytics, purchases or accounts. Android app (Flutter+Flame) not built yet, no package name. Target audience assumed 13+. Update before adding ads (banner rule), purchases, analytics or online features."
+}
