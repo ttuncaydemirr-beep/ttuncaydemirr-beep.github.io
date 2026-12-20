@@ -257,7 +257,7 @@ body[data-st=auth] #btnRef,body[data-st=auth] #updTxt{display:none}
 .tal pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;font:12px/1.5 ui-monospace,Menlo,monospace;max-height:420px;overflow:auto;margin-top:6px}
 .cpy{border:1px solid var(--line);background:var(--surface2);color:var(--text);font:600 12px inherit;font-family:inherit;border-radius:8px;padding:6px 10px;cursor:pointer;margin-top:8px}
 .apple{opacity:.75}
-#pjFiltre,#pjBolum,#tkBolum,#mlBolum,#apBolum{flex-wrap:wrap;overflow:visible}
+#pjFiltre,#pjBolum,#tkBolum,#mlBolum,#apBolum,#sgBolum{flex-wrap:wrap;overflow:visible}
 .bar{height:8px;border-radius:4px;background:var(--surface2);overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--accent);border-radius:4px}
 #tGider small,#tKar small{display:block;color:var(--muted);font-size:11px;white-space:normal}
 #v-maliyet td{white-space:normal}
@@ -552,6 +552,10 @@ body[data-st=auth] #btnRef,body[data-st=auth] #updTxt{display:none}
     <div class="kpis" id="mlOzet"></div>
     <div class="card"><h3>Gider listesi</h3><div class="tbl" id="tGider"></div><p class="muted" style="margin-top:8px">Eksik ya da yanlış tutarları sohbette söylemeniz yeterli; listeyi ben güncellerim.</p></div>
     <div class="card"><h3>Proje başına kâr</h3><p class="sub" id="mlKarSub" style="margin:0 0 10px"></p><div class="kpis" id="mlKarTop"></div><div class="tbl" id="tKar"></div></div>
+  </section>
+  <section class="view" id="v-saglik">
+    <h2>Mağaza ve site sağlığı</h2><p class="sub">Gizlilik sayfaları, Play mağaza sayfaları ve siteler açılıyor mu?</p>
+    <div class="chips" id="sgBolum"></div><div id="sgList"></div>
   </section>
   <section class="view" id="v-apple">
     <h2>Apple yayın kontrol listesi</h2><p class="sub">App Store'a çıkış için hazırlık</p>
@@ -1000,7 +1004,7 @@ function renderYerleske(){
       const O=window.Ofis;
       baslik('Demir Games Studio Ofisi');
       if(kap.__yr){try{kap.__yr.yokEt&&kap.__yr.yokEt()}catch(e){}kap.__yr=null;kap.innerHTML=''}
-      O.goster(kap,amYerleske(O.modeldenVeri(M,{qual,short,site:siteYerleske(),yt:ytYerleske()})),ortak);
+      O.goster(kap,pjOfis(amYerleske(O.modeldenVeri(M,{qual,short,site:siteYerleske(),yt:ytYerleske()}))),ortak);
       return;
     }catch(e){
       try{console.error('ofis hatası:',e&&e.message)}catch(x){}
@@ -1427,6 +1431,20 @@ function amGruplar(apps){const am=M.am,ids=new Set(apps.map(a=>a.pkg)),hepsi=app
 function amTop(gs,a,e){const t={earn:0,imp:0,clk:0};gs.forEach(g=>{t.earn+=sumA(g.e,a,e);t.imp+=sumA(g.im,a,e);t.clk+=sumA(g.cl,a,e)});t.ecpm=t.imp>0?t.earn/t.imp*1000:null;return t}
 function amForGelir(apps){const am=M&&M.am;if(!am||!am.has)return null;const [a,e]=sWin(am.adEnd,sRg(am),0);return {cur:am.cur,earn:amTop(amGruplar(apps),a,e).earn}}
 /* ofis / yerleşke: TL ise toplam reklam geliri hazineye eklenir; son 7 günde reklam geliri olan uygulamaya kurye gelir */
+/* ofis: proje odalarının kapısına yayın tabelası (Projeler verisinden) */
+function pjOfis(v){
+  try{(v&&v.apps||[]).forEach(x=>{const p=pjList().find(q=>q.paket===x.id);if(!p)return;const o=pjOzet(p),t=obj(p.test);
+    const ver=(String(o.surum||'').match(/\d+\.\d+(\.\d+)?/)||[''])[0];
+    let y=null,r='#4E8A66';
+    if(o.seviye==='uretim'){y='ÜRETİMDE'+(ver?' · v'+ver:'')}
+    else if(o.seviye==='dur'){y='DURDURULDU';r='#B5341E'}
+    else if(t.durum==='suruyor'){y='TEST · '+t.gun+'/14 GÜN';r='#3F6FA8'}
+    else if(t.durum==='tamamlandi'){y='TEST · '+t.gun+'. GÜN';r='#3F6FA8'}
+    else if(o.seviye==='taslak'){y='TASLAK';r='#7A7074'}
+    else if(o.seviye==='test'){y='TESTTE';r='#3F6FA8'}
+    if(y)x.tabela={y,r}})}catch(e){}
+  return v;
+}
 function amYerleske(v){
   try{const am=M&&M.am;if(!am||!am.has||!v)return v;
     const t7=g=>sumA(g.e,Math.max(0,am.N-7),am.N);
@@ -1556,7 +1574,7 @@ const PJ_SEV={uretim:['Üretimde','t-prod'],test:['Testte','t-test'],taslak:['Ta
 const PJ_RENK=['#3DD9B4','#7AA2FF','#F27BBD','#B49BFF','#FF8A5B','#5CD6FF','#E9EDF5'];
 const PJ_F=[['hepsi','Hepsi'],['uretim','Üretimde'],['test','Testte'],['diger','Diğer'],['arsiv','Arşiv']];
 const TAL={},KOPYA={};
-const gUrl=u=>/^https:\/\/(github\.com|play\.google\.com)\//.test(String(u||''))?String(u):'';
+const gUrl=u=>/^https:\/\/(github\.com|play\.google\.com|console\.firebase\.google\.com)\//.test(String(u||''))?String(u):'';
 const hUrl=u=>/^https:\/\/[^\s"'<>]+$/.test(String(u||''))?String(u):'';
 const pjList=()=>arr(obj(M&&M.raw.proj).projeler).filter(p=>p&&p.id);
 const pjAndroid=p=>obj(obj(p.platformlar).android);
@@ -1585,7 +1603,7 @@ function renderProjeler(){
   const sira={kirmizi:0,turuncu:1,bilgi:2};
   const uy=[...pjKaliteUyarilari(),...arr(pr.uyarilar)].sort((a,b)=>(sira[a.seviye]??9)-(sira[b.seviye]??9));
   const onemli=uy.filter(u=>u.seviye!=='bilgi'),bilgi=uy.filter(u=>u.seviye==='bilgi');
-  $('#pjUyari').innerHTML=`<h3>Dikkat edilecekler</h3>${onemli.length?onemli.map(u=>uyariH(u,1)).join(''):'<p class="muted">Şu an acil bir sorun yok ✓</p>'}${bilgi.length?`<details class="tal"><summary>${bilgi.length} bilgi notu</summary>${bilgi.map(u=>uyariH(u,1)).join('')}</details>`:''}`;
+  $('#pjUyari').innerHTML=`<h3>Dikkat edilecekler</h3>${onemli.length?onemli.map(u=>uyariH(u,1)).join(''):'<p class="muted">Şu an acil bir sorun yok ✓</p>'}${bilgi.length?`<details class="tal"><summary>${bilgi.length} bilgi notu</summary>${bilgi.map(u=>uyariH(u,1)).join('')}</details>`:''}<p class="muted" style="margin-top:8px">🔔 Yeni kırmızı uyarılar telefonunuza GitHub uygulamasından bildirim olarak gelir.</p>`;
   const f=S.pjF||'hepsi';
   $('#pjFiltre').innerHTML=PJ_F.map(([k,l])=>`<button class="chip ${k===f?'on':''}" data-a="pjfiltre" data-f="${k}">${esc(l)}</button>`).join('');
   const uyap=id=>uy.filter(u=>u.proje===id);
@@ -1614,13 +1632,13 @@ function renderProje(){
     const svH=r=>`${esc(r.s||'—')}${isNum(Number(r.c))&&r.c>0&&!new RegExp('(^|\\()'+Number(r.c)+'(\\)|\\s|$)').test(String(r.s||''))?`<small>kod ${esc(r.c)}</small>`:''}`;
     h+=`<div class="card"><h3>Yayın durumu</h3><div class="tbl" id="tPjYayin"></div><p class="muted" style="margin-top:10px">🍎 App Store: henüz yok — Apple geliştirici hesabı açılınca bu tabloya kendiliğinden eklenecek.</p>${y.ozet&&y.ozet.seviye==='uretim'?`<a class="link" href="${esc(gUrl(an.magaza))}" target="_blank" rel="noopener noreferrer">Play Store'da aç ›</a>`:''}</div>`;
     h+=`<div class="card"><h3>Sürüm geçmişi</h3><div class="tbl" id="tPjGecmis"></div><p class="muted" style="margin-top:8px">Tarih, panelin sürümü Play'de ilk gördüğü gündür.</p></div>`;
-    el.innerHTML=h+pjTestKart(p)+pjDepoH(p,d)+pjTalimatH(p);
+    el.innerHTML=h+pjTestKart(p)+pjFirebaseKart(p)+pjDepoH(p,d)+pjTalimatH(p);
     table('#tPjYayin',[{k:'k',l:'Kanal'},{k:'c',l:'Sürüm',h:svH},{k:'d',l:'Durum',h:r=>`<span class="track ${statCls(statLbl(r.raw))}">${esc(r.d)}</span>`}],satir,'c','Play\'de bu uygulama için sürüm yok.');
     const g=arr(p.surum_gecmisi).map(r=>({t:r.ilk,ts:dn(r.ilk),k:r.kanal_ad,s:r.surum,c:r.kod,son:r.son}));
     table('#tPjGecmis',[{k:'ts',l:'Tarih',h:r=>esc(fDiso(r.t))},{k:'k',l:'Kanal'},{k:'c',l:'Sürüm',h:svH}],g,'ts','Henüz sürüm geçmişi yok.');
   }else{
     if(p.adres)h+=`<div class="card"><h3>Adres</h3><a class="link" style="padding:0" href="${esc(hUrl(p.adres))}" target="_blank" rel="noopener noreferrer">${esc(p.adres)}</a></div>`;
-    el.innerHTML=h+pjDepoH(p,d)+pjTalimatH(p);
+    el.innerHTML=h+pjFirebaseKart(p)+pjDepoH(p,d)+pjTalimatH(p);
   }
   if(TAL[p.id]===undefined&&d&&d.talimat_var)talimatYukle(p.id);
 }
@@ -1669,7 +1687,7 @@ function kopyala(k){
 }
 
 /* ---------- Projeler 2. aşama: test, takvim, gider ve kâr, Apple ---------- */
-const PJ_BOLUM=[['projeler','Projeler'],['takvim','Takvim'],['maliyet','Gider ve kâr'],['apple','Apple']];
+const PJ_BOLUM=[['projeler','Projeler'],['takvim','Takvim'],['maliyet','Gider ve kâr'],['saglik','Sağlık'],['apple','Apple']];
 function pjBolumH(akt){return PJ_BOLUM.map(([v,l])=>`<button class="chip ${v===akt?'on':''}" data-a="go" data-v="${v}">${esc(l)}</button>`).join('')}
 const pjRaw=()=>obj(M&&M.raw.proj);
 const kalanTxt=k=>!isNum(k)?'tarih girilmedi':k<0?'süresi geçti ('+(-k)+' gün)':k===0?'bugün':k+' gün kaldı';
@@ -1733,6 +1751,28 @@ function renderMaliyet(){
   $('#mlKarSub').textContent=`${S.all?'Tüm dönem':'Son '+rg+' gün'} · gelir tahminidir (Play satış + AdMob${hc==='TRY'?' + Zamanname':''}); gider, aylık giderin bu döneme düşen payıdır${eksik?' · tutarı girilmeyen '+eksik+' kalem dahil değil':''}${amw&&!amOk?' · AdMob farklı para biriminde, katılmadı':''}`;
   $('#mlKarTop').innerHTML=`<div class="kpi"><div class="l">Gelir</div><div class="v">${fH(tg)}</div></div><div class="kpi"><div class="l">Gider</div><div class="v">${fH(td)}</div></div><div class="kpi"><div class="l">Kâr / zarar</div><div class="v ${tg-td>=0?'up':'down'}">${fH(tg-td)}</div></div>`;
   table('#tKar',[{k:'ad',l:'Proje',h:r=>r.ortak?`<span class="muted">${esc(r.ad)}</span>`:esc(r.ad)},{k:'g',l:'Gelir',num:1,f:fH},{k:'d',l:'Gider',num:1,f:fH},{k:'k',l:'Kâr',num:1,h:r=>`<span class="${r.k>=0?'up':'down'}">${fH(r.k)}</span>`}],kr,'g','Bu dönemde gelir ya da proje gideri yok.');
+}
+function pjFirebaseKart(p){
+  const d=p.depo?obj(p.depo):null;if(!d)return '';
+  const f=p.firebase,chip=a=>arr(a).map(x=>`<span class="track t-test" style="margin:0 6px 6px 0">${esc(x)}</span>`).join('');
+  let ic;
+  if(!d.erisim)ic='<p class="muted">Depo okunamadığı için bilinmiyor.</p>';
+  else if(!f)ic='<p class="muted">Bu depoda Flutter/Firebase yapılandırması bulunamadı.</p>';
+  else ic=`<div class="kv"><span>Firebase projesi</span><b>${f.proje_id?(gUrl(f.konsol)?`<a class="link" style="padding:0" href="${esc(f.konsol)}" target="_blank" rel="noopener noreferrer">${esc(f.proje_id)}</a>`:esc(f.proje_id)):'bağlı değil'}</b></div>`+
+    `<p class="muted" style="margin:10px 0 6px">Firebase servisleri</p>${arr(f.servisler).length?`<div>${chip(f.servisler)}</div>`:'<p class="muted">yok</p>'}`+
+    (arr(f.diger).length?`<p class="muted" style="margin:8px 0 6px">Diğer servisler</p><div>${chip(f.diger)}</div>`:'');
+  return `<div class="card"><h3>Firebase ve servisler</h3>${ic}<p class="muted" style="margin-top:8px">Depodaki yapılandırma dosyalarından okunur; gizli anahtarlar saklanmaz.</p></div>`;
+}
+function renderSaglik(){
+  $('#sgBolum').innerHTML=pjBolumH('saglik');
+  const sg=arr(pjRaw().saglik),ad=id=>{const p=pjList().find(x=>x.id===id);return p?p.ad:''};
+  if(!sg.length){$('#sgList').innerHTML='<p class="emp">Sağlık kontrolü henüz yapılmadı — bir sonraki veri toplamadan sonra görünecek.</p>';return}
+  const bozuk=sg.filter(x=>!x.ok);
+  const TUR={gizlilik:'Gizlilik sayfaları',magaza:'Play mağaza sayfaları',site:'Siteler'};
+  const satir=x=>`<div class="uyari"><span style="width:16px;flex:none;font-weight:700" class="${x.ok?'ok':'nok'}">${x.ok?'✓':'✗'}</span><div>${hUrl(x.url)?`<a class="link" style="padding:0;margin:0" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.ad)}</a>`:esc(x.ad)}${x.ok?'':`<div class="muted">${esc(x.neden||(x.kod?'HTTP '+x.kod:'açılmadı'))}</div>`}</div></div>`;
+  $('#sgList').innerHTML=`<div class="kpis"><div class="kpi"><div class="l">Kontrol edilen</div><div class="v">${sg.length}</div></div><div class="kpi"><div class="l">Sorunlu</div><div class="v ${bozuk.length?'down':'up'}">${bozuk.length}</div></div></div>`+
+    Object.keys(TUR).map(t=>{const l=sg.filter(x=>x.tur===t);return l.length?`<div class="card"><h3>${TUR[t]} (${l.filter(x=>x.ok).length}/${l.length})</h3>${l.map(satir).join('')}</div>`:''}).join('')+
+    '<p class="muted" style="padding:0 4px 14px">Her veri toplamada (günde bir kez ve "Şimdi güncelle" ile) adresler tek tek denenir. Gizlilik sayfası açılmazsa kırmızı uyarı verilir; Play bunu ret sebebi sayabilir. Destek e-postası otomatik denenemez.</p>';
 }
 function renderApple(){
   $('#apBolum').innerHTML=pjBolumH('apple');
@@ -2012,9 +2052,9 @@ function renderOfisSerit(){const el=$('#ofisSerit');if(!el)return;const o=S.ofis
 function renderAppSerit(a){const el=$('#appSerit');if(!el||!a)return;el.style.setProperty('--c',a.color);el.innerHTML=seritHtml(a.color,short(a).charAt(0).toUpperCase(),(S.ofisten==='uygulamalar'?'Ofisten geldin · bu odadasın':'Gösterilen uygulama')+' · sürüm '+a.ver,short(a))}
 
 /* ---------- gezinme ---------- */
-const VIEWS={genel:renderGenel,uygulamalar:renderUygulamalar,ulkeler:renderUlkeler,gelir:renderGelir,diger:()=>{},kalite:renderKalite,magaza:renderMagaza,yorumlar:renderYorumlar,rapor:renderRapor,hedefler:renderHedefler,veri:renderVeri,kanal:renderKanal,site:renderSite,projeler:renderProjeler,proje:renderProje,takvim:renderTakvim,maliyet:renderMaliyet,apple:renderApple};
+const VIEWS={genel:renderGenel,uygulamalar:renderUygulamalar,ulkeler:renderUlkeler,gelir:renderGelir,diger:()=>{},kalite:renderKalite,magaza:renderMagaza,yorumlar:renderYorumlar,rapor:renderRapor,hedefler:renderHedefler,veri:renderVeri,kanal:renderKanal,site:renderSite,projeler:renderProjeler,proje:renderProje,takvim:renderTakvim,maliyet:renderMaliyet,apple:renderApple,saglik:renderSaglik};
 const VIEW_IDS=Object.keys(VIEWS);
-const PARENT={proje:'projeler',takvim:'projeler',maliyet:'projeler',apple:'projeler',site:'diger',kanal:'diger',magaza:'diger',yorumlar:'diger',rapor:'diger',hedefler:'diger',veri:'diger'};
+const PARENT={proje:'projeler',saglik:'projeler',takvim:'projeler',maliyet:'projeler',apple:'projeler',site:'diger',kanal:'diger',magaza:'diger',yorumlar:'diger',rapor:'diger',hedefler:'diger',veri:'diger'};
 const TAB_IDS=['genel','projeler','uygulamalar','ulkeler','kalite','gelir','diger'];
 function setSt(s){document.body.dataset.st=s}
 function render(){
@@ -2026,7 +2066,7 @@ function render(){
   $('#renderErr').hidden=true;
   try{const hd=document.querySelector('header');document.documentElement.style.setProperty('--hh',(hd?hd.offsetHeight:0)+'px')}catch(e){}
   renderOfisSerit();
-  try{const f=$('#filters');if(f)f.style.display=['projeler','proje','takvim','apple'].includes(S.view)?'none':''}catch(e){}
+  try{const f=$('#filters');if(f)f.style.display=['projeler','proje','takvim','apple','saglik'].includes(S.view)?'none':''}catch(e){}
   try{renderAlert();VIEWS[S.view]()}
   catch(e){$('#renderErr').hidden=false;try{console.error('render hatası:',e&&e.message)}catch(x){}}
 }

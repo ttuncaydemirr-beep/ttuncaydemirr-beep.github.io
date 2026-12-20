@@ -402,7 +402,15 @@ OFS(0, 0); (function () { const fl = [[20, 'gs', 200, 96], [21.4, 'tr', 268, 124
       s += '<rect class="kf k' + (i % 6) + '" x="' + f(kx) + '" y="' + f(ky) + '" width="' + (5 + i % 3) + '" height="' + (3 + i % 2) + '" fill="' + KR[i % 5] + '" transform="rotate(' + (i * 37 % 90) + ' ' + f(kx) + ' ' + f(ky) + ')"/>'; }
     PANK += s;
   }
-  function canliEkle(oda, a, u, v, w) { const c = canliDe(a); c.oda = oda; CANLI.push(c); if (c.konfeti) pankart(u, v, w || 6, c); }
+  /* kapı tabelası: odanın arka sol köşesinde duvara asılı küçük levha (Projeler verisi: yayın durumu / kapalı test günü) */
+  function kapiTabela(u, v, t) {
+    if (!t || !t.y) return;
+    const p = P(u + 0.75, v + 0.35, 1.85), y = String(t.y).slice(0, 22), w = Math.max(86, y.length * 7.4 + 22), r = /^#[0-9A-Fa-f]{6}$/.test(t.r || '') ? t.r : '#4E8A66';
+    PANK += '<g transform="translate(' + f(p[0]) + ',' + f(p[1]) + ')">' + rc(-w / 2 + 2, 2, w, 24, '#000', ' rx="5" opacity=".18"') +
+      rc(-w / 2, 0, w, 24, KREM, ' rx="5" stroke="' + r + '" stroke-width="2.4"') + rc(-w / 2, 0, 7, 24, r, ' rx="3"') +
+      tx(3.5, 16.2, y, 11.5, r, ' class="an" letter-spacing="1"') + '</g>';
+  }
+  function canliEkle(oda, a, u, v, w) { const c = canliDe(a); c.oda = oda; CANLI.push(c); if (c.konfeti) pankart(u, v, w || 6, c); if (a && a.tabela) kapiTabela(u, v, a.tabela); }
   function slotCiz(i) { const s = SLOT[i], a = GENEL[i]; if (a) { genelOda(s[0], s[1], a, i); ZIYARET.push('slot' + i); hit('app', a.id, s[0], s[1], 6, 6, a.ad); canliEkle('slot' + i, a, s[0], s[1]); } else yeniSlot(s[0], s[1], i + 1); }
   /* genişleme kanadı: yuvalar bitince kalan genel projeler kanada geçer */
   const KANAT_ODA = GENEL.slice(SLOT.length, SLOT.length + KANAT.adet), TASMA = Math.max(0, GENEL.length - SLOT.length - KANAT.adet);
