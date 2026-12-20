@@ -526,7 +526,7 @@
       "slug": "vardiya-cebi",
       "package": "com.demirgamesstudio.vardiyacebi",
       "status": "coming_soon",
-      "status_note": "ADAY-008; calisma adi Kurye Kazanc Defteri, magaza adi Vardiya Cebi (14 Aralik 2026). Simge henuz yok.",
+      "status_note": "ADAY-008; calisma adi Kurye Kazanc Defteri, magaza adi Kazanyol (eski ad Vardiya Cebi; 21 Aralik 2026). Simge henuz yok.",
       "category": "Finance",
       "audience": "Everyone",
       "icon_192": "icons/vardiya-cebi-192.webp",
@@ -542,42 +542,42 @@
         "id"
       ],
       "tr": {
-        "name": "Vardiya Cebi",
+        "name": "Kazanyol",
         "tagline": "Kuryeler ve sürücüler için kazanç ve gider defteri",
         "description": "Vardiyadaki kazancını, yakıt ve diğer giderlerini kaydet; günlük, haftalık ve aylık özetini gör. Hesap açmadan çalışır, bilgilerin yalnızca telefonunda kalır."
       },
       "en": {
-        "name": "Vardiya Cebi",
+        "name": "Kazanyol",
         "tagline": "An earnings and expense log for couriers and drivers",
         "description": "Record what you earn on each shift along with fuel and other expenses, and see daily, weekly and monthly summaries. Works without an account; your data stays on your phone."
       },
       "de": {
-        "name": "Vardiya Cebi",
+        "name": "Kazanyol",
         "tagline": "Ein Einnahmen- und Ausgabenbuch für Kuriere und Fahrer",
         "description": "Erfasse deine Einnahmen pro Schicht sowie Sprit und andere Ausgaben und sieh tägliche, wöchentliche und monatliche Übersichten. Funktioniert ohne Konto; deine Daten bleiben auf deinem Handy."
       },
       "ar": {
-        "name": "Vardiya Cebi",
+        "name": "Kazanyol",
         "tagline": "دفتر للأرباح والمصاريف لمندوبي التوصيل والسائقين",
         "description": "سجّل أرباح كل وردية ومصاريف الوقود وغيرها، وشاهد ملخصات يومية وأسبوعية وشهرية. يعمل بدون حساب، وتبقى بياناتك على هاتفك فقط."
       },
       "es": {
-        "name": "Vardiya Cebi",
+        "name": "Kazanyol",
         "tagline": "Un registro de ingresos y gastos para repartidores y conductores",
         "description": "Anota lo que ganas en cada turno, la gasolina y otros gastos, y consulta resúmenes diarios, semanales y mensuales. Funciona sin cuenta; tus datos se quedan en tu teléfono."
       },
       "pt": {
-        "name": "Vardiya Cebi",
+        "name": "Kazanyol",
         "tagline": "Um registro de ganhos e despesas para entregadores e motoristas",
         "description": "Registre o que você ganha em cada turno, o combustível e outras despesas, e veja resumos diários, semanais e mensais. Funciona sem conta; seus dados ficam no seu celular."
       },
       "ru": {
-        "name": "Vardiya Cebi",
+        "name": "Kazanyol",
         "tagline": "Учёт доходов и расходов для курьеров и водителей",
         "description": "Записывайте доход за каждую смену, расходы на топливо и другое, смотрите сводки за день, неделю и месяц. Работает без аккаунта; данные остаются на вашем телефоне."
       },
       "id": {
-        "name": "Vardiya Cebi",
+        "name": "Kazanyol",
         "tagline": "Catatan pendapatan dan pengeluaran untuk kurir dan pengemudi",
         "description": "Catat pendapatan tiap sif, bensin, dan pengeluaran lainnya, lalu lihat ringkasan harian, mingguan, dan bulanan. Tanpa akun; datamu tetap di ponselmu."
       }
