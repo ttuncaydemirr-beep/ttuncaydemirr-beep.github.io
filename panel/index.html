@@ -1437,6 +1437,7 @@ function pjOfis(v){
     const ver=(String(o.surum||'').match(/\d+\.\d+(\.\d+)?/)||[''])[0];
     let y=null,r='#4E8A66';
     if(o.seviye==='uretim'){y='ÜRETİMDE'+(ver?' · v'+ver:'')}
+    else if(o.seviye==='inceleme'){y='GOOGLE İNCELEMESİNDE';r='#C2552E'}
     else if(o.seviye==='dur'){y='DURDURULDU';r='#B5341E'}
     else if(t.durum==='suruyor'){y='TEST · '+t.gun+'/14 GÜN';r='#3F6FA8'}
     else if(t.durum==='tamamlandi'){y='TEST · '+t.gun+'. GÜN';r='#3F6FA8'}
@@ -1570,7 +1571,7 @@ function errRows(apps,s,e,filt){
 
 /* ---------- Projeler (yayın durumu, sürümler, depo, talimatlar, uyarılar) ---------- */
 const PJ_TUR={oyun:'Oyun',uygulama:'Uygulama',site:'Site',kanal:'YouTube',arac:'Araç',yonetim:'Yönetim'};
-const PJ_SEV={uretim:['Üretimde','t-prod'],test:['Testte','t-test'],taslak:['Taslak','t-draft'],dur:['Durduruldu','t-bad'],yok:['Play\'de sürüm yok','t-draft']};
+const PJ_SEV={uretim:['Üretimde','t-prod'],test:['Testte','t-test'],taslak:['Taslak','t-draft'],dur:['Durduruldu','t-bad'],inceleme:['Google incelemesinde','t-rev'],yok:['Play\'de sürüm yok','t-draft']};
 const PJ_RENK=['#3DD9B4','#7AA2FF','#F27BBD','#B49BFF','#FF8A5B','#5CD6FF','#E9EDF5'];
 const PJ_F=[['hepsi','Hepsi'],['uretim','Üretimde'],['test','Testte'],['diger','Diğer'],['arsiv','Arşiv']];
 const TAL={},KOPYA={};
@@ -1607,8 +1608,8 @@ function renderProjeler(){
   const f=S.pjF||'hepsi';
   $('#pjFiltre').innerHTML=PJ_F.map(([k,l])=>`<button class="chip ${k===f?'on':''}" data-a="pjfiltre" data-f="${k}">${esc(l)}</button>`).join('');
   const uyap=id=>uy.filter(u=>u.proje===id);
-  const ss={uretim:0,test:1,taslak:2,dur:1,yok:3},as={aktif:0,sakin:1,pasif:2,bilinmiyor:3};
-  const sec=ps.filter(p=>f==='arsiv'?p.arsiv:!p.arsiv&&(f==='hepsi'||(f==='uretim'&&p.paket&&pjOzet(p).seviye==='uretim')||(f==='test'&&p.paket&&['test','taslak','dur'].includes(pjOzet(p).seviye))||(f==='diger'&&!p.paket)))
+  const ss={uretim:0,inceleme:1,test:1,taslak:2,dur:1,yok:3},as={aktif:0,sakin:1,pasif:2,bilinmiyor:3};
+  const sec=ps.filter(p=>f==='arsiv'?p.arsiv:!p.arsiv&&(f==='hepsi'||(f==='uretim'&&p.paket&&['uretim','inceleme'].includes(pjOzet(p).seviye))||(f==='test'&&p.paket&&['test','taslak','dur'].includes(pjOzet(p).seviye))||(f==='diger'&&!p.paket)))
     .sort((a,b)=>(a.paket?0:1)-(b.paket?0:1)||(ss[pjOzet(a).seviye]??4)-(ss[pjOzet(b).seviye]??4)||(as[obj(a.depo).aktivite]??3)-(as[obj(b.depo).aktivite]??3)||String(a.ad).localeCompare(String(b.ad),'tr'));
   $('#pjList').innerHTML=sec.length?sec.map(p=>{
     const d=obj(p.depo),o=pjOzet(p),u=uyap(p.id),uk=u.filter(x=>x.seviye==='kirmizi').length,ut=u.filter(x=>x.seviye==='turuncu').length;
@@ -1628,9 +1629,9 @@ function renderProje(){
   h+=`<div class="pl" style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px">${pjRozet(p)}${p.kayitsiz?'<span class="track t-draft">Kayıtsız proje</span>':''}</div>`;
   if(uy.length)h+=`<div class="card"><h3>Dikkat edilecekler</h3>${uy.map(u=>uyariH(u,0)).join('')}</div>`;
   if(p.paket){
-    const satir=arr(y.kanallar).map(k=>({k:k.ad,s:k.surum,c:k.kod,d:k.durum_ad+(isNum(k.oran)?' (%'+Math.round(k.oran*100)+')':''),raw:k.durum}));
+    const inc=obj(y.ozet).seviye==='inceleme',satir=arr(y.kanallar).map(k=>inc&&k.kanal==='production'?{k:k.ad,s:k.surum,c:k.kod,d:'İncelemede',raw:'inProgress'}:({k:k.ad,s:k.surum,c:k.kod,d:k.durum_ad+(isNum(k.oran)?' (%'+Math.round(k.oran*100)+')':''),raw:k.durum}));
     const svH=r=>`${esc(r.s||'—')}${isNum(Number(r.c))&&r.c>0&&!new RegExp('(^|\\()'+Number(r.c)+'(\\)|\\s|$)').test(String(r.s||''))?`<small>kod ${esc(r.c)}</small>`:''}`;
-    h+=`<div class="card"><h3>Yayın durumu</h3><div class="tbl" id="tPjYayin"></div><p class="muted" style="margin-top:10px">🍎 App Store: henüz yok — Apple geliştirici hesabı açılınca bu tabloya kendiliğinden eklenecek.</p>${y.ozet&&y.ozet.seviye==='uretim'?`<a class="link" href="${esc(gUrl(an.magaza))}" target="_blank" rel="noopener noreferrer">Play Store'da aç ›</a>`:''}</div>`;
+    h+=`<div class="card"><h3>Yayın durumu</h3><div class="tbl" id="tPjYayin"></div><p class="muted" style="margin-top:10px">🍎 App Store: henüz yok — Apple geliştirici hesabı açılınca bu tabloya kendiliğinden eklenecek.</p>${y.ozet&&y.ozet.seviye==='inceleme'?`<p class="muted" style="margin-top:8px">⏳ Sürüm Google'a gönderildi ama mağazada henüz görünmüyor: Google inceliyor${y.ozet.inceleme_gun!=null?' ('+esc(y.ozet.inceleme_gun)+' gündür)':''}. Onaylanınca kendiliğinden açılır. Ret olup olmadığını yalnız Play Console gösterir.</p>`:''}${y.ozet&&y.ozet.seviye==='uretim'?`<a class="link" href="${esc(gUrl(an.magaza))}" target="_blank" rel="noopener noreferrer">Play Store'da aç ›</a>`:''}</div>`;
     h+=`<div class="card"><h3>Sürüm geçmişi</h3><div class="tbl" id="tPjGecmis"></div><p class="muted" style="margin-top:8px">Tarih, panelin sürümü Play'de ilk gördüğü gündür.</p></div>`;
     el.innerHTML=h+pjTestKart(p)+pjFirebaseKart(p)+pjDepoH(p,d)+pjTalimatH(p);
     table('#tPjYayin',[{k:'k',l:'Kanal'},{k:'c',l:'Sürüm',h:svH},{k:'d',l:'Durum',h:r=>`<span class="track ${statCls(statLbl(r.raw))}">${esc(r.d)}</span>`}],satir,'c','Play\'de bu uygulama için sürüm yok.');
