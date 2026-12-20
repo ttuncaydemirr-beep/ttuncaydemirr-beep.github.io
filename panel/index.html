@@ -257,7 +257,10 @@ body[data-st=auth] #btnRef,body[data-st=auth] #updTxt{display:none}
 .tal pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;font:12px/1.5 ui-monospace,Menlo,monospace;max-height:420px;overflow:auto;margin-top:6px}
 .cpy{border:1px solid var(--line);background:var(--surface2);color:var(--text);font:600 12px inherit;font-family:inherit;border-radius:8px;padding:6px 10px;cursor:pointer;margin-top:8px}
 .apple{opacity:.75}
-#pjFiltre{flex-wrap:wrap;overflow:visible}
+#pjFiltre,#pjBolum,#tkBolum,#mlBolum,#apBolum{flex-wrap:wrap;overflow:visible}
+.bar{height:8px;border-radius:4px;background:var(--surface2);overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--accent);border-radius:4px}
+#tGider small,#tKar small{display:block;color:var(--muted);font-size:11px;white-space:normal}
+#v-maliyet td{white-space:normal}
 .pcard,.uyari,.kv b,#pjDetay h2,#pjDetay .muted,#pjSub,.dlist a{overflow-wrap:anywhere}
 #pjDetay .pl,#pjDetay .pt>div{min-width:0}
 #pjDetay td{white-space:normal}
@@ -535,8 +538,24 @@ body[data-st=auth] #btnRef,body[data-st=auth] #updTxt{display:none}
     <h2>Projeler</h2>
     <p class="sub" id="pjSub"></p>
     <div class="card" id="pjUyari"></div>
+    <div class="chips" id="pjBolum"></div>
     <div class="chips" id="pjFiltre"></div>
     <div class="pgrid" id="pjList"></div>
+  </section>
+  <section class="view" id="v-takvim">
+    <h2>Takvim</h2><p class="sub">Son tarihler: anahtarlar, alan adları, vergi formları, kapalı testler</p>
+    <div class="chips" id="tkBolum"></div><div id="tkList"></div>
+  </section>
+  <section class="view" id="v-maliyet">
+    <h2>Gider ve kâr</h2><p class="sub" id="mlKur"></p>
+    <div class="chips" id="mlBolum"></div>
+    <div class="kpis" id="mlOzet"></div>
+    <div class="card"><h3>Gider listesi</h3><div class="tbl" id="tGider"></div><p class="muted" style="margin-top:8px">Eksik ya da yanlış tutarları sohbette söylemeniz yeterli; listeyi ben güncellerim.</p></div>
+    <div class="card"><h3>Proje başına kâr</h3><p class="sub" id="mlKarSub" style="margin:0 0 10px"></p><div class="kpis" id="mlKarTop"></div><div class="tbl" id="tKar"></div></div>
+  </section>
+  <section class="view" id="v-apple">
+    <h2>Apple yayın kontrol listesi</h2><p class="sub">App Store'a çıkış için hazırlık</p>
+    <div class="chips" id="apBolum"></div><div id="apList"></div>
   </section>
   <section class="view" id="v-proje">
     <button class="back" data-a="go" data-v="projeler">← Projeler</button>
@@ -1561,6 +1580,7 @@ function uyariH(u,adGoster){
 function renderProjeler(){
   const pr=obj(M.raw.proj),ps=pjList();
   if(!ps.length){$('#pjSub').textContent='';$('#pjUyari').innerHTML='<p class="emp">Proje verisi henüz yok — bir sonraki veri toplamadan sonra burada görünecek.</p>';$('#pjFiltre').innerHTML='';$('#pjList').innerHTML='';return}
+  $('#pjBolum').innerHTML=pjBolumH('projeler');
   $('#pjSub').textContent=`${ps.filter(p=>!p.arsiv).length} proje · yayın durumu, sürümler, depolar ve Claude talimatları · ${pr.guncelleme?'güncelleme '+fDiso(pr.guncelleme):''}`;
   const sira={kirmizi:0,turuncu:1,bilgi:2};
   const uy=[...pjKaliteUyarilari(),...arr(pr.uyarilar)].sort((a,b)=>(sira[a.seviye]??9)-(sira[b.seviye]??9));
@@ -1594,7 +1614,7 @@ function renderProje(){
     const svH=r=>`${esc(r.s||'—')}${isNum(Number(r.c))&&r.c>0&&!new RegExp('(^|\\()'+Number(r.c)+'(\\)|\\s|$)').test(String(r.s||''))?`<small>kod ${esc(r.c)}</small>`:''}`;
     h+=`<div class="card"><h3>Yayın durumu</h3><div class="tbl" id="tPjYayin"></div><p class="muted" style="margin-top:10px">🍎 App Store: henüz yok — Apple geliştirici hesabı açılınca bu tabloya kendiliğinden eklenecek.</p>${y.ozet&&y.ozet.seviye==='uretim'?`<a class="link" href="${esc(gUrl(an.magaza))}" target="_blank" rel="noopener noreferrer">Play Store'da aç ›</a>`:''}</div>`;
     h+=`<div class="card"><h3>Sürüm geçmişi</h3><div class="tbl" id="tPjGecmis"></div><p class="muted" style="margin-top:8px">Tarih, panelin sürümü Play'de ilk gördüğü gündür.</p></div>`;
-    el.innerHTML=h+pjDepoH(p,d)+pjTalimatH(p);
+    el.innerHTML=h+pjTestKart(p)+pjDepoH(p,d)+pjTalimatH(p);
     table('#tPjYayin',[{k:'k',l:'Kanal'},{k:'c',l:'Sürüm',h:svH},{k:'d',l:'Durum',h:r=>`<span class="track ${statCls(statLbl(r.raw))}">${esc(r.d)}</span>`}],satir,'c','Play\'de bu uygulama için sürüm yok.');
     const g=arr(p.surum_gecmisi).map(r=>({t:r.ilk,ts:dn(r.ilk),k:r.kanal_ad,s:r.surum,c:r.kod,son:r.son}));
     table('#tPjGecmis',[{k:'ts',l:'Tarih',h:r=>esc(fDiso(r.t))},{k:'k',l:'Kanal'},{k:'c',l:'Sürüm',h:svH}],g,'ts','Henüz sürüm geçmişi yok.');
@@ -1646,6 +1666,85 @@ function kopyala(k){
   const bitti=()=>{document.querySelectorAll('[data-k="'+(window.CSS&&CSS.escape?CSS.escape(k):k)+'"]').forEach(b=>{const o=b.textContent;b.textContent='Kopyalandı ✓';setTimeout(()=>{b.textContent=o},1500)})};
   const yedek=()=>{try{const ta=document.createElement('textarea');ta.value=v;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();bitti()}catch(e){}};
   try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(bitti,yedek);else yedek()}catch(e){yedek()}
+}
+
+/* ---------- Projeler 2. aşama: test, takvim, gider ve kâr, Apple ---------- */
+const PJ_BOLUM=[['projeler','Projeler'],['takvim','Takvim'],['maliyet','Gider ve kâr'],['apple','Apple']];
+function pjBolumH(akt){return PJ_BOLUM.map(([v,l])=>`<button class="chip ${v===akt?'on':''}" data-a="go" data-v="${v}">${esc(l)}</button>`).join('')}
+const pjRaw=()=>obj(M&&M.raw.proj);
+const kalanTxt=k=>!isNum(k)?'tarih girilmedi':k<0?'süresi geçti ('+(-k)+' gün)':k===0?'bugün':k+' gün kaldı';
+const kalanCls=(k,tur)=>!isNum(k)?'u-bilgi':tur==='test'?'u-bilgi':k<=7?'u-kirmizi':k<=30?'u-turuncu':'u-bilgi';
+/* para dönüştürme: maliyet kalemleri USD/EUR/TRY; TCMB kuru ile seçili para birimine */
+function pjCevir(v,para,hedef){
+  if(!isNum(v))return null;para=para||'TRY';if(para===hedef)return v;
+  const k=obj(pjRaw().kur);const tl=para==='TRY'?v:isNum(k[para])?v*k[para]:null;if(tl==null)return null;
+  if(hedef==='TRY')return tl;return isNum(k[hedef])?tl/k[hedef]:null;
+}
+function pjTestKart(p){
+  const t=obj(p.test),a=p.paket&&M.apps.find(x=>x.pkg===p.paket);if(!p.paket)return '';
+  let h='<div class="card"><h3>Test ve hata takibi</h3>';
+  if(t.durum==='suruyor'||t.durum==='tamamlandi'){
+    const yz=Math.min(100,Math.round(t.gun/(t.hedef||14)*100));
+    h+=`<p style="font-size:14px;font-weight:600">${esc(t.etiket)}</p><div class="bar"><i style="width:${yz}%"></i></div>
+    <p class="muted">Başlangıç ${esc(fDiso(t.baslangic))}${t.kaynak==='otomatik'?' (panelin kapalı test kanalında ilk gördüğü gün, yaklaşık)':''} · 14. gün ${esc(fDiso(t.bitis))}${isNum(t.testci)?' · '+t.testci+' testçi':''}. Play Console'daki sayım esastır: 12 testçinin 14 gün boyunca katılmış olması gerekir.</p>`;
+  }else h+=`<p style="font-size:14px;font-weight:600">${esc(t.etiket||'—')}</p>`;
+  if(a){let q={};try{q=qual([a],'all',R())}catch(e){}
+    const sat=(l,k)=>`<span>${esc(l)}</span><b>${isNum(q[k])?`<span class="lv${lvl(q[k],LIM[k])}">${fP(q[k])}</span> <span class="muted">(sınır ${fP(LIM[k])})</span>`:'veri yok'}</b>`;
+    let er=[];try{const [s]=win(R(),0);er=errRows([a],s,M.N+1000,true)}catch(e){}
+    h+=`<div class="kv" style="margin-top:12px">${sat('Çökme oranı','crash')}${sat('ANR oranı','anr')}<span>Hata kayıtları</span><b>${er.length?er.length+' farklı hata':'yok'}${er.length?` <button class="link" style="padding:0" data-a="go" data-v="kalite">Kalite ›</button>`:''}</b></div>`;
+  }
+  const d=obj(p.depo),son=arr(d.derlemeler).find(x=>x&&x.dal===d.dal&&x.durum==='completed');
+  if(son)h+=`<p class="muted" style="margin-top:10px">Son otomatik derleme/test: <b class="${son.sonuc==='success'?'ok':'nok'}">${son.sonuc==='success'?'başarılı ✓':'başarısız ✗'}</b> · ${esc(gunOnce(son.tarih))}</p>`;
+  const ap=obj(pjRaw().apple),mad=arr(ap.proje),dur=obj(obj(ap.durumlar)[p.id]),tm=mad.filter(m=>dur[m.id]==='tamam').length;
+  if(mad.length)h+=`<p class="muted" style="margin-top:6px">Apple hazırlığı: ${tm}/${mad.length} madde <button class="link" style="padding:0" data-a="go" data-v="apple">Listeyi aç ›</button></p>`;
+  return h+'</div>';
+}
+function renderTakvim(){
+  $('#tkBolum').innerHTML=pjBolumH('takvim');
+  const tk=arr(pjRaw().takvim);
+  if(!tk.length){$('#tkList').innerHTML='<p class="emp">Takvim verisi henüz yok — bir sonraki veri toplamadan sonra görünecek.</p>';return}
+  const satir=o=>`<div class="uyari ${kalanCls(o.kalan,o.tur)}"><span class="ui"></span><div><b>${esc(o.ad)}</b><div class="muted">${o.tarih?esc(fDiso(o.tarih))+' · ':''}${esc(kalanTxt(o.kalan))}${o.proje_ad?' · '+esc(o.proje_ad):''}${o.kaynak==='otomatik'?' · otomatik hesap':''}</div>${o.not?`<div class="muted">${esc(o.not)}</div>`:''}</div></div>`;
+  const tarihli=tk.filter(o=>o.tarih),yok=tk.filter(o=>!o.tarih);
+  $('#tkList').innerHTML=`<div class="card"><h3>Yaklaşan tarihler</h3>${tarihli.length?tarihli.map(satir).join(''):'<p class="muted">Tarihli kalem yok.</p>'}</div>`+
+    (yok.length?`<div class="card"><h3>Tarihi girilmemiş (${yok.length})</h3>${yok.map(satir).join('')}<p class="muted" style="margin-top:8px">Tarihleri sohbette söylemeniz yeterli; takvime ben eklerim.</p></div>`:'');
+}
+function renderMaliyet(){
+  $('#mlBolum').innerHTML=pjBolumH('maliyet');
+  if(!M.curs.includes(S.cur))S.cur=M.curs[0]||'TRY';
+  const hc=S.cur,pr=pjRaw(),kal=arr(pr.maliyet),k=obj(pr.kur),rg=R();
+  const fH=v=>isNum(v)?mfmt(hc,0).format(v):'—';
+  $('#mlKur').textContent=isNum(k.USD)?`Kur: 1 USD = ${k.USD.toLocaleString('tr-TR',{maximumFractionDigits:2})} TL${isNum(k.EUR)?' · 1 EUR = '+k.EUR.toLocaleString('tr-TR',{maximumFractionDigits:2})+' TL':''} (TCMB, ${fDiso(k.tarih)}) · tutarlar ${hc} cinsinden`:'Döviz kuru henüz alınmadı; farklı para birimindeki giderler toplama katılmaz.';
+  const DON={aylik:'Aylık',yillik:'Yıllık',tek:'Bir kerelik'};
+  const ad=id=>{const p=pjList().find(x=>x.id===id);return p?p.ad:'Ortak'};
+  const satirlar=kal.map(m=>{const c=pjCevir(m.tutar,m.para,hc);const ay=c==null?null:m.donem==='aylik'?c:m.donem==='yillik'?c/12:null;return{ad:m.ad,don:DON[m.donem]||m.donem||'—',tutar:m.tutar,para:m.para||'TRY',ay,proje:ad(m.proje),pid:m.proje||null,donem:m.donem,kesin:m.kesin!==false,not:m.not,c}});
+  const aylikTop=satirlar.reduce((t,r)=>t+(isNum(r.ay)?r.ay:0),0),eksik=satirlar.filter(r=>!isNum(r.tutar)).length,tek=satirlar.filter(r=>r.donem==='tek'&&isNum(r.c)).reduce((t,r)=>t+r.c,0);
+  $('#mlOzet').innerHTML=`<div class="kpi"><div class="l">Aylık gider</div><div class="v">${fH(aylikTop)}</div><div class="d flat">${eksik?eksik+' kalemin tutarı girilmedi':'tüm kalemler girildi'}</div></div><div class="kpi"><div class="l">Bir kerelik giderler</div><div class="v">${fH(tek)}</div><div class="d flat">toplama dahil değil</div></div>`;
+  table('#tGider',[{k:'ad',l:'Kalem',h:r=>`${esc(r.ad)}${r.kesin?'':' <span class="muted">(tahmini)</span>'}${r.not?`<small>${esc(r.not)}</small>`:''}`},{k:'don',l:'Dönem'},{k:'ay',l:'Aylık',num:1,h:r=>isNum(r.tutar)?(isNum(r.ay)?fH(r.ay):(r.donem==='tek'?mfmt(r.para,0).format(r.tutar):'—')):'<span class="muted">girilmedi</span>'},{k:'proje',l:'Proje'}],satirlar,'ay','Henüz gider girilmedi.');
+  /* kâr: seçili dönem geliri − dönem gideri (aylık gider × gün/30) */
+  const oran=rg/30,amw=amPencere(),amOk=amw&&amw.cur===hc,sg=siteAdForGelir();
+  const gelir={};
+  M.apps.forEach(a=>{const p=pjList().find(x=>x.paket===a.pkg);const id=p?p.id:a.pkg;let g=0;const s=salesAgg([a],'all',rg,0);if(isNum(s.net))g+=s.net;if(amOk)g+=amUygulama(a,amw);gelir[id]=(gelir[id]||0)+g});
+  if(sg&&sg.cur===hc)gelir.zamanname=(gelir.zamanname||0)+(sg.earn||0);
+  const dg={};let ortak=0;satirlar.forEach(r=>{if(!isNum(r.ay))return;if(r.pid)dg[r.pid]=(dg[r.pid]||0)+r.ay*oran;else ortak+=r.ay*oran});
+  const ids=new Set([...Object.keys(gelir).filter(k=>gelir[k]>0),...Object.keys(dg)]);
+  const kr=[...ids].map(id=>({ad:ad(id)==='Ortak'?id:ad(id),g:gelir[id]||0,d:dg[id]||0})).map(r=>({...r,k:r.g-r.d}));
+  if(ortak>0)kr.push({ad:'Ortak giderler',g:0,d:ortak,k:-ortak,ortak:1});
+  const tg=kr.reduce((t,r)=>t+r.g,0),td=kr.reduce((t,r)=>t+r.d,0);
+  $('#mlKarSub').textContent=`${S.all?'Tüm dönem':'Son '+rg+' gün'} · gelir tahminidir (Play satış + AdMob${hc==='TRY'?' + Zamanname':''}); gider, aylık giderin bu döneme düşen payıdır${eksik?' · tutarı girilmeyen '+eksik+' kalem dahil değil':''}${amw&&!amOk?' · AdMob farklı para biriminde, katılmadı':''}`;
+  $('#mlKarTop').innerHTML=`<div class="kpi"><div class="l">Gelir</div><div class="v">${fH(tg)}</div></div><div class="kpi"><div class="l">Gider</div><div class="v">${fH(td)}</div></div><div class="kpi"><div class="l">Kâr / zarar</div><div class="v ${tg-td>=0?'up':'down'}">${fH(tg-td)}</div></div>`;
+  table('#tKar',[{k:'ad',l:'Proje',h:r=>r.ortak?`<span class="muted">${esc(r.ad)}</span>`:esc(r.ad)},{k:'g',l:'Gelir',num:1,f:fH},{k:'d',l:'Gider',num:1,f:fH},{k:'k',l:'Kâr',num:1,h:r=>`<span class="${r.k>=0?'up':'down'}">${fH(r.k)}</span>`}],kr,'g','Bu dönemde gelir ya da proje gideri yok.');
+}
+function renderApple(){
+  $('#apBolum').innerHTML=pjBolumH('apple');
+  const ap=obj(pjRaw().apple),gn=arr(ap.genel),pm=arr(ap.proje),dm=obj(ap.durumlar);
+  const isaret=v=>v==='tamam'?'<b class="ok">✓</b>':v==='suruyor'?'<b style="color:var(--blue)">◐</b>':'<span class="muted">○</span>';
+  const madde=(m,v)=>`<div class="uyari"><span style="width:16px;flex:none">${isaret(v)}</span><div>${esc(m.ad)}${m.not?`<div class="muted">${esc(m.not)}</div>`:''}</div></div>`;
+  const gd=obj(dm._genel);
+  let h=`<div class="card"><h3>Stüdyo için bir kez (${gn.filter(m=>gd[m.id]==='tamam').length}/${gn.length})</h3>${gn.map(m=>madde(m,gd[m.id])).join('')}</div>`;
+  const ps=pjList().filter(p=>p.paket&&!p.arsiv);
+  h+=`<div class="card"><h3>Uygulama başına</h3><p class="muted" style="margin-bottom:8px">Her uygulama için ${pm.length} madde. Uygulamaya dokununca maddeler açılır.</p>${ps.map(p=>{const d=obj(dm[p.id]),tm=pm.filter(m=>d[m.id]==='tamam').length;return `<details class="tal"><summary>${esc(p.ad)} <span class="muted">· ${tm}/${pm.length}</span></summary>${pm.map(m=>madde(m,d[m.id])).join('')}</details>`}).join('')}</div>`;
+  h+='<p class="muted" style="padding:0 4px 14px">Liste burada yalnız okunur. Bir madde bitince sohbette söylemeniz yeterli; işaretlerim. Apple geliştirici hesabı açılana kadar hiçbir madde başlamaz.</p>';
+  $('#apList').innerHTML=h;
 }
 
 /* ---------- uyarı çubuğu ---------- */
@@ -1913,9 +2012,9 @@ function renderOfisSerit(){const el=$('#ofisSerit');if(!el)return;const o=S.ofis
 function renderAppSerit(a){const el=$('#appSerit');if(!el||!a)return;el.style.setProperty('--c',a.color);el.innerHTML=seritHtml(a.color,short(a).charAt(0).toUpperCase(),(S.ofisten==='uygulamalar'?'Ofisten geldin · bu odadasın':'Gösterilen uygulama')+' · sürüm '+a.ver,short(a))}
 
 /* ---------- gezinme ---------- */
-const VIEWS={genel:renderGenel,uygulamalar:renderUygulamalar,ulkeler:renderUlkeler,gelir:renderGelir,diger:()=>{},kalite:renderKalite,magaza:renderMagaza,yorumlar:renderYorumlar,rapor:renderRapor,hedefler:renderHedefler,veri:renderVeri,kanal:renderKanal,site:renderSite,projeler:renderProjeler,proje:renderProje};
+const VIEWS={genel:renderGenel,uygulamalar:renderUygulamalar,ulkeler:renderUlkeler,gelir:renderGelir,diger:()=>{},kalite:renderKalite,magaza:renderMagaza,yorumlar:renderYorumlar,rapor:renderRapor,hedefler:renderHedefler,veri:renderVeri,kanal:renderKanal,site:renderSite,projeler:renderProjeler,proje:renderProje,takvim:renderTakvim,maliyet:renderMaliyet,apple:renderApple};
 const VIEW_IDS=Object.keys(VIEWS);
-const PARENT={proje:'projeler',site:'diger',kanal:'diger',magaza:'diger',yorumlar:'diger',rapor:'diger',hedefler:'diger',veri:'diger'};
+const PARENT={proje:'projeler',takvim:'projeler',maliyet:'projeler',apple:'projeler',site:'diger',kanal:'diger',magaza:'diger',yorumlar:'diger',rapor:'diger',hedefler:'diger',veri:'diger'};
 const TAB_IDS=['genel','projeler','uygulamalar','ulkeler','kalite','gelir','diger'];
 function setSt(s){document.body.dataset.st=s}
 function render(){
@@ -1927,7 +2026,7 @@ function render(){
   $('#renderErr').hidden=true;
   try{const hd=document.querySelector('header');document.documentElement.style.setProperty('--hh',(hd?hd.offsetHeight:0)+'px')}catch(e){}
   renderOfisSerit();
-  try{const f=$('#filters');if(f)f.style.display=(S.view==='projeler'||S.view==='proje')?'none':''}catch(e){}
+  try{const f=$('#filters');if(f)f.style.display=['projeler','proje','takvim','apple'].includes(S.view)?'none':''}catch(e){}
   try{renderAlert();VIEWS[S.view]()}
   catch(e){$('#renderErr').hidden=false;try{console.error('render hatası:',e&&e.message)}catch(x){}}
 }
