@@ -25,7 +25,8 @@ LANG_NAMES = {"tr": "Türkçe", "en": "English", "de": "Deutsch", "ar": "الع�
 # Hukuki metinler (gizlilik / kullanım koşulları) için ek çeviri dilleri: stüdyo sitesinin kendisi 4 dilde kalır (LANGS);
 # bu diller yalnız src/privacy|terms/<slug>/<dil>.html dosyası varsa o sayfada sekme olarak görünür. Çeviri bilgi amaçlıdır,
 # çelişkide Türkçe/İngilizce sürüm geçerlidir (çeviri dosyalarının başında belirtilir).
-DOC_LANGS = LANGS
+DOC_LANGS = LANGS + ["fr", "it"]
+LANG_NAMES.update({"fr": "Français", "it": "Italiano"})
 # Ek diller için "stüdyoya dön" bağlantısı (stüdyo ana sayfası 4 dilde; bu diller İngilizce ana sayfaya gider).
 BACK_LABELS = {"es": "Volver al estudio", "pt": "Voltar ao estúdio", "ru": "Вернуться в студию", "id": "Kembali ke studio"}
 EMAIL = "destek@demirgamesstudio.com"
@@ -189,7 +190,7 @@ def app_langs_line(lang, slug):
             return ""
         codes = " · ".join(l.upper() for l in planned)
         return f'<p class="app-langs"><span>{esc(ui(lang, "app_languages"))}:</span> <bdi>{codes}</bdi></p>'
-    codes = " · ".join(l.upper() for l in DOC_LANGS if (d / f"{l}.html").is_file())
+    codes = " · ".join(l.upper() for l in LANGS if (d / f"{l}.html").is_file())
     return f'<p class="app-langs"><span>{esc(ui(lang, "app_languages"))}:</span> <bdi>{codes}</bdi></p>'
 
 
@@ -491,7 +492,9 @@ def multilang_page(title_by_lang, panels_by_lang, *, back_label_key="back_to_stu
         for l in langs)
 
     def back(l):
-        # Stüdyo ana sayfası yalnız LANGS dillerinde var; ek dillerde İngilizce ana sayfaya dönülür.
+        # Belgeye özel dillerde dil seçimi için stüdyo köküne dön.
+        if l in ("fr", "it"):
+            return ("/", {"fr": "Retour au site du studio", "it": "Torna al sito dello studio"}[l])
         return (f'/{l}/', ui(l, back_label_key))
 
     panels = "\n".join(
@@ -499,6 +502,10 @@ def multilang_page(title_by_lang, panels_by_lang, *, back_label_key="back_to_stu
         f'<p class="back"><a href="{back(l)[0]}">{esc(back(l)[1])}</a></p>\n{panels_by_lang[l]}\n</section>'
         for l in langs)
     tab_label = "Language / Dil / Sprache / اللغة / Idioma / Язык / Bahasa"
+    if "fr" in langs:
+        tab_label += " / Langue"
+    if "it" in langs:
+        tab_label += " / Lingua"
     notes = "".join(f' data-note-{l}="{esc(ui(l, "doc_lang_note"))}"' for l in LANGS)
     body = f"""<div class="wrap doc">
   <div class="tabs" role="group" aria-label="{esc(tab_label)}">{tabs}</div>
@@ -528,7 +535,7 @@ def build_privacy():
         titles = {l: f'{meta["titles"][l]} · Demir Games Studio' for l in dl}
         out = ROOT / "privacy" / slug / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(multilang_page(titles, panels, canonical=f"/privacy/{slug}/"), encoding="utf-8")
+        out.write_text(multilang_page(titles, panels, canonical=f"/privacy/{slug}/"), encoding="utf-8", newline="\n")
         for l in LANGS:
             index_items[l].append(f'<li><a href="/privacy/{slug}/?lang={l}">{esc(meta["titles"].get(l) or meta["titles"]["en"])}</a></li>')
     panels = {l: f'<h1>{esc(ui(l, "nav_privacy"))}</h1>\n<ul class="plist">{"".join(index_items[l])}</ul>' for l in LANGS}
