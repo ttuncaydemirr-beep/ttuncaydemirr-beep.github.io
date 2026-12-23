@@ -213,10 +213,11 @@ figure,blockquote{margin:0}
 .mini p{margin:0;font-size:.93rem;color:var(--text-muted)}
 .mini .tagline{color:var(--text);font-weight:600}
 .mini .row{grid-column:2;display:flex;flex-wrap:wrap;gap:.2rem 1rem;align-items:center;margin-top:.4rem}
-.mini .gallery{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin-top:.7rem}
-.mini .gallery img{grid-row:auto;width:100%;height:auto;border-radius:12px;display:block;background:#0B0F14}
-.mini .gallery img.wide{grid-column:1/-1;aspect-ratio:1024/500;object-fit:cover}
-.mini .gallery img.scene{aspect-ratio:16/9;object-fit:cover}
+.mini .gallery{grid-column:1/-1}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin-top:.7rem}
+.gallery img{grid-row:auto;width:100%;height:auto;border-radius:12px;display:block;background:#0B0F14}
+.gallery img.wide{grid-column:1/-1;aspect-ratio:1024/500;object-fit:cover}
+.gallery img.scene{aspect-ratio:16/9;object-fit:cover}
 @media (max-width:400px){.mini{grid-template-columns:1fr}.mini img,.mini .app-icon--empty{grid-row:auto}.mini .row{grid-column:1}}
 
 /* destek */

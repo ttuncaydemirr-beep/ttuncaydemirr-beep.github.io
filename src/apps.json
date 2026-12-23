@@ -2,16 +2,16 @@
   "apps": [
     {"slug": "arrowtile", "status": "live"},
     {"slug": "lid-kocu", "status": "live"},
-    {"slug": "miyo", "status": "testing"},
+    {"slug": "miyo", "status": "live"},
     {"slug": "tidy-nook", "status": "live"},
-    {"slug": "bereket-ciftligi", "status": "soon"},
+    {"slug": "bereket-ciftligi", "status": "testing"},
     {"slug": "zarfla", "status": "live"},
     {"slug": "mozaik-mantik", "status": "soon"},
     {"slug": "zamanname-gunun-tarihi", "status": "soon"},
     {"slug": "vardiya-cebi", "status": "soon"},
     {"slug": "apartman-aidat-defteri", "status": "testing"},
     {"slug": "pistora", "status": "testing"},
-    {"slug": "apex-12-racing", "status": "soon"},
+    {"slug": "apex-12-racing", "status": "testing"},
     {"slug": "gladyator", "status": "soon"}
   ]
 }

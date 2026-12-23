@@ -589,7 +589,7 @@
       "status_note": "ADAY-009; dusuk oncelik, kendi sohbetinde. Simge henuz yok.",
       "category": "Finance",
       "audience": "Everyone",
-      "icon_192": "",
+      "icon_192": "icons/apartman-aidat-defteri-192.webp",
       "icon_placeholder": true,
       "langs": [
         "tr",

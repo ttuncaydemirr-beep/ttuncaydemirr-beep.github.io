@@ -330,9 +330,11 @@ def app_card(lang, a, status):
     t = a[lang]
     shots = app_shots(lang, a)
     play = play_button(lang, a) if status == "live" else ""
+    # Telefon görüntüsü yoksa (ör. yatay oyunlar) tanıtım görseli ve sahne şeridi gösterilir.
+    gal = "" if shots else app_gallery(lang, a)
     return f"""<article class="card" id="{esc(a['slug'])}">
   <div class="card-head">{app_icon(a, 64)}<div><h3>{esc(t['name'])}</h3><span class="badge">{esc(status_label(lang, status))}</span></div></div>
-  <div class="card-body"><p class="tagline">{esc(t['tagline'])}</p><p class="desc">{esc(t['description'])}</p>{play}</div>
+  <div class="card-body"><p class="tagline">{esc(t['tagline'])}</p><p class="desc">{esc(t['description'])}</p>{play}{gal}</div>
   {f'<div class="card-shots">{shots}</div>' if shots else ''}
   <div class="card-foot">{app_langs_line(lang, a['slug'])}{privacy_link(lang, a)}</div>
 </article>"""
