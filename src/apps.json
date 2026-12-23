@@ -2,7 +2,7 @@
   "apps": [
     {"slug": "arrowtile", "status": "live"},
     {"slug": "lid-kocu", "status": "live"},
-    {"slug": "miyo", "status": "testing"},
+    {"slug": "miyo", "status": "live"},
     {"slug": "tidy-nook", "status": "live"},
     {"slug": "bereket-ciftligi", "status": "soon"},
     {"slug": "zarfla", "status": "live"},
