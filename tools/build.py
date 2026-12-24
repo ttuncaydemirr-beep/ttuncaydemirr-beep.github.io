@@ -261,19 +261,10 @@ SPRITE = """<svg width="0" height="0" style="position:absolute" aria-hidden="tru
 <symbol id="m-tulip" viewBox="0 0 100 100"><path d="M50 88V52" stroke="var(--t3)" stroke-width="5" stroke-linecap="round"/><path d="M50 70c-10-12-22-12-28-8 8 1 18 6 28 18M50 66c10-12 22-12 28-8-8 1-18 6-28 18" fill="var(--t3)"/><path d="M50 56c-14 0-20-12-20-26 6 4 10 6 12 10 2-8 5-14 8-20 3 6 6 12 8 20 2-4 6-6 12-10 0 14-6 26-20 26z" fill="var(--t2)"/></symbol>
 <symbol id="m-four" viewBox="0 0 100 100"><g fill="var(--t1)"><circle cx="50" cy="28" r="16"/><circle cx="50" cy="72" r="16"/><circle cx="28" cy="50" r="16"/><circle cx="72" cy="50" r="16"/></g><circle cx="50" cy="50" r="12" fill="var(--tbg)"/><circle cx="50" cy="50" r="6" fill="var(--t2)"/></symbol>
 <symbol id="m-rose" viewBox="0 0 100 100"><g fill="var(--t2)"><ellipse cx="50" cy="24" rx="9" ry="16"/><ellipse cx="50" cy="76" rx="9" ry="16"/><ellipse cx="24" cy="50" rx="16" ry="9"/><ellipse cx="76" cy="50" rx="16" ry="9"/></g><g fill="var(--t1)" transform="rotate(45 50 50)"><ellipse cx="50" cy="26" rx="7" ry="13"/><ellipse cx="50" cy="74" rx="7" ry="13"/><ellipse cx="26" cy="50" rx="13" ry="7"/><ellipse cx="74" cy="50" rx="13" ry="7"/></g><circle cx="50" cy="50" r="10" fill="var(--tbg)" stroke="var(--t3)" stroke-width="3"/></symbol>
-<symbol id="m-corner" viewBox="0 0 100 100"><g transform="translate(0 0)"><g class="pt1"><path transform="rotate(0)" d="M0-4C-8-10-7-19 0-25C7-19 8-10 0-4z"/><path transform="rotate(90)" d="M0-4C-8-10-7-19 0-25C7-19 8-10 0-4z"/><path transform="rotate(180)" d="M0-4C-8-10-7-19 0-25C7-19 8-10 0-4z"/><path transform="rotate(270)" d="M0-4C-8-10-7-19 0-25C7-19 8-10 0-4z"/></g><g class="pt2"><path transform="rotate(45)" d="M0-5C-5-9-5-14 0-18C5-14 5-9 0-5z"/><path transform="rotate(135)" d="M0-5C-5-9-5-14 0-18C5-14 5-9 0-5z"/><path transform="rotate(225)" d="M0-5C-5-9-5-14 0-18C5-14 5-9 0-5z"/><path transform="rotate(315)" d="M0-5C-5-9-5-14 0-18C5-14 5-9 0-5z"/></g><circle class="pt3" r="4.5"/></g><g transform="translate(0 100)"><g class="pt1"><path transform="rotate(0)" d="M0-4C-8-10-7-19 0-25C7-19 8-10 0-4z"/><path transform="rotate(90)" d="M0-4C-8-10-7-19 0-25C7-19 8-10 0-4z"/><path transform="rotate(180)" d="M0-4C-8-10-7-19 0-25C7-19 8-10 0-4z"/><path transform="rotate(270)" d="M0-4C-8-10-7-19 0-25C7-19 8-10 0-4z"/></g><g class="pt2"><path transform="rotate(45)" d="M0-5C-5-9-5-14 0-18C5-14 5-9 0-5z"/><path transform="rotate(135)" d="M0-5C-5-9-5-14 0-18C5-14 5-9 0-5z"/><path transform="rotate(225)" d="M0-5C-5-9-5-14 0-18C5-14 5-9 0-5z"/><path transform="rotate(315)" d="M0-5C-5-9-5-14 0-18C5-14 5-9 0-5z"/></g><circle class="pt3" r="4.5"/></g><g transform="translate(100 0)"><g class="pt1"><path transform="rotate(0)" d="M0-4C-8-10-7-19 0-25C7-19 8-10 0-4z"/><path transform="rotate(90)" d="M0-4C-8-10-7-19 0-25C7-19 8-10 0-4z"/><path transform="rotate(180)" d="M0-4C-8-10-7-19 0-25C7-19 8-10 0-4z"/><path transform="rotate(270)" d="M0-4C-8-10-7-19 0-25C7-19 8-10 0-4z"/></g><g class="pt2"><path transform="rotate(45)" d="M0-5C-5-9-5-14 0-18C5-14 5-9 0-5z"/><path transform="rotate(135)" d="M0-5C-5-9-5-14 0-18C5-14 5-9 0-5z"/><path transform="rotate(225)" d="M0-5C-5-9-5-14 0-18C5-14 5-9 0-5z"/><path transform="rotate(315)" d="M0-5C-5-9-5-14 0-18C5-14 5-9 0-5z"/></g><circle class="pt3" r="4.5"/></g><g transform="translate(100 100)"><g class="pt1"><path transform="rotate(0)" d="M0-4C-8-10-7-19 0-25C7-19 8-10 0-4z"/><path transform="rotate(90)" d="M0-4C-8-10-7-19 0-25C7-19 8-10 0-4z"/><path transform="rotate(180)" d="M0-4C-8-10-7-19 0-25C7-19 8-10 0-4z"/><path transform="rotate(270)" d="M0-4C-8-10-7-19 0-25C7-19 8-10 0-4z"/></g><g class="pt2"><path transform="rotate(45)" d="M0-5C-5-9-5-14 0-18C5-14 5-9 0-5z"/><path transform="rotate(135)" d="M0-5C-5-9-5-14 0-18C5-14 5-9 0-5z"/><path transform="rotate(225)" d="M0-5C-5-9-5-14 0-18C5-14 5-9 0-5z"/><path transform="rotate(315)" d="M0-5C-5-9-5-14 0-18C5-14 5-9 0-5z"/></g><circle class="pt3" r="4.5"/></g></symbol>
 </svg>"""
 
-# Çini panosunda boş kalan yerleri dolduran motifler.
-MOTIFS = ["star", "tulip", "four"]
 # Yayındaki kartların simgelerinden alınan hafif zemin tonu (sarı ve lacivert bilerek yok).
 TINTS = {"arrowtile": "#0E8A80", "lid-kocu": "#8A63D2", "miyo": "#D9753B", "tidy-nook": "#C2557A", "zarfla": "#1F6B50"}
-
-
-def web_tile(lang, w):
-    return (f'<a class="tile app is-live" href="#{esc(w["slug"])}" aria-label="{esc(w[lang]["name"])}">'
-            f'{motif("corner","corner")}<img src="/assets/photos/{esc(w["logo"])}" alt="" width="96" height="96" loading="lazy"></a>')
-
 
 
 def stat_line(lang, n_apps, n_sites, n_yt, n_langs):
@@ -308,42 +299,34 @@ def by_status_of(*sts):
     return [apps_by_slug[c["slug"]] for c in apps_cfg["apps"] if c.get("status", "soon") in sts]
 
 
-def mosaic(lang):
-    """Sırlanan çini panosu: yayındaki ürünler tam sırlı, testtekiler yarı boyalı, yakındakiler yalnız kontur."""
-    webs = [w for w in (content.get("web") or []) if w.get("logo")]
-    n_yt = sum(1 for w in (content.get("web") or []) if w.get("kind") == "youtube")
-    n_sites = len(content.get("web") or []) - n_yt
-    top = (f'<div class="tile wide full"><div>'
-           f'{stat_line(lang, len(apps_cfg["apps"]), n_sites, n_yt, len(LANGS))}</div></div>')
-
-    def tile(a, st):
-        name = f'{a[lang]["name"]} – {status_label(lang, st)}'
-        return (f'<a class="tile app is-{st}" href="#{esc(a["slug"])}" aria-label="{esc(name)}" title="{esc(name)}">'
-                f'{motif("corner","corner")}{app_icon(a, 96, True)}</a>')
-    live = [tile(a, "live") for a in by_status_of("live")]
-    live += [web_tile(lang, w) for w in reversed(webs)]
-    test = [tile(a, "testing") for a in by_status_of("testing")]
-    soon = [tile(a, "soon") for a in by_status_of("soon")]
-    gap = -(len(live) + len(test) + len(soon)) % 4     # boş kalan yerleri motif karoları doldurur
-    fill = [f'<div class="tile is-live">{motif("corner","corner")}{motif(MOTIFS[i % len(MOTIFS)])}</div>' for i in range(gap)]
-    at = len(by_status_of("live"))
-    tiles = live[:at] + fill + live[at:] + test + soon
-    legend = "".join(f'<li class="is-{s}"><b>{n}</b> {esc(status_label(lang, s))}</li>'
-                     for s, n in [("live", len(by_status_of("live"))), ("testing", len(test)), ("soon", len(soon))] if n)
-    return f'<div class="panel">{top}<div class="mosaic">{"".join(tiles)}</div><ul class="legend">{legend}</ul></div>'
-
-
-DOWN = ('<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v11m-5-4.5 5 5 5-5M5 20h14" fill="none" '
+DOWN = ('<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 4v11m-5-4.5 5 5 5-5M5 20h14" fill="none" '
         'stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 
+# Küçük çizimli simgeler vitrinde biraz yakınlaştırılır (dosyalar değişmez).
+ZOOM = {"lid-kocu": 1.55, "gladyator": 1.5, "zarfla": 1.22}
 
-def quick_row(lang):
-    """İlk ekranda yayındaki uygulamalar: simgeye dokununca doğrudan Google Play açılır."""
-    items = "".join(
-        f'<li><a href="{esc(play_url(lang, a, "ilk-ekran"))}" rel="noopener" aria-label="{esc(a[lang]["name"])} – {esc(ui(lang, "get_on_google_play"))}">'
-        f'<span class="q-ico">{app_icon(a, 60, True)}<i>{DOWN}</i></span><span class="q-name">{esc(a[lang]["name"])}</span></a></li>'
-        for a in by_status_of("live"))
-    return f'<div class="quick"><p>{esc(ui(lang, "get_on_google_play"))}</p><ul>{items}</ul></div>'
+
+def showcase(lang):
+    """Vitrin: her ürün bir kez, duruma göre ayrı ve düz zeminde. Yayındakiler doğrudan Google Play'i açar."""
+    def item(href, icon, name, extra="", slug="", attrs=""):
+        z = f' style="--z:{ZOOM[slug]}"' if slug in ZOOM else ""
+        return (f'<li><a href="{esc(href)}"{attrs}><span class="v-ico"{z}><span>{icon}</span>{extra}</span>'
+                f'<span class="v-name">{esc(name)}</span></a></li>')
+
+    def group(cls, title, items):
+        return f'<div class="v-group {cls}"><p>{esc(title)}</p><ul>{"".join(items)}</ul></div>' if items else ""
+    live = [item(play_url(lang, a, "ilk-ekran"), app_icon(a, 72, True), a[lang]["name"], f"<i>{DOWN}</i>", a["slug"],
+                 f' rel="noopener" aria-label="{esc(a[lang]["name"])} – {esc(ui(lang, "get_on_google_play"))}"')
+            for a in by_status_of("live")]
+    other = {st: [item("#" + a["slug"], app_icon(a, 72, True), a[lang]["name"], "", a["slug"]) for a in by_status_of(st)]
+             for st in ("testing", "soon")}
+    webs = [w for w in (content.get("web") or []) if w.get("logo")]
+    web = [item("#" + w["slug"], f'<img src="/assets/photos/{esc(w["logo"])}" alt="" width="72" height="72">', w[lang]["name"]) for w in webs]
+    n_yt = sum(1 for w in (content.get("web") or []) if w.get("kind") == "youtube")
+    stat = stat_line(lang, len(apps_cfg["apps"]), len(content.get("web") or []) - n_yt, n_yt, len(LANGS))
+    return (f'<div class="vitrin">{group("is-live", ui(lang, "get_on_google_play"), live)}'
+            f'{group("is-testing", ui(lang, "in_testing"), other["testing"])}{group("is-soon", ui(lang, "coming_soon"), other["soon"])}'
+            f'{group("is-web", ui(lang, "web_projects"), web)}<div class="v-stat">{stat}</div></div>')
 
 
 def app_feature(lang, a):
@@ -477,9 +460,8 @@ def build_home(lang):
       <ul class="lang-chips" aria-label="{esc(ui(lang, 'app_languages'))}">{chips}</ul>
       <figure class="quote"><blockquote><p>{esc(ui(lang, 'ataturk_quote'))}</p></blockquote><figcaption><bdi>Mustafa Kemal Atatürk</bdi></figcaption></figure>
       <p class="nov10" hidden>{esc(ui(lang, 'nov10'))}</p>
-      {quick_row(lang)}
     </div>
-    {mosaic(lang)}
+    {showcase(lang)}
   </div>
 </section>
 <section class="wrap" id="apps" aria-labelledby="apps-h">
