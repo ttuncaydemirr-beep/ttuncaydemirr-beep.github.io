@@ -361,3 +361,4 @@ section[id],article[id]{scroll-margin-top:1rem}
 }
 @media (min-width:380px) and (max-width:600px){.feature .play{flex:none;white-space:nowrap}}
 @media (max-width:379px){.feature .actions{flex-wrap:wrap;gap:.3rem 1rem}}
+@media (max-width:600px){.feature .actions{flex-wrap:wrap}.feature .link{flex:1 1 4.5rem;min-width:min-content}}
