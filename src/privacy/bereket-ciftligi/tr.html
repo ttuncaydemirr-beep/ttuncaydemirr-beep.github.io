@@ -5,7 +5,7 @@
 <ul>
 <li>Bereket Çiftliği, 13 yaş ve üzeri oyuncular için hazırlanmış, kuşbakışı bir çiftlik yönetim oyunudur. 13 yaşın altındaki çocuklara yönelik değildir.</li>
 <li>Hesap, sohbet veya üyelik yoktur; adınız, e-postanız, konumunuz gibi bilgileri sormayız.</li>
-<li>Oyun ilerlemeniz yalnızca cihazınızda saklanır; sunucumuz yoktur. Oyun çökerse Google'ın çökme takip hizmeti (Firebase Crashlytics) bize teknik bir rapor iletir.</li>
+<li>Oyun ilerlemeniz yalnızca cihazınızda saklanır; sunucumuz yoktur. Yalnızca izin verirseniz, oyun çöktüğünde Google'ın çökme takip hizmeti (Firebase Crashlytics) bize teknik bir rapor iletir.</li>
 <li>Oyun ücretsizdir. Yalnızca <strong>ödüllü reklam</strong> vardır ve yalnızca siz düğmeye basarsanız gösterilir (ör. yakıt veya para yardımı için). Afiş (banner) veya oyunu kesen reklam yoktur; oyun reklamla hiç kesintiye uğramaz.</li>
 <li>İsteğe bağlı tek seferlik "Reklamları kaldır" satın alması vardır; ödemeyi Google Play alır.</li>
 </ul>
@@ -27,7 +27,9 @@
 <p>"Reklamları kaldır" satın almasından sonra ödüllü reklam adımı atlanır ve reklam gösterilmez; aynı yardım reklam izlemeden verilir.</p>
 
 <h2>5. Çökme raporları (Firebase Crashlytics)</h2>
-<p>Oyun çökerse veya bir hata oluşursa Google Firebase Crashlytics bir rapor gönderir: cihaz modeli, işletim sistemi ve uygulama sürümü, hata izi (stack trace), hata anındaki teknik uygulama durumu ve rastgele bir kurulum kimliği. Rapora adınız, e-postanız veya oyun kaydınız eklenmez. Raporları yalnızca hataları bulup düzeltmek için kullanırız; reklam için kullanılmaz. Bu işlemeye itiraz etmek için bize yazabilirsiniz. Uygulamayı kaldırıp yeniden kurunca kurulum kimliği yenilenir.</p>
+<p>Bu hizmet yalnızca <strong>izin verirseniz</strong> çalışır; hangi ülkede olduğunuz fark etmez. Oyun izni ikinci açılışınızdan itibaren bir kez sorar. İzin vermeden Firebase hiç başlatılmaz, kurulum kimliği oluşturulmaz ve veri gönderilmez; oyun aynı şekilde çalışır.</p>
+<p>İzin verirseniz şunlar gönderilir: çökme veya hata anında hata izi (stack trace), hatanın türü ve zamanı, cihaz modeli, işletim sistemi ve uygulama sürümü, teknik cihaz durumu (ör. bellek, depolama, ekran yönü), rastgele kurulum kimlikleri (Crashlytics ve Firebase kurulum kimliği) ve çökme oranını ölçmek için oyunun ne zaman açıldığı ile bağlantı türü. Adınız, e-postanız veya oyun kaydınız eklenmez. Veriler yalnızca hataları bulup düzeltmek için kullanılır; reklam için kullanılmaz. Google bu verileri bizim adımıza, veri işleyen olarak işler.</p>
+<p>İzninizi istediğiniz zaman Ayarlar &gt; Çökme raporları bölümünden geri çekebilirsiniz. O andan itibaren yeni hata raporu gönderilmez, cihazda bekleyen raporlar silinir; oyunu yeniden açtığınızda hizmet hiç başlatılmaz. Geri çekme, önceki işlemenin hukuka uygunluğunu etkilemez.</p>
 
 <h2>6. Onay (Avrupa Ekonomik Alanı, Birleşik Krallık, İsviçre)</h2>
 <p>Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'de, reklam istemeden önce Google'ın sertifikalı onay yönetimi yazılımı (UMP) bir onay formu gösterir. Siz yanıt vermeden reklam istenmez. Seçiminizi istediğiniz zaman oyunda Ayarlar &gt; Reklam tercihleri bölümünden değiştirebilir veya geri çekebilirsiniz; geri çekmeniz bir sonraki reklam isteğinden itibaren geçerli olur. Onay formunun gerekmediği bölgelerde (ör. Türkiye) form gösterilmez ve reklamlar Google'ın o bölgedeki ayarlarına göre sunulur. Çalışma şekli ve süreler hakkında ayrıntı için lütfen bize yazın.</p>
@@ -39,7 +41,7 @@
 <ul>
 <li><strong>Oyun kaydı ve ayarlar:</strong> yalnızca cihazda; biz işlemeyiz.</li>
 <li><strong>Reklam gösterimi, ölçüm ve sahtekârlık önleme:</strong> GDPR madde 6(1)(f) (meşru menfaat) ve KVKK madde 5/2-f; cihaz bilgisine erişim veya depolama için AEA/Birleşik Krallık/İsviçre'de onayınız (GDPR madde 6(1)(a); Almanya'da TDDDG madde 25) ve Türkiye'de gerekiyorsa açık rızanız.</li>
-<li><strong>Çökme raporları:</strong> uygulamanın kararlı ve güvenli çalışması için meşru menfaat (GDPR madde 6(1)(f), KVKK madde 5/2-f).</li>
+<li><strong>Çökme raporları:</strong> izniniz (GDPR madde 6(1)(a); Almanya'da TDDDG madde 25; KVKK madde 5/1 açık rıza).</li>
 <li><strong>Satın alma:</strong> sözleşmenin kurulması ve ifası (GDPR madde 6(1)(b), KVKK madde 5/2-c); Google Play ödemeyi kendi sorumluluğunda işler.</li>
 </ul>
 
@@ -52,7 +54,7 @@
 <p>Verileri reklam, çökme raporu ve satın alma dışında bir amaçla satmaz veya devretmeyiz.</p>
 
 <h2>10. Saklama süresi</h2>
-<p>Cihazdaki veriler siz silene veya uygulamayı kaldırana kadar cihazınızda kalır. Çökme raporlarını Firebase yaklaşık 90 gün saklar; kendi sunucumuzda kayıt tutmayız. Google'ın işlediği reklam ve satın alma verilerinin saklama süresini Google belirler.</p>
+<p>Cihazdaki veriler siz silene veya uygulamayı kaldırana kadar cihazınızda kalır. Çökme raporlarını Firebase 90 gün saklar; kendi sunucumuzda kayıt tutmayız. Google'ın işlediği reklam ve satın alma verilerinin saklama süresini Google belirler.</p>
 
 <h2>11. Yurt dışına aktarım</h2>
 <p>Google verileri Türkiye, Avrupa Ekonomik Alanı ve ABD dahil çeşitli ülkelerde işleyebilir. Aktarımlar Google'ın kullandığı güvenceler (ör. AB-ABD Veri Gizliliği Çerçevesi, standart sözleşme hükümleri) çerçevesinde yapılır. Çökme raporları Firebase üzerinden Google'ın yurt dışındaki sunucularında da işlenebilir; bunun dışında biz kendimiz yurt dışına veri aktarmayız.</p>
@@ -63,7 +65,7 @@
 <p>Başvuru adresleri: Kişisel Verileri Koruma Kurumu (<a href="https://www.kvkk.gov.tr/">kvkk.gov.tr</a>), AB/AEA denetim makamlarının listesi (<a href="https://edpb.europa.eu/about-edpb/about-edpb/members_en">edpb.europa.eu</a>), Birleşik Krallık Information Commissioner's Office (<a href="https://ico.org.uk/">ico.org.uk</a>).</p>
 
 <h2>13. Çocuklar</h2>
-<p>Bereket Çiftliği 13 yaş altındaki çocuklara yönelik değildir ve 13 yaşın altındaki kişilerden bilerek kişisel veri toplamayız. 13 yaşın altındaki bir çocuğun uygulamayı kullandığını fark eder veya bildirim alırsak, bizde çocuğu tanımlayan bir kayıt bulunmaz; çökme raporları yalnızca rastgele bir kurulum kimliği içerir. Silme için ebeveyne yardımcı oluruz. Bazı AB ülkelerinde (ör. Almanya) dijital hizmetlerde onay yaşı 16'dır; 16 yaşından küçükseniz ve yasa ebeveyn izni gerektiriyorsa, reklam onay formundaki seçimi ebeveyninizle birlikte yapın. Ebeveynler çocuklarının verileri hakkında bize e-posta ile ulaşabilir.</p>
+<p>Bereket Çiftliği 13 yaş altındaki çocuklara yönelik değildir ve 13 yaşın altındaki kişilerden bilerek kişisel veri toplamayız. 13 yaşın altındaki bir çocuğun uygulamayı kullandığını fark eder veya bildirim alırsak, bizde çocuğu tanımlayan bir kayıt bulunmaz; çökme raporları yalnızca rastgele bir kurulum kimliği içerir. Silme için ebeveyne yardımcı oluruz. Bazı AB ülkelerinde (ör. Almanya) dijital hizmetlerde onay yaşı 16'dır; 16 yaşından küçükseniz ve yasa ebeveyn izni gerektiriyorsa, reklam onay formundaki ve çökme raporu sorusundaki seçimi ebeveyninizle birlikte yapın. Ebeveynler çocuklarının verileri hakkında bize e-posta ile ulaşabilir.</p>
 
 <h2>14. Güvenlik</h2>
 <p>Reklam ve satın alma iletişimi şifreli bağlantı (TLS) üzerinden yapılır. Uygulama yalnızca gerekli izinleri ister ve oyun kaydınızı yalnızca cihazınızda tutar. Hiçbir sistem tamamen risksiz değildir; riski asgari düzeyde tutmaya çalışırız.</p>

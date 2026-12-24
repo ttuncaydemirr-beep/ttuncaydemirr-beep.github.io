@@ -5,7 +5,7 @@
 <ul>
 <li>Bereket Çiftliği ist ein Farm-Management-Spiel aus der Vogelperspektive für Spielerinnen und Spieler ab 13 Jahren. Es richtet sich nicht an Kinder unter 13 Jahren.</li>
 <li>Es gibt keine Konten, keinen Chat und keine Mitgliedschaft; wir fragen nicht nach Ihrem Namen, Ihrer E-Mail-Adresse oder Ihrem Standort.</li>
-<li>Ihr Spielfortschritt wird ausschließlich auf Ihrem Gerät gespeichert; wir betreiben keinen Server. Stürzt das Spiel ab, übermittelt uns der Absturzdienst von Google (Firebase Crashlytics) einen technischen Bericht.</li>
+<li>Ihr Spielfortschritt wird ausschließlich auf Ihrem Gerät gespeichert; wir betreiben keinen Server. Nur wenn Sie es erlauben, übermittelt uns der Absturzdienst von Google (Firebase Crashlytics) bei einem Absturz einen technischen Bericht.</li>
 <li>Das Spiel ist kostenlos. Es gibt nur eine <strong>Belohnungsanzeige</strong>, die nur angezeigt wird, wenn Sie eine Schaltfläche antippen (z. B. für Treibstoff- oder Geldhilfe). Es gibt keine Banner und keine unterbrechende Werbung; das Spiel wird nie durch Werbung unterbrochen.</li>
 <li>Es gibt einen optionalen einmaligen Kauf "Werbung entfernen"; die Zahlung wickelt Google Play ab.</li>
 </ul>
@@ -27,7 +27,9 @@
 <p>Nach dem Kauf "Werbung entfernen" entfällt der Schritt mit der Belohnungsanzeige, und es wird keine Werbung angezeigt; dieselbe Hilfe wird ohne Ansehen einer Anzeige gewährt.</p>
 
 <h2>5. Absturzberichte (Firebase Crashlytics)</h2>
-<p>Stürzt das Spiel ab oder tritt ein Fehler auf, sendet Google Firebase Crashlytics einen Bericht: Gerätemodell, Betriebssystem- und App-Version, Stacktrace, technischer Zustand der App in diesem Moment und eine zufällige Installations-ID. Ihr Name, Ihre E-Mail-Adresse oder Ihr Spielstand werden dem Bericht nicht hinzugefügt. Wir nutzen die Berichte nur, um Fehler zu finden und zu beheben, nicht für Werbung. Sie können dieser Verarbeitung widersprechen, indem Sie uns schreiben. Nach Deinstallation und erneuter Installation erhalten Sie eine neue Installations-ID.</p>
+<p>Dieser Dienst läuft nur, <strong>wenn Sie es erlauben</strong>, unabhängig davon, in welchem Land Sie sind. Das Spiel fragt einmal, ab dem zweiten Öffnen. Ohne Ihre Erlaubnis wird Firebase nie gestartet, es wird keine Installations-ID erzeugt und nichts gesendet; das Spiel funktioniert genauso.</p>
+<p>Wenn Sie es erlauben, wird Folgendes gesendet: bei einem Absturz oder Fehler der Stacktrace, Art und Zeitpunkt des Fehlers, Gerätemodell, Betriebssystem- und App-Version, technischer Zustand des Geräts (z. B. Speicher, Speicherplatz, Bildschirmausrichtung), zufällige Installations-IDs (Crashlytics- und Firebase-Installations-ID) sowie, um die Absturzrate zu messen, der Zeitpunkt des Öffnens und die Verbindungsart. Ihr Name, Ihre E-Mail-Adresse oder Ihr Spielstand werden nicht hinzugefügt. Die Daten dienen nur dazu, Fehler zu finden und zu beheben, nicht der Werbung. Google verarbeitet sie in unserem Auftrag als Auftragsverarbeiter.</p>
+<p>Sie können Ihre Einwilligung jederzeit unter Einstellungen &gt; Absturzberichte widerrufen. Ab dann werden keine neuen Fehlerberichte gesendet, und auf dem Gerät wartende Berichte werden gelöscht; beim nächsten Öffnen des Spiels wird der Dienst nicht mehr gestartet. Der Widerruf berührt die Rechtmäßigkeit der bisherigen Verarbeitung nicht.</p>
 
 <h2>6. Einwilligung (Europäischer Wirtschaftsraum, Vereinigtes Königreich, Schweiz)</h2>
 <p>Im Europäischen Wirtschaftsraum, im Vereinigten Königreich und in der Schweiz zeigt die zertifizierte Einwilligungsverwaltung von Google (UMP) ein Einwilligungsformular, bevor eine Anzeige angefordert wird. Solange Sie nicht geantwortet haben, wird keine Werbung angefordert. Sie können Ihre Auswahl jederzeit im Spiel unter Einstellungen &gt; Werbeeinstellungen ändern oder widerrufen; der Widerruf wirkt ab der nächsten Anzeigenanfrage. In Regionen, in denen kein Einwilligungsformular erforderlich ist (z. B. Türkei), wird kein Formular angezeigt, und Werbung wird gemäß den Einstellungen von Google für diese Region ausgeliefert. Für weitere Einzelheiten schreiben Sie uns bitte.</p>
@@ -39,7 +41,7 @@
 <ul>
 <li><strong>Spielstand und Einstellungen:</strong> nur auf dem Gerät; wir verarbeiten sie nicht.</li>
 <li><strong>Werbeauslieferung, Messung und Betrugsvermeidung:</strong> Art. 6 Abs. 1 lit. f DSGVO (berechtigte Interessen) und Art. 5/2-f KVKK; für den Zugriff auf Geräteinformationen bzw. deren Speicherung im EWR/Vereinigten Königreich/in der Schweiz Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO; in Deutschland § 25 TDDDG) und, wo in der Türkei erforderlich, Ihre ausdrückliche Einwilligung.</li>
-<li><strong>Absturzberichte:</strong> berechtigtes Interesse an einer stabilen und sicheren App (Art. 6 Abs. 1 lit. f DSGVO, Art. 5/2-f KVKK).</li>
+<li><strong>Absturzberichte:</strong> Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO; in Deutschland § 25 Abs. 1 TDDDG; ausdrückliche Einwilligung nach Art. 5/1 KVKK).</li>
 <li><strong>Kauf:</strong> Abschluss und Erfüllung eines Vertrags (Art. 6 Abs. 1 lit. b DSGVO, Art. 5/2-c KVKK); Google Play verarbeitet die Zahlung in eigener Verantwortung.</li>
 </ul>
 
@@ -52,7 +54,7 @@
 <p>Wir verkaufen keine Daten und geben sie nicht zu anderen Zwecken als Werbung, Absturzberichten und Käufen an Dritte weiter.</p>
 
 <h2>10. Speicherdauer</h2>
-<p>Daten auf dem Gerät bleiben auf Ihrem Gerät, bis Sie sie löschen oder die App deinstallieren. Absturzberichte bewahrt Firebase etwa 90 Tage auf; auf eigenen Servern speichern wir nichts. Die Speicherdauer der von Google verarbeiteten Werbe- und Kaufdaten bestimmt Google.</p>
+<p>Daten auf dem Gerät bleiben auf Ihrem Gerät, bis Sie sie löschen oder die App deinstallieren. Absturzberichte bewahrt Firebase 90 Tage auf; auf eigenen Servern speichern wir nichts. Die Speicherdauer der von Google verarbeiteten Werbe- und Kaufdaten bestimmt Google.</p>
 
 <h2>11. Internationale Übermittlung</h2>
 <p>Google kann Daten in verschiedenen Ländern verarbeiten, darunter die Türkei, der Europäische Wirtschaftsraum und die USA. Die Übermittlungen stützen sich auf die von Google eingesetzten Garantien (z. B. das EU-US Data Privacy Framework und Standardvertragsklauseln). Absturzberichte können über Firebase auch auf Servern von Google im Ausland verarbeitet werden; darüber hinaus übermitteln wir selbst keine Daten ins Ausland.</p>
@@ -63,7 +65,7 @@
 <p>Beschwerdestellen: Türkische Datenschutzbehörde (<a href="https://www.kvkk.gov.tr/">kvkk.gov.tr</a>), Liste der Aufsichtsbehörden in der EU/im EWR (<a href="https://edpb.europa.eu/about-edpb/about-edpb/members_en">edpb.europa.eu</a>), britische Datenschutzbehörde ICO (<a href="https://ico.org.uk/">ico.org.uk</a>).</p>
 
 <h2>13. Kinder</h2>
-<p>Bereket Çiftliği richtet sich nicht an Kinder unter 13 Jahren, und wir erheben wissentlich keine personenbezogenen Daten von Personen unter 13 Jahren. Erfahren wir oder wird uns mitgeteilt, dass ein Kind unter 13 Jahren die App nutzt, liegt uns kein Datensatz vor, der das Kind identifiziert; Absturzberichte enthalten nur eine zufällige Installations-ID. Bei der Löschung unterstützen wir die Eltern. In einigen EU-Ländern (z. B. Deutschland) liegt das Einwilligungsalter für digitale Dienste bei 16 Jahren; wenn Sie unter 16 sind und das Gesetz die Zustimmung der Eltern verlangt, treffen Sie die Auswahl im Werbe-Einwilligungsformular bitte gemeinsam mit Ihren Eltern. Eltern können uns per E-Mail zu den Daten ihres Kindes kontaktieren.</p>
+<p>Bereket Çiftliği richtet sich nicht an Kinder unter 13 Jahren, und wir erheben wissentlich keine personenbezogenen Daten von Personen unter 13 Jahren. Erfahren wir oder wird uns mitgeteilt, dass ein Kind unter 13 Jahren die App nutzt, liegt uns kein Datensatz vor, der das Kind identifiziert; Absturzberichte enthalten nur eine zufällige Installations-ID. Bei der Löschung unterstützen wir die Eltern. In einigen EU-Ländern (z. B. Deutschland) liegt das Einwilligungsalter für digitale Dienste bei 16 Jahren; wenn Sie unter 16 sind und das Gesetz die Zustimmung der Eltern verlangt, treffen Sie die Auswahl im Werbe-Einwilligungsformular und bei der Frage zu Absturzberichten bitte gemeinsam mit Ihren Eltern. Eltern können uns per E-Mail zu den Daten ihres Kindes kontaktieren.</p>
 
 <h2>14. Sicherheit</h2>
 <p>Die Kommunikation für Werbung und Käufe erfolgt über verschlüsselte Verbindungen (TLS). Die App fordert nur die notwendigen Berechtigungen an und speichert Ihre Spieldaten ausschließlich auf Ihrem Gerät. Kein System ist völlig risikofrei; wir bemühen uns, das Risiko möglichst gering zu halten.</p>

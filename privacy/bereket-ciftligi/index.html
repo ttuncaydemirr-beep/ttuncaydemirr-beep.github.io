@@ -82,7 +82,7 @@
 <ul>
 <li>Bereket Çiftliği, 13 yaş ve üzeri oyuncular için hazırlanmış, kuşbakışı bir çiftlik yönetim oyunudur. 13 yaşın altındaki çocuklara yönelik değildir.</li>
 <li>Hesap, sohbet veya üyelik yoktur; adınız, e-postanız, konumunuz gibi bilgileri sormayız.</li>
-<li>Oyun ilerlemeniz yalnızca cihazınızda saklanır; sunucumuz yoktur. Oyun çökerse Google'ın çökme takip hizmeti (Firebase Crashlytics) bize teknik bir rapor iletir.</li>
+<li>Oyun ilerlemeniz yalnızca cihazınızda saklanır; sunucumuz yoktur. Yalnızca izin verirseniz, oyun çöktüğünde Google'ın çökme takip hizmeti (Firebase Crashlytics) bize teknik bir rapor iletir.</li>
 <li>Oyun ücretsizdir. Yalnızca <strong>ödüllü reklam</strong> vardır ve yalnızca siz düğmeye basarsanız gösterilir (ör. yakıt veya para yardımı için). Afiş (banner) veya oyunu kesen reklam yoktur; oyun reklamla hiç kesintiye uğramaz.</li>
 <li>İsteğe bağlı tek seferlik "Reklamları kaldır" satın alması vardır; ödemeyi Google Play alır.</li>
 </ul>
@@ -104,7 +104,9 @@
 <p>"Reklamları kaldır" satın almasından sonra ödüllü reklam adımı atlanır ve reklam gösterilmez; aynı yardım reklam izlemeden verilir.</p>
 
 <h2>5. Çökme raporları (Firebase Crashlytics)</h2>
-<p>Oyun çökerse veya bir hata oluşursa Google Firebase Crashlytics bir rapor gönderir: cihaz modeli, işletim sistemi ve uygulama sürümü, hata izi (stack trace), hata anındaki teknik uygulama durumu ve rastgele bir kurulum kimliği. Rapora adınız, e-postanız veya oyun kaydınız eklenmez. Raporları yalnızca hataları bulup düzeltmek için kullanırız; reklam için kullanılmaz. Bu işlemeye itiraz etmek için bize yazabilirsiniz. Uygulamayı kaldırıp yeniden kurunca kurulum kimliği yenilenir.</p>
+<p>Bu hizmet yalnızca <strong>izin verirseniz</strong> çalışır; hangi ülkede olduğunuz fark etmez. Oyun izni ikinci açılışınızdan itibaren bir kez sorar. İzin vermeden Firebase hiç başlatılmaz, kurulum kimliği oluşturulmaz ve veri gönderilmez; oyun aynı şekilde çalışır.</p>
+<p>İzin verirseniz şunlar gönderilir: çökme veya hata anında hata izi (stack trace), hatanın türü ve zamanı, cihaz modeli, işletim sistemi ve uygulama sürümü, teknik cihaz durumu (ör. bellek, depolama, ekran yönü), rastgele kurulum kimlikleri (Crashlytics ve Firebase kurulum kimliği) ve çökme oranını ölçmek için oyunun ne zaman açıldığı ile bağlantı türü. Adınız, e-postanız veya oyun kaydınız eklenmez. Veriler yalnızca hataları bulup düzeltmek için kullanılır; reklam için kullanılmaz. Google bu verileri bizim adımıza, veri işleyen olarak işler.</p>
+<p>İzninizi istediğiniz zaman Ayarlar &gt; Çökme raporları bölümünden geri çekebilirsiniz. O andan itibaren yeni hata raporu gönderilmez, cihazda bekleyen raporlar silinir; oyunu yeniden açtığınızda hizmet hiç başlatılmaz. Geri çekme, önceki işlemenin hukuka uygunluğunu etkilemez.</p>
 
 <h2>6. Onay (Avrupa Ekonomik Alanı, Birleşik Krallık, İsviçre)</h2>
 <p>Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'de, reklam istemeden önce Google'ın sertifikalı onay yönetimi yazılımı (UMP) bir onay formu gösterir. Siz yanıt vermeden reklam istenmez. Seçiminizi istediğiniz zaman oyunda Ayarlar &gt; Reklam tercihleri bölümünden değiştirebilir veya geri çekebilirsiniz; geri çekmeniz bir sonraki reklam isteğinden itibaren geçerli olur. Onay formunun gerekmediği bölgelerde (ör. Türkiye) form gösterilmez ve reklamlar Google'ın o bölgedeki ayarlarına göre sunulur. Çalışma şekli ve süreler hakkında ayrıntı için lütfen bize yazın.</p>
@@ -116,7 +118,7 @@
 <ul>
 <li><strong>Oyun kaydı ve ayarlar:</strong> yalnızca cihazda; biz işlemeyiz.</li>
 <li><strong>Reklam gösterimi, ölçüm ve sahtekârlık önleme:</strong> GDPR madde 6(1)(f) (meşru menfaat) ve KVKK madde 5/2-f; cihaz bilgisine erişim veya depolama için AEA/Birleşik Krallık/İsviçre'de onayınız (GDPR madde 6(1)(a); Almanya'da TDDDG madde 25) ve Türkiye'de gerekiyorsa açık rızanız.</li>
-<li><strong>Çökme raporları:</strong> uygulamanın kararlı ve güvenli çalışması için meşru menfaat (GDPR madde 6(1)(f), KVKK madde 5/2-f).</li>
+<li><strong>Çökme raporları:</strong> izniniz (GDPR madde 6(1)(a); Almanya'da TDDDG madde 25; KVKK madde 5/1 açık rıza).</li>
 <li><strong>Satın alma:</strong> sözleşmenin kurulması ve ifası (GDPR madde 6(1)(b), KVKK madde 5/2-c); Google Play ödemeyi kendi sorumluluğunda işler.</li>
 </ul>
 
@@ -129,7 +131,7 @@
 <p>Verileri reklam, çökme raporu ve satın alma dışında bir amaçla satmaz veya devretmeyiz.</p>
 
 <h2>10. Saklama süresi</h2>
-<p>Cihazdaki veriler siz silene veya uygulamayı kaldırana kadar cihazınızda kalır. Çökme raporlarını Firebase yaklaşık 90 gün saklar; kendi sunucumuzda kayıt tutmayız. Google'ın işlediği reklam ve satın alma verilerinin saklama süresini Google belirler.</p>
+<p>Cihazdaki veriler siz silene veya uygulamayı kaldırana kadar cihazınızda kalır. Çökme raporlarını Firebase 90 gün saklar; kendi sunucumuzda kayıt tutmayız. Google'ın işlediği reklam ve satın alma verilerinin saklama süresini Google belirler.</p>
 
 <h2>11. Yurt dışına aktarım</h2>
 <p>Google verileri Türkiye, Avrupa Ekonomik Alanı ve ABD dahil çeşitli ülkelerde işleyebilir. Aktarımlar Google'ın kullandığı güvenceler (ör. AB-ABD Veri Gizliliği Çerçevesi, standart sözleşme hükümleri) çerçevesinde yapılır. Çökme raporları Firebase üzerinden Google'ın yurt dışındaki sunucularında da işlenebilir; bunun dışında biz kendimiz yurt dışına veri aktarmayız.</p>
@@ -140,7 +142,7 @@
 <p>Başvuru adresleri: Kişisel Verileri Koruma Kurumu (<a href="https://www.kvkk.gov.tr/">kvkk.gov.tr</a>), AB/AEA denetim makamlarının listesi (<a href="https://edpb.europa.eu/about-edpb/about-edpb/members_en">edpb.europa.eu</a>), Birleşik Krallık Information Commissioner's Office (<a href="https://ico.org.uk/">ico.org.uk</a>).</p>
 
 <h2>13. Çocuklar</h2>
-<p>Bereket Çiftliği 13 yaş altındaki çocuklara yönelik değildir ve 13 yaşın altındaki kişilerden bilerek kişisel veri toplamayız. 13 yaşın altındaki bir çocuğun uygulamayı kullandığını fark eder veya bildirim alırsak, bizde çocuğu tanımlayan bir kayıt bulunmaz; çökme raporları yalnızca rastgele bir kurulum kimliği içerir. Silme için ebeveyne yardımcı oluruz. Bazı AB ülkelerinde (ör. Almanya) dijital hizmetlerde onay yaşı 16'dır; 16 yaşından küçükseniz ve yasa ebeveyn izni gerektiriyorsa, reklam onay formundaki seçimi ebeveyninizle birlikte yapın. Ebeveynler çocuklarının verileri hakkında bize e-posta ile ulaşabilir.</p>
+<p>Bereket Çiftliği 13 yaş altındaki çocuklara yönelik değildir ve 13 yaşın altındaki kişilerden bilerek kişisel veri toplamayız. 13 yaşın altındaki bir çocuğun uygulamayı kullandığını fark eder veya bildirim alırsak, bizde çocuğu tanımlayan bir kayıt bulunmaz; çökme raporları yalnızca rastgele bir kurulum kimliği içerir. Silme için ebeveyne yardımcı oluruz. Bazı AB ülkelerinde (ör. Almanya) dijital hizmetlerde onay yaşı 16'dır; 16 yaşından küçükseniz ve yasa ebeveyn izni gerektiriyorsa, reklam onay formundaki ve çökme raporu sorusundaki seçimi ebeveyninizle birlikte yapın. Ebeveynler çocuklarının verileri hakkında bize e-posta ile ulaşabilir.</p>
 
 <h2>14. Güvenlik</h2>
 <p>Reklam ve satın alma iletişimi şifreli bağlantı (TLS) üzerinden yapılır. Uygulama yalnızca gerekli izinleri ister ve oyun kaydınızı yalnızca cihazınızda tutar. Hiçbir sistem tamamen risksiz değildir; riski asgari düzeyde tutmaya çalışırız.</p>
@@ -160,7 +162,7 @@
 <ul>
 <li>Bereket Farm ("Bereket Çiftliği") is a top-down farm management game made for players aged 13 and over. It is not directed at children under 13.</li>
 <li>There are no accounts, chat or memberships; we do not ask for your name, email or location.</li>
-<li>Your game progress is stored only on your device; we operate no server. If the game crashes, Google's crash reporting service (Firebase Crashlytics) passes us a technical report.</li>
+<li>Your game progress is stored only on your device; we operate no server. Only if you allow it, Google's crash reporting service (Firebase Crashlytics) passes us a technical report when the game crashes.</li>
 <li>The game is free. There is only a <strong>rewarded ad</strong>, shown only if you tap a button (for example for fuel or money help). There are no banner or interrupting ads; the game is never interrupted by ads.</li>
 <li>There is an optional one-time "Remove ads" purchase; payment is handled by Google Play.</li>
 </ul>
@@ -182,7 +184,9 @@
 <p>After the "Remove ads" purchase the rewarded-ad step is skipped and no ads are shown; the same help is given without watching an ad.</p>
 
 <h2>5. Crash reports (Firebase Crashlytics)</h2>
-<p>If the game crashes or an error occurs, Google Firebase Crashlytics sends a report: device model, operating system and app version, stack trace, the technical state of the app at that moment and a random installation ID. Your name, email or saved game are not added to the report. We use the reports only to find and fix errors, never for advertising. You can write to us to object to this processing. Uninstalling and reinstalling the app gives you a new installation ID.</p>
+<p>This service only runs <strong>if you allow it</strong>, whatever country you are in. The game asks once, from the second time you open it. Without your permission Firebase is never started, no installation ID is created and nothing is sent; the game works just the same.</p>
+<p>If you allow it, the following is sent: at a crash or error the stack trace, the kind and time of the error, device model, operating system and app version, the technical state of the device (for example memory, storage, screen orientation), random installation IDs (Crashlytics and Firebase installation ID) and, to measure how often the game crashes, when the game was opened and the type of connection. Your name, email or saved game are not added. The data is used only to find and fix errors, never for advertising. Google processes it on our behalf as a processor.</p>
+<p>You can withdraw your consent at any time under Settings &gt; Crash reports. From then on no new error reports are sent and reports waiting on the device are deleted; the next time you open the game the service is not started at all. Withdrawal does not affect the lawfulness of earlier processing.</p>
 
 <h2>6. Consent (European Economic Area, United Kingdom, Switzerland)</h2>
 <p>In the European Economic Area, the United Kingdom and Switzerland, Google's certified consent management software (UMP) shows a consent form before any ad is requested. No ads are requested until you have answered. You can change or withdraw your choice at any time in the game under Settings &gt; Ad preferences; withdrawal takes effect from the next ad request. In regions where no consent form is required (for example Turkey), no form is shown and ads are served according to Google's settings for that region. For further details of how this works, please write to us.</p>
@@ -194,7 +198,7 @@
 <ul>
 <li><strong>Saved game and settings:</strong> on the device only; we do not process them.</li>
 <li><strong>Ad delivery, measurement and fraud prevention:</strong> Article 6(1)(f) GDPR (legitimate interests) and Article 5/2-f KVKK; for access to or storage of device information in the EEA/UK/Switzerland, your consent (Article 6(1)(a) GDPR; in Germany Section 25 TDDDG) and, where required in Turkey, your explicit consent.</li>
-<li><strong>Crash reports:</strong> legitimate interest in a stable and secure app (Article 6(1)(f) GDPR, Article 5/2-f KVKK).</li>
+<li><strong>Crash reports:</strong> your consent (Article 6(1)(a) GDPR; in Germany Section 25 TDDDG; explicit consent under Article 5/1 KVKK).</li>
 <li><strong>Purchase:</strong> conclusion and performance of a contract (Article 6(1)(b) GDPR, Article 5/2-c KVKK); Google Play processes the payment under its own responsibility.</li>
 </ul>
 
@@ -207,7 +211,7 @@
 <p>We do not sell or pass data to others for any purpose other than advertising, crash reports and purchases.</p>
 
 <h2>10. Retention</h2>
-<p>Data on the device stays on your device until you delete it or uninstall the app. Firebase keeps crash reports for about 90 days; we keep no records on servers of our own. The retention period of ad and purchase data processed by Google is determined by Google.</p>
+<p>Data on the device stays on your device until you delete it or uninstall the app. Firebase keeps crash reports for 90 days; we keep no records on servers of our own. The retention period of ad and purchase data processed by Google is determined by Google.</p>
 
 <h2>11. International transfers</h2>
 <p>Google may process data in various countries, including Turkey, the European Economic Area and the USA. Transfers rely on the safeguards used by Google (for example the EU-US Data Privacy Framework and standard contractual clauses). Crash reports may also be processed on Google's servers abroad through Firebase; apart from that we ourselves do not transfer data abroad.</p>
@@ -218,7 +222,7 @@
 <p>Where to complain: Turkish Personal Data Protection Authority (<a href="https://www.kvkk.gov.tr/">kvkk.gov.tr</a>), list of EU/EEA supervisory authorities (<a href="https://edpb.europa.eu/about-edpb/about-edpb/members_en">edpb.europa.eu</a>), UK Information Commissioner's Office (<a href="https://ico.org.uk/">ico.org.uk</a>).</p>
 
 <h2>13. Children</h2>
-<p>Bereket Farm is not directed at children under 13 and we do not knowingly collect personal data from anyone under 13. If we learn or are told that a child under 13 is using the app, we hold no record that identifies the child; crash reports contain only a random installation ID. We will help the parent with deletion. In some EU countries (for example Germany) the age of consent for digital services is 16; if you are under 16 and the law requires parental permission, please make the choice in the ad consent form together with your parent. Parents can reach us by email about their child's data.</p>
+<p>Bereket Farm is not directed at children under 13 and we do not knowingly collect personal data from anyone under 13. If we learn or are told that a child under 13 is using the app, we hold no record that identifies the child; crash reports contain only a random installation ID. We will help the parent with deletion. In some EU countries (for example Germany) the age of consent for digital services is 16; if you are under 16 and the law requires parental permission, please make the choice in the ad consent form and in the question about crash reports together with your parent. Parents can reach us by email about their child's data.</p>
 
 <h2>14. Security</h2>
 <p>Communication for ads and purchases uses encrypted connections (TLS). The app requests only the permissions it needs and keeps your saved game only on your device. No system is completely free of risk; we try to keep risk to a minimum.</p>
@@ -238,7 +242,7 @@
 <ul>
 <li>Bereket Çiftliği ist ein Farm-Management-Spiel aus der Vogelperspektive für Spielerinnen und Spieler ab 13 Jahren. Es richtet sich nicht an Kinder unter 13 Jahren.</li>
 <li>Es gibt keine Konten, keinen Chat und keine Mitgliedschaft; wir fragen nicht nach Ihrem Namen, Ihrer E-Mail-Adresse oder Ihrem Standort.</li>
-<li>Ihr Spielfortschritt wird ausschließlich auf Ihrem Gerät gespeichert; wir betreiben keinen Server. Stürzt das Spiel ab, übermittelt uns der Absturzdienst von Google (Firebase Crashlytics) einen technischen Bericht.</li>
+<li>Ihr Spielfortschritt wird ausschließlich auf Ihrem Gerät gespeichert; wir betreiben keinen Server. Nur wenn Sie es erlauben, übermittelt uns der Absturzdienst von Google (Firebase Crashlytics) bei einem Absturz einen technischen Bericht.</li>
 <li>Das Spiel ist kostenlos. Es gibt nur eine <strong>Belohnungsanzeige</strong>, die nur angezeigt wird, wenn Sie eine Schaltfläche antippen (z. B. für Treibstoff- oder Geldhilfe). Es gibt keine Banner und keine unterbrechende Werbung; das Spiel wird nie durch Werbung unterbrochen.</li>
 <li>Es gibt einen optionalen einmaligen Kauf "Werbung entfernen"; die Zahlung wickelt Google Play ab.</li>
 </ul>
@@ -260,7 +264,9 @@
 <p>Nach dem Kauf "Werbung entfernen" entfällt der Schritt mit der Belohnungsanzeige, und es wird keine Werbung angezeigt; dieselbe Hilfe wird ohne Ansehen einer Anzeige gewährt.</p>
 
 <h2>5. Absturzberichte (Firebase Crashlytics)</h2>
-<p>Stürzt das Spiel ab oder tritt ein Fehler auf, sendet Google Firebase Crashlytics einen Bericht: Gerätemodell, Betriebssystem- und App-Version, Stacktrace, technischer Zustand der App in diesem Moment und eine zufällige Installations-ID. Ihr Name, Ihre E-Mail-Adresse oder Ihr Spielstand werden dem Bericht nicht hinzugefügt. Wir nutzen die Berichte nur, um Fehler zu finden und zu beheben, nicht für Werbung. Sie können dieser Verarbeitung widersprechen, indem Sie uns schreiben. Nach Deinstallation und erneuter Installation erhalten Sie eine neue Installations-ID.</p>
+<p>Dieser Dienst läuft nur, <strong>wenn Sie es erlauben</strong>, unabhängig davon, in welchem Land Sie sind. Das Spiel fragt einmal, ab dem zweiten Öffnen. Ohne Ihre Erlaubnis wird Firebase nie gestartet, es wird keine Installations-ID erzeugt und nichts gesendet; das Spiel funktioniert genauso.</p>
+<p>Wenn Sie es erlauben, wird Folgendes gesendet: bei einem Absturz oder Fehler der Stacktrace, Art und Zeitpunkt des Fehlers, Gerätemodell, Betriebssystem- und App-Version, technischer Zustand des Geräts (z. B. Speicher, Speicherplatz, Bildschirmausrichtung), zufällige Installations-IDs (Crashlytics- und Firebase-Installations-ID) sowie, um die Absturzrate zu messen, der Zeitpunkt des Öffnens und die Verbindungsart. Ihr Name, Ihre E-Mail-Adresse oder Ihr Spielstand werden nicht hinzugefügt. Die Daten dienen nur dazu, Fehler zu finden und zu beheben, nicht der Werbung. Google verarbeitet sie in unserem Auftrag als Auftragsverarbeiter.</p>
+<p>Sie können Ihre Einwilligung jederzeit unter Einstellungen &gt; Absturzberichte widerrufen. Ab dann werden keine neuen Fehlerberichte gesendet, und auf dem Gerät wartende Berichte werden gelöscht; beim nächsten Öffnen des Spiels wird der Dienst nicht mehr gestartet. Der Widerruf berührt die Rechtmäßigkeit der bisherigen Verarbeitung nicht.</p>
 
 <h2>6. Einwilligung (Europäischer Wirtschaftsraum, Vereinigtes Königreich, Schweiz)</h2>
 <p>Im Europäischen Wirtschaftsraum, im Vereinigten Königreich und in der Schweiz zeigt die zertifizierte Einwilligungsverwaltung von Google (UMP) ein Einwilligungsformular, bevor eine Anzeige angefordert wird. Solange Sie nicht geantwortet haben, wird keine Werbung angefordert. Sie können Ihre Auswahl jederzeit im Spiel unter Einstellungen &gt; Werbeeinstellungen ändern oder widerrufen; der Widerruf wirkt ab der nächsten Anzeigenanfrage. In Regionen, in denen kein Einwilligungsformular erforderlich ist (z. B. Türkei), wird kein Formular angezeigt, und Werbung wird gemäß den Einstellungen von Google für diese Region ausgeliefert. Für weitere Einzelheiten schreiben Sie uns bitte.</p>
@@ -272,7 +278,7 @@
 <ul>
 <li><strong>Spielstand und Einstellungen:</strong> nur auf dem Gerät; wir verarbeiten sie nicht.</li>
 <li><strong>Werbeauslieferung, Messung und Betrugsvermeidung:</strong> Art. 6 Abs. 1 lit. f DSGVO (berechtigte Interessen) und Art. 5/2-f KVKK; für den Zugriff auf Geräteinformationen bzw. deren Speicherung im EWR/Vereinigten Königreich/in der Schweiz Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO; in Deutschland § 25 TDDDG) und, wo in der Türkei erforderlich, Ihre ausdrückliche Einwilligung.</li>
-<li><strong>Absturzberichte:</strong> berechtigtes Interesse an einer stabilen und sicheren App (Art. 6 Abs. 1 lit. f DSGVO, Art. 5/2-f KVKK).</li>
+<li><strong>Absturzberichte:</strong> Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO; in Deutschland § 25 Abs. 1 TDDDG; ausdrückliche Einwilligung nach Art. 5/1 KVKK).</li>
 <li><strong>Kauf:</strong> Abschluss und Erfüllung eines Vertrags (Art. 6 Abs. 1 lit. b DSGVO, Art. 5/2-c KVKK); Google Play verarbeitet die Zahlung in eigener Verantwortung.</li>
 </ul>
 
@@ -285,7 +291,7 @@
 <p>Wir verkaufen keine Daten und geben sie nicht zu anderen Zwecken als Werbung, Absturzberichten und Käufen an Dritte weiter.</p>
 
 <h2>10. Speicherdauer</h2>
-<p>Daten auf dem Gerät bleiben auf Ihrem Gerät, bis Sie sie löschen oder die App deinstallieren. Absturzberichte bewahrt Firebase etwa 90 Tage auf; auf eigenen Servern speichern wir nichts. Die Speicherdauer der von Google verarbeiteten Werbe- und Kaufdaten bestimmt Google.</p>
+<p>Daten auf dem Gerät bleiben auf Ihrem Gerät, bis Sie sie löschen oder die App deinstallieren. Absturzberichte bewahrt Firebase 90 Tage auf; auf eigenen Servern speichern wir nichts. Die Speicherdauer der von Google verarbeiteten Werbe- und Kaufdaten bestimmt Google.</p>
 
 <h2>11. Internationale Übermittlung</h2>
 <p>Google kann Daten in verschiedenen Ländern verarbeiten, darunter die Türkei, der Europäische Wirtschaftsraum und die USA. Die Übermittlungen stützen sich auf die von Google eingesetzten Garantien (z. B. das EU-US Data Privacy Framework und Standardvertragsklauseln). Absturzberichte können über Firebase auch auf Servern von Google im Ausland verarbeitet werden; darüber hinaus übermitteln wir selbst keine Daten ins Ausland.</p>
@@ -296,7 +302,7 @@
 <p>Beschwerdestellen: Türkische Datenschutzbehörde (<a href="https://www.kvkk.gov.tr/">kvkk.gov.tr</a>), Liste der Aufsichtsbehörden in der EU/im EWR (<a href="https://edpb.europa.eu/about-edpb/about-edpb/members_en">edpb.europa.eu</a>), britische Datenschutzbehörde ICO (<a href="https://ico.org.uk/">ico.org.uk</a>).</p>
 
 <h2>13. Kinder</h2>
-<p>Bereket Çiftliği richtet sich nicht an Kinder unter 13 Jahren, und wir erheben wissentlich keine personenbezogenen Daten von Personen unter 13 Jahren. Erfahren wir oder wird uns mitgeteilt, dass ein Kind unter 13 Jahren die App nutzt, liegt uns kein Datensatz vor, der das Kind identifiziert; Absturzberichte enthalten nur eine zufällige Installations-ID. Bei der Löschung unterstützen wir die Eltern. In einigen EU-Ländern (z. B. Deutschland) liegt das Einwilligungsalter für digitale Dienste bei 16 Jahren; wenn Sie unter 16 sind und das Gesetz die Zustimmung der Eltern verlangt, treffen Sie die Auswahl im Werbe-Einwilligungsformular bitte gemeinsam mit Ihren Eltern. Eltern können uns per E-Mail zu den Daten ihres Kindes kontaktieren.</p>
+<p>Bereket Çiftliği richtet sich nicht an Kinder unter 13 Jahren, und wir erheben wissentlich keine personenbezogenen Daten von Personen unter 13 Jahren. Erfahren wir oder wird uns mitgeteilt, dass ein Kind unter 13 Jahren die App nutzt, liegt uns kein Datensatz vor, der das Kind identifiziert; Absturzberichte enthalten nur eine zufällige Installations-ID. Bei der Löschung unterstützen wir die Eltern. In einigen EU-Ländern (z. B. Deutschland) liegt das Einwilligungsalter für digitale Dienste bei 16 Jahren; wenn Sie unter 16 sind und das Gesetz die Zustimmung der Eltern verlangt, treffen Sie die Auswahl im Werbe-Einwilligungsformular und bei der Frage zu Absturzberichten bitte gemeinsam mit Ihren Eltern. Eltern können uns per E-Mail zu den Daten ihres Kindes kontaktieren.</p>
 
 <h2>14. Sicherheit</h2>
 <p>Die Kommunikation für Werbung und Käufe erfolgt über verschlüsselte Verbindungen (TLS). Die App fordert nur die notwendigen Berechtigungen an und speichert Ihre Spieldaten ausschließlich auf Ihrem Gerät. Kein System ist völlig risikofrei; wir bemühen uns, das Risiko möglichst gering zu halten.</p>
@@ -316,7 +322,7 @@
 <ul>
 <li>بيريكت تشيفتليغي (Bereket Çiftliği) لعبة لإدارة مزرعة من منظور علوي، مخصصة للاعبين من عمر 13 سنة فأكثر. وهي غير موجّهة للأطفال دون 13 سنة.</li>
 <li>لا توجد حسابات ولا دردشة ولا عضويات؛ ولا نطلب اسمك أو بريدك الإلكتروني أو موقعك.</li>
-<li>يُحفظ تقدّمك في اللعبة على جهازك فقط؛ فنحن لا نشغّل أي خادم. وإذا تعطّلت اللعبة تنقل إلينا خدمة تقارير الأعطال من Google ‏(Firebase Crashlytics) تقريرًا تقنيًا.</li>
+<li>يُحفظ تقدّمك في اللعبة على جهازك فقط؛ فنحن لا نشغّل أي خادم. ولا تنقل إلينا خدمة تقارير الأعطال من Google ‏(Firebase Crashlytics) تقريرًا تقنيًا عند تعطل اللعبة إلا إذا سمحت بذلك.</li>
 <li>اللعبة مجانية. يوجد فقط <strong>إعلان مكافئ</strong> لا يُعرض إلا إذا ضغطتَ على زر (مثلًا للحصول على مساعدة في الوقود أو المال). لا توجد إعلانات بانر ولا إعلانات مقاطِعة؛ ولا تتعطّل اللعبة أبدًا بسبب الإعلانات.</li>
 <li>يوجد شراء اختياري لمرة واحدة بعنوان "إزالة الإعلانات"؛ وتتولى Google Play عملية الدفع.</li>
 </ul>
@@ -338,7 +344,9 @@
 <p>بعد شراء "إزالة الإعلانات" تُتخطى خطوة الإعلان المكافئ ولا تُعرض أي إعلانات؛ وتُمنح المساعدة نفسها دون مشاهدة إعلان.</p>
 
 <h2>5. تقارير الأعطال (Firebase Crashlytics)</h2>
-<p>إذا تعطّلت اللعبة أو حدث خطأ، يرسل Google Firebase Crashlytics تقريرًا يتضمن: طراز الجهاز، وإصدار نظام التشغيل والتطبيق، وتتبّع الأخطاء (stack trace)، والحالة التقنية للتطبيق في تلك اللحظة، ومعرّف تثبيت عشوائيًا. ولا يُضاف إلى التقرير اسمك أو بريدك الإلكتروني أو تقدّمك المحفوظ. ونستخدم التقارير للعثور على الأخطاء وإصلاحها فقط، وليس للإعلانات. ويمكنك مراسلتنا للاعتراض على هذه المعالجة. وعند إزالة التطبيق وإعادة تثبيته يتغير معرّف التثبيت.</p>
+<p>لا تعمل هذه الخدمة إلا <strong>إذا سمحت بذلك</strong>، أيًا كان البلد الذي أنت فيه. تسأل اللعبة مرة واحدة ابتداءً من ثاني مرة تفتحها فيها. ومن دون إذنك لا يُشغَّل Firebase أبدًا ولا يُنشأ معرّف تثبيت ولا يُرسل شيء، وتعمل اللعبة بالطريقة نفسها.</p>
+<p>إذا سمحت بذلك يُرسل ما يلي: عند التعطل أو الخطأ تتبّع الأخطاء (stack trace) ونوع الخطأ ووقته، وطراز الجهاز، وإصدار نظام التشغيل والتطبيق، والحالة التقنية للجهاز (مثل الذاكرة ومساحة التخزين واتجاه الشاشة)، ومعرّفات تثبيت عشوائية (معرّف تثبيت Crashlytics ومعرّف تثبيت Firebase)، ولقياس معدل الأعطال وقت فتح اللعبة ونوع الاتصال. لا يُضاف اسمك أو بريدك الإلكتروني أو تقدّمك المحفوظ. تُستخدم البيانات للعثور على الأخطاء وإصلاحها فقط، وليس للإعلانات. وتعالجها Google نيابةً عنا بصفتها جهة معالجة.</p>
+<p>يمكنك سحب موافقتك في أي وقت من الإعدادات &gt; تقارير الأعطال. ومنذ ذلك الحين لا تُرسل تقارير أخطاء جديدة، وتُحذف التقارير المنتظرة على الجهاز، ولا تُشغَّل الخدمة إطلاقًا عند فتح اللعبة في المرة التالية. ولا يؤثر السحب في مشروعية المعالجة السابقة.</p>
 
 <h2>6. الموافقة (المنطقة الاقتصادية الأوروبية والمملكة المتحدة وسويسرا)</h2>
 <p>في المنطقة الاقتصادية الأوروبية والمملكة المتحدة وسويسرا يعرض برنامج إدارة الموافقة المعتمد من Google (UMP) نموذج موافقة قبل طلب أي إعلان. ولا يُطلب أي إعلان إلى أن تجيب. ويمكنك تغيير اختيارك أو سحبه في أي وقت من داخل اللعبة عبر الإعدادات &gt; تفضيلات الإعلانات؛ ويسري السحب اعتبارًا من طلب الإعلان التالي. وفي المناطق التي لا يلزم فيها نموذج موافقة (مثل تركيا) لا يظهر نموذج وتُعرض الإعلانات وفق إعدادات Google لتلك المنطقة. وللمزيد من التفاصيل حول آلية العمل يرجى مراسلتنا.</p>
@@ -350,7 +358,7 @@
 <ul>
 <li><strong>اللعبة المحفوظة والإعدادات:</strong> على الجهاز فقط؛ ولا نعالجها.</li>
 <li><strong>عرض الإعلانات وقياسها ومنع الاحتيال:</strong> المادة 6(1)(f) من GDPR (المصالح المشروعة) والمادة 5/2-f من KVKK؛ وللوصول إلى معلومات الجهاز أو تخزينها في المنطقة الاقتصادية الأوروبية/المملكة المتحدة/سويسرا: موافقتك (المادة 6(1)(a) من GDPR؛ وفي ألمانيا المادة 25 من TDDDG)، وفي تركيا موافقتك الصريحة حيثما لزم.</li>
-<li><strong>تقارير الأعطال:</strong> المصلحة المشروعة في تطبيق مستقر وآمن (المادة 6(1)(f) من GDPR والمادة 5/2-f من KVKK).</li>
+<li><strong>تقارير الأعطال:</strong> موافقتك (المادة 6(1)(a) من GDPR؛ وفي ألمانيا المادة 25 من TDDDG؛ والموافقة الصريحة وفق المادة 5/1 من KVKK).</li>
 <li><strong>الشراء:</strong> إبرام العقد وتنفيذه (المادة 6(1)(b) من GDPR والمادة 5/2-c من KVKK)؛ وتعالج Google Play الدفع على مسؤوليتها الخاصة.</li>
 </ul>
 
@@ -363,7 +371,7 @@
 <p>لا نبيع البيانات ولا نمررها إلى الغير لأي غرض غير الإعلانات وتقارير الأعطال والمشتريات.</p>
 
 <h2>10. مدة الاحتفاظ</h2>
-<p>تبقى البيانات الموجودة على الجهاز على جهازك إلى أن تحذفها أو تزيل التطبيق. ويحتفظ Firebase بتقارير الأعطال نحو 90 يومًا؛ ولا نحتفظ بأي سجلات على خوادم خاصة بنا. وتحدّد Google مدة الاحتفاظ ببيانات الإعلانات والشراء التي تعالجها.</p>
+<p>تبقى البيانات الموجودة على الجهاز على جهازك إلى أن تحذفها أو تزيل التطبيق. ويحتفظ Firebase بتقارير الأعطال 90 يومًا؛ ولا نحتفظ بأي سجلات على خوادم خاصة بنا. وتحدّد Google مدة الاحتفاظ ببيانات الإعلانات والشراء التي تعالجها.</p>
 
 <h2>11. النقل الدولي</h2>
 <p>قد تعالج Google البيانات في دول مختلفة، منها تركيا والمنطقة الاقتصادية الأوروبية والولايات المتحدة. وتستند عمليات النقل إلى الضمانات التي تستخدمها Google (مثل إطار خصوصية البيانات بين الاتحاد الأوروبي والولايات المتحدة والبنود التعاقدية القياسية). وقد تُعالَج تقارير الأعطال عبر Firebase على خوادم Google في الخارج أيضًا؛ وفيما عدا ذلك لا ننقل نحن أي بيانات إلى الخارج.</p>
@@ -374,7 +382,7 @@
 <p>جهات تقديم الشكاوى: هيئة حماية البيانات الشخصية التركية (<a href="https://www.kvkk.gov.tr/">kvkk.gov.tr</a>)، وقائمة سلطات الرقابة في الاتحاد الأوروبي/المنطقة الاقتصادية الأوروبية (<a href="https://edpb.europa.eu/about-edpb/about-edpb/members_en">edpb.europa.eu</a>)، ومكتب مفوّض المعلومات في المملكة المتحدة (<a href="https://ico.org.uk/">ico.org.uk</a>).</p>
 
 <h2>13. الأطفال</h2>
-<p>بيريكت تشيفتليغي غير موجّهة للأطفال دون 13 سنة، ولا نجمع عن علم بيانات شخصية من أي شخص دون 13 سنة. وإذا علمنا أو أُبلغنا بأن طفلًا دون 13 سنة يستخدم التطبيق، فليس لدينا سجل يحدّد هوية الطفل؛ ولا تتضمن تقارير الأعطال إلا معرّف تثبيت عشوائيًا. وسنساعد الوالد أو الوالدة في الحذف. وفي بعض دول الاتحاد الأوروبي (مثل ألمانيا) يبلغ سن الموافقة للخدمات الرقمية 16 سنة؛ فإذا كنت دون 16 سنة وكان القانون يشترط إذن الوالدين، فيرجى إجراء الاختيار في نموذج موافقة الإعلانات مع والديك. ويمكن للآباء التواصل معنا بالبريد الإلكتروني بشأن بيانات أطفالهم.</p>
+<p>بيريكت تشيفتليغي غير موجّهة للأطفال دون 13 سنة، ولا نجمع عن علم بيانات شخصية من أي شخص دون 13 سنة. وإذا علمنا أو أُبلغنا بأن طفلًا دون 13 سنة يستخدم التطبيق، فليس لدينا سجل يحدّد هوية الطفل؛ ولا تتضمن تقارير الأعطال إلا معرّف تثبيت عشوائيًا. وسنساعد الوالد أو الوالدة في الحذف. وفي بعض دول الاتحاد الأوروبي (مثل ألمانيا) يبلغ سن الموافقة للخدمات الرقمية 16 سنة؛ فإذا كنت دون 16 سنة وكان القانون يشترط إذن الوالدين، فيرجى إجراء الاختيار في نموذج موافقة الإعلانات وفي سؤال تقارير الأعطال مع والديك. ويمكن للآباء التواصل معنا بالبريد الإلكتروني بشأن بيانات أطفالهم.</p>
 
 <h2>14. الأمان</h2>
 <p>تتم الاتصالات الخاصة بالإعلانات والمشتريات عبر اتصالات مشفّرة (TLS). ويطلب التطبيق الأذونات اللازمة فقط ويحتفظ ببيانات لعبتك على جهازك فقط. لا يوجد نظام خالٍ تمامًا من المخاطر؛ ونسعى إلى إبقاء المخاطر عند أدنى مستوى.</p>
