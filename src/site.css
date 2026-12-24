@@ -228,7 +228,7 @@ section[id],article[id]{scroll-margin-top:1rem}
 .tier::before{content:"";flex:none;border-radius:5px;border:2px solid var(--t1);background:var(--t1)}
 .tier.is-testing::before{background:linear-gradient(var(--t1) 50%,transparent 50%)}
 .tier.is-soon::before{background:none;border-style:dashed}
-.v-group a{min-width:0}.v-name{max-width:100%;overflow-wrap:anywhere}
+.v-group a{min-width:0}.v-group:not(.is-web) .v-name{margin-inline:-.45rem}
 @media (min-width:481px){.v-stat .line+.line::before{content:"·"}}
 .tier{font-size:1.5rem;margin:2.8rem 0 1.1rem}.tier::before{width:20px;height:20px}
 
@@ -281,3 +281,4 @@ section[id],article[id]{scroll-margin-top:1rem}
 @media (min-width:380px) and (max-width:600px){.feature .play{flex:none;white-space:nowrap}}
 @media (max-width:379px){.feature .actions{flex-wrap:wrap;gap:.3rem 1rem}}
 @media (max-width:600px){.feature .actions{flex-wrap:wrap}.feature .link{flex:1 1 4.5rem;min-width:min-content}}
+@media (max-width:379px){.v-group:not(.is-web) a{font-size:.7rem}}
