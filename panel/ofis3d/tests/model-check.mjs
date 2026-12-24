@@ -33,6 +33,17 @@ frames(20);console.log('Initial scene',JSON.stringify(api.state));
 assert(api.state.revision==='160','revision');assert(api.state.frame>0,'frame loop');
 assert(api.state.staticBatches>0&&api.state.staticInstances>100,'batch');
 assert(mod.actors.filter(a=>a.role==='ceo').length===1,'exactly one CEO figure');
+const women=mod.actors.filter(a=>a.role!=='ceo');
+assert(women.every(a=>a.wardrobe==='skirt'&&['long','bun'].includes(a.hairStyle)),'all non-CEO figures have skirt + long hair or bun');
+assert(mod.actors.every(a=>a.height/a.headHeight>6.8&&a.height/a.headHeight<7.4),'adult height/head ratio');
+const {Box3,Vector3}=await import(pathToFileURL(base+'/vendor/three.module.min.js').href);
+for(const a of mod.actors){const bounds=new Box3().setFromObject(a.object),size=bounds.getSize(new Vector3());assert(size.y>1.55&&size.y<1.80,'physical adult mesh height '+a.object.name+': '+size.y);}
+assert(mod.actors.find(a=>a.object.name==='Koridor çalışanı 2')?.hairStyle==='long','green corridor figure long hair');
+const roof=mod.world.getObjectByName('Cam çatı ve açık meşe kirişler');
+assert(roof,'roof group');
+const roofPanes=roof.children.filter(o=>o.name==='Cam çatı paneli');
+assert(roofPanes.length===10&&roofPanes.every(o=>o.material.transparent&&!o.castShadow),'ten transparent roof panels');
+assert(mod.camera.position.toArray().every(Number.isFinite),'finite camera after roof changes');
 assert(mod.actors.some(a=>a.object.name==='Sarışın sekreter'),'blonde secretary');
 assert(mod.flags.length===3,'flags');
 assert(mod.rooms.length===8,'required scope');
@@ -46,7 +57,7 @@ events[1].onclick();assert(api.state.data.zarfla.sales===3&&mod.courier.object.v
 events[2].onclick();assert(api.state.data.arrowtile.installs===749&&api.state.activeEvents.includes('install'),'install');frames(60);assert(!mod.visitor.object.visible,'visitor finish');
 events[3].onclick();assert(api.state.data.zarfla.crashes===1&&mod.warningSign.visible,'crash');frames(70);assert(!mod.warningSign.visible&&!mod.technician.object.visible,'crash finish');
 map['#reset'].onclick();frames(8);assert(api.state.totals.installs===1324&&api.state.totals.sales===8&&api.state.totals.crashes===0,'reset');assert(api.state.activeEvents.length===0,'reset events');
-map['#scene'].clientWidth=408;map['#scene'].clientHeight=450;resizeCB();api.selectRoom('overview',true);frames(2);assert(mod.camera.aspect===408/450,'mobile aspect');assert(mod.camera.fov===76,'mobile fov');
+map['#scene'].clientWidth=408;map['#scene'].clientHeight=576;resizeCB();api.selectRoom('overview',true);frames(2);assert(mod.camera.aspect===408/576,'mobile aspect');assert(mod.camera.fov===76,'mobile fov');
 map['#motion'].onclick();assert(api.state.paused,'pause');api.selectRoom('miyo');assert(api.state.selected==='miyo','pause room');map['#motion'].onclick();assert(!api.state.paused,'resume');api.selectRoom('overview',true);frames(2);
-console.log('PASS: required rooms; human role; flags; eight room selection; 3 light modes; all 4 event counts and completion; reset; mobile camera; pause/resume; instancing. Real WebGL rendering and browser UI not tested.');
+console.log('PASS: required rooms; human role, adult proportion, wardrobe and roof panes; flags; eight room selection; 3 light modes; all 4 event counts and completion; reset; mobile camera; pause/resume; instancing. Real WebGL rendering and browser UI not tested.');
 console.log('Geometry counts, simulated renderer only',JSON.stringify(api.state));

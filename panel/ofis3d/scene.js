@@ -28,7 +28,7 @@ function refresh(){const total=totals();$('#all-installs').textContent=money(tot
 function announce(s){const feed=$('#feed');feed.replaceChildren(Object.assign(document.createElement('span'),{className:'feed-dot'}),document.createTextNode(' '+s))}
 const targetPos=new T.Vector3(),targetLook=new T.Vector3(),look=new T.Vector3(),pointer=new T.Vector2();
 function cameraPose(id){const compact=host.clientWidth<550;
- if(id==='overview')return [[0,compact?2.58:2.64,6.50],[0,1.64,-5.6],compact?76:71];
+ if(id==='overview')return [[0,compact?2.58:2.64,6.50],[0,1.88,-5.6],compact?76:71];
  const r=byId[id];
  if(id==='secretary')return [[0,2.25,-1.8],[0,1.45,-6.05],compact?65:55];
  if(id==='ceo')return [[0,2.35,-6.7],[0,1.45,-10.4],compact?65:55];
@@ -67,18 +67,69 @@ function chair(x,z,rot=0,color=0x746356,p=world){const g=group(x,0,z,p);g.rotati
 function monitor(x,y,z,p){box(x,y,z,.58,.35,.035,dark,p);box(x,y,z+.021,.535,.30,.014,mat(0x53594e,.42),p,false);box(x-.095,y+.07,z+.031,.25,.025,.008,mat(0xd3ae76),p,false);box(x-.035,y-.015,z+.033,.36,.018,.008,mat(0xa7b398),p,false);box(x,y-.24,z,.04,.15,.04,frameMat,p);box(x,y-.31,z,.27,.025,.17,frameMat,p)}
 function desk(x,z,rot=0,wide=1.5,p=world){const g=group(x,0,z,p);g.rotation.y=rot;box(0,.77,0,wide,.075,.77,wood,g);for(const k of [-1,1])box(k*(wide/2-.09),.385,0,.067,.75,.58,frameMat,g);box(0,.12,-.2,wide-.15,.06,.06,frameMat,g);monitor(-wide*.16,1.11,-.18,g);box(.22,.82,.06,.38,.018,.16,dark,g);box(.50,.82,.10,.10,.02,.14,cream,g);cyl(.44,.91,-.20,.055,.19,mat(0xb7a695),g);chair(0,.65,0,0x807467,g);return g}
 function sofa(x,z,rot=0,p=world){const g=group(x,0,z,p);g.rotation.y=rot;const m=mat(0x9c8773);box(0,.29,0,1.55,.32,.63,m,g);box(0,.70,-.25,1.55,.56,.19,m,g);for(const k of [-1,1]){box(k*.72,.55,0,.16,.38,.65,m,g);box(k*.38,.49,.015,.67,.14,.48,mat(0xb29c85),g);box(k*.62,.10,.20,.07,.17,.08,dark,g)}}
-function person(name,x,z,role='woman',hair=0x3f281e,coat=0x65504d,skin=0xc48f76,p=world){const g=group(x,0,z,p);g.name=name;const mSkin=mat(skin),mCoat=mat(coat),mHair=mat(hair),mLeg=mat(role==='ceo'?0x34322e:0x60574f),mShoe=mat(0x39302c);
- const head=sphere(0,1.52,0,.115,.145,.105,mSkin,g);sphere(0,1.625,-.015,.119,.092,.116,mHair,g);sphere(0,1.52,-.07,.119,.141,.072,mHair,g);if(role!=='ceo'){sphere(0,1.41,-.075,.125,.17,.065,mHair,g);sphere(.095,1.50,-.003,.030,.13,.06,mHair,g);sphere(-.095,1.50,-.003,.030,.13,.06,mHair,g)}
- cyl(0,1.335,0,.049,.12,mSkin,g);const torso=sphere(0,1.05,0,.193,.29,.105,mCoat,g);sphere(0,.829,0,.167,.12,.098,mCoat,g);
- // Small shirt collar in front, individually modelled hands/legs.
- const collar=box(0,1.21,.10,.102,.105,.015,cream,g,false);collar.rotation.z=.07;
- const legL=group(-.081,.81,0,g),legR=group(.081,.81,0,g);
- for(const leg of [legL,legR]){sphere(0,-.20,0,.073,.24,.074,mLeg,leg);sphere(0,-.52,0,.055,.22,.057,mLeg,leg);box(0,-.755,.032,.123,.09,.23,mShoe,leg)}
- const armL=group(-.21,1.27,0,g),armR=group(.21,1.27,0,g);
- for(const arm of [armL,armR]){sphere(0,-.13,0,.065,.18,.062,mCoat,arm);sphere(0,-.36,0,.047,.13,.048,mCoat,arm);sphere(0,-.49,0,.048,.072,.042,mSkin,arm)}
- armL.rotation.z=-.12;armR.rotation.z=.12;
- const rec={object:g,legL,legR,armL,armR,baseX:x,baseZ:z,role};actors.push(rec);return rec}
-function poseWalk(a,phase,amp=1){a.legL.rotation.x=Math.sin(phase)*.4*amp;a.legR.rotation.x=-Math.sin(phase)*.4*amp;a.armL.rotation.x=-Math.sin(phase)*.29*amp;a.armR.rotation.x=Math.sin(phase)*.29*amp}
+// Approximate adult proportions in metres; keep the single CEO figure distinct.
+const adultProfile=Object.freeze({height:1.69,headHeight:.235,shoulderY:1.30,hipY:.86});
+const skirtGeo=new T.CylinderGeometry(.108,.168,1,16,1,false);
+const taperedLimbGeo=new T.CylinderGeometry(.045,.035,1,12);
+const upperLimbGeo=new T.CylinderGeometry(.052,.042,1,12);
+// Reduce character draw calls without freezing animated limbs: only merge repeated
+// meshes within a single joint, never across separately animated groups.
+function batchActorParts(joint){
+ const bins=new Map();
+ for(const o of joint.children){if(!o.isMesh||o.material.transparent)continue;
+  const key=o.geometry.uuid+'|'+o.material.uuid+'|'+o.castShadow+'|'+o.receiveShadow;
+  if(!bins.has(key))bins.set(key,[]);bins.get(key).push(o)}
+ for(const list of bins.values()){
+  if(list.length<2)continue;
+  const sample=list[0],inst=new T.InstancedMesh(sample.geometry,sample.material,list.length);
+  inst.castShadow=sample.castShadow;inst.receiveShadow=sample.receiveShadow;inst.name=list.map(o=>o.name).filter(Boolean).join(' · ')||'Figür parçaları';
+  list.forEach((o,i)=>{o.updateMatrix();inst.setMatrixAt(i,o.matrix);o.removeFromParent()});
+  inst.instanceMatrix.needsUpdate=true;inst.computeBoundingSphere();joint.add(inst);
+ }
+}
+function person(name,x,z,role='woman',hair=0x3f281e,coat=0x65504d,skin=0xc48f76,p=world,appearance={}){
+ const g=group(x,0,z,p);g.name=name;const woman=role!=='ceo',hairStyle=woman?(appearance.hairStyle||(['long','bun','long'][actors.length%3])):'short';
+ const mSkin=mat(skin,.81),mCoat=mat(coat),mHair=mat(hair),mSkirt=mat(appearance.skirtColor??0x554c48),mLeg=woman?mSkin:mat(0x34322e),mShoe=mat(0x39302c),mEye=mat(0x422c29);
+ // Narrow oval head: ~1/7 of adult body height, lightly indicated facial features.
+ const head=sphere(0,1.555,0,.083,.113,.078,mSkin,g);head.name='Yetişkin baş oranı';
+ sphere(0,1.627,-.016,.088,.063,.087,mHair,g);sphere(0,1.554,-.054,.085,.105,.042,mHair,g);
+ for(const side of [-1,1]){sphere(side*.077,1.55,-.002,.013,.025,.014,mSkin,g);sphere(side*.029,1.568,.072,.009,.006,.004,mEye,g)}
+ sphere(0,1.548,.076,.013,.019,.014,mSkin,g);sphere(0,1.519,.068,.019,.004,.006,mat(0x965e57),g,false);
+ if(woman){
+   if(hairStyle==='long'){
+     const back=sphere(0,1.438,-.072,.094,.213,.064,mHair,g);back.name='Omuz altı saç';
+     for(const side of [-1,1]){const lock=sphere(side*.076,1.445,-.013,.025,.165,.040,mHair,g);lock.rotation.z=side*.06}
+   }else{const bun=sphere(0,1.615,-.101,.061,.057,.058,mHair,g);bun.name='Topuz';for(const side of [-1,1])sphere(side*.076,1.535,-.024,.025,.091,.035,mHair,g)}
+ }
+ cyl(0,1.416,0,.040,.087,mSkin,g);
+ sphere(0,1.135,0,woman?.153:.174,.248,.085,mCoat,g);
+ sphere(0,.978,0,woman?.115:.145,.13,.076,mCoat,g);
+ if(woman){
+   // Knee-length tailored skirt/dress and slim calves; visible at distance too.
+   const skirt=mesh(skirtGeo,mSkirt,0,.743,0,1,.43,.80,g);skirt.name='Diz boyu etek';
+   box(0,.964,0,.221,.035,.151,mat(0x594a41),g,false);
+ }else sphere(0,.883,0,.149,.098,.082,mLeg,g);
+ // Collar, not a large badge. Slimmer shoulders and hands.
+ const collar=box(0,1.296,.071,.079,.064,.012,cream,g,false);collar.rotation.z=.07;
+ const legL=group(-.069,.86,0,g),legR=group(.069,.86,0,g);
+ for(const leg of [legL,legR]){
+   mesh(upperLimbGeo,mLeg,0,-.207,0,1,.414,1,leg);
+   sphere(0,-.415,0,.043,.057,.042,mLeg,leg);
+   mesh(taperedLimbGeo,mLeg,0,-.610,0,1,.385,1,leg);
+   sphere(0,-.807,.033,.050,.044,.102,mShoe,leg);
+ }
+ const armL=group(woman?-.164:-.185,1.30,0,g),armR=group(woman?.164:.185,1.30,0,g);
+ for(const arm of [armL,armR]){
+   mesh(upperLimbGeo,mCoat,0,-.133,0,.85,.263,.84,arm);
+   sphere(0,-.264,0,.036,.051,.036,mCoat,arm);
+   mesh(taperedLimbGeo,mCoat,0,-.385,0,.80,.242,.82,arm);
+   sphere(0,-.534,.004,.027,.049,.025,mSkin,arm);
+ }
+ armL.rotation.z=-.10;armR.rotation.z=.10;
+ const rec={object:g,legL,legR,armL,armR,baseX:x,baseZ:z,role,hairStyle,wardrobe:woman?'skirt':'trousers',headHeight:adultProfile.headHeight,height:adultProfile.height};
+ [g,legL,legR,armL,armR].forEach(batchActorParts);actors.push(rec);return rec;
+}
+function poseWalk(a,phase,amp=1){const stride=a.wardrobe==='skirt'?.18:.34;a.legL.rotation.x=Math.sin(phase)*stride*amp;a.legR.rotation.x=-Math.sin(phase)*stride*amp;a.armL.rotation.x=-Math.sin(phase)*.23*amp;a.armR.rotation.x=Math.sin(phase)*.23*amp}
 function markRoom(o,id){o.userData.room=id;pickTargets.push(o);return o}
 function glassPanel(x,y,z,w,h,orientation='z',p=world){const g=group(x,y,z,p);if(orientation==='x')g.rotation.y=Math.PI/2;const a=box(0,0,0,w,h,.027,glass,g,false);box(-w/2,0,0,.055,h+.06,.075,frameMat,g);box(w/2,0,0,.055,h+.06,.075,frameMat,g);box(0,-h/2,0,w,.075,.075,frameMat,g);box(0,h/2,0,w,.075,.075,frameMat,g);return a}
 function roomFloor(r){const isBack=['ceo','gm','treasury'].includes(r.id),w=isBack?5.05:5.5,d=isBack?4.65:6.35;markRoom(box(r.x,.015,r.z,w,.045,d,wood),r.id)}
@@ -123,21 +174,39 @@ function batchStatic(){
  const inv=world.matrixWorld.clone().invert();list.forEach((o,i)=>{batch.setMatrixAt(i,inv.clone().multiply(o.matrixWorld));o.removeFromParent()});batch.instanceMatrix.needsUpdate=true;batch.computeBoundingSphere();world.add(batch);staticInstances+=list.length;staticBatches++}
 }
 function setup(){
- scene=new T.Scene();scene.background=new T.Color(0xd6d1bc);scene.fog=new T.Fog(0xd6d1bc,26,68);
+ scene=new T.Scene();scene.background=new T.Color(0xd3deda);scene.fog=new T.Fog(0xd3deda,26,68);
  camera=new T.PerspectiveCamera(65,1,.07,120);
  renderer=new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,host.clientWidth<550?1.2:1.4));renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.14;
  host.insertBefore(renderer.domElement,labelLayer);renderer.domElement.setAttribute('aria-label','Etkileşimli 3D ofis sahnesi');renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();fail('3D bağlantısı kesildi. Oda seçimi kullanılabilir.')});renderer.domElement.addEventListener('pointerup',clickScene);
  world=group(0,0,0,scene);wood=surface(woodTexture(),.56);stone=surface(stoneTexture(),.66);frameMat=mat(0x554135,.52,.34);glass=new T.MeshStandardMaterial({color:0xbecfc1,transparent:true,opacity:.13,roughness:.18,metalness:.1,depthWrite:false,side:T.DoubleSide});cream=mat(0xe8ddcc);dark=mat(0x42372e);brass=mat(0xc9a56d,.38,.65);
- const hemi=new T.HemisphereLight(0xffecd4,0x776255,2.05);scene.add(hemi);const sun=new T.DirectionalLight(0xffe0aa,2.35);sun.position.set(-7,10,-13);sun.target.position.set(0,0,3);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-14;sun.shadow.camera.right=14;sun.shadow.camera.top=13;sun.shadow.camera.bottom=-13;sun.shadow.camera.near=.5;sun.shadow.camera.far=44;sun.shadow.bias=-.0005;sun.shadow.normalBias=.04;scene.add(sun,sun.target);const fill=new T.DirectionalLight(0xf0d8bb,1.05);fill.position.set(0,5,12);scene.add(fill);lighting={hemi,sun,fill};
+ const hemi=new T.HemisphereLight(0xffecd4,0x776255,2.05);scene.add(hemi);const sun=new T.DirectionalLight(0xffe4b6,2.65);sun.position.set(-4.2,12,-6);sun.target.position.set(0,0,2);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-14;sun.shadow.camera.right=14;sun.shadow.camera.top=13;sun.shadow.camera.bottom=-13;sun.shadow.camera.near=.5;sun.shadow.camera.far=44;sun.shadow.bias=-.0005;sun.shadow.normalBias=.04;scene.add(sun,sun.target);const fill=new T.DirectionalLight(0xf0d8bb,1.05);fill.position.set(0,5,12);scene.add(fill);lighting={hemi,sun,fill};
  box(0,-.12,0,16.7,.22,25.1,stone);
  box(0,.005,0,4.68,.04,24.9,stone);
  for(const x of [-2.27,2.27])box(x,.035,0,.045,.024,24.8,brass,world,false);
  // Panoramic window wall on three sides, warm bronze frames.
  for(let i=0;i<8;i++){const x=-7.25+i*2.07;glassPanel(x,1.79,-11.85,2.06,3.55);box(x,.15,-11.85,2.06,.25,.15,mat(0x9e8872))}
  for(const side of [-1,1])for(let i=0;i<9;i++){const z=-10.5+i*2.64;glassPanel(side*8.25,1.8,z,2.62,3.54,'x');box(side*8.25,.16,z,.16,.29,2.66,mat(0x97816b))}
- // Architectural soffits without completely hiding the light.
- box(0,3.72,0,4.8,.18,24.0,cream);for(const side of [-1,1]){box(side*2.43,3.63,0,.24,.24,24.4,frameMat);box(side*8.1,3.62,0,.28,.24,24.4,frameMat);for(let j=0;j<9;j++)box(side*5.28,3.66,-10+j*2.85,5.6,.12,.14,mat(0x947e69))}
- const lampMat=new T.MeshStandardMaterial({color:0xffebcb,emissive:0xffd199,emissiveIntensity:1.4,roughness:.34});for(let i=0;i<9;i++){const z=9.7-i*2.52;box(0,3.56,z,2.18,.06,.10,lampMat,world,false);box(-1.55,3.58,z,.15,.08,1.26,lampMat,world,false);box(1.55,3.58,z,.15,.08,1.26,lampMat,world,false)}
+ // Glass atrium instead of the opaque corridor slab. Light oak framing casts
+ // real directional shadows; glazing itself remains non-shadow-casting.
+ const oakBeam=mat(0xc7a77f,.65),oakSlat=mat(0xd3b88f,.68);
+ const roofGlass=new T.MeshStandardMaterial({color:0xc9dddf,opacity:.16,transparent:true,side:T.DoubleSide,metalness:.05,roughness:.22,depthWrite:false});
+ const roofGroup=group();roofGroup.name='Cam çatı ve açık meşe kirişler';
+ for(const side of [-1,1]){
+   box(side*2.44,3.75,0,.24,.25,24.4,oakBeam,roofGroup);
+   box(side*8.1,3.68,0,.28,.24,24.4,oakBeam,roofGroup);
+   box(side*.79,3.91,0,.045,.08,24.0,frameMat,roofGroup);
+   for(let j=0;j<9;j++)box(side*5.28,3.72,-10+j*2.85,5.6,.12,.15,oakSlat,roofGroup);
+ }
+ const roofPaneGeo=new T.PlaneGeometry(4.55,2.30);
+ for(let i=0;i<10;i++){
+   const z=10.8-i*2.4;
+   const pane=mesh(roofPaneGeo,roofGlass,0,3.97,z,1,1,1,roofGroup,false);pane.rotation.x=-Math.PI/2;pane.name='Cam çatı paneli';
+   box(0,3.83,z+1.2,4.79,.19,.16,oakBeam,roofGroup);
+ }
+ box(0,3.83,-12,4.79,.19,.16,oakBeam,roofGroup);
+ // Narrow pendants at the sides keep the central daylight opening unobstructed.
+ const lampMat=new T.MeshStandardMaterial({color:0xffebcb,emissive:0xffd199,emissiveIntensity:.8,roughness:.34});
+ for(let i=0;i<6;i++){const z=9.6-i*3.85;for(const side of [-1,1]){box(side*1.75,3.63,z,.023,.35,.024,frameMat,roofGroup,false);sphere(side*1.75,3.43,z,.095,.095,.095,lampMat,roofGroup,false)}}
  for(const r of rooms.filter(r=>r.id!=='secretary'))roomDecor(r);
  // Reception in front of CEO, two distinct women.
  const rec=group(0,0,-5.40);box(0,.53,0,2.5,1.06,.63,wood,rec);box(0,1.08,0,2.64,.085,.74,mat(0xf0e0ca,.36),rec);box(0,.59,.331,1.86,.47,.025,mat(0xa99172),rec);facePlane(0,.62,.352,1.64,.47,sign('SEKRETERYA',''),rec);for(let i=0;i<2;i++){monitor((i-.5)*1.2,1.26,-.17,rec);const a=person(i===0?'Sarışın sekreter':'Kumral sekreter',(i-.5)*1.13,-6.0,'woman',i===0?0xc5a06a:0x654434,i===0?0x8a5a53:0x6f7c60);a.object.rotation.y=0}
@@ -145,7 +214,7 @@ function setup(){
  createFlags();skyline();
  // Freestanding framed studio name at the entry, not a third-party logo.
  facePlane(0,3.18,-5.75,2.35,.48,sign('DEMİR GAMES STUDIO','OFİS SOKAĞI'));
- const walker1=person('Çalışan',-1.12,2.3,'woman',0x4c2a20,0x9a655a);const walker2=person('Çalışan',1.15,-1.4,'woman',0xc6a779,0x686b56);walker1.walk={x:-1.08,z:2.0,range:2.7,speed:.55};walker2.walk={x:1.13,z:-1.7,range:2.6,speed:.44};
+ const walker1=person('Koridor çalışanı 1',-1.12,2.3,'woman',0x4c2a20,0x9a655a,0xc48f76,world,{hairStyle:'bun',skirtColor:0x6a4948});const walker2=person('Koridor çalışanı 2',1.15,-1.4,'woman',0xc6a779,0x687d63,0xd1a18c,world,{hairStyle:'long',skirtColor:0x485c48});walker1.walk={x:-1.08,z:2.0,range:2.7,speed:.55};walker2.walk={x:1.13,z:-1.7,range:2.6,speed:.44};
  courier=person('Satış kuryesi',1.24,4,'woman',0x5b3629,0x81704c);box(.24,.75,.04,.15,.28,.27,mat(0xb68850),courier.object);courier.object.visible=false;
  visitor=person('Ziyaretçi',-1.1,6.1,'woman',0x9a622e,0x9c6a68);visitor.object.visible=false;technician=person('Teknik destek uzmanı',1.0,6.5,'woman',0x312c23,0x7e6e55);box(.24,.82,.03,.16,.24,.23,mat(0x483b2f),technician.object);technician.object.visible=false;
  releaseSign=facePlane(-2.53,2.66,-3.12,1.75,.65,sign('YENİ SÜRÜM','MİYO'),world,Math.PI/2);releaseSign.visible=false;
@@ -155,7 +224,7 @@ function setup(){
 }
 function fail(message){failed=true;ready=false;fallback.hidden=false;$('#fallback-text').textContent=message;$('#scene-status').textContent='Sade görünüm';if(renderer)renderer.domElement.style.display='none';labelLayer.innerHTML=''}
 function resize(){if(!renderer||failed)return;const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=cameraPose(selected)[2];camera.updateProjectionMatrix();if(selected==='overview'){const [p,l]=cameraPose(selected);targetPos.set(...p);targetLook.set(...l);if(frame===0||paused){camera.position.copy(targetPos);look.copy(targetLook);camera.lookAt(look)}}}
-function setLight(mode){if(!['day','evening','night'].includes(mode))return;lightMode=mode;$$('[data-light]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.light===mode)));if(!scene)return;const modes={day:[0xd6d1bc,0xffe0aa,2.35,2.05,1.05,1.14],evening:[0xd49c78,0xffb674,1.75,1.35,.85,1.18],night:[0x6b6155,0xe7b079,.40,.78,1.75,1.35]};const [bg,sunColor,si,hi,fi,ex]=modes[mode];scene.background.set(bg);scene.fog.color.set(bg);lighting.sun.color.set(sunColor);lighting.sun.intensity=si;lighting.hemi.intensity=hi;lighting.fill.intensity=fi;renderer.toneMappingExposure=ex}
+function setLight(mode){if(!['day','evening','night'].includes(mode))return;lightMode=mode;$$('[data-light]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.light===mode)));if(!scene)return;const modes={day:[0xd3deda,0xffe4b6,2.65,2.05,1.05,1.14],evening:[0xd49c78,0xffb674,1.75,1.35,.85,1.18],night:[0x6b6155,0xe7b079,.40,.78,1.75,1.35]};const [bg,sunColor,si,hi,fi,ex]=modes[mode];scene.background.set(bg);scene.fog.color.set(bg);lighting.sun.color.set(sunColor);lighting.sun.intensity=si;lighting.hemi.intensity=hi;lighting.fill.intensity=fi;renderer.toneMappingExposure=ex}
 $$('[data-light]').forEach(b=>b.onclick=()=>setLight(b.dataset.light));
 function buildLabels(){const coords={arrowtile:[-2.37,2.77,4.2],zarfla:[2.37,2.77,4.2],miyo:[-2.37,2.77,-2.6],soon:[2.37,2.77,-2.6],ceo:[0,3.10,-7.05],gm:[4.7,2.85,-7.04],treasury:[-4.7,2.85,-7.04],secretary:[0,1.13,-5.1]};for(const r of rooms){const b=document.createElement('button');b.textContent=r.name;b.type='button';b.setAttribute('aria-label',r.name+' odasına git');b.onclick=()=>selectRoom(r.id);labelLayer.append(b);labels.push({id:r.id,button:b,pos:new T.Vector3(...coords[r.id])})}}
 function updateLabels(){const w=host.clientWidth,h=host.clientHeight,occupied=[];for(const l of labels){l.button.hidden=true;if(selected!=='overview'&&selected!==l.id)continue;const p=l.pos.clone().project(camera),x=(p.x+1)*w/2,y=(1-p.y)*h/2;if(p.z< -1||p.z>1||x<38||x>w-38||y<52||y>h-68)continue;if(occupied.some(q=>Math.abs(q.x-x)<((w<550)?75:95)&&Math.abs(q.y-y)<38))continue;l.button.style.left=x+'px';l.button.style.top=y+'px';l.button.classList.toggle('selected',selected===l.id);l.button.hidden=false;occupied.push({x,y})}}
