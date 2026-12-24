@@ -1,0 +1,52 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {createRequire} from 'node:module';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+const require=createRequire(import.meta.url);
+const {createCanvas}=require(process.env.K4_CANVAS_MODULE || '@napi-rs/canvas');
+const assert=(v,msg)=>{if(!v)throw Error(msg)};
+class E{
+ constructor(tag='div'){this.tagName=tag;this.children=[];this.dataset={};this.attrs={};this.style={};this.clientWidth=904;this.clientHeight=560;this.classList={toggle(){}};this.hidden=false;this.textContent='';}
+ append(...nodes){this.children.push(...nodes)} appendChild(n){this.append(n);return n} insertBefore(n){this.append(n)} replaceChildren(...nodes){this.children=nodes}
+ setAttribute(k,v){this.attrs[k]=v} getAttribute(k){return this.attrs[k]} addEventListener(n,cb){this['on'+n]=cb}
+}
+const ids=['scene','fallback','fallback-text','labels','scene-status','motion','back-view','home-view','next-view','all-installs','all-sales','room-title','room-desc','metrics','feed','camera-name','reset'];
+const map=Object.fromEntries(ids.map(id=>['#'+id,new E()]));
+const rooms=['overview','arrowtile','miyo','zarfla','ceo','gm','secretary','soon','treasury'].map(room=>Object.assign(new E('button'),{dataset:{room}}));
+const events=['release','sale','install','crash'].map(event=>Object.assign(new E('button'),{dataset:{event}}));
+const lights=['day','evening','night'].map(light=>Object.assign(new E('button'),{dataset:{light}}));
+globalThis.document={hidden:false,querySelector:s=>map[s],querySelectorAll:s=>s==='[data-room]'?rooms:s==='[data-event]'?events:s==='[data-light]'?lights:[],createElement:t=>t==='canvas'?createCanvas(10,10):new E(t),createTextNode:s=>s,addEventListener(){}};
+globalThis.window=globalThis;globalThis.devicePixelRatio=1;globalThis.matchMedia=()=>({matches:false,addEventListener(){}});
+let resizeCB;globalThis.ResizeObserver=class{constructor(cb){resizeCB=cb}observe(){}};
+let raf;globalThis.requestAnimationFrame=cb=>{raf=cb};
+globalThis.FakeRenderer=class{
+ constructor(){this.domElement=new E('canvas');this.shadowMap={};this.info={render:{calls:0,triangles:0}};}
+ setSize(){}setPixelRatio(){}render(scene,camera){scene.updateMatrixWorld(true);camera.updateMatrixWorld(true);let calls=0,triangles=0;scene.traverseVisible(o=>{if(o.isMesh){calls++;triangles+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3*(o.isInstancedMesh?o.count:1);}});this.info.render={calls,triangles};}
+};
+const base=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+let source=fs.readFileSync(base+'/scene.js','utf8').replace('new T.WebGLRenderer(', 'new FakeRenderer(').replace('./vendor/three.module.min.js',pathToFileURL(base+'/vendor/three.module.min.js').href);
+source+='\nexport { scene,camera,world,look,byId,rooms,actors,flags,labels,releaseSign,warningSign,courier,visitor,technician,resize,selectRoom,lighting };';
+const mod=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));const api=globalThis.__officePreview;
+assert(api.state.ready&&!api.state.failed,'setup failed');
+let t=performance.now();function frames(n){for(let i=0;i<n;i++){t+=100;let cb=raf;cb(t)}}
+frames(20);console.log('Initial scene',JSON.stringify(api.state));
+assert(api.state.revision==='160','revision');assert(api.state.frame>0,'frame loop');
+assert(api.state.staticBatches>0&&api.state.staticInstances>100,'batch');
+assert(mod.actors.filter(a=>a.role==='ceo').length===1,'exactly one CEO figure');
+assert(mod.actors.some(a=>a.object.name==='Sarışın sekreter'),'blonde secretary');
+assert(mod.flags.length===3,'flags');
+assert(mod.rooms.length===8,'required scope');
+assert(api.state.totals.installs===1324,'baseline installs');
+for(const r of rooms){r.onclick();frames(12);assert(api.state.selected===r.dataset.room,'room '+r.dataset.room);assert(mod.camera.position.toArray().every(Number.isFinite),'camera finite');}
+api.selectRoom('overview',true);frames(2);
+for(const l of lights){l.onclick();assert(api.state.lightMode===l.dataset.light,'light '+l.dataset.light)}
+lights[0].onclick();
+events[0].onclick();assert(api.state.data.miyo.releases===2&&mod.releaseSign.visible,'release');frames(80);assert(!api.state.activeEvents.includes('release')&&!mod.releaseSign.visible,'release completion');
+events[1].onclick();assert(api.state.data.zarfla.sales===3&&mod.courier.object.visible,'sale');frames(90);assert(!mod.courier.object.visible&&api.state.selected==='treasury'&&!api.state.activeEvents.includes('sale'),'sale finish');
+events[2].onclick();assert(api.state.data.arrowtile.installs===749&&api.state.activeEvents.includes('install'),'install');frames(60);assert(!mod.visitor.object.visible,'visitor finish');
+events[3].onclick();assert(api.state.data.zarfla.crashes===1&&mod.warningSign.visible,'crash');frames(70);assert(!mod.warningSign.visible&&!mod.technician.object.visible,'crash finish');
+map['#reset'].onclick();frames(8);assert(api.state.totals.installs===1324&&api.state.totals.sales===8&&api.state.totals.crashes===0,'reset');assert(api.state.activeEvents.length===0,'reset events');
+map['#scene'].clientWidth=408;map['#scene'].clientHeight=450;resizeCB();api.selectRoom('overview',true);frames(2);assert(mod.camera.aspect===408/450,'mobile aspect');assert(mod.camera.fov===72,'mobile fov');
+map['#motion'].onclick();assert(api.state.paused,'pause');api.selectRoom('miyo');assert(api.state.selected==='miyo','pause room');map['#motion'].onclick();assert(!api.state.paused,'resume');api.selectRoom('overview',true);frames(2);
+console.log('PASS: required rooms; human role; flags; eight room selection; 3 light modes; all 4 event counts and completion; reset; mobile camera; pause/resume; instancing. Real WebGL rendering and browser UI not tested.');
+console.log('Geometry counts, simulated renderer only',JSON.stringify(api.state));
