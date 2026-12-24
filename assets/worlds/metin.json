@@ -1,0 +1,232 @@
+{
+ "hero": {
+  "tr": "Oyun ve uygulama yapan küçük bir aile stüdyosuyuz. Anlatmayalım, oyna!",
+  "en": "We're a small family studio making games and apps. Why tell you? Just play!",
+  "de": "Wir sind ein kleines Familienstudio für Spiele und Apps. Genug geredet, spiel los!",
+  "ar": "نحن استوديو عائلي صغير يصنع الألعاب والتطبيقات. لا داعي للشرح، العب!",
+  "es": "Somos un pequeño estudio familiar de juegos y aplicaciones. Mejor que contarlo: ¡juega!",
+  "pt": "Somos um pequeno estúdio familiar de jogos e aplicativos. Melhor do que contar: jogue!",
+  "ru": "Мы небольшая семейная студия игр и приложений. Хватит слов, играйте!",
+  "id": "Kami studio keluarga kecil pembuat game dan aplikasi. Tak perlu banyak cerita, ayo main!"
+ },
+ "hint": {
+  "tr": "Bir oka dokun: önü açıksa tahtadan çıkar.",
+  "en": "Tap an arrow: if its path is clear, it slides off the board.",
+  "de": "Tippe auf einen Pfeil: Ist der Weg frei, verlässt er das Brett.",
+  "ar": "المس سهمًا: إذا كان طريقه خاليًا يخرج من اللوحة.",
+  "es": "Toca una flecha: si el camino está libre, sale del tablero.",
+  "pt": "Toque em uma seta: se o caminho estiver livre, ela sai do tabuleiro.",
+  "ru": "Нажмите на стрелку: если путь свободен, она уйдёт с поля.",
+  "id": "Ketuk panah: jika jalurnya kosong, panah keluar dari papan."
+ },
+ "left": {
+  "tr": "Kalan ok:",
+  "en": "Arrows left:",
+  "de": "Pfeile übrig:",
+  "ar": "الأسهم المتبقية:",
+  "es": "Flechas restantes:",
+  "pt": "Setas restantes:",
+  "ru": "Осталось стрелок:",
+  "id": "Sisa panah:"
+ },
+ "new": {
+  "tr": "Yeni tahta",
+  "en": "New board",
+  "de": "Neues Brett",
+  "ar": "لوحة جديدة",
+  "es": "Nuevo tablero",
+  "pt": "Novo tabuleiro",
+  "ru": "Новое поле",
+  "id": "Papan baru"
+ },
+ "win": {
+  "tr": "Harika, tahta boş!",
+  "en": "Great, board cleared!",
+  "de": "Super, alles leer!",
+  "ar": "رائع، اللوحة فارغة!",
+  "es": "¡Genial, tablero vacío!",
+  "pt": "Ótimo, tabuleiro vazio!",
+  "ru": "Отлично, поле пустое!",
+  "id": "Hebat, papan kosong!"
+ },
+ "arrow": {
+  "tr": "Ok",
+  "en": "Arrow",
+  "de": "Pfeil",
+  "ar": "سهم",
+  "es": "Flecha",
+  "pt": "Seta",
+  "ru": "Стрелка",
+  "id": "Panah"
+ },
+ "board": {
+  "tr": "Oynanabilir ok bulmacası",
+  "en": "Playable arrow puzzle",
+  "de": "Spielbares Pfeil-Rätsel",
+  "ar": "لغز أسهم قابل للعب",
+  "es": "Rompecabezas de flechas jugable",
+  "pt": "Quebra-cabeça de setas jogável",
+  "ru": "Играбельная головоломка со стрелками",
+  "id": "Teka-teki panah yang bisa dimainkan"
+ },
+ "miyo": {
+  "tr": "Sevimli bir ev kedisi ol. Dokun, miyavlasın; gözleri de seni izliyor.",
+  "en": "Be a cute house cat. Tap it for a meow; its eyes are following you.",
+  "de": "Sei eine süße Hauskatze. Tippe sie an, dann miaut sie; ihre Augen folgen dir.",
+  "ar": "كن قطة منزلية لطيفة. المسها لتموء، وعيناها تتابعانك.",
+  "es": "Sé un adorable gato doméstico. Tócalo para que maúlle; sus ojos te siguen.",
+  "pt": "Seja um gatinho fofo de casa. Toque para ele miar; os olhos seguem você.",
+  "ru": "Станьте милым домашним котом. Коснитесь его, и он мяукнет; его глаза следят за вами.",
+  "id": "Jadilah kucing rumahan yang imut. Ketuk agar ia mengeong; matanya mengikutimu."
+ },
+ "meow": {
+  "tr": "Miyav!",
+  "en": "Meow!",
+  "de": "Miau!",
+  "ar": "مياو!",
+  "es": "¡Miau!",
+  "pt": "Miau!",
+  "ru": "Мяу!",
+  "id": "Meong!"
+ },
+ "cat": {
+  "tr": "Kediyi miyavlat",
+  "en": "Make the cat meow",
+  "de": "Katze miauen lassen",
+  "ar": "اجعل القطة تموء",
+  "es": "Hacer maullar al gato",
+  "pt": "Fazer o gato miar",
+  "ru": "Погладить кота",
+  "id": "Buat kucing mengeong"
+ },
+ "zarfla": {
+  "tr": "En özel gününün davetiyesi. Mühre dokun, zarf açılsın.",
+  "en": "The invitation for your big day. Tap the seal to open the envelope.",
+  "de": "Die Einladung für Ihren großen Tag. Tippen Sie auf das Siegel, um den Umschlag zu öffnen.",
+  "ar": "دعوة يومك المميز. المس الختم ليُفتح الظرف.",
+  "es": "La invitación para tu gran día. Toca el sello y abre el sobre.",
+  "pt": "O convite para o seu grande dia. Toque no selo e abra o envelope.",
+  "ru": "Приглашение на ваш главный день. Нажмите на печать, и конверт откроется.",
+  "id": "Undangan untuk hari istimewa Anda. Ketuk segelnya untuk membuka amplop."
+ },
+ "invited": {
+  "tr": "Davetlisiniz",
+  "en": "You're invited",
+  "de": "Sie sind eingeladen",
+  "ar": "أنتم مدعوون",
+  "es": "Estás invitado",
+  "pt": "Você está convidado",
+  "ru": "Вы приглашены",
+  "id": "Anda diundang"
+ },
+ "sample": {
+  "tr": "Örnek davetiye",
+  "en": "Sample invitation",
+  "de": "Beispieleinladung",
+  "ar": "دعوة نموذجية",
+  "es": "Invitación de ejemplo",
+  "pt": "Convite de exemplo",
+  "ru": "Пример приглашения",
+  "id": "Contoh undangan"
+ },
+ "env": {
+  "tr": "Zarfı aç veya kapat",
+  "en": "Open or close the envelope",
+  "de": "Umschlag öffnen oder schließen",
+  "ar": "افتح الظرف أو أغلقه",
+  "es": "Abrir o cerrar el sobre",
+  "pt": "Abrir ou fechar o envelope",
+  "ru": "Открыть или закрыть конверт",
+  "id": "Buka atau tutup amplop"
+ },
+ "tidy": {
+  "tr": "Süre yok, kaybetmek yok. Eşyalara dokun, yerlerine yerleşsinler.",
+  "en": "No timer, no losing. Tap the items and watch them settle in.",
+  "de": "Kein Zeitlimit, kein Verlieren. Tippe die Dinge an, und sie finden ihren Platz.",
+  "ar": "بلا وقت وبلا خسارة. المس الأغراض لتستقر في مكانها.",
+  "es": "Sin tiempo y sin perder. Toca los objetos y mira cómo se acomodan.",
+  "pt": "Sem tempo e sem derrota. Toque nos objetos e veja tudo se arrumar.",
+  "ru": "Без таймера и проигрышей. Касайтесь вещей, и они встанут на место.",
+  "id": "Tanpa timer, tanpa kalah. Ketuk barangnya agar tertata rapi."
+ },
+ "tidied": {
+  "tr": "Yerleşen:",
+  "en": "Tidied:",
+  "de": "Aufgeräumt:",
+  "ar": "تم ترتيب:",
+  "es": "Ordenados:",
+  "pt": "Arrumados:",
+  "ru": "Убрано:",
+  "id": "Tertata:"
+ },
+ "clean": {
+  "tr": "Tertemiz oldu!",
+  "en": "Spotless!",
+  "de": "Blitzblank!",
+  "ar": "كل شيء مرتب!",
+  "es": "¡Impecable!",
+  "pt": "Tudo arrumado!",
+  "ru": "Идеальный порядок!",
+  "id": "Rapi sekali!"
+ },
+ "item": {
+  "tr": "Eşya",
+  "en": "Item",
+  "de": "Gegenstand",
+  "ar": "غرض",
+  "es": "Objeto",
+  "pt": "Objeto",
+  "ru": "Вещь",
+  "id": "Barang"
+ },
+ "lid": {
+  "tr": "Almanya vatandaşlık testine anadilinde hazırlan. Bir soru dene bakalım.",
+  "en": "Prepare for the German citizenship test in your language. Try a question.",
+  "de": "Einbürgerungstest üben, mit Erklärungen in Ihrer Sprache. Probieren Sie eine Frage.",
+  "ar": "استعد لاختبار الجنسية الألمانية بلغتك. جرّب سؤالًا.",
+  "es": "Prepara el examen de nacionalidad alemana en tu idioma. Prueba una pregunta.",
+  "pt": "Prepare-se para o teste de cidadania alemã no seu idioma. Experimente uma pergunta.",
+  "ru": "Готовьтесь к тесту на гражданство Германии на своём языке. Попробуйте один вопрос.",
+  "id": "Persiapkan tes kewarganegaraan Jerman dalam bahasa Anda. Coba satu pertanyaan."
+ },
+ "q": {
+  "tr": "Almanya'nın kaç eyaleti var?",
+  "en": "How many federal states does Germany have?",
+  "de": "",
+  "ar": "كم عدد الولايات الاتحادية في ألمانيا؟",
+  "es": "¿Cuántos estados federados tiene Alemania?",
+  "pt": "Quantos estados federados tem a Alemanha?",
+  "ru": "Сколько федеральных земель в Германии?",
+  "id": "Berapa jumlah negara bagian di Jerman?"
+ },
+ "right": {
+  "tr": "Doğru! 16 eyalet var.",
+  "en": "Correct! There are 16 states.",
+  "de": "Richtig! Es sind 16 Bundesländer.",
+  "ar": "صحيح! عددها 16 ولاية.",
+  "es": "¡Correcto! Son 16 estados.",
+  "pt": "Correto! São 16 estados.",
+  "ru": "Верно! Их 16.",
+  "id": "Benar! Ada 16 negara bagian."
+ },
+ "wrong": {
+  "tr": "Az kaldı, bir daha dene.",
+  "en": "Not quite, try again.",
+  "de": "Nicht ganz, noch einmal.",
+  "ar": "ليس تمامًا، حاول مرة أخرى.",
+  "es": "Casi, inténtalo de nuevo.",
+  "pt": "Quase, tente de novo.",
+  "ru": "Не совсем, попробуйте ещё раз.",
+  "id": "Belum tepat, coba lagi."
+ },
+ "official": {
+  "tr": "Resmî bir uygulama değildir, BAMF ile bağlantılı değildir.",
+  "en": "Not an official app; not affiliated with BAMF.",
+  "de": "Keine offizielle App; nicht mit dem BAMF verbunden.",
+  "ar": "ليس تطبيقًا رسميًا وغير مرتبط بـ BAMF.",
+  "es": "No es una aplicación oficial ni está vinculada al BAMF.",
+  "pt": "Não é um aplicativo oficial nem tem vínculo com o BAMF.",
+  "ru": "Неофициальное приложение, не связано с BAMF.",
+  "id": "Bukan aplikasi resmi dan tidak terkait dengan BAMF."
+ }
+}

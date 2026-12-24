@@ -33,7 +33,7 @@ BACK_LABELS = {"es": "Volver al estudio", "pt": "Voltar ao estúdio", "ru": "В�
 EMAIL = "destek@demirgamesstudio.com"
 
 import hashlib
-ASSET_V = hashlib.sha1(b"".join((SRC / f).read_bytes() for f in ("tokens.css", "site.css", "js/flags.js", "js/site.js"))).hexdigest()[:8]
+ASSET_V = hashlib.sha1(b"".join((SRC / f).read_bytes() for f in ("tokens.css", "site.css", "js/flags.js", "js/site.js", "worlds.css", "js/worlds.js"))).hexdigest()[:8]
 
 def fv(rel):
     """Görsel dosyasının içeriğine göre ?v= ekler; görsel değişince tarayıcı eskisini önbellekten göstermez."""
@@ -113,7 +113,7 @@ def social_meta(lang, title, description, path, og=None):
             f'<meta name="twitter:card" content="summary_large_image">\n')
 
 
-def page(lang, title, body, *, path, alternates=None, noindex=False, description="", head_extra="", og=None):
+def page(lang, title, body, *, path, alternates=None, noindex=False, description="", head_extra="", og=None, cls=""):
     """path: sitenin kökünden itibaren bu sayfanın adresi (ör. /tr/)."""
     alt = ""
     if alternates:
@@ -150,7 +150,7 @@ def page(lang, title, body, *, path, alternates=None, noindex=False, description
 <script src="/assets/js/flags.js?v={ASSET_V}" defer></script>
 <script src="/assets/js/site.js?v={ASSET_V}" defer></script>
 {head_extra}</head>
-<body>
+<body{f' class="{cls}"' if cls else ""}>
 <a class="skip" href="#main">{esc(ui(lang, "skip_to_content"))}</a>
 <header class="top">
   <div class="wrap top-in">
@@ -308,27 +308,99 @@ DOWN = ('<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><pat
 ZOOM = {"lid-kocu": 1.55, "gladyator": 1.5, "zarfla": 1.22}
 
 
-def showcase(lang):
-    """Vitrin: her ürün bir kez, duruma göre ayrı ve düz zeminde. Yayındakiler doğrudan Google Play'i açar."""
-    def item(href, icon, name, extra="", slug="", attrs=""):
-        z = f' style="--z:{ZOOM[slug]}"' if slug in ZOOM else ""
-        return (f'<li><a href="{esc(href)}"{attrs}><span class="v-ico"{z}><span>{icon}</span>{extra}</span>'
-                f'<span class="v-name">{esc(name)}</span></a></li>')
+WT = json.loads((SRC / "worlds" / "metin.json").read_text(encoding="utf-8"))
+WORLD_HEAD = f'<link rel="stylesheet" href="/assets/css/worlds.css?v={ASSET_V}">\n<script src="/assets/js/worlds.js?v={ASSET_V}" defer></script>\n'
 
-    def group(cls, title, items):
-        return f'<div class="v-group {cls}"><p>{esc(title)}</p><ul>{"".join(items)}</ul></div>' if items else ""
-    live = [item(play_url(lang, a, "ilk-ekran"), app_icon(a, 72, True), a[lang]["name"], f"<i>{DOWN}</i>", a["slug"],
-                 f' rel="noopener" aria-label="{esc(a[lang]["name"])} – {esc(ui(lang, "get_on_google_play"))}"')
-            for a in by_status_of("live")]
-    other = {st: [item("#" + a["slug"], app_icon(a, 72, True), a[lang]["name"], "", a["slug"]) for a in by_status_of(st)]
-             for st in ("testing", "soon")}
-    webs = [w for w in (content.get("web") or []) if w.get("logo")]
-    web = [item("#" + w["slug"], f'<img src="/assets/photos/{esc(w["logo"])}" alt="" width="72" height="72">', w[lang]["name"]) for w in webs]
-    n_yt = sum(1 for w in (content.get("web") or []) if w.get("kind") == "youtube")
-    stat = stat_line(lang, len(apps_cfg["apps"]), len(content.get("web") or []) - n_yt, n_yt, len(LANGS))
-    return (f'<div class="vitrin">{group("is-live", ui(lang, "get_on_google_play"), live)}'
-            f'{group("is-testing", ui(lang, "in_testing"), other["testing"])}{group("is-soon", ui(lang, "coming_soon"), other["soon"])}'
-            f'{group("is-web", ui(lang, "web_projects"), web)}<div class="v-stat">{stat}</div></div>')
+
+def w(lang, key):
+    return esc(WT[key][lang])
+
+
+def world_text(lang):
+    """Sahne oyuncaklarının (worlds.js) kullandığı metinler."""
+    keys = ("left", "win", "arrow", "tidied", "clean", "item", "right", "wrong")
+    js = json.dumps({k: WT[k][lang] for k in keys}, ensure_ascii=False).replace("<", "\\u003c")
+    return f'<script type="application/json" id="w-metin">{js}</script>'
+
+
+def dock(lang):
+    """İlk sahnenin altındaki raf: yayındaki uygulamalar, dokununca doğrudan Google Play."""
+    items = "".join(
+        f'<li><a href="{esc(play_url(lang, a, "ilk-ekran"))}" rel="noopener" aria-label="{esc(a[lang]["name"])} – {esc(ui(lang, "get_on_google_play"))}">'
+        f'<span class="v-ico"{f""" style="--z:{ZOOM[a["slug"]]}" """ if a["slug"] in ZOOM else ""}><span>{app_icon(a, 72, True)}</span><i>{DOWN}</i></span>'
+        f'<span class="v-name">{esc(a[lang]["name"])}</span></a></li>' for a in by_status_of("live"))
+    web = content.get("web") or []
+    n_yt = sum(1 for x in web if x.get("kind") == "youtube")
+    return (f'<section class="wrap dock" id="apps"><div class="v-group is-live"><p>{esc(ui(lang, "get_on_google_play"))}</p><ul>{items}</ul></div>'
+            f'<div class="v-stat">{stat_line(lang, len(apps_cfg["apps"]), len(web) - n_yt, n_yt, len(LANGS))}</div></section>')
+
+
+def w_links(lang, a):
+    link = lambda href, key: f'<a class="w-bag" href="{href}">{esc(ui(lang, key))}</a>'
+    play = (f'<a class="indir" href="{esc(play_url(lang, a))}" rel="noopener">{esc(ui(lang, "get_on_google_play"))}</a>'
+            if a in by_status_of("live") else "")
+    pg = link(f'/{lang}/{a["slug"]}/', "open_app_page") if has_page(a["slug"]) else ""
+    priv = link(f'/privacy/{a["slug"]}/?lang={lang}', "privacy_policy") if (SRC / "privacy" / a["slug"]).is_dir() else ""
+    return f'<div class="w-dugme">{play}{pg}{priv}</div>'
+
+
+def w_more(lang, a):
+    shots = app_shots(lang, a)
+    return (f'<details class="w-ayr"><summary>{esc(ui(lang, "details"))}</summary><p>{esc(a[lang]["description"])}</p>'
+            f'{f"""<div class="w-ekran">{shots}</div>""" if shots else ""}{app_langs_line(lang, a["slug"])}</details>')
+
+
+def board(lang):
+    return (f'<div class="masa"><svg id="tahta" viewBox="0 0 420 420" role="group" aria-label="{w(lang, "board")}"></svg>'
+            f'<p class="durum"><span id="kalan" aria-live="polite"></span><button id="yeni" type="button">{w(lang, "new")}</button></p></div>')
+
+
+def wimg(name):
+    return f'/assets/worlds/{name}{fv("worlds/" + name)}'
+
+
+def eyes():
+    one = ('<g transform="translate({x},8) rotate({r})"><g class="bebek"><path d="M0,-55 C19,-26 19,26 0,55 C-19,26 -19,-26 0,-55Z" fill="#07070a"/>'
+           '<ellipse cx="-24" cy="-28" rx="17" ry="19" fill="#fff"/><circle cx="25" cy="30" r="8" fill="#fff" opacity=".85"/></g>'
+           '<ellipse class="kapak" rx="70" ry="76" fill="#1c1c22"/></g>')
+    return ('<svg viewBox="90 120 850 904" aria-hidden="true"><g transform="translate(512,542.72) scale(1.26)">'
+            + one.format(x=-104, r=5) + one.format(x=104, r=-5) + '</g></svg>')
+
+
+def world(lang, a):
+    """Yayındaki uygulamanın sahnesi; sahnesi olmayan yeni uygulama eski kartla (app_feature) gösterilir."""
+    slug, name = a["slug"], esc(a[lang]["name"])
+    head = lambda cls, key, h=None, note="": (
+        f'<div class="w-yazi gel"><h2>{h or f"<bdi>{name}</bdi>"}</h2><p class="w-alt">{w(lang, key)}</p>{w_links(lang, a)}{note}{w_more(lang, a)}</div>')
+    if slug == "miyo":
+        return f"""<section class="sahne w-miyo" id="miyo"><img class="oda" src="{wimg("oda.svg")}" alt="" loading="lazy"><div class="w-ic">
+{head("", "miyo", f'<img src="{wimg("miyo-yazi.svg")}" alt="{name}" width="380" height="190">')}
+<button class="kedi" type="button" aria-label="{w(lang, "cat")}"><span class="miyav">{w(lang, "meow")}</span><img src="{wimg("kedi.svg")}" alt="" width="850" height="904">{eyes()}</button></div></section>"""
+    if slug == "zarfla":
+        return f"""<section class="sahne w-zarfla" id="zarfla"><div class="w-ic w-ters">{head("", "zarfla")}
+<button class="zarf" type="button" aria-label="{w(lang, "env")}" aria-expanded="false"><span class="arka"></span><span class="kart"><i>{w(lang, "invited")}</i><b><bdi>Elif &amp; Kerem</bdi></b><i>{w(lang, "sample")}</i></span><span class="on"></span><span class="kpk"></span><span class="muhur"></span></button></div></section>"""
+    if slug == "tidy-nook":
+        return f"""<section class="sahne w-tidy" id="tidy-nook"><div class="w-ic">{head("", "tidy")}
+<div class="kutu"><svg viewBox="0 0 440 440" id="esyalar"></svg><p class="kutusay" id="kutusay" aria-live="polite"></p></div></div></section>"""
+    if slug == "lid-kocu":
+        q = f'<p>{w(lang, "q")}</p>' if WT["q"][lang] else "<p></p>"
+        opts = "".join(f'<button type="button"{" data-d" if n == 16 else ""}>{n}</button>' for n in (14, 15, 16, 17))
+        note = f'<p class="w-not">{w(lang, "official")}</p>'
+        return f"""<section class="sahne w-lid" id="lid-kocu"><div class="w-ic w-ters">{head("", "lid", None, note)}
+<div class="soru"><h3 lang="de" dir="ltr">Wie viele Bundesländer hat die Bundesrepublik Deutschland?</h3>{q}{opts}<output></output></div></div></section>"""
+    return f'<div class="wrap">{app_feature(lang, a)}</div>'
+
+
+# Yayında olmayan ama güçlü görseli olan oyunlar: film afişi gibi tam ekran sahne.
+FILMS = {"apex-12-racing": "".join(f'<i class="hiz" style="top:{y}%;animation-delay:{d}s"></i>' for y, d in ((18, 0), (34, .35), (52, .6))),
+         "gladyator": "".join(f'<i class="toz" style="left:{x}%;animation-delay:{d}s"></i>' for x, d in ((12, 0), (33, 2), (58, 4), (81, 1), (70, 5.5)))}
+WORLD_ORDER = ["miyo", "zarfla", "tidy-nook", "lid-kocu"]
+
+
+def film(lang, a, status):
+    f = f'shots/{a["slug"]}/feature.webp'
+    return f"""<section class="film" id="{esc(a["slug"])}"><img src="/assets/{f}{fv(f)}" alt="" loading="lazy" decoding="async">{FILMS[a["slug"]]}
+<div class="w-ic"><span class="durumu">{esc(status_label(lang, status))}</span><h2><bdi>{esc(a[lang]["name"])}</bdi></h2><p class="w-alt">{esc(a[lang]["tagline"])}</p>{w_links(lang, a)}{w_more(lang, a)}</div></section>"""
 
 
 def page_link(lang, a):
@@ -447,47 +519,42 @@ def build_home(lang):
     by_status = {"live": [], "testing": [], "soon": []}
     for c in apps_cfg["apps"]:
         by_status[c.get("status", "soon")].append(apps_by_slug[c["slug"]])
-    chips = "".join(f'<li lang="{l}"><bdi>{LANG_NAMES[l]}</bdi></li>' for l in LANGS)
-    feats = "\n".join(app_feature(lang, a) for a in by_status["live"])
+    films = [(a, st_) for st_ in ("live", "testing", "soon") for a in by_status[st_] if a["slug"] in FILMS]
+    live = [a for a in by_status["live"] if a["slug"] not in FILMS and a["slug"] != "arrowtile"]
+    live.sort(key=lambda a: WORLD_ORDER.index(a["slug"]) if a["slug"] in WORLD_ORDER else 99)
     tiers = ""
-    if by_status["testing"]:
-        tiers += (f'<h3 class="tier is-testing">{esc(ui(lang, "in_testing"))}</h3>\n<div class="grid3">'
-                  + "\n".join(app_card(lang, a, "testing") for a in by_status["testing"]) + "</div>")
-    if by_status["soon"]:
-        tiers += (f'<h3 class="tier is-soon">{esc(ui(lang, "coming_soon"))}</h3>\n<div class="soon">'
-                  + "\n".join(app_mini(lang, a, "soon") for a in by_status["soon"]) + "</div>")
+    for key, title, fn, grid in (("testing", "in_testing", app_card, "grid3"), ("soon", "coming_soon", app_mini, "soon")):
+        cards = "\n".join(fn(lang, a, key) for a in by_status[key] if a["slug"] not in FILMS)
+        if cards:
+            tiers += f'<h2 class="tier is-{key}">{esc(ui(lang, title))}</h2>\n<div class="{grid}">{cards}</div>'
+    arrow = apps_by_slug["arrowtile"]
     body = f"""{SPRITE}
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-text">
-      <p class="kicker">{motif('rose')}{esc(ui(lang, 'hero_kicker'))}</p>
-      <h1 lang="en">Demir <span class="g">Games</span> <span class="s">Studio</span></h1>
-      <p class="lead">{esc(st['intro'])}</p>
-      <ul class="lang-chips" aria-label="{esc(ui(lang, 'app_languages'))}">{chips}</ul>
-      <figure class="quote"><blockquote><p>{esc(ui(lang, 'ataturk_quote'))}</p></blockquote><figcaption><bdi>Mustafa Kemal Atatürk</bdi></figcaption></figure>
-      <p class="nov10" hidden>{esc(ui(lang, 'nov10'))}</p>
-    </div>
-    {showcase(lang)}
-  </div>
-</section>
-<section class="wrap" id="apps" aria-labelledby="apps-h">
-  <div class="sec-h">{motif('star')}<h2 id="apps-h">{esc(ui(lang, 'nav_apps'))}</h2></div>
-  {feats}
-  {tiers}
-</section>
+<section class="sahne w-ok" id="arrowtile"><div class="w-ic">
+  <div class="w-yazi"><h1 lang="en" dir="ltr">Demir Games Studio</h1>
+    <p class="w-alt">{w(lang, "hero")}</p>
+    <figure class="w-soz"><blockquote><p>{esc(ui(lang, 'ataturk_quote'))}</p></blockquote><figcaption><bdi>Mustafa Kemal Atatürk</bdi></figcaption></figure>
+    <p class="nov10" hidden>{esc(ui(lang, 'nov10'))}</p></div>
+  <div>{board(lang)}
+    <div class="w-altyazi"><p>{w(lang, "hint")}</p>{w_links(lang, arrow)}{w_more(lang, arrow)}</div></div>
+</div></section>
+{dock(lang)}
+{"".join(world(lang, a) for a in live)}
+{"".join(film(lang, a, s_) for a, s_ in films)}
+<section class="wrap" id="others">{tiers}</section>
 {web_section(lang)}
 <section class="wrap" id="support" aria-labelledby="support-h">
   <div class="support">{motif('four')}<div><h2 id="support-h">{esc(ui(lang, 'nav_support'))}</h2><p>{esc(st['support'])}</p></div>
   <a class="mail" href="mailto:{EMAIL}">{MAIL_ICON}<span>{EMAIL}</span></a></div>
-</section>"""
+</section>
+{world_text(lang)}"""
     out = ROOT / lang / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     org = {"@context": "https://schema.org", "@type": "Organization", "name": "Demir Games Studio",
            "url": SITE_URL + "/", "logo": f"{SITE_URL}/assets/img/icon-192.png", "email": EMAIL}
     extra = (f'<link rel="canonical" href="{SITE_URL}/{lang}/">\n'
-             f'<script type="application/ld+json">{json.dumps(org, ensure_ascii=False)}</script>\n')
+             f'<script type="application/ld+json">{json.dumps(org, ensure_ascii=False)}</script>\n' + WORLD_HEAD)
     out.write_text(page(lang, f"Demir Games Studio – {ui(lang, 'hero_kicker')}", body, path=f"/{lang}/",
-                        alternates=alternates_for("/{lang}/"), description=st["intro"], head_extra=extra), encoding="utf-8")
+                        alternates=alternates_for("/{lang}/"), description=st["intro"], head_extra=extra, cls="home"), encoding="utf-8")
 
 
 def has_page(slug):
@@ -511,25 +578,25 @@ def build_app_pages():
             phone = lambda n, lazy: (f'<span class="phone"><img src="{img(n)}" alt="{esc(d["shots"][n - 1]["h"])}" width="540" height="960"'
                                      f'{" loading=lazy" if lazy else ""} decoding="async"></span>')
             shots = "".join(f'<li><figure>{phone(n, True)}<figcaption><b>{esc(s["h"])}</b>{esc(s["s"])}</figcaption></figure></li>'
-                            for n, s in enumerate(d["shots"], 1) if n > 2)
+                            for n, s in enumerate(d["shots"], 1))
             groups = "".join(f'<section><h2>{esc(g["h"])}</h2><ul>{"".join(f"<li>{esc(i)}</li>" for i in g["items"])}</ul></section>'
                              for g in d["groups"])
             others = "".join(
                 f'<li><a href="/{lang}/#{esc(o["slug"])}"><span class="v-ico"{f""" style="--z:{ZOOM[o["slug"]]}" """ if o["slug"] in ZOOM else ""}>'
                 f'<span>{app_icon(o, 72)}</span></span><span class="v-name">{esc(o[lang]["name"])}</span></a></li>'
                 for o in by_status_of("live") if o["slug"] != slug)
-            body = f"""<div class="wrap app-page">
-<p class="back"><a href="/{lang}/">{esc(ui(lang, "back_to_studio"))}</a></p>
-<section class="ap-hero">
+            body = f"""<section class="sahne w-ok ap-sahne"><div class="w-ic">
   <div>
+    <p class="back"><a href="/{lang}/">{esc(ui(lang, "back_to_studio"))}</a></p>
     <div class="ap-name"><img src="/assets/pages/{slug}/icon.webp{fv(f"pages/{slug}/icon.webp")}" alt="" width="104" height="104"><h1><bdi>{esc(name)}</bdi><small>{esc(sub)}</small></h1></div>
     <p class="ap-q">{esc(d["question"])}</p>
-    <p class="lead">{esc(d["how"])}</p>
-    <p class="actions">{play}{privacy_link(lang, a)}</p>
+    <p class="w-alt">{esc(d["how"])}</p>
+    <div class="w-dugme">{play.replace('class="play"', 'class="indir"')}<a class="w-bag" href="/privacy/{slug}/?lang={lang}">{esc(ui(lang, "privacy_policy"))}</a></div>
     {app_langs_line(lang, slug)}
   </div>
-  <div class="phones">{phone(1, False)}{phone(2, False)}</div>
-</section>
+  <div>{board(lang)}<div class="w-altyazi"><p>{w(lang, "hint")}</p></div></div>
+</div></section>
+<div class="wrap app-page">
 <ul class="ap-shots">{shots}</ul>
 <div class="ap-groups">{groups}</div>
 <div class="ap-two">
@@ -538,7 +605,8 @@ def build_app_pages():
 </div>
 <section class="ap-end"><p>{esc(d["short"])}</p>{play}</section>
 <section class="ap-others v-group"><h2>{esc(ui(lang, "nav_apps"))}</h2><ul>{others}</ul></section>
-</div>"""
+</div>
+{world_text(lang)}"""
             path = f"/{lang}/{slug}/"
             ld = {"@context": "https://schema.org", "@type": "MobileApplication", "name": name, "operatingSystem": "Android",
                   "applicationCategory": "GameApplication", "description": d["short"], "inLanguage": lang,
@@ -547,7 +615,7 @@ def build_app_pages():
                   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
                   "author": {"@type": "Organization", "name": "Demir Games Studio", "url": SITE_URL + "/"}}
             extra = (f'<link rel="canonical" href="{SITE_URL}{path}">\n'
-                     f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n')
+                     f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n' + WORLD_HEAD)
             out = ROOT / lang / slug / "index.html"
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(page(lang, f'{d["title"]} | Demir Games Studio', body, path=path, alternates=alternates_for("/{lang}/" + slug + "/"),
@@ -757,7 +825,7 @@ location.replace("/"+p+"/");}})();
 
 
 def copy_assets():
-    for sub in ("icons", "fonts", "shots", "js", "photos", "pages"):
+    for sub in ("icons", "fonts", "shots", "js", "photos", "pages", "worlds"):
         s = SRC / sub
         if s.is_dir():
             dst = ROOT / "assets" / sub
@@ -768,6 +836,7 @@ def copy_assets():
     out = ROOT / "assets" / "css" / "site.css"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(css, encoding="utf-8")
+    shutil.copy(SRC / "worlds.css", ROOT / "assets" / "css" / "worlds.css")
 
 
 def build_music():
