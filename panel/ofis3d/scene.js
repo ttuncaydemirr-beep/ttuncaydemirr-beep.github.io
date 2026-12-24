@@ -28,7 +28,7 @@ function refresh(){const total=totals();$('#all-installs').textContent=money(tot
 function announce(s){const feed=$('#feed');feed.replaceChildren(Object.assign(document.createElement('span'),{className:'feed-dot'}),document.createTextNode(' '+s))}
 const targetPos=new T.Vector3(),targetLook=new T.Vector3(),look=new T.Vector3(),pointer=new T.Vector2();
 function cameraPose(id){const compact=host.clientWidth<550;
- if(id==='overview')return [[0,compact?2.85:3.2,compact?11.5:11.2],[0,1.55,-6.3],compact?72:65];
+ if(id==='overview')return [[0,compact?2.58:2.64,6.50],[0,1.64,-5.6],compact?76:71];
  const r=byId[id];
  if(id==='secretary')return [[0,2.25,-1.8],[0,1.45,-6.05],compact?65:55];
  if(id==='ceo')return [[0,2.35,-6.7],[0,1.45,-10.4],compact?65:55];
@@ -109,7 +109,7 @@ function makeFlag(type){return texture(384,256,(c,w,h)=>{c.fillStyle=type===0?'#
  if(type===1){c.fillStyle='#e8b741';c.fillRect(0,0,w/2,h)}
  if(type===2){c.fillStyle='#e9c79e';c.font='bold 70px system-ui';c.textAlign='center';c.fillText('DGS',w/2,119);c.font='bold 23px system-ui';c.fillText('DEMİR GAMES STUDIO',w/2,166)}
  })}
-function createFlags(){for(let i=0;i<3;i++){const x=-1.6+i*.64,z=9.1;cyl(x,.07,z,.20,.14,brass);cyl(x,1.30,z,.018,2.6,brass);sphere(x,2.61,z,.045,.045,.045,brass);const geo=new T.PlaneGeometry(.57,.40,15,8);const arr=geo.attributes.position.array.slice();const flag=mesh(geo,new T.MeshStandardMaterial({map:makeFlag(i),side:T.DoubleSide,roughness:.85}),x+.30,2.30,z,1,1,1,world,false);flags.push({geo,arr,i})}}
+function createFlags(){for(let i=0;i<3;i++){const x=1.72,z=-3.65-i*.68;cyl(x,.07,z,.20,.14,brass);cyl(x,1.30,z,.018,2.6,brass);sphere(x,2.61,z,.045,.045,.045,brass);const geo=new T.PlaneGeometry(.57,.40,15,8);const arr=geo.attributes.position.array.slice();const flag=mesh(geo,new T.MeshStandardMaterial({map:makeFlag(i),side:T.DoubleSide,roughness:.85}),x,2.30,z-.30,1,1,1,world,false);flag.rotation.y=Math.PI/2;flags.push({geo,arr,i})}}
 function skyline(){const city=group(0,0,-15);const earth=box(0,-.4,-8,42,.5,26,mat(0x9b9e86),city,false);for(let i=0;i<28;i++){const x=(i%14-6.5)*2.7,z=-2-Math.floor(i/14)*5-rng()*2,h=1.2+rng()*5;const m=mat([0xb4a491,0xd2b8a0,0x8f8c7d,0xbac0b3][i%4]);box(x,h*.5-.4,z,1.7,h,1.9,m,city,false);for(let j=0;j<Math.min(4,Math.floor(h));j++)for(let k=0;k<2;k++)box(x-.4+k*.8,.4+j*.9,z+.954,.34,.40,.02,mat(0x716f61),city,false)}}
 // Batch only static opaque meshes with identical geometry and material. Keep interactive
 // room objects, animated characters, flag fabric, signage and translucent glass independent.
@@ -144,7 +144,7 @@ function setup(){
  plant(-1.77,7.7,1.15);plant(1.77,7.7,1.15);plant(-1.78,-6.48,1.0);plant(1.78,-6.48,1.0);
  createFlags();skyline();
  // Freestanding framed studio name at the entry, not a third-party logo.
- facePlane(0,3.18,8.9,3.25,.60,sign('DEMİR GAMES STUDIO','OFİS SOKAĞI'));
+ facePlane(0,3.18,-5.75,2.35,.48,sign('DEMİR GAMES STUDIO','OFİS SOKAĞI'));
  const walker1=person('Çalışan',-1.12,2.3,'woman',0x4c2a20,0x9a655a);const walker2=person('Çalışan',1.15,-1.4,'woman',0xc6a779,0x686b56);walker1.walk={x:-1.08,z:2.0,range:2.7,speed:.55};walker2.walk={x:1.13,z:-1.7,range:2.6,speed:.44};
  courier=person('Satış kuryesi',1.24,4,'woman',0x5b3629,0x81704c);box(.24,.75,.04,.15,.28,.27,mat(0xb68850),courier.object);courier.object.visible=false;
  visitor=person('Ziyaretçi',-1.1,6.1,'woman',0x9a622e,0x9c6a68);visitor.object.visible=false;technician=person('Teknik destek uzmanı',1.0,6.5,'woman',0x312c23,0x7e6e55);box(.24,.82,.03,.16,.24,.23,mat(0x483b2f),technician.object);technician.object.visible=false;

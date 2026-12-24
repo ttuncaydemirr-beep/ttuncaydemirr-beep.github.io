@@ -46,7 +46,7 @@ events[1].onclick();assert(api.state.data.zarfla.sales===3&&mod.courier.object.v
 events[2].onclick();assert(api.state.data.arrowtile.installs===749&&api.state.activeEvents.includes('install'),'install');frames(60);assert(!mod.visitor.object.visible,'visitor finish');
 events[3].onclick();assert(api.state.data.zarfla.crashes===1&&mod.warningSign.visible,'crash');frames(70);assert(!mod.warningSign.visible&&!mod.technician.object.visible,'crash finish');
 map['#reset'].onclick();frames(8);assert(api.state.totals.installs===1324&&api.state.totals.sales===8&&api.state.totals.crashes===0,'reset');assert(api.state.activeEvents.length===0,'reset events');
-map['#scene'].clientWidth=408;map['#scene'].clientHeight=450;resizeCB();api.selectRoom('overview',true);frames(2);assert(mod.camera.aspect===408/450,'mobile aspect');assert(mod.camera.fov===72,'mobile fov');
+map['#scene'].clientWidth=408;map['#scene'].clientHeight=450;resizeCB();api.selectRoom('overview',true);frames(2);assert(mod.camera.aspect===408/450,'mobile aspect');assert(mod.camera.fov===76,'mobile fov');
 map['#motion'].onclick();assert(api.state.paused,'pause');api.selectRoom('miyo');assert(api.state.selected==='miyo','pause room');map['#motion'].onclick();assert(!api.state.paused,'resume');api.selectRoom('overview',true);frames(2);
 console.log('PASS: required rooms; human role; flags; eight room selection; 3 light modes; all 4 event counts and completion; reset; mobile camera; pause/resume; instancing. Real WebGL rendering and browser UI not tested.');
 console.log('Geometry counts, simulated renderer only',JSON.stringify(api.state));
