@@ -94,8 +94,10 @@ def full_sentence(d):
     return d
 
 
-def social_meta(lang, title, description, path):
-    img = f"{SITE_URL}/assets/img/og.jpg"
+def social_meta(lang, title, description, path, og=None):
+    img = f"{SITE_URL}{og[0]}" if og else f"{SITE_URL}/assets/img/og.jpg"
+    og_h = og[1] if og else 630
+    og_w = 1024 if og else 1200
     description = full_sentence(description)
     return (f'<meta property="og:type" content="website">\n'
             f'<meta property="og:site_name" content="Demir Games Studio">\n'
@@ -105,13 +107,13 @@ def social_meta(lang, title, description, path):
             f'<meta property="og:locale" content="{OG_LOCALE.get(lang, "en_US")}">\n'
             f'<meta property="og:image" content="{img}">\n'
             f'<meta property="og:image:type" content="image/jpeg">\n'
-            f'<meta property="og:image:width" content="1200">\n'
-            f'<meta property="og:image:height" content="630">\n'
+            f'<meta property="og:image:width" content="{og_w}">\n'
+            f'<meta property="og:image:height" content="{og_h}">\n'
             f'<meta property="og:image:alt" content="Demir Games Studio">\n'
             f'<meta name="twitter:card" content="summary_large_image">\n')
 
 
-def page(lang, title, body, *, path, alternates=None, noindex=False, description="", head_extra=""):
+def page(lang, title, body, *, path, alternates=None, noindex=False, description="", head_extra="", og=None):
     """path: sitenin kökünden itibaren bu sayfanın adresi (ör. /tr/)."""
     alt = ""
     if alternates:
@@ -120,7 +122,7 @@ def page(lang, title, body, *, path, alternates=None, noindex=False, description
         alt += f'<link rel="alternate" hreflang="x-default" href="{SITE_URL}{alternates.get("en", path)}">\n'
     robots = '<meta name="robots" content="noindex, nofollow">\n' if noindex else ""
     desc = f'<meta name="description" content="{esc(full_sentence(description))}">\n' if description else ""
-    social = "" if noindex else social_meta(lang, title, description, path)
+    social = "" if noindex else social_meta(lang, title, description, path, og)
     lang_links = ""
     if alternates:
         items = []
@@ -329,6 +331,10 @@ def showcase(lang):
             f'{group("is-web", ui(lang, "web_projects"), web)}<div class="v-stat">{stat}</div></div>')
 
 
+def page_link(lang, a):
+    return f'<a class="link" href="/{lang}/{esc(a["slug"])}/">{esc(ui(lang, "open_app_page"))}</a>' if has_page(a["slug"]) else ""
+
+
 def app_feature(lang, a):
     t = a[lang]
     return f"""<article class="feature" id="{esc(a['slug'])}" style="--tint:{TINTS.get(a['slug'], '#0E8A80')}">
@@ -337,7 +343,7 @@ def app_feature(lang, a):
     <p class="tagline">{esc(t['tagline'])}</p>
     <p class="desc">{esc(t['description'])}</p>
     {app_langs_line(lang, a['slug'])}
-    <p class="actions">{play_button(lang, a)}{privacy_link(lang, a)}</p>
+    <p class="actions">{play_button(lang, a)}{page_link(lang, a)}{privacy_link(lang, a)}</p>
   </div>
   <div class="phones">{app_shots(lang, a)}</div>
 </article>"""
@@ -482,6 +488,70 @@ def build_home(lang):
              f'<script type="application/ld+json">{json.dumps(org, ensure_ascii=False)}</script>\n')
     out.write_text(page(lang, f"Demir Games Studio – {ui(lang, 'hero_kicker')}", body, path=f"/{lang}/",
                         alternates=alternates_for("/{lang}/"), description=st["intro"], head_extra=extra), encoding="utf-8")
+
+
+def has_page(slug):
+    return (SRC / "pages" / slug / "content.json").is_file()
+
+
+def build_app_pages():
+    """/<dil>/<uygulama>/: tanıtım sayfası. Metin ve görseller uygulamanın onaylı Google Play mağaza metinlerinden gelir
+    (src/pages/<slug>/content.json); puan, yorum veya indirme sayısı uydurulmaz."""
+    for a in by_status_of("live"):
+        slug = a["slug"]
+        if not has_page(slug):
+            continue
+        data = json.loads((SRC / "pages" / slug / "content.json").read_text(encoding="utf-8"))
+        for lang in LANGS:
+            d, name = data[lang], a[lang]["name"]
+            sub = d["title"].split(":", 1)[-1].strip()
+            img = lambda n: f'/assets/pages/{slug}/{lang}-{n}.webp{fv(f"pages/{slug}/{lang}-{n}.webp")}'
+            play = (f'<a class="play" href="{esc(play_url(lang, a, "uygulama-sayfasi"))}" rel="noopener">'
+                    f'{esc(ui(lang, "get_on_google_play"))}</a>')
+            phone = lambda n, lazy: (f'<span class="phone"><img src="{img(n)}" alt="{esc(d["shots"][n - 1]["h"])}" width="540" height="960"'
+                                     f'{" loading=lazy" if lazy else ""} decoding="async"></span>')
+            shots = "".join(f'<li><figure>{phone(n, True)}<figcaption><b>{esc(s["h"])}</b>{esc(s["s"])}</figcaption></figure></li>'
+                            for n, s in enumerate(d["shots"], 1) if n > 2)
+            groups = "".join(f'<section><h2>{esc(g["h"])}</h2><ul>{"".join(f"<li>{esc(i)}</li>" for i in g["items"])}</ul></section>'
+                             for g in d["groups"])
+            others = "".join(
+                f'<li><a href="/{lang}/#{esc(o["slug"])}"><span class="v-ico"{f""" style="--z:{ZOOM[o["slug"]]}" """ if o["slug"] in ZOOM else ""}>'
+                f'<span>{app_icon(o, 72)}</span></span><span class="v-name">{esc(o[lang]["name"])}</span></a></li>'
+                for o in by_status_of("live") if o["slug"] != slug)
+            body = f"""<div class="wrap app-page">
+<p class="back"><a href="/{lang}/">{esc(ui(lang, "back_to_studio"))}</a></p>
+<section class="ap-hero">
+  <div>
+    <div class="ap-name"><img src="/assets/pages/{slug}/icon.webp{fv(f"pages/{slug}/icon.webp")}" alt="" width="104" height="104"><h1><bdi>{esc(name)}</bdi><small>{esc(sub)}</small></h1></div>
+    <p class="ap-q">{esc(d["question"])}</p>
+    <p class="lead">{esc(d["how"])}</p>
+    <p class="actions">{play}{privacy_link(lang, a)}</p>
+    {app_langs_line(lang, slug)}
+  </div>
+  <div class="phones">{phone(1, False)}{phone(2, False)}</div>
+</section>
+<ul class="ap-shots">{shots}</ul>
+<div class="ap-groups">{groups}</div>
+<div class="ap-two">
+  <section><h2>{esc(d["rank"]["h"])}</h2><p>{esc(d["rank"]["p"])}</p><p>{esc(d["rank"]["note"])}</p></section>
+  <section><h2>{esc(d["ads"]["h"])}</h2>{"".join(f"<p>{esc(x)}</p>" for x in d["ads"]["p"])}</section>
+</div>
+<section class="ap-end"><p>{esc(d["short"])}</p>{play}</section>
+<section class="ap-others v-group"><h2>{esc(ui(lang, "nav_apps"))}</h2><ul>{others}</ul></section>
+</div>"""
+            path = f"/{lang}/{slug}/"
+            ld = {"@context": "https://schema.org", "@type": "MobileApplication", "name": name, "operatingSystem": "Android",
+                  "applicationCategory": "GameApplication", "description": d["short"], "inLanguage": lang,
+                  "url": SITE_URL + path, "image": f"{SITE_URL}/assets/pages/{slug}/icon.webp",
+                  "installUrl": f'https://play.google.com/store/apps/details?id={a["package"]}',
+                  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+                  "author": {"@type": "Organization", "name": "Demir Games Studio", "url": SITE_URL + "/"}}
+            extra = (f'<link rel="canonical" href="{SITE_URL}{path}">\n'
+                     f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n')
+            out = ROOT / lang / slug / "index.html"
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(page(lang, f'{d["title"]} | Demir Games Studio', body, path=path, alternates=alternates_for("/{lang}/" + slug + "/"),
+                                description=d["short"], head_extra=extra, og=(f"/assets/pages/{slug}/{lang}-og.jpg", 500)), encoding="utf-8")
 
 
 LANG_PICK_JS = """<script>
@@ -687,7 +757,7 @@ location.replace("/"+p+"/");}})();
 
 
 def copy_assets():
-    for sub in ("icons", "fonts", "shots", "js", "photos"):
+    for sub in ("icons", "fonts", "shots", "js", "photos", "pages"):
         s = SRC / sub
         if s.is_dir():
             dst = ROOT / "assets" / sub
@@ -729,6 +799,7 @@ def build_music():
 def build_sitemap():
     urls = [f"{SITE_URL}/{l}/" for l in LANGS] + [f"{SITE_URL}/privacy/"]
     urls += [f"{SITE_URL}/privacy/{c['slug']}/" for c in apps_cfg["apps"] if (SRC / "privacy" / c["slug"]).is_dir()]
+    urls += [f"{SITE_URL}/{l}/{a['slug']}/" for a in by_status_of("live") if has_page(a["slug"]) for l in LANGS]
     if (SRC / "terms").is_dir():
         urls += [f"{SITE_URL}/terms/{d.name}/" for d in sorted((SRC / "terms").iterdir()) if d.is_dir()]
     body = "".join(f"<url><loc>{u}</loc></url>" for u in urls)
@@ -741,6 +812,7 @@ if __name__ == "__main__":
     copy_assets()
     for l in LANGS:
         build_home(l)
+    build_app_pages()
     build_privacy()
     build_terms()
     build_invite()

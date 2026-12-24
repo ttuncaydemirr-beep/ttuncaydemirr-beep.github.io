@@ -1,0 +1,658 @@
+{
+ "tr": {
+  "title": "Arrowtile: Ok Bulmacası",
+  "short": "5.000 ok bulmacası! Süre sınırı yok, internetsiz oyna, sıralamada yarış.",
+  "question": "Hangi ok önce çıkmalı? Doğru sırayı bul, okların yolunu aç ve tahtayı tamamen boşalt!",
+  "intro": "Arrowtile, kendi hızında ilerleyebileceğin ve her gün yeni bulmacalar çözebileceğin bir ok bulmacası ve zekâ oyunudur. Her seviye, mantığınla çözeceğin yeni bir mantık bulmacası.",
+  "how": "Bir oka dokun, baktığı yönde hareket etsin. Yolu açıksa tahtadan çıkar. Önünde başka bir ok varsa çarpar, geri döner ve bir can kaybedersin. Her hamleni düşün ve bulmacayı çöz!",
+  "groups": [
+   {
+    "h": "Kendi hızında oyna",
+    "items": [
+     "Süre sınırı yok. Acele etmeden düşün.",
+     "İnternetsiz oyun: uçakta, metroda veya evde bulmaca çöz.",
+     "Rahat modda can yok; yalnızca bulmacanın tadını çıkar.",
+     "Kolay seviyelerden büyük ve karmaşık tahtalara kadar ilerle."
+    ]
+   },
+   {
+    "h": "5.000 seviye ve daha fazlası",
+    "items": [
+     "250 bölümde 5.000 bulmaca.",
+     "Dört zorluk seviyesi: Kolay, Orta, Zor ve Aşırı zor.",
+     "28×45 boyutuna ulaşan büyük oyun tahtaları.",
+     "Kıvrımlı oklar ve düşündüren bulmacalar.",
+     "5.000 seviyeden sonra devam eden sonsuz bölümler.",
+     "Her gün yeni bir günlük bulmaca.",
+     "Günlük ödüller, kupalar ve seri takibi."
+    ]
+   },
+   {
+    "h": "Oyununu kişiselleştir",
+    "items": [
+     "Beş ok teması: Emaye, Lokum, Çini, Bakır, Gece Lambası.",
+     "Renkli veya tek renk oklar.",
+     "Açık, koyu veya otomatik görünüm.",
+     "Yüksek kontrast seçeneği.",
+     "Yakınlaştırma ve tahtayı ekrana sığdırma.",
+     "\"Önce seç, sonra fırlat\" seçeneği.",
+     "İhtiyaç duyduğunda kullanabileceğin ipuçları.",
+     "İlerlemeni bir kodla dışa ve içe aktarma."
+    ]
+   }
+  ],
+  "rank": {
+   "h": "Sıralamada yerini al",
+   "p": "İstersen Google Play Games üzerinden sıralamaya katıl ve performansını diğer oyuncularla karşılaştır.",
+   "note": "Sıralamaya katılım isteğe bağlıdır. Çevrimiçi sıralama ve davet özellikleri internet bağlantısı gerektirir."
+  },
+  "ads": {
+   "h": "Reklam deneyimi",
+   "p": [
+    "Oyun ekranında ve seviye ortasında kendiliğinden reklam gösterilmez; ödüllü reklam yalnızca sen istersen açılır. İlk 12 seviyede geçiş reklamı yoktur. Sonrasında geçiş reklamları en erken üç tamamlanan seviyede bir ve en az üç dakika arayla gösterilir.",
+    "Banner reklamlar yalnızca ana menü, harita ve sıralama ekranlarının altında görünür.",
+    "Tek seferlik satın almayla geçiş ve banner reklamlarını kalıcı olarak kaldırabilirsin. Ödüllü reklamlar isteğe bağlı olarak kullanılmaya devam eder."
+   ]
+  },
+  "shots": [
+   {
+    "h": "Beynini zorlayan ok bulmacası",
+    "s": "Okları doğru sırayla kaydır, tahtayı temizle"
+   },
+   {
+    "h": "Kolay başla, ustalaş",
+    "s": "Kolaydan aşırı zora, adım adım ilerle"
+   },
+   {
+    "h": "Her gün yeni bulmaca",
+    "s": "Günlük tahtayı çöz, serini bozma"
+   },
+   {
+    "h": "Yıldızları topla, zirveye çık",
+    "s": "Bölüm bölüm ilerle, bonus jeton kazan"
+   },
+   {
+    "h": "Kupaları biriktir",
+    "s": "Her gün oyna, takvimini doldur"
+   },
+   {
+    "h": "Süre sınırı yok, acele yok",
+    "s": "Kendi hızında, istediğin zaman oyna"
+   }
+  ]
+ },
+ "en": {
+  "title": "Arrowtile: Arrow Puzzle",
+  "short": "5,000 arrow puzzles! No timers, play offline and climb the rankings.",
+  "question": "Which arrow should escape first? Find the right order, clear the paths and empty the board!",
+  "intro": "Arrowtile is a relaxing logic puzzle game full of brain teasers: challenge your mind, play at your own pace and discover new arrow puzzles every day.",
+  "how": "Tap an arrow to move it in the direction it points. If its path is clear, it escapes the board. If another arrow blocks the way, it bumps into it, slides back and you lose a life. Think through each move and solve the puzzle!",
+  "groups": [
+   {
+    "h": "Play at your own pace",
+    "items": [
+     "No timers. Take all the time you need.",
+     "An offline puzzle game: solve puzzles on a plane, on the subway or at home.",
+     "Relaxed mode has no lives, just the puzzle.",
+     "Progress from easy puzzles to large, complex boards."
+    ]
+   },
+   {
+    "h": "5,000 levels and more",
+    "items": [
+     "5,000 puzzles across 250 chapters.",
+     "Four difficulty levels: Easy, Medium, Hard and Very hard.",
+     "Large boards up to 28×45.",
+     "Curved arrows and challenging puzzles.",
+     "Endless chapters beyond the first 5,000 levels.",
+     "A fresh daily puzzle every day.",
+     "Daily rewards, trophies and streak tracking."
+    ]
+   },
+   {
+    "h": "Make it your own",
+    "items": [
+     "Five arrow themes: Enamel, Delight, Tile, Copper, Night Light.",
+     "Colorful or single-color arrows.",
+     "Light, dark or automatic appearance.",
+     "High-contrast option.",
+     "Zoom and fit the board to your screen.",
+     "\"Select, then launch\" option.",
+     "Helpful hints when you need them.",
+     "Export and import your progress with a code."
+    ]
+   }
+  ],
+  "rank": {
+   "h": "Climb the rankings",
+   "p": "Join the optional Google Play Games rankings and compare your progress with other players.",
+   "note": "Ranking participation is optional. Online rankings and invitations require an internet connection."
+  },
+  "ads": {
+   "h": "Ad experience",
+   "p": [
+    "No ads pop up on the gameplay screen or in the middle of a level; rewarded ads play only if you choose them. There are no interstitial ads during the first 12 levels. After that, interstitial ads appear no more often than once every three completed levels and at least three minutes apart.",
+    "Banner ads appear only at the bottom of the main menu, map and leaderboard screens.",
+    "A one-time purchase permanently removes interstitial and banner ads. Rewarded ads remain optional."
+   ]
+  },
+  "shots": [
+   {
+    "h": "A brain-teasing arrow puzzle",
+    "s": "Slide arrows off in the right order"
+   },
+   {
+    "h": "Start easy, master it",
+    "s": "From easy to extra hard, step by step"
+   },
+   {
+    "h": "A new puzzle every day",
+    "s": "Solve the Daily puzzle, keep your streak"
+   },
+   {
+    "h": "Collect stars, reach the top",
+    "s": "Clear chapters, earn bonus coins"
+   },
+   {
+    "h": "Collect trophies",
+    "s": "Play daily, fill up your calendar"
+   },
+   {
+    "h": "No time limit, no rush",
+    "s": "Play at your pace, anytime you like"
+   }
+  ]
+ },
+ "de": {
+  "title": "Arrowtile: Pfeil-Rätsel",
+  "short": "5.000 Rätsel! Kein Zeitlimit, ohne Internet spielbar und mit Rangliste.",
+  "question": "Welcher Pfeil soll zuerst raus? Finde die richtige Reihenfolge, mach die Wege frei und räume das Brett komplett leer!",
+  "intro": "Arrowtile ist ein Pfeil-Rätsel und Denkspiel, bei dem du deine Logik einsetzen, in deinem eigenen Tempo vorankommen und jeden Tag neue Rätsel lösen kannst.",
+  "how": "Tippe auf einen Pfeil, und er bewegt sich in die Richtung, in die er zeigt. Ist sein Weg frei, verlässt er das Brett. Steht ein anderer Pfeil im Weg, stößt er an, gleitet zurück und du verlierst ein Leben. Überlege dir jeden Zug und löse das Rätsel!",
+  "groups": [
+   {
+    "h": "In deinem eigenen Tempo spielen",
+    "items": [
+     "Kein Zeitlimit. Denk in aller Ruhe nach.",
+     "Logikrätsel ohne Internet lösen. Im Flugzeug, in der U-Bahn oder zu Hause.",
+     "Im Entspannten Modus gibt es keine Leben, nur das Rätsel.",
+     "Von leichten Leveln bis zu großen, komplexen Brettern."
+    ]
+   },
+   {
+    "h": "5.000 Level und mehr",
+    "items": [
+     "5.000 Rätsel in 250 Kapiteln.",
+     "Vier Schwierigkeitsstufen: Leicht, Mittel, Schwer und Sehr schwer.",
+     "Große Spielbretter bis 28×45.",
+     "Gebogene Pfeile und knifflige Rätsel.",
+     "Endlose Kapitel nach den 5.000 Leveln.",
+     "Jeden Tag ein neues Tagesrätsel.",
+     "Tagesbonus, Pokale und Serienverfolgung."
+    ]
+   },
+   {
+    "h": "Gestalte dein Spiel",
+    "items": [
+     "Fünf Pfeil-Designs: Emaille, Lokum, Fliese, Kupfer, Nachtlicht.",
+     "Bunte oder einfarbige Pfeile.",
+     "Helle, dunkle oder automatische Darstellung.",
+     "Option für hohen Kontrast.",
+     "Zoomen und das Brett an den Bildschirm anpassen.",
+     "Option „Erst wählen, dann starten“.",
+     "Tipps, wenn du sie brauchst.",
+     "Fortschritt mit einem Code exportieren und importieren."
+    ]
+   }
+  ],
+  "rank": {
+   "h": "Klettere in der Rangliste",
+   "p": "Wenn du möchtest, nimm über Google Play Games an der Rangliste teil und vergleiche deine Leistung mit anderen Spielern.",
+   "note": "Die Teilnahme an der Rangliste ist freiwillig. Die Online-Rangliste und Einladungen benötigen eine Internetverbindung."
+  },
+  "ads": {
+   "h": "Werbung im Spiel",
+   "p": [
+    "Auf dem Spielbildschirm und mitten im Level erscheint keine Werbung von selbst; Belohnungswerbung startet nur, wenn du es willst. In den ersten 12 Leveln gibt es keine Zwischenwerbung. Danach erscheint Zwischenwerbung frühestens alle drei abgeschlossenen Level und mit mindestens drei Minuten Abstand.",
+    "Bannerwerbung erscheint nur am unteren Rand des Hauptmenüs, der Karte und der Rangliste.",
+    "Mit einem einmaligen Kauf entfernst du Zwischenwerbung und Bannerwerbung dauerhaft. Belohnungswerbung bleibt freiwillig."
+   ]
+  },
+  "shots": [
+   {
+    "h": "Das Pfeil-Rätsel für Denker",
+    "s": "Pfeile in richtiger Reihenfolge wegschieben"
+   },
+   {
+    "h": "Leicht starten, Profi werden",
+    "s": "Schritt für Schritt bis sehr schwer"
+   },
+   {
+    "h": "Jeden Tag ein neues Rätsel",
+    "s": "Löse das Tagesrätsel, halte deine Serie"
+   },
+   {
+    "h": "Sterne sammeln, zum Gipfel",
+    "s": "Kapitel meistern, Bonus-Münzen holen"
+   },
+   {
+    "h": "Pokale sammeln",
+    "s": "Spiel täglich, fülle deinen Kalender"
+   },
+   {
+    "h": "Kein Zeitlimit, kein Stress",
+    "s": "In deinem Tempo, wann du willst"
+   }
+  ]
+ },
+ "ar": {
+  "title": "Arrowtile: لغز الأسهم",
+  "short": "5000 لغز أسهم! بلا وقت محدد، بلا إنترنت، وتنافس في لوحة الترتيب.",
+  "question": "أي سهم يجب أن يخرج أولًا؟ اعثر على الترتيب الصحيح، وافتح مسارات الأسهم، وأفرغ اللوحة تمامًا!",
+  "intro": "Arrowtile لعبة ذكاء وألغاز أسهم تستخدم فيها منطقك، وتتقدم بالسرعة التي تناسبك، وتحل ألغازًا جديدة كل يوم.",
+  "how": "المس سهمًا ليتحرك في الاتجاه الذي يشير إليه. إذا كان طريقه مفتوحًا يخرج من اللوحة. وإذا اعترضه سهم آخر يصطدم به ويعود وتخسر روحًا. فكّر في كل حركة وحل اللغز!",
+  "groups": [
+   {
+    "h": "العب بالسرعة التي تناسبك",
+    "items": [
+     "بلا وقت محدد. فكّر بلا استعجال.",
+     "لعبة بدون نت: حل الألغاز في الطائرة أو المترو أو في البيت.",
+     "في الوضع المريح لا توجد أرواح، بل اللغز فقط.",
+     "تقدّم من المستويات السهلة إلى اللوحات الكبيرة والمعقدة."
+    ]
+   },
+   {
+    "h": "5000 مستوى وأكثر",
+    "items": [
+     "5000 لغز في 250 فصلًا.",
+     "أربعة مستويات صعوبة: سهل ومتوسط وصعب وصعب جدًا.",
+     "لوحات لعب كبيرة تصل إلى 28×45.",
+     "أسهم منحنية وألغاز تتطلب التفكير.",
+     "فصول لا تنتهي بعد المستوى 5000.",
+     "لغز اليوم: لغز جديد كل يوم.",
+     "مكافآت يومية وكؤوس وتتبّع للسلسلة."
+    ]
+   },
+   {
+    "h": "خصّص لعبتك",
+    "items": [
+     "خمسة أشكال للأسهم: مينا، راحة الحلقوم، قيشاني، نحاس، ضوء الليل.",
+     "أسهم ملوّنة أو بلون واحد.",
+     "مظهر فاتح أو داكن أو تلقائي.",
+     "خيار التباين العالي.",
+     "التكبير وملاءمة اللوحة للشاشة.",
+     "خيار «اختر أولًا ثم أطلق».",
+     "تلميحات تستخدمها عندما تحتاج إليها.",
+     "تصدير تقدّمك واستيراده برمز."
+    ]
+   }
+  ],
+  "rank": {
+   "h": "تنافس في الترتيب",
+   "p": "إن شئت، شارك في الترتيب عبر Google Play Games وقارن أداءك بأداء اللاعبين الآخرين.",
+   "note": "المشاركة في الترتيب اختيارية. الترتيب عبر الإنترنت والدعوات يتطلبان اتصالًا بالإنترنت."
+  },
+  "ads": {
+   "h": "تجربة الإعلانات",
+   "p": [
+    "لا تظهر إعلانات تلقائيًا على شاشة اللعب ولا في منتصف المستوى؛ والإعلان بمكافأة لا يُعرض إلا إذا اخترته أنت. لا توجد إعلانات بينية في أول 12 مستوى. بعد ذلك تظهر الإعلانات البينية مرة واحدة كل ثلاثة مستويات مكتملة على الأكثر، وبفاصل ثلاث دقائق على الأقل.",
+    "تظهر إعلانات البانر فقط في أسفل شاشات القائمة الرئيسية والخريطة والترتيب.",
+    "بشراء لمرة واحدة تزيل الإعلانات البينية وإعلانات البانر نهائيًا. وتبقى الإعلانات بمكافأة اختيارية."
+   ]
+  },
+  "shots": [
+   {
+    "h": "لغز الأسهم الذي يتحدى عقلك",
+    "s": "أزح الأسهم بالترتيب الصحيح وأخلِ اللوحة"
+   },
+   {
+    "h": "ابدأ سهلاً، واحترف",
+    "s": "من السهل إلى الصعب جداً، خطوة بخطوة"
+   },
+   {
+    "h": "كل يوم لغز جديد",
+    "s": "حل لغز اليوم وحافظ على سلسلتك"
+   },
+   {
+    "h": "اجمع النجوم، واصعد إلى القمة",
+    "s": "تقدّم فصلاً فصلاً واربح عملات إضافية"
+   },
+   {
+    "h": "اجمع الكؤوس",
+    "s": "العب كل يوم وأكمل تقويمك"
+   },
+   {
+    "h": "بلا حد زمني، بلا استعجال",
+    "s": "بإيقاعك الخاص وفي أي وقت تشاء"
+   }
+  ]
+ },
+ "es": {
+  "title": "Arrowtile: Puzle de flechas",
+  "short": "¡5000 puzles de flechas! Sin límite de tiempo, sin internet y con clasificación.",
+  "question": "¿Qué flecha debe salir primero? ¡Encuentra el orden correcto, despeja el camino de las flechas y vacía el tablero por completo!",
+  "intro": "Arrowtile es un rompecabezas de lógica con flechas en el que puedes avanzar a tu propio ritmo y resolver puzles nuevos cada día.",
+  "how": "Toca una flecha y se moverá hacia donde apunta. Si su camino está libre, sale del tablero. Si delante tiene otra flecha, choca, vuelve atrás y pierdes una vida. ¡Piensa cada movimiento y resuelve el puzle!",
+  "groups": [
+   {
+    "h": "Juega a tu ritmo",
+    "items": [
+     "Sin límite de tiempo. Piensa sin prisa.",
+     "Juego sin internet: resuelve puzles en el avión, en el metro o en casa.",
+     "En el modo relajado no hay vidas; solo el puzle.",
+     "Avanza desde niveles fáciles hasta tableros grandes y complejos."
+    ]
+   },
+   {
+    "h": "5000 niveles y más",
+    "items": [
+     "5000 puzles en 250 capítulos.",
+     "Cuatro niveles de dificultad: Fácil, Medio, Difícil y Extremo.",
+     "Tableros de juego grandes, de hasta 28x45.",
+     "Flechas con curvas y puzles que te harán pensar.",
+     "Capítulos sin fin después de los 5000 niveles.",
+     "Un puzle diario nuevo cada día.",
+     "Recompensas diarias, trofeos y seguimiento de racha."
+    ]
+   },
+   {
+    "h": "Personaliza tu juego",
+    "items": [
+     "Cinco temas de flechas: Esmalte, Delicia, Azulejo, Cobre, Luz nocturna.",
+     "Flechas de colores o de un solo color.",
+     "Aspecto claro, oscuro o automático.",
+     "Opción de alto contraste.",
+     "Zoom y ajuste del tablero a la pantalla.",
+     "Opción «Primero elige, luego lanza».",
+     "Pistas para cuando las necesites.",
+     "Exporta e importa tu progreso con un código."
+    ]
+   }
+  ],
+  "rank": {
+   "h": "Sube en la clasificación",
+   "p": "Si quieres, únete a la clasificación de Google Play Games y compara tu rendimiento con el de otros jugadores.",
+   "note": "La participación en la clasificación es opcional. La clasificación en línea y las invitaciones requieren conexión a internet."
+  },
+  "ads": {
+   "h": "Anuncios",
+   "p": [
+    "No aparecen anuncios por sí solos en la pantalla de juego ni a mitad de un nivel; el anuncio con recompensa solo se muestra si tú lo eliges. No hay anuncios intersticiales en los primeros 12 niveles. Después, los anuncios intersticiales aparecen como máximo una vez cada tres niveles completados y con al menos tres minutos de diferencia.",
+    "Los anuncios de banner solo aparecen en la parte inferior de las pantallas del menú principal, del mapa y de la clasificación.",
+    "Con una compra única puedes quitar para siempre los anuncios intersticiales y de banner. Los anuncios con recompensa siguen siendo opcionales."
+   ]
+  },
+  "shots": [
+   {
+    "h": "El puzle de flechas que reta tu mente",
+    "s": "Desliza las flechas en el orden correcto"
+   },
+   {
+    "h": "Empieza fácil, domínalo",
+    "s": "De fácil a extremo, paso a paso"
+   },
+   {
+    "h": "Cada día un puzle nuevo",
+    "s": "Resuelve el puzle diario, mantén tu racha"
+   },
+   {
+    "h": "Reúne estrellas, llega a la cima",
+    "s": "Avanza por capítulos, gana monedas extra"
+   },
+   {
+    "h": "Colecciona trofeos",
+    "s": "Juega cada día, completa tu calendario"
+   },
+   {
+    "h": "Sin límite de tiempo, sin prisas",
+    "s": "A tu ritmo, cuando quieras"
+   }
+  ]
+ },
+ "pt": {
+  "title": "Arrowtile: Puzzle de Setas",
+  "short": "5.000 quebra-cabeças! Sem limite de tempo, sem internet e com ranking.",
+  "question": "Qual seta deve sair primeiro? Descubra a ordem certa, abra o caminho das setas e esvazie o tabuleiro por completo!",
+  "intro": "Arrowtile é um jogo de setas e de raciocínio em que você pode usar a lógica, avançar no seu próprio ritmo e resolver quebra-cabeças novos todo dia.",
+  "how": "Toque em uma seta e ela se move na direção em que aponta. Se o caminho estiver livre, ela sai do tabuleiro. Se houver outra seta na frente, ela bate, volta e você perde uma vida. Pense em cada jogada e resolva o quebra-cabeça!",
+  "groups": [
+   {
+    "h": "Jogue no seu ritmo",
+    "items": [
+     "Sem limite de tempo. Pense sem pressa.",
+     "Jogo offline: resolva quebra-cabeças sem internet no avião, no metrô ou em casa.",
+     "No modo relaxado não há vidas; só o quebra-cabeça.",
+     "Avance de fases fáceis até tabuleiros grandes e complexos."
+    ]
+   },
+   {
+    "h": "5.000 fases e mais",
+    "items": [
+     "5.000 quebra-cabeças em 250 capítulos.",
+     "Quatro níveis de dificuldade: Fácil, Média, Difícil e Extrema.",
+     "Tabuleiros grandes de até 28x45.",
+     "Setas com curvas e quebra-cabeças que fazem você pensar.",
+     "Capítulos sem fim depois das 5.000 fases.",
+     "Um novo desafio diário todo dia.",
+     "Recompensas diárias, troféus e acompanhamento de sequência."
+    ]
+   },
+   {
+    "h": "Personalize seu jogo",
+    "items": [
+     "Cinco temas de setas: Esmalte, Delícia, Azulejo, Cobre, Luz de Cabeceira.",
+     "Setas coloridas ou de cor única.",
+     "Aparência clara, escura ou automática.",
+     "Opção de alto contraste.",
+     "Zoom e ajuste do tabuleiro à tela.",
+     "Opção “Primeiro escolha, depois lance”.",
+     "Dicas para quando você precisar.",
+     "Exporte e importe seu progresso com um código."
+    ]
+   }
+  ],
+  "rank": {
+   "h": "Suba no ranking",
+   "p": "Se quiser, participe do ranking pelo Google Play Games e compare seu desempenho com o de outros jogadores.",
+   "note": "A participação no ranking é opcional. O ranking on-line e os convites exigem conexão com a internet."
+  },
+  "ads": {
+   "h": "Anúncios",
+   "p": [
+    "Nenhum anúncio aparece sozinho na tela de jogo nem no meio de uma fase; o anúncio premiado só é exibido se você quiser. Não há anúncios intersticiais nas primeiras 12 fases. Depois disso, os anúncios intersticiais aparecem no máximo uma vez a cada três fases concluídas e com pelo menos três minutos de intervalo.",
+    "Os anúncios de banner aparecem apenas na parte inferior das telas do menu principal, do mapa e do ranking.",
+    "Com uma compra única, você remove para sempre os anúncios intersticiais e de banner. Os anúncios premiados continuam opcionais."
+   ]
+  },
+  "shots": [
+   {
+    "h": "O puzzle de setas que desafia a mente",
+    "s": "Deslize as setas na ordem certa"
+   },
+   {
+    "h": "Comece fácil, vire mestre",
+    "s": "Do fácil ao extremo, passo a passo"
+   },
+   {
+    "h": "Todo dia um novo desafio",
+    "s": "Resolva o desafio e mantenha a sequência"
+   },
+   {
+    "h": "Junte estrelas, chegue ao topo",
+    "s": "Avance por capítulos, ganhe moedas extras"
+   },
+   {
+    "h": "Colecione troféus",
+    "s": "Jogue todo dia, complete seu calendário"
+   },
+   {
+    "h": "Sem limite de tempo, sem pressa",
+    "s": "No seu ritmo, quando quiser"
+   }
+  ]
+ },
+ "ru": {
+  "title": "Arrowtile: Пазл со стрелками",
+  "short": "5000 головоломок! Без таймера, без интернета и с рейтингом игроков.",
+  "question": "Какая стрелка должна выйти первой? Найди правильный порядок, освободи путь стрелкам и полностью очисти поле!",
+  "intro": "Arrowtile — логическая игра и головоломка со стрелками, в которой можно использовать логику, двигаться в своём темпе и каждый день решать новые задачи.",
+  "how": "Коснись стрелки, и она сдвинется туда, куда указывает. Если путь свободен, она покинет поле. Если впереди другая стрелка, она ударится, вернётся назад, и ты потеряешь жизнь. Обдумывай каждый ход и решай головоломку!",
+  "groups": [
+   {
+    "h": "Играй в своём темпе",
+    "items": [
+     "Без ограничения по времени. Думай не торопясь.",
+     "Игра без интернета: решай головоломки в самолёте, в метро или дома.",
+     "В спокойном режиме жизней нет; только головоломка.",
+     "Двигайся от лёгких уровней к большим и сложным полям."
+    ]
+   },
+   {
+    "h": "5000 уровней и больше",
+    "items": [
+     "5000 головоломок в 250 главах.",
+     "Четыре уровня сложности: Лёгкий, Средний, Сложный и Очень сложный.",
+     "Большие игровые поля до 28x45.",
+     "Изогнутые стрелки и головоломки, над которыми придётся подумать.",
+     "Бесконечные главы после 5000 уровней.",
+     "Каждый день новая ежедневная головоломка.",
+     "Ежедневные награды, трофеи и счётчик серии."
+    ]
+   },
+   {
+    "h": "Настрой игру под себя",
+    "items": [
+     "Пять тем стрелок: Эмаль, Рахат-лукум, Изразец, Медь, Ночник.",
+     "Цветные или одноцветные стрелки.",
+     "Светлое, тёмное или автоматическое оформление.",
+     "Режим высокой контрастности.",
+     "Масштабирование и подгонка поля под экран.",
+     "Опция «Сначала выбери, потом запусти».",
+     "Подсказки, когда они нужны.",
+     "Экспорт и импорт прогресса с помощью кода."
+    ]
+   }
+  ],
+  "rank": {
+   "h": "Поднимайся в рейтинге",
+   "p": "При желании участвуй в рейтинге через Google Play Games и сравнивай свои результаты с другими игроками.",
+   "note": "Участие в рейтинге необязательно. Онлайн-рейтинг и приглашения требуют подключения к интернету."
+  },
+  "ads": {
+   "h": "Реклама",
+   "p": [
+    "На игровом экране и в середине уровня реклама сама не появляется; реклама с вознаграждением запускается только если ты сам этого хочешь. В первые 12 уровней нет межуровневой рекламы. Затем межуровневая реклама появляется не чаще одного раза за три пройденных уровня и с интервалом не менее трёх минут.",
+    "Баннерная реклама показывается только внизу экранов главного меню, карты и рейтинга.",
+    "Разовая покупка навсегда отключает межуровневую и баннерную рекламу. Реклама с вознаграждением остаётся необязательной."
+   ]
+  },
+  "shots": [
+   {
+    "h": "Пазл со стрелками для ума",
+    "s": "Сдвигай стрелки в правильном порядке"
+   },
+   {
+    "h": "Начни с простого, стань мастером",
+    "s": "От лёгких до очень сложных, шаг за шагом"
+   },
+   {
+    "h": "Каждый день новая головоломка",
+    "s": "Решай головоломку дня, не прерывай серию"
+   },
+   {
+    "h": "Собирай звёзды, иди к вершине",
+    "s": "Проходи главы, получай бонусные монеты"
+   },
+   {
+    "h": "Собирай трофеи",
+    "s": "Играй каждый день, заполняй календарь"
+   },
+   {
+    "h": "Без таймера, без спешки",
+    "s": "В своём темпе, когда захочешь"
+   }
+  ]
+ },
+ "id": {
+  "title": "Arrowtile: Teka-teki Panah",
+  "short": "5.000 teka-teki panah! Tanpa batas waktu, tanpa internet, ada peringkat.",
+  "question": "Panah mana yang harus keluar lebih dulu? Temukan urutan yang tepat, bukakan jalur panah, dan kosongkan papan sepenuhnya!",
+  "intro": "Arrowtile adalah game asah otak berupa teka-teki panah yang memungkinkanmu memakai logika, maju dengan kecepatanmu sendiri, dan memecahkan teka-teki baru setiap hari.",
+  "how": "Ketuk sebuah panah, dan panah itu bergerak ke arah yang ditunjuknya. Jika jalurnya kosong, panah keluar dari papan. Jika ada panah lain di depannya, panah itu menabrak, kembali, dan kamu kehilangan satu nyawa. Pikirkan setiap langkah dan selesaikan teka-tekinya!",
+  "groups": [
+   {
+    "h": "Main sesuai kecepatanmu",
+    "items": [
+     "Tanpa batas waktu. Berpikirlah dengan santai.",
+     "Game offline: selesaikan teka-teki tanpa internet di pesawat, di kereta bawah tanah, atau di rumah.",
+     "Di mode santai tidak ada nyawa; hanya teka-teki.",
+     "Maju dari level mudah hingga papan yang besar dan rumit."
+    ]
+   },
+   {
+    "h": "5.000 level dan lebih",
+    "items": [
+     "5.000 teka-teki dalam 250 bab.",
+     "Empat tingkat kesulitan: Mudah, Sedang, Sulit, dan Sangat sulit.",
+     "Papan permainan besar hingga 28x45.",
+     "Panah berkelok dan teka-teki yang menantang.",
+     "Bab tanpa akhir setelah 5.000 level.",
+     "Teka-teki harian baru setiap hari.",
+     "Hadiah harian, piala, dan pelacakan rentetan."
+    ]
+   },
+   {
+    "h": "Sesuaikan gamemu",
+    "items": [
+     "Lima tema panah: Enamel, Lokum, Ubin, Tembaga, Lampu Malam.",
+     "Panah berwarna atau satu warna.",
+     "Tampilan terang, gelap, atau otomatis.",
+     "Opsi kontras tinggi.",
+     "Zoom dan sesuaikan papan dengan layar.",
+     "Opsi “Pilih dulu, baru luncurkan”.",
+     "Petunjuk saat kamu membutuhkannya.",
+     "Ekspor dan impor kemajuanmu dengan kode."
+    ]
+   }
+  ],
+  "rank": {
+   "h": "Naik di peringkat",
+   "p": "Jika mau, ikuti peringkat lewat Google Play Games dan bandingkan performamu dengan pemain lain.",
+   "note": "Keikutsertaan dalam peringkat bersifat opsional. Peringkat online dan undangan memerlukan koneksi internet."
+  },
+  "ads": {
+   "h": "Pengalaman iklan",
+   "p": [
+    "Tidak ada iklan yang muncul dengan sendirinya di layar permainan maupun di tengah level; iklan berhadiah hanya diputar jika kamu memilihnya. Tidak ada iklan sela (interstisial) pada 12 level pertama. Setelah itu, iklan sela muncul paling cepat sekali setiap tiga level yang diselesaikan dan berjarak minimal tiga menit.",
+    "Iklan banner hanya muncul di bagian bawah layar menu utama, peta, dan peringkat.",
+    "Sekali pembelian menghapus iklan sela dan iklan banner secara permanen. Iklan berhadiah tetap opsional."
+   ]
+  },
+  "shots": [
+   {
+    "h": "Teka-teki panah pengasah otak",
+    "s": "Geser panah dengan urutan yang tepat"
+   },
+   {
+    "h": "Mulai mudah, jadi jago",
+    "s": "Dari mudah sampai sangat sulit, bertahap"
+   },
+   {
+    "h": "Tiap hari teka-teki baru",
+    "s": "Selesaikan teka-teki harian, jaga rentetanmu"
+   },
+   {
+    "h": "Kumpulkan bintang, raih puncak",
+    "s": "Lewati bab demi bab, dapatkan koin bonus"
+   },
+   {
+    "h": "Kumpulkan trofi",
+    "s": "Main setiap hari, penuhi kalendermu"
+   },
+   {
+    "h": "Tanpa batas waktu, tanpa buru-buru",
+    "s": "Main sesuai ritmemu, kapan saja"
+   }
+  ]
+ }
+}
