@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 500" preserveAspectRatio="xMidYMax slice"><defs>
+<radialGradient id="fur" cx="42%" cy="26%" r="80%">
+  <stop offset="0" stop-color="#30303c"/><stop offset=".55" stop-color="#1c1c22"/><stop offset="1" stop-color="#131318"/>
+</radialGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#aab4e6" stop-opacity=".4"/><stop offset=".38" stop-color="#8794c8" stop-opacity="0"/>
+</linearGradient>
+<radialGradient id="iris" cx="50%" cy="68%" r="72%">
+  <stop offset="0" stop-color="#d2ff8a"/><stop offset=".42" stop-color="#4fe65a"/><stop offset="1" stop-color="#17a044"/>
+</radialGradient>
+<linearGradient id="lid" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#062a12" stop-opacity=".6"/><stop offset=".4" stop-color="#062a12" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="earin" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#ffb3c4"/><stop offset="1" stop-color="#e0728e"/>
+</linearGradient>
+<radialGradient id="bellg" cx="38%" cy="32%" r="75%">
+  <stop offset="0" stop-color="#fff0a8"/><stop offset=".55" stop-color="#f5c033"/><stop offset="1" stop-color="#c98a12"/>
+</radialGradient>
+<filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="16"/></filter>
+<filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+<filter id="soft30" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="30"/></filter>
+</defs><defs>
+  <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdebc9"/><stop offset=".6" stop-color="#f8dcae"/><stop offset="1" stop-color="#f0c68c"/></linearGradient>
+  <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9a468"/><stop offset="1" stop-color="#a87242"/></linearGradient>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9b0"/><stop offset=".6" stop-color="#ffc98a"/><stop offset="1" stop-color="#f7a56c"/></linearGradient>
+  <linearGradient id="ray" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d8" stop-opacity=".75"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></linearGradient>
+  <radialGradient id="vig" cx="50%" cy="45%" r="75%"><stop offset=".6" stop-color="#7a3a12" stop-opacity="0"/><stop offset="1" stop-color="#7a3a12" stop-opacity=".28"/></radialGradient>
+  <clipPath id="win"><rect x="592" y="52" width="250" height="250" rx="16"/></clipPath>
+ </defs>
+ <rect width="1024" height="500" fill="url(#wall)"/>
+ <!-- wainscot stripe pattern (soft) -->
+ <g opacity=".35"><rect x="-10" y="0" width="34" height="392" fill="#fff6e2"/><rect x="58" y="0" width="34" height="392" fill="#fff6e2"/><rect x="126" y="0" width="34" height="392" fill="#fff6e2"/><rect x="194" y="0" width="34" height="392" fill="#fff6e2"/><rect x="262" y="0" width="34" height="392" fill="#fff6e2"/><rect x="330" y="0" width="34" height="392" fill="#fff6e2"/><rect x="398" y="0" width="34" height="392" fill="#fff6e2"/><rect x="466" y="0" width="34" height="392" fill="#fff6e2"/><rect x="534" y="0" width="34" height="392" fill="#fff6e2"/><rect x="602" y="0" width="34" height="392" fill="#fff6e2"/><rect x="670" y="0" width="34" height="392" fill="#fff6e2"/><rect x="738" y="0" width="34" height="392" fill="#fff6e2"/><rect x="806" y="0" width="34" height="392" fill="#fff6e2"/><rect x="874" y="0" width="34" height="392" fill="#fff6e2"/><rect x="942" y="0" width="34" height="392" fill="#fff6e2"/><rect x="1010" y="0" width="34" height="392" fill="#fff6e2"/></g>
+ <!-- window -->
+ <rect x="578" y="38" width="278" height="278" rx="24" fill="#fff8ec"/>
+ <g clip-path="url(#win)"><rect x="592" y="52" width="250" height="250" fill="url(#sky)"/>
+   <circle cx="656" cy="126" r="40" fill="#fff6cf"/><circle cx="656" cy="126" r="72" fill="#fff6cf" opacity=".35"/>
+   <path d="M570,302 Q650,220 730,262 T890,236 V320 H570Z" fill="#6f8f6c" opacity=".75"/>
+   <path d="M570,310 Q670,262 750,292 T890,280 V320 H570Z" fill="#a9bf9f"/></g>
+ <path d="M717,52 V302 M592,177 H842" stroke="#fff8ec" stroke-width="12"/>
+ <rect x="566" y="304" width="302" height="20" rx="8" fill="#fff8ec"/><rect x="566" y="318" width="302" height="6" rx="3" fill="#ecd3b4"/>
+ <path d="M592,52 L842,52 L640,380 L400,380Z" fill="url(#ray)" opacity=".45"/>
+ <!-- curtains -->
+ <g transform="translate(-70,0)"><rect x="618" y="22" width="338" height="12" rx="6" fill="#8b5a3c"/>
+ <path d="M630,30 h62 q-6,150 -34,290 h-34 q10,-150 6,-290Z" fill="#d47a5e"/><path d="M652,30 q4,150 -14,290 M674,30 q-2,140 -24,290" stroke="#c4664c" stroke-width="5" fill="none"/>
+ <path d="M944,30 h-62 q6,150 34,290 h34 q-10,-150 -6,-290Z" fill="#d47a5e"/><path d="M922,30 q-4,150 14,290 M900,30 q2,140 24,290" stroke="#c4664c" stroke-width="5" fill="none"/></g>
+ <!-- floor -->
+ <rect y="392" width="1024" height="108" fill="url(#floor)"/><path d="M-200,392 L-449,500" stroke="#a87242" stroke-width="2" opacity=".45"/><path d="M-104,392 L-320,500" stroke="#a87242" stroke-width="2" opacity=".45"/><path d="M-8,392 L-190,500" stroke="#a87242" stroke-width="2" opacity=".45"/><path d="M88,392 L-60,500" stroke="#a87242" stroke-width="2" opacity=".45"/><path d="M184,392 L69,500" stroke="#a87242" stroke-width="2" opacity=".45"/><path d="M280,392 L199,500" stroke="#a87242" stroke-width="2" opacity=".45"/><path d="M376,392 L328,500" stroke="#a87242" stroke-width="2" opacity=".45"/><path d="M472,392 L458,500" stroke="#a87242" stroke-width="2" opacity=".45"/><path d="M568,392 L588,500" stroke="#a87242" stroke-width="2" opacity=".45"/><path d="M664,392 L717,500" stroke="#a87242" stroke-width="2" opacity=".45"/><path d="M760,392 L847,500" stroke="#a87242" stroke-width="2" opacity=".45"/><path d="M856,392 L976,500" stroke="#a87242" stroke-width="2" opacity=".45"/><path d="M952,392 L1106,500" stroke="#a87242" stroke-width="2" opacity=".45"/><path d="M1048,392 L1236,500" stroke="#a87242" stroke-width="2" opacity=".45"/><path d="M1144,392 L1365,500" stroke="#a87242" stroke-width="2" opacity=".45"/><path d="M1240,392 L1495,500" stroke="#a87242" stroke-width="2" opacity=".45"/>
+ <rect y="380" width="1024" height="14" fill="#fdf4e3"/><rect y="392" width="1024" height="4" fill="#7a5236" opacity=".35"/>
+ <!-- sun patch on floor -->
+ <path d="M545,396 L800,396 L690,500 L330,500Z" fill="#fff0c4" opacity=".28"/>
+ </svg>
