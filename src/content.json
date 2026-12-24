@@ -895,7 +895,8 @@
       "theme": "Açık/koyu tema",
       "web_projects": "Web ve video",
       "visit_site": "Siteye git",
-      "watch_youtube": "YouTube'da izle"
+      "watch_youtube": "YouTube'da izle",
+      "details": "Ayrıntılar"
     },
     "en": {
       "nav_apps": "Apps",
@@ -930,7 +931,8 @@
       "theme": "Light/dark theme",
       "web_projects": "Web and video",
       "visit_site": "Visit site",
-      "watch_youtube": "Watch on YouTube"
+      "watch_youtube": "Watch on YouTube",
+      "details": "Details"
     },
     "de": {
       "nav_apps": "Apps",
@@ -965,7 +967,8 @@
       "theme": "Helles/dunkles Design",
       "web_projects": "Web und Video",
       "visit_site": "Zur Website",
-      "watch_youtube": "Auf YouTube ansehen"
+      "watch_youtube": "Auf YouTube ansehen",
+      "details": "Details"
     },
     "ar": {
       "nav_apps": "التطبيقات",
@@ -1000,7 +1003,8 @@
       "theme": "الوضع الفاتح/الداكن",
       "web_projects": "الويب والفيديو",
       "visit_site": "زيارة الموقع",
-      "watch_youtube": "شاهد على يوتيوب"
+      "watch_youtube": "شاهد على يوتيوب",
+      "details": "التفاصيل"
     },
     "es": {
       "nav_apps": "Apps",
@@ -1035,7 +1039,8 @@
       "theme": "Tema claro/oscuro",
       "web_projects": "Web y vídeo",
       "visit_site": "Ir al sitio",
-      "watch_youtube": "Ver en YouTube"
+      "watch_youtube": "Ver en YouTube",
+      "details": "Detalles"
     },
     "pt": {
       "nav_apps": "Apps",
@@ -1070,7 +1075,8 @@
       "theme": "Tema claro/escuro",
       "web_projects": "Web e vídeo",
       "visit_site": "Visitar o site",
-      "watch_youtube": "Assistir no YouTube"
+      "watch_youtube": "Assistir no YouTube",
+      "details": "Detalhes"
     },
     "ru": {
       "nav_apps": "Приложения",
@@ -1105,7 +1111,8 @@
       "theme": "Светлая/тёмная тема",
       "web_projects": "Веб и видео",
       "visit_site": "Перейти на сайт",
-      "watch_youtube": "Смотреть на YouTube"
+      "watch_youtube": "Смотреть на YouTube",
+      "details": "Подробнее"
     },
     "id": {
       "nav_apps": "Aplikasi",
@@ -1140,7 +1147,8 @@
       "theme": "Tema terang/gelap",
       "web_projects": "Web dan video",
       "visit_site": "Kunjungi situs",
-      "watch_youtube": "Tonton di YouTube"
+      "watch_youtube": "Tonton di YouTube",
+      "details": "Detail"
     }
   },
   "web": [

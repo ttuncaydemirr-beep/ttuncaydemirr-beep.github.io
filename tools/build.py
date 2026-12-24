@@ -12,6 +12,7 @@ Girdiler (src/):
 """
 import html
 import json
+import re
 import shutil
 from pathlib import Path
 
@@ -84,13 +85,18 @@ ICON_LINKS = ('<link rel="icon" href="/assets/img/icon-192.png" type="image/png"
               '<link rel="manifest" href="/assets/img/site.webmanifest">\n')
 
 
+def full_sentence(d):
+    """ "…sunuluyor:" gibi dil listesine bağlanan son cümleyi arama ve paylaşım açıklamasında atar."""
+    d = (d or "").strip()
+    if d.endswith(":"):
+        cut = d.rfind(". ")
+        d = d[:cut + 1] if cut > 0 else d.rstrip(":")
+    return d
+
+
 def social_meta(lang, title, description, path):
     img = f"{SITE_URL}/assets/img/og.jpg"
-    d = (description or "").strip()
-    if d.endswith(":"):  # "…sunuluyor:" gibi dil listesine bağlanan son cümleyi önizlemede at
-        cut = max(d.rfind(". "), d.rfind("。"))
-        d = d[:cut + 1] if cut > 0 else d.rstrip(":")
-    description = d
+    description = full_sentence(description)
     return (f'<meta property="og:type" content="website">\n'
             f'<meta property="og:site_name" content="Demir Games Studio">\n'
             f'<meta property="og:title" content="{esc(title)}">\n'
@@ -113,7 +119,7 @@ def page(lang, title, body, *, path, alternates=None, noindex=False, description
             alt += f'<link rel="alternate" hreflang="{l}" href="{SITE_URL}{p}">\n'
         alt += f'<link rel="alternate" hreflang="x-default" href="{SITE_URL}{alternates.get("en", path)}">\n'
     robots = '<meta name="robots" content="noindex, nofollow">\n' if noindex else ""
-    desc = f'<meta name="description" content="{esc(description)}">\n' if description else ""
+    desc = f'<meta name="description" content="{esc(full_sentence(description))}">\n' if description else ""
     social = "" if noindex else social_meta(lang, title, description, path)
     lang_links = ""
     if alternates:
@@ -126,6 +132,9 @@ def page(lang, title, body, *, path, alternates=None, noindex=False, description
                       f'<path d="M3 12h18M12 3c2.6 2.6 4 5.6 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.6-4-9s1.4-6.4 4-9z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>'
                       f'<span>{LANG_NAMES[lang]}</span></summary>'
                       f'<nav aria-label="{esc(ui(lang, "language"))}">{"".join(items)}</nav></details>')
+    menu = "".join(f'<a href="{h}">{esc(ui(lang, k))}</a>' for h, k in [
+        (f"/{lang}/#apps", "nav_apps"), (f"/{lang}/#web", "web_projects"),
+        (f"/{lang}/#support", "nav_support"), ("/privacy/", "nav_privacy")])
     return f"""<!DOCTYPE html>
 <html lang="{lang}" dir="{dir_of(lang)}">
 <head>
@@ -144,6 +153,7 @@ def page(lang, title, body, *, path, alternates=None, noindex=False, description
 <header class="top">
   <div class="wrap top-in">
     <a class="brand" href="/{lang}/"><img src="/assets/img/logo.svg" alt="" width="32" height="32"><span>Demir Games Studio</span></a>
+    <nav class="menu">{menu}</nav>
     <div class="top-end">
       <div class="flags">
         <div class="pole"><canvas data-flag="tr" role="img" aria-label="{esc(ui(lang, 'flag_tr'))}"></canvas></div>
@@ -220,11 +230,16 @@ def app_shots(lang, a):
     return "".join(out)
 
 
+def play_url(lang, a, medium="anasayfa"):
+    hl = "pt-BR" if lang == "pt" else lang
+    return (f'https://play.google.com/store/apps/details?id={a["package"]}&hl={hl}'
+            f'&referrer=utm_source=studyo-sitesi%26utm_medium={medium}')
+
+
 def play_button(lang, a):
     # Yalnız yazılı düğme (Google Play logosu yok; sahibin isteği: logodaki sarı-mavi yan yana gelmesin).
     # Kaynak etiketi: Play Console'da stüdyo sitesinden gelen kurulumlar ayrı görünsün (CEO kararı, 13 Aralık 2026).
-    url = (f'https://play.google.com/store/apps/details?id={a["package"]}'
-           '&referrer=utm_source=studyo-sitesi%26utm_medium=anasayfa')
+    url = play_url(lang, a)
     return (f'<a class="play" href="{esc(url)}" rel="noopener">'
             f'{esc(ui(lang, "get_on_google_play"))}</a>')
 
@@ -246,16 +261,18 @@ SPRITE = """<svg width="0" height="0" style="position:absolute" aria-hidden="tru
 <symbol id="m-tulip" viewBox="0 0 100 100"><path d="M50 88V52" stroke="var(--t3)" stroke-width="5" stroke-linecap="round"/><path d="M50 70c-10-12-22-12-28-8 8 1 18 6 28 18M50 66c10-12 22-12 28-8-8 1-18 6-28 18" fill="var(--t3)"/><path d="M50 56c-14 0-20-12-20-26 6 4 10 6 12 10 2-8 5-14 8-20 3 6 6 12 8 20 2-4 6-6 12-10 0 14-6 26-20 26z" fill="var(--t2)"/></symbol>
 <symbol id="m-four" viewBox="0 0 100 100"><g fill="var(--t1)"><circle cx="50" cy="28" r="16"/><circle cx="50" cy="72" r="16"/><circle cx="28" cy="50" r="16"/><circle cx="72" cy="50" r="16"/></g><circle cx="50" cy="50" r="12" fill="var(--tbg)"/><circle cx="50" cy="50" r="6" fill="var(--t2)"/></symbol>
 <symbol id="m-rose" viewBox="0 0 100 100"><g fill="var(--t2)"><ellipse cx="50" cy="24" rx="9" ry="16"/><ellipse cx="50" cy="76" rx="9" ry="16"/><ellipse cx="24" cy="50" rx="16" ry="9"/><ellipse cx="76" cy="50" rx="16" ry="9"/></g><g fill="var(--t1)" transform="rotate(45 50 50)"><ellipse cx="50" cy="26" rx="7" ry="13"/><ellipse cx="50" cy="74" rx="7" ry="13"/><ellipse cx="26" cy="50" rx="13" ry="7"/><ellipse cx="74" cy="50" rx="13" ry="7"/></g><circle cx="50" cy="50" r="10" fill="var(--tbg)" stroke="var(--t3)" stroke-width="3"/></symbol>
+<symbol id="m-corner" viewBox="0 0 100 100"><g transform="translate(0 0)"><g class="pt1"><path transform="rotate(0)" d="M0-4C-8-10-7-19 0-25C7-19 8-10 0-4z"/><path transform="rotate(90)" d="M0-4C-8-10-7-19 0-25C7-19 8-10 0-4z"/><path transform="rotate(180)" d="M0-4C-8-10-7-19 0-25C7-19 8-10 0-4z"/><path transform="rotate(270)" d="M0-4C-8-10-7-19 0-25C7-19 8-10 0-4z"/></g><g class="pt2"><path transform="rotate(45)" d="M0-5C-5-9-5-14 0-18C5-14 5-9 0-5z"/><path transform="rotate(135)" d="M0-5C-5-9-5-14 0-18C5-14 5-9 0-5z"/><path transform="rotate(225)" d="M0-5C-5-9-5-14 0-18C5-14 5-9 0-5z"/><path transform="rotate(315)" d="M0-5C-5-9-5-14 0-18C5-14 5-9 0-5z"/></g><circle class="pt3" r="4.5"/></g><g transform="translate(0 100)"><g class="pt1"><path transform="rotate(0)" d="M0-4C-8-10-7-19 0-25C7-19 8-10 0-4z"/><path transform="rotate(90)" d="M0-4C-8-10-7-19 0-25C7-19 8-10 0-4z"/><path transform="rotate(180)" d="M0-4C-8-10-7-19 0-25C7-19 8-10 0-4z"/><path transform="rotate(270)" d="M0-4C-8-10-7-19 0-25C7-19 8-10 0-4z"/></g><g class="pt2"><path transform="rotate(45)" d="M0-5C-5-9-5-14 0-18C5-14 5-9 0-5z"/><path transform="rotate(135)" d="M0-5C-5-9-5-14 0-18C5-14 5-9 0-5z"/><path transform="rotate(225)" d="M0-5C-5-9-5-14 0-18C5-14 5-9 0-5z"/><path transform="rotate(315)" d="M0-5C-5-9-5-14 0-18C5-14 5-9 0-5z"/></g><circle class="pt3" r="4.5"/></g><g transform="translate(100 0)"><g class="pt1"><path transform="rotate(0)" d="M0-4C-8-10-7-19 0-25C7-19 8-10 0-4z"/><path transform="rotate(90)" d="M0-4C-8-10-7-19 0-25C7-19 8-10 0-4z"/><path transform="rotate(180)" d="M0-4C-8-10-7-19 0-25C7-19 8-10 0-4z"/><path transform="rotate(270)" d="M0-4C-8-10-7-19 0-25C7-19 8-10 0-4z"/></g><g class="pt2"><path transform="rotate(45)" d="M0-5C-5-9-5-14 0-18C5-14 5-9 0-5z"/><path transform="rotate(135)" d="M0-5C-5-9-5-14 0-18C5-14 5-9 0-5z"/><path transform="rotate(225)" d="M0-5C-5-9-5-14 0-18C5-14 5-9 0-5z"/><path transform="rotate(315)" d="M0-5C-5-9-5-14 0-18C5-14 5-9 0-5z"/></g><circle class="pt3" r="4.5"/></g><g transform="translate(100 100)"><g class="pt1"><path transform="rotate(0)" d="M0-4C-8-10-7-19 0-25C7-19 8-10 0-4z"/><path transform="rotate(90)" d="M0-4C-8-10-7-19 0-25C7-19 8-10 0-4z"/><path transform="rotate(180)" d="M0-4C-8-10-7-19 0-25C7-19 8-10 0-4z"/><path transform="rotate(270)" d="M0-4C-8-10-7-19 0-25C7-19 8-10 0-4z"/></g><g class="pt2"><path transform="rotate(45)" d="M0-5C-5-9-5-14 0-18C5-14 5-9 0-5z"/><path transform="rotate(135)" d="M0-5C-5-9-5-14 0-18C5-14 5-9 0-5z"/><path transform="rotate(225)" d="M0-5C-5-9-5-14 0-18C5-14 5-9 0-5z"/><path transform="rotate(315)" d="M0-5C-5-9-5-14 0-18C5-14 5-9 0-5z"/></g><circle class="pt3" r="4.5"/></g></symbol>
 </svg>"""
 
-# Mozaik yerleşimi (4 sütun): A = sıradaki uygulama, M = sıradaki motif, W = geniş "uygulama · dil sayısı" karosu.
-MOSAIC = "WWWW" "AAAA" "AAMA" "AAAA" "AAAA"
-MOTIFS = ["star", "tulip", "four", "rose", "tulip", "star", "four"]
+# Çini panosunda boş kalan yerleri dolduran motifler.
+MOTIFS = ["star", "tulip", "four"]
+# Yayındaki kartların simgelerinden alınan hafif zemin tonu (sarı ve lacivert bilerek yok).
+TINTS = {"arrowtile": "#0E8A80", "lid-kocu": "#8A63D2", "miyo": "#D9753B", "tidy-nook": "#C2557A", "zarfla": "#1F6B50"}
 
 
 def web_tile(lang, w):
-    return (f'<a class="tile app" href="#{esc(w["slug"])}" aria-label="{esc(w[lang]["name"])}">'
-            f'<img src="/assets/photos/{esc(w["logo"])}" alt="" width="96" height="96" loading="lazy"></a>')
+    return (f'<a class="tile app is-live" href="#{esc(w["slug"])}" aria-label="{esc(w[lang]["name"])}">'
+            f'{motif("corner","corner")}<img src="/assets/photos/{esc(w["logo"])}" alt="" width="96" height="96" loading="lazy"></a>')
 
 
 
@@ -287,34 +304,51 @@ def stat_line(lang, n_apps, n_sites, n_yt, n_langs):
     return f'<span class="line">{dot.join(out[:half])}</span><span class="line">{dot.join(out[half:])}</span>'
 
 
+def by_status_of(*sts):
+    return [apps_by_slug[c["slug"]] for c in apps_cfg["apps"] if c.get("status", "soon") in sts]
+
+
 def mosaic(lang):
-    apps = [apps_by_slug[c["slug"]] for c in apps_cfg["apps"]]
+    """Sırlanan çini panosu: yayındaki ürünler tam sırlı, testtekiler yarı boyalı, yakındakiler yalnız kontur."""
     webs = [w for w in (content.get("web") or []) if w.get("logo")]
-    ai, mi, tiles = 0, 0, []
-    for ch in MOSAIC:
-        if ch == "W":
-            if not tiles or 'class="tile wide' not in tiles[-1]:
-                n_yt = sum(1 for w in (content.get("web") or []) if w.get("kind") == "youtube")
-                n_sites = len(content.get("web") or []) - n_yt
-                tiles.append(f'<div class="tile wide full"><div>{stat_line(lang, len(apps), n_sites, n_yt, len(LANGS))}</div></div>')
-            continue
-        if ch == "A" and ai < len(apps):
-            a = apps[ai]; ai += 1
-            tiles.append(f'<a class="tile app" href="#{esc(a["slug"])}" aria-label="{esc(a[lang]["name"])}">{app_icon(a, 96, True)}</a>')
-        elif ch == "A" and webs:
-            tiles.append(web_tile(lang, webs.pop(0)))
-        else:
-            tiles.append(f'<div class="tile">{motif(MOTIFS[mi % len(MOTIFS)])}</div>'); mi += 1
-    while ai < len(apps):   # yeni uygulama eklenirse mozaiğin sonuna eklenir
-        a = apps[ai]; ai += 1
-        tiles.append(f'<a class="tile app" href="#{esc(a["slug"])}" aria-label="{esc(a[lang]["name"])}">{app_icon(a, 96, True)}</a>')
-    tiles += [web_tile(lang, w) for w in webs]
-    return f'<div class="mosaic">{"".join(tiles)}</div>'
+    n_yt = sum(1 for w in (content.get("web") or []) if w.get("kind") == "youtube")
+    n_sites = len(content.get("web") or []) - n_yt
+    top = (f'<div class="tile wide full"><div>'
+           f'{stat_line(lang, len(apps_cfg["apps"]), n_sites, n_yt, len(LANGS))}</div></div>')
+
+    def tile(a, st):
+        name = f'{a[lang]["name"]} – {status_label(lang, st)}'
+        return (f'<a class="tile app is-{st}" href="#{esc(a["slug"])}" aria-label="{esc(name)}" title="{esc(name)}">'
+                f'{motif("corner","corner")}{app_icon(a, 96, True)}</a>')
+    live = [tile(a, "live") for a in by_status_of("live")]
+    live += [web_tile(lang, w) for w in reversed(webs)]
+    test = [tile(a, "testing") for a in by_status_of("testing")]
+    soon = [tile(a, "soon") for a in by_status_of("soon")]
+    gap = -(len(live) + len(test) + len(soon)) % 4     # boş kalan yerleri motif karoları doldurur
+    fill = [f'<div class="tile is-live">{motif("corner","corner")}{motif(MOTIFS[i % len(MOTIFS)])}</div>' for i in range(gap)]
+    at = len(by_status_of("live"))
+    tiles = live[:at] + fill + live[at:] + test + soon
+    legend = "".join(f'<li class="is-{s}"><b>{n}</b> {esc(status_label(lang, s))}</li>'
+                     for s, n in [("live", len(by_status_of("live"))), ("testing", len(test)), ("soon", len(soon))] if n)
+    return f'<div class="panel">{top}<div class="mosaic">{"".join(tiles)}</div><ul class="legend">{legend}</ul></div>'
+
+
+DOWN = ('<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v11m-5-4.5 5 5 5-5M5 20h14" fill="none" '
+        'stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+
+
+def quick_row(lang):
+    """İlk ekranda yayındaki uygulamalar: simgeye dokununca doğrudan Google Play açılır."""
+    items = "".join(
+        f'<li><a href="{esc(play_url(lang, a, "ilk-ekran"))}" rel="noopener" aria-label="{esc(a[lang]["name"])} – {esc(ui(lang, "get_on_google_play"))}">'
+        f'<span class="q-ico">{app_icon(a, 60, True)}<i>{DOWN}</i></span><span class="q-name">{esc(a[lang]["name"])}</span></a></li>'
+        for a in by_status_of("live"))
+    return f'<div class="quick"><p>{esc(ui(lang, "get_on_google_play"))}</p><ul>{items}</ul></div>'
 
 
 def app_feature(lang, a):
     t = a[lang]
-    return f"""<article class="feature" id="{esc(a['slug'])}">
+    return f"""<article class="feature" id="{esc(a['slug'])}" style="--tint:{TINTS.get(a['slug'], '#0E8A80')}">
   <div>
     <div class="feature-head">{app_icon(a, 88, True)}<div><span class="live">{esc(status_label(lang, 'live'))}</span><h3>{esc(t['name'])}</h3></div></div>
     <p class="tagline">{esc(t['tagline'])}</p>
@@ -326,17 +360,25 @@ def app_feature(lang, a):
 </article>"""
 
 
+def more(lang, inner):
+    return f'<details class="more"><summary>{esc(ui(lang, "details"))}</summary>{inner}</details>'
+
+
 def app_card(lang, a, status):
     t = a[lang]
     shots = app_shots(lang, a)
-    play = play_button(lang, a) if status == "live" else ""
-    # Telefon görüntüsü yoksa (ör. yatay oyunlar) tanıtım görseli ve sahne şeridi gösterilir.
-    gal = "" if shots else app_gallery(lang, a)
+    gal = "" if shots else app_gallery(lang, a)      # yatay oyunlarda telefon yerine tanıtım görseli
+    wide, scenes = "", ""
+    if gal:
+        imgs = re.findall(r"<img[^>]*>", gal)
+        wide = "".join(i for i in imgs if 'class="wide"' in i)
+        rest = "".join(i for i in imgs if 'class="scene"' in i)
+        scenes = f'<div class="gallery">{rest}</div>' if rest else ""
+    visual = f'<div class="card-shots">{shots}</div>' if shots else f'<div class="card-wide">{wide}</div>' if wide else ""
     return f"""<article class="card" id="{esc(a['slug'])}">
-  <div class="card-head">{app_icon(a, 64)}<div><h3>{esc(t['name'])}</h3><span class="badge">{esc(status_label(lang, status))}</span></div></div>
-  <div class="card-body"><p class="tagline">{esc(t['tagline'])}</p><p class="desc">{esc(t['description'])}</p>{play}{gal}</div>
-  {f'<div class="card-shots">{shots}</div>' if shots else ''}
-  <div class="card-foot">{app_langs_line(lang, a['slug'])}{privacy_link(lang, a)}</div>
+  <div class="card-head">{app_icon(a, 64)}<div><h3>{esc(t['name'])}</h3><p class="tagline">{esc(t['tagline'])}</p></div></div>
+  {visual}
+  <div class="card-body">{more(lang, f'<p class="desc">{esc(t["description"])}</p>{scenes}{app_langs_line(lang, a["slug"])}')}{privacy_link(lang, a)}</div>
 </article>"""
 
 
@@ -360,9 +402,8 @@ def app_gallery(lang, a):
 def app_mini(lang, a, status):
     t = a[lang]
     return f"""<article class="mini" id="{esc(a['slug'])}">{app_icon(a, 60)}
-  <h3>{esc(t['name'])} <span class="badge">{esc(status_label(lang, status))}</span></h3>
-  <p class="tagline">{esc(t['tagline'])}</p><p>{esc(t['description'])}</p>
-  {app_gallery(lang, a)}<div class="row">{app_langs_line(lang, a['slug'])}{privacy_link(lang, a)}</div>
+  <div><h3>{esc(t['name'])}</h3><p class="tagline">{esc(t['tagline'])}</p>
+  <div class="card-body">{more(lang, f'<p class="desc">{esc(t["description"])}</p>{app_gallery(lang, a)}{app_langs_line(lang, a["slug"])}')}{privacy_link(lang, a)}</div></div>
 </article>"""
 
 
@@ -408,7 +449,7 @@ def web_section(lang):
     cards = "\n".join(web_card(lang, w) for w in items)
     return f"""<section class="wrap" id="web" aria-labelledby="web-h">
   <div class="sec-h">{motif('tulip')}<h2 id="web-h">{esc(ui(lang, 'web_projects'))}</h2></div>
-  {cards}
+  <div class="webs">{cards}</div>
 </section>"""
 
 
@@ -417,14 +458,14 @@ def build_home(lang):
     by_status = {"live": [], "testing": [], "soon": []}
     for c in apps_cfg["apps"]:
         by_status[c.get("status", "soon")].append(apps_by_slug[c["slug"]])
-    chips = "".join(f'<li lang="{l}" dir="{dir_of(l)}">{LANG_NAMES[l]}</li>' for l in LANGS)
+    chips = "".join(f'<li lang="{l}"><bdi>{LANG_NAMES[l]}</bdi></li>' for l in LANGS)
     feats = "\n".join(app_feature(lang, a) for a in by_status["live"])
     tiers = ""
     if by_status["testing"]:
-        tiers += (f'<h3 class="tier">{esc(ui(lang, "in_testing"))}</h3>\n<div class="grid3">'
+        tiers += (f'<h3 class="tier is-testing">{esc(ui(lang, "in_testing"))}</h3>\n<div class="grid3">'
                   + "\n".join(app_card(lang, a, "testing") for a in by_status["testing"]) + "</div>")
     if by_status["soon"]:
-        tiers += (f'<h3 class="tier">{esc(ui(lang, "coming_soon"))}</h3>\n<div class="soon">'
+        tiers += (f'<h3 class="tier is-soon">{esc(ui(lang, "coming_soon"))}</h3>\n<div class="soon">'
                   + "\n".join(app_mini(lang, a, "soon") for a in by_status["soon"]) + "</div>")
     body = f"""{SPRITE}
 <section class="hero">
@@ -436,6 +477,7 @@ def build_home(lang):
       <ul class="lang-chips" aria-label="{esc(ui(lang, 'app_languages'))}">{chips}</ul>
       <figure class="quote"><blockquote><p>{esc(ui(lang, 'ataturk_quote'))}</p></blockquote><figcaption><bdi>Mustafa Kemal Atatürk</bdi></figcaption></figure>
       <p class="nov10" hidden>{esc(ui(lang, 'nov10'))}</p>
+      {quick_row(lang)}
     </div>
     {mosaic(lang)}
   </div>
@@ -452,8 +494,12 @@ def build_home(lang):
 </section>"""
     out = ROOT / lang / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(page(lang, f"Demir Games Studio – {ui(lang, 'nav_apps')}", body, path=f"/{lang}/",
-                        alternates=alternates_for("/{lang}/"), description=st["intro"]), encoding="utf-8")
+    org = {"@context": "https://schema.org", "@type": "Organization", "name": "Demir Games Studio",
+           "url": SITE_URL + "/", "logo": f"{SITE_URL}/assets/img/icon-192.png", "email": EMAIL}
+    extra = (f'<link rel="canonical" href="{SITE_URL}/{lang}/">\n'
+             f'<script type="application/ld+json">{json.dumps(org, ensure_ascii=False)}</script>\n')
+    out.write_text(page(lang, f"Demir Games Studio – {ui(lang, 'hero_kicker')}", body, path=f"/{lang}/",
+                        alternates=alternates_for("/{lang}/"), description=st["intro"], head_extra=extra), encoding="utf-8")
 
 
 LANG_PICK_JS = """<script>
