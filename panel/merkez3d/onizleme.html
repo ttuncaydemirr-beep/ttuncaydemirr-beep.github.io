@@ -23,6 +23,8 @@ body.temiz .ust{display:none}
 <div class="rozet">K6 OPERASYON MERKEZİ · ÖRNEK VERİ</div>
 <div class="ust">
   <div class="seg" role="group" aria-label="Örnek gün"><button id="dy" class="on" type="button">Yoğun gün</button><button id="ds" type="button">Sakin gün</button></div>
+  <div class="seg" role="group" aria-label="Kalite"><button data-k="" type="button">Oto</button><button data-k="yuksek" type="button">Yüksek</button><button data-k="orta" type="button">Orta</button></div>
+  <div class="seg" role="group" aria-label="Kamera"><button id="yk" type="button">Yakın plan</button></div>
   <div class="seg" role="group" aria-label="Vakit"><button data-v="" class="on" type="button">Şimdi</button><button data-v="gunduz" type="button">Gündüz</button><button data-v="aksam" type="button">Akşam</button><button data-v="gece" type="button">Gece</button></div>
 </div>
 <div id="msg"></div><div id="hata">3D açılamadı — panel bu durumda 2D ofisi gösterir.</div>
@@ -65,4 +67,8 @@ dy.onclick = () => { gun = 'yogun'; isaretle(); ornek && ornek.guncelle(veri());
 ds.onclick = () => { gun = 'sakin'; isaretle(); ornek && ornek.guncelle(veri()); };
 document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { vakit = b.dataset.v; isaretle(); ornek && ornek.guncelle(veri()); });
 isaretle();
+/* kalite ve yakın plan: sayfa adresindeki ?kalite=yuksek|orta ve ?yakin=1 ile (sahne bu parametreleri kendisi okur) */
+const git = (k, v) => { const u = new URLSearchParams(location.search); if (v) u.set(k, v); else u.delete(k); location.search = u.toString(); };
+document.querySelectorAll('[data-k]').forEach(b => { b.classList.toggle('on', (q.get('kalite') || '') === b.dataset.k); b.onclick = () => git('kalite', b.dataset.k); });
+yk.classList.toggle('on', q.get('yakin') === '1'); yk.onclick = () => git('yakin', q.get('yakin') === '1' ? '' : '1');
 </script></body></html>
