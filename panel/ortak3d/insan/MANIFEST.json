@@ -1,0 +1,148 @@
+{
+  "ad": "Demir Games Studio - 3D ofis karakterleri v2",
+  "uretim_tarihi": "2026-12-25",
+  "cikti": {
+    "karakterler": [
+      "selin",
+      "aylin",
+      "zara",
+      "mei",
+      "elif",
+      "leyla",
+      "nadia",
+      "ece",
+      "hana",
+      "sofia",
+      "ceo"
+    ],
+    "dosyalar": "<ad>.glb ve <ad>-15k.glb (ana kombin); <ad>-k2.glb / <ad>-k3.glb ve -15k surumleri (ek kombinler, ayni iskelet ve klipler)",
+    "iskelet": "MakeHuman 'default', 163 kemik (tum karakterlerde ortak)",
+    "klipler": [
+      "poz",
+      "bekleme",
+      "yurume",
+      "telefon",
+      "kahve",
+      "oturup_yazma"
+    ],
+    "gorunumler": {
+      "selin": "krem saten V yaka bluz + siyah kalem mini etek + ince siyah corap",
+      "selin-k2": "sarap kadife dar midi bodycon elbise",
+      "selin-k3": "krem ipek bluz + siyah deri pantolon",
+      "aylin": "bordo blazer + krem ic bluz + siyah mini etek",
+      "aylin-k2": "zumrut saten askili elbise",
+      "aylin-k3": "siyah deri korse ust + krem yuksek bel pantolon",
+      "zara": "zumrut V yakali kruvaze elbise (yirtmacli)",
+      "zara-k2": "beyaz derin V yakali tulum + kemer",
+      "zara-k3": "kirmizi sirti acik midi elbise",
+      "mei": "beyaz ipek gomlek + siyah deri mini etek",
+      "mei-k2": "kirmizi saten kruvaze mini elbise + siyah corap",
+      "mei-k3": "siyah tul kollu bluz + pudra kalem etek",
+      "elif": "pudra omzu acik bluz + krem yuksek bel pantolon",
+      "elif-k2": "siyah kisa blazer + beyaz mini etek",
+      "elif-k3": "sampanya payet omzu acik mini elbise",
+      "leyla": "sarap rengi dekolteli kalem elbise",
+      "leyla-k2": "beyaz ipek bluz + siyah yuksek yirtmacli uzun etek",
+      "nadia": "krem V yakali tulum + kemer",
+      "nadia-k2": "murdum kadife omzu acik mini elbise",
+      "ece": "murdum kolsuz saten mini elbise",
+      "ece-k2": "krem triko dar midi elbise + kemer",
+      "hana": "deve tuyu kisa ceket + siyah mini elbise",
+      "hana-k2": "petrol yesili saten sirti acik mini elbise",
+      "sofia": "beyaz V yaka bluz + bordo yirtmacli midi etek",
+      "sofia-k2": "siyah payet askili mini elbise + siyah corap",
+      "ceo": "koyu antrasit takim, beyaz gomlek, bordo kravat"
+    }
+  },
+  "kaynaklar": [
+    {
+      "ad": "MH2_Asset_Repository_CCO",
+      "depo": "https://github.com/Makehuman-2/MH2_Asset_Repository_CCO",
+      "commit_sha": "201ff6409432de7eb67b1b834b668b423cd655ff",
+      "commit_tarihi": "2026-12-24T02:42:02-06:00",
+      "surum_etiketi": "CC0",
+      "lisans": "CC0-1.0",
+      "lisans_dosyasi": "LICENSE",
+      "lisans_alintisi": "Creative Commons Legal Code / CC0 1.0 Universal",
+      "paketler": [
+        {
+          "dosya": "legacy-mh_system_CC0.zip",
+          "url": "https://github.com/Makehuman-2/MH2_Asset_Repository_CCO/releases/download/CC0/legacy-mh_system_CC0.zip",
+          "sha256": "d38970b0a2a06dbcb2d3f55aa3d673c45bc88e7bd1f4afa0368a0782938d55bc",
+          "kullanilan": [
+            "skins/young_caucasian_female",
+            "skins/young_caucasian_female2",
+            "skins/young_african_female",
+            "skins/young_asian_female",
+            "skins/middleage_caucasian_male",
+            "eyes/high-poly",
+            "eyes/materials (brown, green, brownlight)",
+            "eyebrows/eyebrow001,002,006,007,008,009,010",
+            "eyelashes/eyelashes01",
+            "clothes/male_elegantsuit01",
+            "clothes/shoes04"
+          ],
+          "yazar": "Data Collection AB, Joel Palmius, Jonas Hauquier",
+          "lisans_alintisi": "This asset was explicitly released as CC0 in september 2020."
+        },
+        {
+          "dosya": "legacy-realistic_eyes_CC0.zip",
+          "url": "https://github.com/Makehuman-2/MH2_Asset_Repository_CCO/releases/download/CC0/legacy-realistic_eyes_CC0.zip",
+          "sha256": "5f2f0d1cced2080b7d6cbfbc17aa3112a9d7216caf10be2642b9a2871b8f4a13",
+          "kullanilan": [
+            "diffuse_hazel_eyes",
+            "diffuse_amber_eyes",
+            "diffuse_blue_eyes",
+            "diffuse_grey_eyes"
+          ],
+          "yazar": "MakeHuman toplulugu",
+          "lisans_alintisi": "CC0. This collection is open source and you can do as you wish with it."
+        },
+        {
+          "dosya": "legacy-mh_system_poses_CC0.zip",
+          "url": "https://github.com/Makehuman-2/MH2_Asset_Repository_CCO/releases/download/CC0/legacy-mh_system_poses_CC0.zip",
+          "sha256": "462859759ac52dc8e871eef9268ca955ed51f58f5648a7e5331dcd0a782b1387",
+          "kullanilan": [
+            "walk_female.bvh",
+            "walk_normal.bvh"
+          ],
+          "yazar": "MakeHuman Community",
+          "lisans": "CC0-1.0"
+        }
+      ]
+    },
+    {
+      "ad": "MPFB2 (temel insan modeli, hedefler, iskelet; kod yalniz uretim araci)",
+      "depo": "https://github.com/makehumancommunity/mpfb2",
+      "commit_sha": "30c159e4632ce72a6c0c6ec9650987cf432608cc",
+      "lisans": {
+        "varliklar": "CC0-1.0 (LICENSE.ASSETS.md)",
+        "kod": "GPL-3.0-or-later (ciktiya girmez)"
+      },
+      "kullanilan": [
+        "data/3dobjs/base.obj",
+        "data/targets/*",
+        "data/rigs/standard (default)"
+      ]
+    },
+    {
+      "ad": "@pmndrs/assets (yalniz onizleme isigi; GLB'ye girmez)",
+      "npm": "@pmndrs/assets@1.7.0",
+      "lisans": "CC0-1.0",
+      "kullanilan": [
+        "hdri/lobby.exr (ozgun kaynak: Poly Haven, CC0)"
+      ]
+    }
+  ],
+  "studyo_uretimi": [
+    "saclar",
+    "kiyafetler",
+    "stiletto ayakkabilar",
+    "takilar",
+    "makyaj ve corap dokulari",
+    "kumas normal haritalari",
+    "poz/bekleme/telefon/kahve/oturup_yazma hareketleri",
+    "fincan ve telefon"
+  ],
+  "not": "sha256 degerleri uretim makinesine indirilen zip dosyalarindan hesaplandi."
+}
