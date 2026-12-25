@@ -1,0 +1,8 @@
+# K4 ortak karakter — ilk set teknik kontrolü
+25 Aralık 2026. Sabit model kaynağı: `4e3f8b3`; ortak API: `0a192f3`.
+
+- Model klasöründe 11 tam + 11 mobil GLB, rig ve lisans belgeleri bulundu. İki GLB'nin başlık ve JSON bölümü doğrudan base64 GitHub okumasından ayrıştırıldı.
+- selin-15k.glb: glTF 2, 14.723 üçgen, 163 eklem, 9 WebP; ceo.glb: glTF 2, 29.676 üçgen, 163 eklem, 8 WebP. İki örneğin eklem adları ve sırası birebir aynı. Her ikisinde yurume, bekleme, telefon, kahve, oturup_yazma mevcut.
+- MPFB kaynak kodu GPL, kendi çekirdek grafik varlıkları CC0: https://github.com/makehumancommunity/mpfb2/blob/master/LICENSE.md . Harici paket koleksiyonu: https://github.com/Makehuman-2/MH2_Asset_Repository_CCO/releases/tag/CC0 . Paketlerin içindeki tek tek manifest ve kullanılan kaynak arşivleri bu turda bağımsız doğrulanmadı; genel CC0 açıklaması tek başına yeterli değildir. Proje LISANSLAR.md yürüyüş/bekleme için CC0 BVH, diğer hareketler için özgün anahtar kare bildiriyor. Kaynak paket SHA-256, ilgili README/manifest ve v2 farklarının tutulması önerilir. CMU/Mixamo eklenmedi.
+- Ortak katman BENIOKU: tek Three.js kopyası, insanKur, LOD/rota/temizlik. K4 prototipte ceo + 3 kadın; eski figürleri yedek tut; ortak katman yükleme hatasında 2D geri dönüş. Yürüme ve bekleme için 163 ortak kemik ve metre/Y-up/+Z sözleşmesi korunmalı; yeni klipler ayrı, özgün ve döngü uyumlu.
+- Açık: diğer 20 GLB JSON denetimi, kaynak manifest kontrolü, v2 görsel onayı, eklem dinamiği, gerçek cihaz FPS ve dokunma, kamera/pano/tabela, K4 entegrasyonu. Bu bir teknik ara incelemedir; hareket veya gerçek cihaz testi teslimi değildir.
