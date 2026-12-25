@@ -4,7 +4,7 @@
 
 | Parça | Dosya | Kaynak | Lisans |
 |---|---|---|---|
-| Three.js r160 çekirdek (ortak kopya) | `../ofis3d/vendor/three.module.min.js` | https://github.com/mrdoob/three.js | MIT — `../ofis3d/vendor/THREE-LICENSE.txt` |
+| Three.js r160 çekirdek (ortak kopya) | `../ortak3d/vendor/three.module.min.js` | https://github.com/mrdoob/three.js | MIT — `../ofis3d/vendor/THREE-LICENSE.txt` |
 | Three.js r160 eklentileri: EffectComposer, RenderPass, ShaderPass, MaskPass, Pass, UnrealBloomPass, GTAOPass, SMAAPass, OutputPass; CopyShader, LuminosityHighPassShader, GTAOShader, PoissonDenoiseShader, SMAAShader, OutputShader; EXRLoader; Reflector; RoomEnvironment; SimplexNoise | `vendor/jsm/...` | three.js `examples/jsm` (npm `three@0.160.0`) — yalnız `from 'three'` satırı ortak kopyaya çevrildi | MIT — `vendor/jsm/THREE-LICENSE.txt` |
 | fflate 0.6.9 (EXR açmak için, three.js ile gelir) | `vendor/jsm/libs/fflate.module.js` | https://github.com/101arrowz/fflate | MIT (dosya başında) |
 | Çevre ışığı (HDRI) "lobby" | `varlik/lobby.exr` | npm `@pmndrs/assets@1.7.0` → `hdri/lobby.exr` (https://github.com/pmndrs/assets) | CC0-1.0 |

@@ -10,7 +10,7 @@ import {
  	MeshStandardMaterial,
  	PointLight,
  	Scene,
-} from '../../../../ofis3d/vendor/three.module.min.js';
+} from '../../../../ortak3d/vendor/three.module.min.js';
 
 class RoomEnvironment extends Scene {
 

@@ -1,5 +1,5 @@
 /* K6 Operasyon Merkezi — ortak yardımcılar (biçim, veri özeti, malzeme, geometri birleştirme, tuval çizimi) */
-import * as T from '../ofis3d/vendor/three.module.min.js';
+import * as T from '../ortak3d/vendor/three.module.min.js';
 
 export const FONT = "'Space Grotesk','Plus Jakarta Sans',system-ui,'Segoe UI',Roboto,sans-serif";
 export const FONT2 = "'Plus Jakarta Sans','Space Grotesk',system-ui,'Segoe UI',Roboto,sans-serif";

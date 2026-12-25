@@ -3,7 +3,7 @@ import {
 	Float32BufferAttribute,
 	OrthographicCamera,
 	Mesh
-} from '../../../../ofis3d/vendor/three.module.min.js';
+} from '../../../../ortak3d/vendor/three.module.min.js';
 
 class Pass {
 

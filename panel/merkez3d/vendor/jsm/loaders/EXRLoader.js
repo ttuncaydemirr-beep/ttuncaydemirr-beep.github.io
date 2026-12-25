@@ -8,7 +8,7 @@ import {
 	LinearSRGBColorSpace,
 	RedFormat,
 	RGBAFormat
-} from '../../../../ofis3d/vendor/three.module.min.js';
+} from '../../../../ortak3d/vendor/three.module.min.js';
 import * as fflate from '../libs/fflate.module.js';
 
 /**

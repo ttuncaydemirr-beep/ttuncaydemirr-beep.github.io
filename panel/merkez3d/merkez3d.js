@@ -5,7 +5,7 @@
    Modüller: m3-ortak (yardımcılar) · m3-doku (dokular/CC0 varlıklar) · m3-insan (figürler) · m3-dunya (sahne)
    Kurallar: lacivert yok; CEO tek erkek; diğer herkes şık giyimli yetişkin kadın; yazılar Türkçe.
    ===================================================================== */
-import * as T from '../ofis3d/vendor/three.module.min.js';
+import * as T from '../ortak3d/vendor/three.module.min.js';
 import { EffectComposer } from './vendor/jsm/postprocessing/EffectComposer.js';
 import { RenderPass } from './vendor/jsm/postprocessing/RenderPass.js';
 import { ShaderPass } from './vendor/jsm/postprocessing/ShaderPass.js';
@@ -17,7 +17,7 @@ import { Reflector } from './vendor/jsm/objects/Reflector.js';
 import { FONT, FONT2, ozetle, istanbul, vakitDe, geoHazirla, Malz, G, hexCss } from './m3-ortak.js';
 import { varlikYukle, dokuTuvalleri } from './m3-doku.js';
 import { dunyaKur } from './m3-dunya.js';
-import { insanMalzeme, yuzAtlasi, insanPoz, normalOrtalama, onbellekTemizle } from './m3-insan.js';
+import { insanHazirla, insanYerlestir, insanGuncelle, insanTemizle, insanYokEt } from './m3-insan.js';
 
 const TemizleShader = {
   uniforms: { tDiffuse: { value: null } },
@@ -70,7 +70,7 @@ function goster(kap, veri, ortak) {
   const cam = new T.PerspectiveCamera(40, 1, .2, 260);
   const MZ = new Malz(), texler = new Set();
   function tex(cnv, rep) { const t = new T.CanvasTexture(cnv); t.colorSpace = T.SRGBColorSpace; t.anisotropy = ANISO; if (rep) { t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(rep[0], rep[1]); } texler.add(t); return t; }
-  let DT = null, insanMat = null, yuzTex = null;
+  let DT = null, INS = null; const insanMat = null;
 
   /* =================== SON İŞLEM =================== */
   let composer = null, gtao = null, bloom = null, vinyet = null, smaa = null, yansima = null;
@@ -131,7 +131,7 @@ function goster(kap, veri, ortak) {
   function yakinKamera(aninda) {
     const fl = W.DYN.yakinFigler || [], f = fl[(yakinNo - 1) % Math.max(1, fl.length)]; if (!f) return anaKamera(aninda); f.kok.updateWorldMatrix(true, false);
     const p = _a.setFromMatrixPosition(f.kok.matrixWorld), yon = _n.set(0, 0, 1).transformDirection(f.kok.matrixWorld);
-    K.mod = 'yakin'; K.hBak.set(p.x, p.y + 1.36, p.z); K.hBak.y += .06; K.hPoz.copy(K.hBak).addScaledVector(yon, 1.42); K.hPoz.x += .18; K.hPoz.y += .04; K.hZoom = 1; K.hYaw = 0; K.hPitch = 0;
+    K.mod = 'yakin'; K.hBak.set(p.x, p.y + 1.42, p.z); K.hBak.y += .06; K.hPoz.copy(K.hBak).addScaledVector(yon, 1.75); K.hPoz.x += .18; K.hPoz.y += .04; K.hZoom = 1; K.hYaw = 0; K.hPitch = 0;
     if (aninda) { K.poz.copy(K.hPoz); K.bak.copy(K.hBak); K.giris = 1; }
   }
   function kameraGuncelle(dt, t) {
@@ -178,11 +178,11 @@ function goster(kap, veri, ortak) {
   let vakit = null, sonImza = '';
   function dunyaTemizle() {
     if (!W) return;
-    W.DYN.figur.forEach(f => f.iskelet.dispose());
+    if (INS) insanTemizle(INS);
     const ortakGeo = new Set(Object.values(G));
     W.dunya.traverse(o => { if ((o.isMesh || o.isPoints) && !o.isSkinnedMesh && o.geometry && !ortakGeo.has(o.geometry)) o.geometry.dispose(); });
     (W.DYN.ozelGeo || []).forEach(g => g.dispose());
-    scene.remove(W.dunya); W = null; texler.forEach(t => t.dispose()); texler.clear(); MZ.temizle(); onbellekTemizle(); vakit = null; kartKapat();
+    scene.remove(W.dunya); W = null; texler.forEach(t => t.dispose()); texler.clear(); MZ.temizle(); vakit = null; kartKapat();
   }
   const imza = o => o.apps.map(a => a.id + ':' + a.ad + ':' + a._c.isci + (a._c.kirmizi ? 'k' : '') + (a._c.konfeti ? 'y' : '') + (a._c.satis ? 's' : '') + ':' + a._c.durum + ':' + (a.tabela && a.tabela.y || '') + ':' + (a.renk || '') + ':' + a.kurulu + ':' + a.kurulum7).join('|') + '#' + !!o.site + !!o.yt + (o.yt && o.yt.yeniGun) + '#' + (o.site && o.site.tik7) + '#' + (o.yt && o.yt.abone) + '#' + o.yariZorla + '#' + o.gelir;
   function vakitUygula() {
@@ -194,6 +194,7 @@ function goster(kap, veri, ortak) {
     dunyaTemizle();
     W = dunyaKur({ scene, MZ, O, ortak, yuksek: kalite === 'yuksek', dikey, V, DT, tex, texKayit: t => texler.add(t), insanMat, yakin: yakinMod, ANISO, golgeBoy: kalite === 'yuksek' ? 2048 : 1024 });
     vakitUygula(); W.ekranCiz(); W.kpiCiz(); sonImza = imza(O);
+    if (INS) insanYerlestir(INS, W, cam);
     fovAyarla(); yansimaKur(); seritKur();
     if (yakinMod) yakinKamera(true); else { anaKamera(true); if (K.giris < 1) { K.poz.set(...W.YER.girisPoz); K.bak.set(...W.YER.girisBak); } }
     const od = Q.get('odak'); if (od) { const h = W.hitler.find(x => x.scale.z > 1 && (x.userData.bilgi.baslik || '').toLocaleLowerCase('tr-TR').includes(od.toLocaleLowerCase('tr-TR'))); if (h) { odakla(h); K.poz.copy(K.hPoz); K.bak.copy(K.hBak); } }
@@ -261,9 +262,7 @@ function goster(kap, veri, ortak) {
       else { f.kok.visible = false; D.hazineIsik.intensity = Math.max(0, 12 - (K2.t - T1 - T2 - T3) * 8); D.asansor.position.y = Math.max(0, KY * (1 - (K2.t - T1 - T2 - T3) / 1.5)); }
       if (K2.t > TOP) { K2.t = 0; K2.sira++; }
     }
-    if (insanMat) insanMat.userData.zaman.value = sim;
-    const figs = D.figur, yari = kalite === 'orta';
-    for (let i = 0; i < figs.length; i++) { const f = figs[i]; if (!f.kok.visible) continue; if (yari && hareket && f.hal.startsWith('otur') && (i + kare) % 2) continue; insanPoz(f, sim); }
+    if (INS) insanGuncelle(INS, dt, cam);
     if (!hareket) return;
     for (const fl of D.bayrak) { const p = fl.geo.attributes.position; for (let i = 0; i < p.count; i++) { const x = fl.arr[i * 3], y = fl.arr[i * 3 + 1]; p.setXYZ(i, x, y + Math.sin(sim * 2 + x * 6) * .012 * x, Math.sin(sim * 3.2 + x * 9 + fl.i) * .075 * (x / fl.fw) + Math.sin(sim * 5.1 + x * 17 + y * 6) * .012 * (x / fl.fw)); } p.needsUpdate = true; fl.geo.computeVertexNormals(); }
     for (const k of D.konfeti) { const p = k.geo.attributes.position; k.tohum.forEach((s, i) => { const y = (s[1] - sim * s[3]) % 2.6; p.setXYZ(i, s[0] + Math.sin(sim * 2 + i) * .08, y < 0 ? y + 2.6 : y, s[2] + Math.cos(sim * 1.7 + i) * .06); }); p.needsUpdate = true; }
@@ -310,12 +309,12 @@ function goster(kap, veri, ortak) {
   const onMotion = () => iste(); azHareket.addEventListener && azHareket.addEventListener('change', onMotion);
   cv.addEventListener('webglcontextlost', e => { e.preventDefault(); olu = true; });
   sonIslemKur(); olcule();
+  INS = insanHazirla({ yuksek: kalite === 'yuksek', mobil });
+  INS.soz.then(() => { if (!olu && W) { insanYerlestir(INS, W, cam); iste(); } });
   varlikYukle(renderer, ANISO).then(v => {
     if (olu) { v.temizle(); return; }
     V = v; scene.environment = V.env;
     const dc = dokuTuvalleri(); DT = {}; for (const k in dc) { const t = new T.CanvasTexture(dc[k]); t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = ANISO; DT[k] = t; }
-    yuzTex = yuzAtlasi(kalite === 'yuksek' || !mobil ? 512 : 256); const kn = V.n.kirisik.clone(); kn.repeat.set(.42, .42); kn.needsUpdate = true; V.kumasN = kn; insanMat = insanMalzeme(yuzTex, kn);
-    const ob = kn.image && kn.image.width > 1 ? normalOrtalama(kn.image) : [0, 0]; insanMat.userData.bias.set(ob[0], ob[1]);
     hazir = true; K.giris = girisIste && !azHareket.matches ? 0 : 1;
     kur();
     if (document.fonts && document.fonts.status !== 'loaded' && document.fonts.ready) document.fonts.ready.then(() => { if (!olu && W) { kur(); } });
@@ -328,12 +327,12 @@ function goster(kap, veri, ortak) {
       cv.removeEventListener('pointerdown', onDown); cv.removeEventListener('pointermove', onMove); cv.removeEventListener('pointerup', onUp); cv.removeEventListener('pointercancel', onUp); cv.removeEventListener('wheel', onWheel);
       dunyaTemizle(); if (yansima) { yansima.removeFromParent(); yansima.geometry.dispose(); yansima.material.dispose(); yansima.getRenderTarget().dispose(); yansima = null; }
       if (composer) { composer.passes.forEach(p => p.dispose && p.dispose()); composer.renderTarget1.dispose(); composer.renderTarget2.dispose(); }
-      if (DT) Object.values(DT).forEach(t => t.dispose()); if (yuzTex) yuzTex.dispose(); if (insanMat) insanMat.dispose(); if (V) { V.kumasN && V.kumasN.dispose(); V.temizle(); }
+      if (DT) Object.values(DT).forEach(t => t.dispose()); if (INS) insanYokEt(INS); if (V) { V.kumasN && V.kumasN.dispose(); V.temizle(); }
       renderer.dispose(); try { renderer.forceContextLoss(); } catch (e) { } kap.innerHTML = '';
     },
     guncelle(v) { if (olu) return; O = ozetle(v); if (!hazir || !W) return; if (imza(O) !== sonImza) kur(); else { vakit = O.vakit && O.vakit !== vakit ? null : vakit; vakitUygula(); W.ekranCiz(); W.kpiCiz(); iste(); } },
     /* geliştirme / önizleme için */
-    get durum() { return { hazir: hazir && !!W, kare, kalite, dpr, fps, dikey, cagri: renderer.info.render.calls, ucgen: renderer.info.render.triangles, figur: W ? W.DYN.figur.length : 0, vakit, yariya: W ? !!W.DYN.yariya : false, kolon: W ? W.DYN.kolon : 0, mod: K.mod, varlikHata: V ? V.hata : null }; },
+    get durum() { return { hazir: hazir && !!W, kare, kalite, dpr, fps, dikey, cagri: renderer.info.render.calls, ucgen: renderer.info.render.triangles, figur: INS ? INS.kisiler.length : 0, insanHata: INS && INS.hata ? String(INS.hata) : null, vakit, yariya: W ? !!W.DYN.yariya : false, kolon: W ? W.DYN.kolon : 0, mod: K.mod, varlikHata: V ? V.hata : null }; },
     vakit(v) { O.vakit = v; vakit = null; if (W) { vakitUygula(); iste(); } },
     odak(ad) { if (!W) return false; const h = W.hitler.find(x => (x.userData.bilgi.baslik || '').toLocaleLowerCase('tr-TR').includes(String(ad).toLocaleLowerCase('tr-TR'))); if (h) odakla(h); iste(); return !!h; },
     geri: geriDon,

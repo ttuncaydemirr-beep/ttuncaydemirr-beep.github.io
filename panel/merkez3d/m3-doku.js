@@ -1,5 +1,5 @@
 /* K6 Operasyon Merkezi — dokular ve dış varlıklar (CC0: @pmndrs/assets) */
-import * as T from '../ofis3d/vendor/three.module.min.js';
+import * as T from '../ortak3d/vendor/three.module.min.js';
 import { EXRLoader } from './vendor/jsm/loaders/EXRLoader.js';
 import { RoomEnvironment } from './vendor/jsm/environments/RoomEnvironment.js';
 import { tuval } from './m3-ortak.js';

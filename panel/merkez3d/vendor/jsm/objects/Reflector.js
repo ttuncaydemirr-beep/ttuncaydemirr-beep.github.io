@@ -10,7 +10,7 @@ import {
 	Vector4,
 	WebGLRenderTarget,
 	HalfFloatType
-} from '../../../../ofis3d/vendor/three.module.min.js';
+} from '../../../../ortak3d/vendor/three.module.min.js';
 
 class Reflector extends Mesh {
 

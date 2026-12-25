@@ -1,6 +1,6 @@
 import {
 	Vector2
-} from '../../../../ofis3d/vendor/three.module.min.js';
+} from '../../../../ortak3d/vendor/three.module.min.js';
 
 /**
  * WebGL port of Subpixel Morphological Antialiasing (SMAA) v2.8

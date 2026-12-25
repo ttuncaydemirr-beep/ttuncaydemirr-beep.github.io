@@ -2,16 +2,15 @@
    K6 Operasyon Merkezi — DÜNYA (salon, canlı ekran, ekip masaları, CEO köprüsü,
    proje odaları, Boğaz). Odalar veriden dizilir; yatay ve dikey yerleşim ayrı.
    ===================================================================== */
-import * as T from '../ofis3d/vendor/three.module.min.js';
+import * as T from '../ortak3d/vendor/three.module.min.js';
 import { FONT, FONT2, fN, fPara, fKisa, upTR, istanbul, P, G, kokBirlestir, tuval, rr, sigdir, oyunCiz, hexCss, appRenk } from './m3-ortak.js';
-import { insanYap, insanSpec, ceoSpec } from './m3-insan.js';
 
 const OTUR_K = [1, 2, 8, 11, 12, 14, 15, 3, 13, 21, 23, 16, 17, 18, 5, 24, 26];
 
 export function dunyaKur(ctx) {
   const { scene, MZ, O, ortak, yuksek, dikey, V, DT, tex, insanMat, yakin, ANISO } = ctx;
   const dunya = new T.Group(); scene.add(dunya);
-  const DYN = { figur: [], yuruyen: [], konfeti: [], lamba: [], bayrak: [], kurye: null, asansor: null, tekn: [], kayit: [], ticker: null, huzme: [], aoGizle: [], marti: [], sunucu: [] };
+  const DYN = { yer: [], figur: [], yuruyen: [], konfeti: [], lamba: [], bayrak: [], kurye: null, asansor: null, tekn: [], kayit: [], ticker: null, huzme: [], aoGizle: [], marti: [], sunucu: [] };
   const ISIK = {}, hitler = [], ledOn = new Map();
   let figSay = 0;
 
@@ -74,19 +73,16 @@ export function dunyaKur(ctx) {
 
   const yikaT = (() => { const c = tuval(64, 256), x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, '#fff'); g.addColorStop(.25, '#999'); g.addColorStop(.7, '#222'); g.addColorStop(1, '#000'); x.fillStyle = g; x.fillRect(0, 0, 64, 256); const h = x.createLinearGradient(0, 0, 64, 0); h.addColorStop(0, 'rgba(0,0,0,.75)'); h.addColorStop(.2, 'rgba(0,0,0,0)'); h.addColorStop(.8, 'rgba(0,0,0,0)'); h.addColorStop(1, 'rgba(0,0,0,.75)'); x.fillStyle = h; x.fillRect(0, 0, 64, 256); return tex(c); })();
   /* --- figür --- */
-  function kisi(p, o = {}) {
-    const det = o.detay != null ? o.detay : (yuksek ? 1 : 0), hal = o.hal || 'ayakta', otur = hal.startsWith('otur'), sira = figSay++;
-    const aks = o.aksesuar || (/telefon/.test(hal) ? 'telefon' : /kahve/.test(hal) ? 'kupa' : hal === 'tablet' ? 'tablet' : hal === 'kutu' ? 'kutu' : null);
-    const spec = o.ceo ? ceoSpec(det) : insanSpec({ sira, detay: det, sac: o.sac, model: o.model, kiyafet: o.kiyafet != null ? o.kiyafet : otur ? OTUR_K[sira % OTUR_K.length] : undefined, aksesuar: aks, yelek: o.yelek });
-    const f = insanYap(spec, insanMat); f.hal = hal; f.kok.position.set(o.x || 0, o.y || 0, o.z || 0); f.kok.rotation.y = o.ry || 0; f.kok.userData.dyn = 1; if (o.koltukY) f.koltukY = o.koltukY; f.bakY = o.bakY || 0; f.faz = (sira * 2.399) % 6.283;
-    f.mesh.castShadow = o.golge !== false; p.add(f.kok); DYN.figur.push(f); return f;
+  function kisi(p, o = {}) { // yalnız yer işareti: gerçek 3D çalışanları m3-insan.js (ortak3d/insan3d) bu işaretlere yerleştirir
+    const kok = new T.Group(); kok.position.set(o.x || 0, o.y || 0, o.z || 0); kok.rotation.y = o.ry || 0; kok.userData.dyn = 1; kok.name = 'kisiYeri';
+    p.add(kok); const f = { kok, hal: o.hal || 'ayakta', ceo: !!o.ceo, ebeveyn: p, sira: figSay++, o }; DYN.yer.push(f); return f;
   }
 
   /* --- mobilya --- */
   function koltuk(p, x, y, z, ry, renk) { // ergonomik çalışma koltuğu
     const g = grup(p, x, y, z); g.rotation.y = ry; const d = renk ? dk('deri', renk) : mDeri;
     for (let i = 0; i < 5; i++) { const a = i * 1.2566, b = B(g, Math.cos(a) * .15, .035, Math.sin(a) * .15, .3, .025, .04, mMetalK, false); b.rotation.y = -a; }
-    C(g, 0, .24, 0, .028, .4, mMetal, false); B(g, 0, .45, 0, .46, .07, .45, d); const s = B(g, 0, .78, .215, .42, .56, .05, d); s.rotation.x = .1; B(g, 0, 1.1, .25, .26, .13, .05, d, false);
+    C(g, 0, .24, 0, .028, .4, mMetal, false); B(g, 0, .47, 0, .46, .1, .45, d); const s = B(g, 0, .78, .215, .42, .56, .05, d); s.rotation.x = .1; B(g, 0, 1.1, .25, .26, .13, .05, d, false);
     for (const k of [-1, 1]) { B(g, k * .245, .6, .02, .04, .03, .26, mSiyahP, false); B(g, k * .245, .52, .08, .025, .14, .025, mMetalK, false); }
     return g;
   }
@@ -226,7 +222,7 @@ export function dunyaKur(ctx) {
         monitor(bg, ox - .2, 1.04, -.36, .2, tur, .38); monitor(bg, ox + .2, 1.04, -.36, -.2, tur + 1, .38);
         B(bg, ox, .768, -.02, .36, .014, .12, mSiyahP, false); if (q % 2 === 0) C(bg, ox + .3, .8, .02, .034, .085, MZ.renk([0xf2ede4, 0x7a1f33, 0x2c5a3f][(k + q) % 3], .3), false);
         koltuk(bg, ox, 0, .42, 0);
-        kisi(bg, { hal: (r + k + q) % 7 === 3 ? 'otur-telefon' : (r + k * 2 + q) % 9 === 5 ? 'otur-kahve' : 'otur-yaz', x: ox, z: .4, ry: Math.PI, golge: yuksek || q === 0 });
+        kisi(bg, { etiket: 'amfi', hal: (r + k + q) % 7 === 3 ? 'otur-telefon' : (r + k * 2 + q) % 9 === 5 ? 'otur-kahve' : 'otur-yaz', x: ox, z: .4, ry: Math.PI, golge: yuksek || q === 0 });
       }
       // ışıklı bölüm tabelası: koltukların arkasında alçak panel (kameraya dönük)
       const tb = tabelaTex(upTR(ad), null, { w: 1024, h: 150, zemin: '#191416', kenar: 'rgba(255,220,200,.4)', px: 86 });
@@ -286,7 +282,7 @@ export function dunyaKur(ctx) {
   for (const s of [-1, 1]) {
     const sg = grup(kopru, s * 1.25, KY, -6.72);
     B(sg, 0, .74, -.08, 1.3, .05, .6, mAhsapA); B(sg, 0, .37, .2, 1.3, .72, .04, mKrem); monitor(sg, .28, 1.05, -.05, Math.PI - .2, s > 0 ? 0 : 3, .42); B(sg, -.1, .77, -.16, .34, .014, .12, mSiyahP, false);
-    koltuk(sg, -.1, 0, -.6, Math.PI); kisi(sg, { hal: 'otur-yaz', x: -.1, z: -.58, ry: 0, sac: s < 0 ? 'sarisin' : 'siyah', model: s < 0 ? 'dalgali' : 'atkuyrugu', kiyafet: s < 0 ? 24 : 18, detay: 1 });
+    koltuk(sg, -.1, 0, -.6, Math.PI); kisi(sg, { etiket: 'sekreter', hal: 'otur-yaz', x: -.1, z: -.58, ry: 0, sac: s < 0 ? 'sarisin' : 'siyah', model: s < 0 ? 'dalgali' : 'atkuyrugu', kiyafet: s < 0 ? 24 : 18, detay: 1 });
     duzlem(sg, 1.1, .2, tabelaTex('SEKRETERYA', null, { w: 512, h: 96 }), 0, .46, .225, 0);
   }
   // Hazine: kasa kapısı + altın külçeleri + tutar
@@ -343,7 +339,7 @@ export function dunyaKur(ctx) {
   /* ---- salonda yürüyenler ---- */
   { const yollar = dikey ? [[[-5.6, -3.3], [5.6, -3.3]], [[6.6, -1], [6.7, 11]], [[-6.7, 11.5], [-6.6, -.5]], [[-4.6, 9.9], [4.6, 9.9]]] : [[[-6.2, -3.3], [6.2, -3.3]], [[6.9, -1], [7.7, 7.2]], [[-7.6, 7.4], [-6.9, -.5]], [[-4.8, 7.75], [4.8, 7.75]], [[5.6, -2.4], [-5.6, -2.4]]];
     const aks = ['dosya', 'telefon', 'kupa', 'canta', 'tablet'];
-    yollar.forEach((yl, k) => { if (!yuksek && k > 3) return; const f = kisi(salon, { hal: 'yuru', aksesuar: aks[k % 5], x: yl[0][0], z: yl[0][1] }); DYN.yuruyen.push({ f, yol: yl, y: 0, hiz: .82 + k * .06, t: k * .37 }); });
+    yollar.forEach((yl, k) => { if (!yuksek && k > 3) return; const f = kisi(salon, { etiket: 'salonYuru', hal: 'yuru', aksesuar: aks[k % 5], x: yl[0][0], z: yl[0][1] }); DYN.yuruyen.push({ f, yol: yl, y: 0, hiz: .82 + k * .06, t: k * .37 }); });
     const f = kisi(kopru, { hal: 'yuru', aksesuar: 'dosya', x: -1.6, y: KY, z: -6.35 }); DYN.yuruyen.push({ f, yol: [[-6.9, -6.42], [6.9, -6.42]], y: KY, hiz: .75, t: .2 }); }
   /* ---- satış kuryesi ---- */
   if (O.satis.length) { const f = kisi(salon, { hal: 'kutu', sac: 'bakir', model: 'atkuyrugu', kiyafet: { ustTip: 'bluz', altTip: 'pantolon', tulum: 1, ust: 0x6e1c2c, alt: 0x6e1c2c, kol: .35, yaka: 'yuvarlak', kemer: 0x1a1516, ayak: 0x1a1516 } }); f.kok.visible = false; DYN.kurye = { f, sira: 0, t: 0 }; }
@@ -623,7 +619,7 @@ export function dunyaKur(ctx) {
     ISIK.lambaMat.emissiveIntensity = m.lamba; ISIK.ledMat.emissiveIntensity = m.led; ISIK.ekran.intensity = m.ek; ISIK.kopru.intensity = m.kopru; ISIK.kanat.forEach(l => l.intensity = m.kanat); ISIK.huzme.opacity = m.huzme;
     if (DYN.su) { DYN.su.mat.color.setHex(m.su); DYN.su.mat.roughness = v === 'gece' ? .42 : .14; DYN.su.mat.metalness = v === 'gece' ? 0 : .35; } if (DYN.vapurPenc) DYN.vapurPenc.emissiveIntensity = m.penc; if (DYN.toz) DYN.toz.mat.opacity = v === 'gunduz' ? .3 : .55;
     const ayar = x => { if (x.isMeshStandardMaterial) { if (x.userData.envBaz == null) x.userData.envBaz = x.envMapIntensity; x.envMapIntensity = x.userData.envBaz * m.env; } };
-    MZ.hepsi(ayar); ayar(insanMat);
+    MZ.hepsi(ayar); DYN.envCarpan = m.env; (DYN.insanMalz || []).forEach(ayar);
     return m.ex;
   }
 

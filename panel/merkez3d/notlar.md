@@ -46,3 +46,10 @@ Görüntüler yazılımsal WebGL ile, cihaz piksel oranı 1'de alındı; gerçek
 - Dikeyde oda yazıları 430 piksel genişlikte küçük kalıyor; oda şeridi ve yaklaşma bunu telafi ediyor.
 - İlk açılışta ≈ 0,8 MB ek dosya (HDRI, normal haritaları, eklentiler) iner; yüklenirken "Operasyon Merkezi açılıyor…" yazısı görünür. Bir varlık inmezse sahne yedek ışıkla yine açılır.
 - Panele bağlanmadı (index.html'e dokunulmadı; bağlama `sohbet/ofis-3d` dalında). Sahne kalite/yakın plan parametrelerini sayfa adresinden okur (`kalite`, `yakin`, `giris`, `odak`); panel adresinde aynı adlı parametre varsa `ortak.kalite` ile geçilmeli.
+
+## C1 — gerçek 3D çalışanlar (26 Aralık 2026)
+- Prosedürel figürler kaldırıldı. m3-dunya.js artık yalnız yer işareti bırakır (DYN.yer); m3-insan.js bu işaretlere
+  panel/ortak3d/insan3d.js ile v2 GLB kadın çalışanları (masaüstü 10, telefon 8, kombinler çeşitli) + CEO'yu yerleştirir.
+- Sekreterya ve amfide oturup yazan, ön planda ayakta telefon/kahve/bekleme, salonda 2 yürüyen; CEO kendi odasında.
+- three tek kopya: tüm importlar panel/ortak3d/vendor/three.module.min.js. Telefon/orta: -15k modeller, azami çizim 9.
+- Satış kuryesi ve oda içi ek figürler şimdilik boş (modeli yok/yürüme hızı kayma yapar).
