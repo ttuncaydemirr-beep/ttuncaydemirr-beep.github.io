@@ -372,10 +372,13 @@ def cat(lang):
             f'<img src="{wimg("kedi.svg")}" alt="" width="850" height="904">{eyes()}</button>')
 
 
+TIDY_BOX = '<div class="kutu"><svg viewBox="0 0 440 440" id="esyalar"></svg><p class="kutusay" id="kutusay" aria-live="polite"></p></div>'
+
 # Uygulama sayfasının üst sahnesi: (sınıf, zemin, oyuncak). Listede olmayan uygulama için sayfa üretilmez, hata verir.
 PAGE_SCENES = {
     "arrowtile": ("w-ok", lambda lang: "", lambda lang: f'<div>{board(lang)}<div class="w-altyazi"><p>{w(lang, "hint")}</p></div></div>'),
     "miyo": ("w-miyo", lambda lang: f'<img class="oda" src="{wimg("oda.svg")}" alt="">', cat),
+    "tidy-nook": ("w-tidy", lambda lang: "", lambda lang: TIDY_BOX),
 }
 
 
@@ -393,7 +396,7 @@ def world(lang, a):
 <button class="zarf" type="button" aria-label="{w(lang, "env")}" aria-expanded="false"><span class="arka"></span><span class="kart"><i>{w(lang, "invited")}</i><b><bdi>Elif &amp; Kerem</bdi></b><i>{w(lang, "sample")}</i></span><span class="on"></span><span class="kpk"></span><span class="muhur"></span></button></div></section>"""
     if slug == "tidy-nook":
         return f"""<section class="sahne w-tidy" id="tidy-nook"><div class="w-ic">{head("", "tidy")}
-<div class="kutu"><svg viewBox="0 0 440 440" id="esyalar"></svg><p class="kutusay" id="kutusay" aria-live="polite"></p></div></div></section>"""
+{TIDY_BOX}</div></section>"""
     if slug == "lid-kocu":
         q = f'<p>{w(lang, "q")}</p>' if WT["q"][lang] else "<p></p>"
         opts = "".join(f'<button type="button"{" data-d" if n == 16 else ""}>{n}</button>' for n in (14, 15, 16, 17))
@@ -589,7 +592,7 @@ def build_app_pages():
             il = lang if (pdir / f"{lang}-1.webp").is_file() else "en"     # oyunun bu dili yoksa İngilizce ekranlar
             og = f"{lang}-og.jpg" if (pdir / f"{lang}-og.jpg").is_file() else "og.jpg"
             iw, ih = Image.open(pdir / f"{il}-1.webp").size
-            wide = " is-wide" if iw > ih else ""
+            wide = " is-wide" if iw > ih else " is-5" if len(d["shots"]) == 5 else ""
             sc_cls, sc_bg, sc_toy = PAGE_SCENES[slug]
             img = lambda n: f'/assets/pages/{slug}/{il}-{n}.webp{fv(f"pages/{slug}/{il}-{n}.webp")}'
             play = (f'<a class="play" href="{esc(play_url(lang, a, "uygulama-sayfasi"))}" rel="noopener">'
