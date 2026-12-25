@@ -1,4 +1,4 @@
-import * as T from './vendor/three.module.min.js';
+import * as T from '../ortak3d/vendor/three.module.min.js';
 
 export function ortamDokusu() {
   // Procedural linear HDR: broad windows, soft fill, bright warm fixtures.
