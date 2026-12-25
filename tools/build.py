@@ -16,6 +16,8 @@ import re
 import shutil
 from pathlib import Path
 
+import ev  # ana sayfa: Stüdyonun Evi
+
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 SITE_URL = "https://ttuncaydemirr-beep.github.io"
@@ -33,7 +35,7 @@ BACK_LABELS = {"es": "Volver al estudio", "pt": "Voltar ao estúdio", "ru": "В�
 EMAIL = "destek@demirgamesstudio.com"
 
 import hashlib
-ASSET_V = hashlib.sha1(b"".join((SRC / f).read_bytes() for f in ("tokens.css", "site.css", "js/flags.js", "js/site.js", "worlds.css", "js/worlds.js"))).hexdigest()[:8]
+ASSET_V = hashlib.sha1(b"".join((SRC / f).read_bytes() for f in ("tokens.css", "site.css", "js/flags.js", "js/site.js", "worlds.css", "js/worlds.js", "ev/ev.css", "js/ev.js"))).hexdigest()[:8]
 
 def fv(rel):
     """Görsel dosyasının içeriğine göre ?v= ekler; görsel değişince tarayıcı eskisini önbellekten göstermez."""
@@ -529,47 +531,99 @@ def web_section(lang):
 </section>"""
 
 
+EV_TEXT = json.loads((SRC / "ev" / "metin.json").read_text(encoding="utf-8"))
+EV_ORDER = ["miyo", "arrowtile", "tidy-nook", "lid-kocu", "zarfla"]
+EV_KEY = {"miyo": "miyo", "arrowtile": "arrow", "tidy-nook": "tidy", "lid-kocu": "lid", "zarfla": "zarfla"}
+EV_HEAD = f'<link rel="stylesheet" href="/assets/css/ev.css?v={ASSET_V}">\n<script src="/assets/js/ev.js?v={ASSET_V}" defer></script>\n'
+
+
+def is_game(a):
+    return a.get("category", "").split(" ")[0] in ("Game", "Racing", "Sports", "Action")
+
+
+def ev_card(lang, a):
+    """Yayındaki uygulamanın kartı. Yeni yayına çıkan uygulama kendiliğinden eklenir (cümlesi content.json tagline)."""
+    m, slug, name = EV_TEXT[lang], a["slug"], esc(a[lang]["name"])
+    line = m[EV_KEY[slug]] if slug in EV_KEY else a[lang]["tagline"]
+    note = f'<p class="k-not">{w(lang, "official")}</p>' if slug == "lid-kocu" else ""
+    ic = f'icons/{slug}-192.webp'
+    img = f'<img src="/assets/{ic}{fv(ic)}" alt="" width="52" height="52" decoding="async">'
+    h = f"/{lang}/{slug}/" if has_page(slug) else None
+    head = f'<a class="k-ad" href="{h}"><h3><bdi>{name}</bdi></h3></a>' if h else f'<span class="k-ad"><h3><bdi>{name}</bdi></h3></span>'
+    icon = f'<a class="k-ikon" href="{h}" tabindex="-1" aria-hidden="true">{img}</a>' if h else f'<span class="k-ikon">{img}</span>'
+    get = esc(ui(lang, "get_on_google_play"))
+    return (f'<li class="kart" id="{esc(slug)}" data-app="{esc(slug)}">{icon}<div class="k-bas">{head}<span class="k-tur">{esc(m["game" if is_game(a) else "app"])}</span></div>'
+            f'<p class="k-soz">{esc(line)}</p>{note}<a class="indir" href="{esc(play_url(lang, a))}" rel="noopener" aria-label="{name}: {get}">{get}</a></li>')
+
+
+def ev_shelf(lang, title, apps):
+    if not apps:
+        return ""
+    li = "".join(f'<li class="mk" id="{esc(a["slug"])}"><div class="mk-cizim" aria-hidden="true">{ev.maket(a["slug"]) or app_icon(a, 72)}</div>'
+                 f'<h3><bdi>{esc(a[lang]["name"])}</bdi></h3><p>{esc(a[lang]["tagline"])}</p></li>' for a in apps)
+    return f'<div class="raf-grup"><h3 class="etiket">{esc(title)}</h3><ul>{li}</ul></div>'
+
+
 def build_home(lang):
-    st = content["studio"][lang]
-    by_status = {"live": [], "testing": [], "soon": []}
-    for c in apps_cfg["apps"]:
-        by_status[c.get("status", "soon")].append(apps_by_slug[c["slug"]])
-    films = [(a, st_) for st_ in ("live", "testing", "soon") for a in by_status[st_] if a["slug"] in FILMS]
-    live = [a for a in by_status["live"] if a["slug"] not in FILMS and a["slug"] != "arrowtile"]
-    live.sort(key=lambda a: WORLD_ORDER.index(a["slug"]) if a["slug"] in WORLD_ORDER else 99)
-    tiers = ""
-    for key, title, fn, grid in (("testing", "in_testing", app_card, "grid3"), ("soon", "coming_soon", app_mini, "soon")):
-        cards = "\n".join(fn(lang, a, key) for a in by_status[key] if a["slug"] not in FILMS)
-        if cards:
-            tiers += f'<h2 class="tier is-{key}">{esc(ui(lang, title))}</h2>\n<div class="{grid}">{cards}</div>'
-    arrow = apps_by_slug["arrowtile"]
-    body = f"""{SPRITE}
-<section class="sahne w-ok" id="arrowtile"><div class="w-ic">
-  <div class="w-yazi"><h1 lang="en" dir="ltr">Demir Games Studio</h1>
-    <p class="w-alt">{w(lang, "hero")}</p>
-    <figure class="w-soz"><blockquote><p>{esc(ui(lang, 'ataturk_quote'))}</p></blockquote><figcaption><bdi>Mustafa Kemal Atatürk</bdi></figcaption></figure>
-    <p class="nov10" hidden>{esc(ui(lang, 'nov10'))}</p></div>
-  <div>{board(lang)}
-    <div class="w-altyazi"><p>{w(lang, "hint")}</p>{w_links(lang, arrow)}{w_more(lang, arrow)}</div></div>
-</div></section>
-{dock(lang)}
-{"".join(world(lang, a) for a in live)}
-{"".join(film(lang, a, s_) for a, s_ in films)}
-<section class="wrap" id="others">{tiers}</section>
-{web_section(lang)}
-<section class="wrap" id="support" aria-labelledby="support-h">
-  <div class="support">{motif('four')}<div><h2 id="support-h">{esc(ui(lang, 'nav_support'))}</h2><p>{esc(st['support'])}</p></div>
-  <a class="mail" href="mailto:{EMAIL}">{MAIL_ICON}<span>{EMAIL}</span></a></div>
+    st, m = content["studio"][lang], EV_TEXT[lang]
+    by = {k: [apps_by_slug[c["slug"]] for c in apps_cfg["apps"] if c.get("status", "soon") == k] for k in ("live", "testing", "soon")}
+    live = sorted(by["live"], key=lambda a: EV_ORDER.index(a["slug"]) if a["slug"] in EV_ORDER else 99)
+    first, rest = m["h1a"].split("|")
+    webs = {x["slug"]: x for x in content.get("web") or []}
+
+    def oi(slug, cls, hgt, key):
+        x = webs.get(slug)
+        if not x or not x.get("url"):
+            return ""
+        t = x[lang]
+        ph = f'photos/{x["logo"]}'
+        return (f'<article class="oi" id="{esc(slug)}"><div class="{cls}"><img src="/assets/{ph}{fv(ph)}" alt="" width="86" height="{hgt}" loading="lazy" decoding="async"></div>'
+                f'<div><h3>{esc(t["name"])}</h3><p>{esc(t["tagline"])}</p><a class="dugme2" href="{esc(x["url"])}" rel="noopener">{esc(m[key])}</a></div></article>')
+
+    def group(cls, key, apps):
+        return f'<div class="grup {cls}"><h2 class="etiket">{esc(m[key])}</h2><ul>{"".join(ev_card(lang, a) for a in apps)}</ul></div>' if apps else ""
+
+    tx = json.dumps({k: m[k] for k in ("left", "win", "tidied", "clean", "right", "meow")}, ensure_ascii=False)
+    body = f"""{ev.S.DEFS}
+<section class="ev-kok" id="apps" aria-labelledby="baslik">
+<div class="ev-ic">
+<div class="giris"><h1 id="baslik">{esc(first)}<br> {esc(rest)} <em>{esc(m["h1b"])}</em></h1><p>{esc(m["intro"])}</p></div>
+{ev.sahne(m, esc, {a["slug"] for a in live})}
+</div>
+<p class="sr-only" id="ev-durum" role="status" aria-live="polite"></p>
 </section>
-{world_text(lang)}"""
+<section class="sergi" aria-label="{esc(m["live_label"])}"><div class="sergi-ic">
+{group("g-oyna", "play", [a for a in live if is_game(a)])}
+{group("g-is", "work", [a for a in live if not is_game(a)])}
+</div></section>
+<div class="kiris" aria-hidden="true"></div>
+<section class="atolye" id="atolye" aria-labelledby="atolye-bas"><div class="kat-ic">
+<div class="kat-bas"><h2 id="atolye-bas">{esc(m["shelf"])}</h2><p>{esc(m["shelf_p"])}</p></div>
+<div class="raflar">{ev_shelf(lang, m["test"], by["testing"])}{ev_shelf(lang, m["soon"], by["soon"])}</div>
+</div></section>
+<div class="kiris" aria-hidden="true"></div>
+<section class="kat3" id="web" aria-labelledby="web-bas"><div class="kat-ic">
+<div class="kat-bas"><h2 id="web-bas">{esc(m["web"])}</h2></div>
+<div class="oiler">
+{oi("zamanname", "oi-kitap", 104, "read")}
+{oi("findik-masal-ormani", "oi-tv", 68, "watch")}
+<article class="oi destek" id="support"><div class="oi-posta">{ev.POSTA}</div><div><h3>{esc(ui(lang, "nav_support"))}</h3><p>{esc(m["support_p"])}</p><a class="dugme2" href="mailto:{EMAIL}">{EMAIL}</a></div></article>
+</div>
+</div></section>
+<section class="soz" aria-label="Mustafa Kemal Atatürk"><div class="soz-ic">
+<div class="soz-cerceve"><img src="/assets/photos/ataturk-192.webp" alt="Mustafa Kemal Atatürk" width="90" height="110" loading="lazy" decoding="async"></div>
+<figure><blockquote><p>{esc(ui(lang, "ataturk_quote"))}</p></blockquote><figcaption><bdi>Mustafa Kemal Atatürk</bdi></figcaption>
+<p class="nov10" hidden>{esc(ui(lang, "nov10"))}</p></figure>
+</div></section>
+<script type="application/json" id="ev-metin">{tx.replace("</", "<" + chr(92) + "/")}</script>"""
     out = ROOT / lang / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     org = {"@context": "https://schema.org", "@type": "Organization", "name": "Demir Games Studio",
            "url": SITE_URL + "/", "logo": f"{SITE_URL}/assets/img/icon-192.png", "email": EMAIL}
     extra = (f'<link rel="canonical" href="{SITE_URL}/{lang}/">\n'
-             f'<script type="application/ld+json">{json.dumps(org, ensure_ascii=False)}</script>\n' + WORLD_HEAD)
+             f'<script type="application/ld+json">{json.dumps(org, ensure_ascii=False)}</script>\n' + EV_HEAD)
     out.write_text(page(lang, f"Demir Games Studio – {ui(lang, 'hero_kicker')}", body, path=f"/{lang}/",
-                        alternates=alternates_for("/{lang}/"), description=st["intro"], head_extra=extra, cls="home"), encoding="utf-8")
+                        alternates=alternates_for("/{lang}/"), description=st["intro"], head_extra=extra, cls="home ev"), encoding="utf-8")
 
 
 def has_page(slug):
@@ -604,7 +658,7 @@ def build_app_pages():
             groups = "".join(f'<section><h2>{esc(g["h"])}</h2><ul>{"".join(f"<li>{esc(i)}</li>" for i in g["items"])}</ul></section>'
                              for g in d["groups"])
             others = "".join(
-                f'<li><a href="/{lang}/#{esc(o["slug"])}"><span class="v-ico"{f""" style="--z:{ZOOM[o["slug"]]}" """ if o["slug"] in ZOOM else ""}>'
+                f'<li><a href="/{lang}/{esc(o["slug"]) + "/" if has_page(o["slug"]) else "#" + esc(o["slug"])}"><span class="v-ico"{f""" style="--z:{ZOOM[o["slug"]]}" """ if o["slug"] in ZOOM else ""}>'
                 f'<span>{app_icon(o, 72)}</span></span><span class="v-name">{esc(o[lang]["name"])}</span></a></li>'
                 for o in by_status_of("live") if o["slug"] != slug)
             body = f"""<section class="sahne {sc_cls} ap-sahne">{sc_bg(lang)}<div class="w-ic">
@@ -859,6 +913,7 @@ def copy_assets():
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(css, encoding="utf-8")
     shutil.copy(SRC / "worlds.css", ROOT / "assets" / "css" / "worlds.css")
+    (ROOT / "assets" / "css" / "ev.css").write_text(ev.css((SRC / "ev" / "ev.css").read_text(encoding="utf-8")), encoding="utf-8")
 
 
 def build_music():
