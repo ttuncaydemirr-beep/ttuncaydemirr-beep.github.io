@@ -387,3 +387,6 @@ section[id],article[id]{scroll-margin-top:1rem}
 @media (min-width:880px){.ap-shots.is-5{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .app-page .is-5 .phone img{aspect-ratio:640/794}
 @media (max-width:879px){.ap-shots.is-5 li{flex-basis:min(72%,300px)}}
+/* dikey tam ekran görüntüleri (4 adet) */
+@media (min-width:880px){.ap-shots.is-4{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.8rem}}
+.app-page .is-4 .phone img{aspect-ratio:540/1170}

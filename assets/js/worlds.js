@@ -98,8 +98,28 @@
     el("path", { d: "M40 272H400L380 408A18 18 0 0 1 362 424H78A18 18 0 0 1 60 408Z", fill: "#D79A6B" }, s); el("rect", { x: 196, y: 272, width: 48, height: 152, fill: "#FBE3CE" }, s); el("rect", { x: 28, y: 258, width: 384, height: 32, rx: 10, fill: "#E8B084" }, s); yaz();
   })();
 
-  /* --- LiD Koçu --- */
-  document.querySelectorAll(".soru button").forEach(function (b) {
-    b.addEventListener("click", function () { var d = b.hasAttribute("data-d"); b.classList.add(d ? "dogru" : "yanlis"); $(".soru output").textContent = d ? tx.right : tx.wrong; if (d) konfeti($(".soru")); });
-  });
+  /* --- LiD Koçu: Almanca soru, seçilen dilde çeviri; doğru cevapta uygulamadaki ücretsiz açıklama görünür --- */
+  (function () {
+    var k = $("#lidk"); if (!k) return;
+    var V = JSON.parse($("#lid-veri").textContent), n = 0, bitti = false, dil = k.querySelector('.ld[aria-pressed="true"]').dataset.l;
+    var bas = k.querySelector("h2"), cev = k.querySelector(".cev"), sik = k.querySelectorAll(".sik"), out = k.querySelector("output"), ileri = k.querySelector(".ileri");
+    function acikla() { out.lang = dil; out.dir = "auto"; out.textContent = V.q[n].t[dil].x; }
+    function yaz() {
+      var q = V.q[n], t = q.t[dil];
+      k.querySelector(".say").textContent = (n + 1) + " / " + V.q.length; bas.textContent = q.de; cev.textContent = t.q || ""; cev.lang = dil;
+      sik.forEach(function (b, i) { b.firstChild.textContent = q.o[i]; var c = b.lastChild; c.textContent = t.o && t.o[i] !== q.o[i] ? t.o[i] : ""; c.lang = dil; c.dir = "auto"; });
+      if (bitti) acikla();
+    }
+    k.querySelectorAll(".ld").forEach(function (b) { b.addEventListener("click", function () {
+      dil = b.dataset.l; k.querySelectorAll(".ld").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); if (!bitti) out.textContent = ""; yaz(); }); });
+    sik.forEach(function (b, i) { b.addEventListener("click", function () {
+      if (bitti) return;
+      if (i === V.q[n].c) { bitti = true; b.classList.add("dogru"); acikla(); konfeti(k); }
+      else { b.classList.add("yanlis"); out.removeAttribute("lang"); out.textContent = tx.wrong; }
+    }); });
+    ileri.addEventListener("click", function () {
+      n = (n + 1) % V.q.length; bitti = false; out.textContent = ""; sik.forEach(function (b) { b.classList.remove("dogru", "yanlis"); }); yaz(); sik[0].focus({ preventScroll: true });
+    });
+    yaz();
+  })();
 })();

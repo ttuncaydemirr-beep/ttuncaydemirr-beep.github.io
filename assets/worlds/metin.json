@@ -228,5 +228,25 @@
   "pt": "Não é um aplicativo oficial nem tem vínculo com o BAMF.",
   "ru": "Неофициальное приложение, не связано с BAMF.",
   "id": "Bukan aplikasi resmi dan tidak terkait dengan BAMF."
+ },
+ "lid_next": {
+  "tr": "Sonraki soru",
+  "en": "Next question",
+  "de": "Nächste Frage",
+  "ar": "السؤال التالي",
+  "es": "Siguiente pregunta",
+  "pt": "Próxima pergunta",
+  "ru": "Следующий вопрос",
+  "id": "Soal berikutnya"
+ },
+ "lid_lang": {
+  "tr": "Çeviri dili",
+  "en": "Translation language",
+  "de": "Sprache der Übersetzung",
+  "ar": "لغة الترجمة",
+  "es": "Idioma de la traducción",
+  "pt": "Idioma da tradução",
+  "ru": "Язык перевода",
+  "id": "Bahasa terjemahan"
  }
 }

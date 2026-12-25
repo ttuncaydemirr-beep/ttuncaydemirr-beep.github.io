@@ -1,0 +1,538 @@
+{
+ "tr": {
+  "title": "LiD Koçu: Almanya Vatandaşlık",
+  "short": "Almanya vatandaşlık sınavı soruları: Türkçe çeviri, açıklama ve deneme sınavı.",
+  "question": "Almanca soruyu gör, kendi dilinde anla. Bir soru dene bakalım.",
+  "how": "Einbürgerungstest ve Leben in Deutschland sorularını Almanca çalışırken Türkçe, İngilizce veya Arapça çevirisini de görürsün.",
+  "official": "Bu uygulama resmî değildir; BAMF veya başka bir devlet kurumuyla bağlantılı değildir.",
+  "source": "Soruların kaynağı: BAMF kataloğu, 07.05.2025 tarihli sürüm",
+  "groups": [
+   {
+    "h": "Bütün sorular, dört dilde",
+    "items": [
+     "BAMF kataloğundaki 460 sorunun tamamı: 300 genel soru ve 16 eyaletin her biri için 10 soru.",
+     "Sen 310 soru çalışırsın: genel sorular ve kendi eyaletinin 10 sorusu.",
+     "Her sorunun ve her şıkkın Türkçe, İngilizce ve Arapça çevirisi.",
+     "Görselli sorularda resim yerine yazılı açıklaması var."
+    ]
+   },
+   {
+    "h": "Gerçek sınav gibi",
+    "items": [
+     "33 soru, 60 dakika: 30 genel soru ve eyaletinden 3 soru.",
+     "Vatandaşlık için 17 doğru cevap gerekir.",
+     "Yanlış yaptığın soruları tekrar çalışırsın.",
+     "Hazırlık göstergesi yol gösterir; sınav sonucu için garanti değildir."
+    ]
+   },
+   {
+    "h": "Hesap açmadan başla",
+    "items": [
+     "Üyelik ya da giriş yok.",
+     "Sorular ve deneme sınavları internetsiz çalışır.",
+     "Her gün bir \"günün sorusu\".",
+     "İlk 20 sorunun sade açıklaması ücretsiz."
+    ]
+   }
+  ],
+  "rank": {
+   "h": "Premium: tek ödeme, abonelik yok",
+   "p": "Tüm sorular ve çeviriler ücretsiz. İlk 2 deneme sınavından sonra her gün 1 deneme sınavı da ücretsiz.",
+   "note": "Premium reklamları kaldırır; tüm açıklamaları, sınırsız deneme sınavını, yanlışların tamamını tekrar çalışmayı ve soruları Almanca dinlemeyi açar. Dinleme, telefonunun Almanca seslendirme özelliğini kullanır."
+  },
+  "ads": {
+   "h": "Reklam deneyimi",
+   "p": [
+    "Ücretsiz sürümde ana sayfada banner, deneme sınavı sonucundan sonra da tam ekran reklam çıkabilir. Sınav sırasında reklam çıkmaz.",
+    "İstersen reklam izleyerek ek bir deneme sınavı açarsın; bu her zaman senin seçimin. Premium'da reklam yoktur."
+   ]
+  },
+  "shots": [
+   {
+    "h": "Almanca soru, kendi dilinde",
+    "s": "Her şıkkın çevirisi hemen altında"
+   },
+   {
+    "h": "33 soru, 60 dakika",
+    "s": "Gerçek sınavın biçiminde deneme"
+   },
+   {
+    "h": "Yanlışlarını tekrar çalış",
+    "s": "Hangi soruda takıldığını gör"
+   },
+   {
+    "h": "Ne kadar hazırsın, gör",
+    "s": "Eyaletini seç, ilerlemeni izle"
+   }
+  ]
+ },
+ "en": {
+  "title": "LiD Koçu: German Citizenship",
+  "short": "German citizenship test and Leben in Deutschland practice, with translations.",
+  "question": "See the question in German, understand it in your language. Try one.",
+  "how": "Practice the Einbürgerungstest and Leben in Deutschland questions in German, alongside Turkish, English or Arabic translations.",
+  "official": "This app is not official and is not affiliated with BAMF or any government agency.",
+  "source": "Source of the questions: BAMF catalog, version dated 7 May 2025",
+  "groups": [
+   {
+    "h": "Every question, in four languages",
+    "items": [
+     "All 460 questions of the BAMF catalog: 300 general ones and 10 for each of the 16 federal states.",
+     "You practice 310 of them: the general questions and the 10 from your own state.",
+     "Every question and every answer translated into Turkish, English and Arabic.",
+     "Picture questions come with a written description instead of the image."
+    ]
+   },
+   {
+    "h": "Like the real test",
+    "items": [
+     "33 questions, 60 minutes: 30 general and 3 from your state.",
+     "For citizenship you need 17 correct answers.",
+     "Go over the questions you got wrong.",
+     "The readiness indicator is a guide, not a guarantee of your result."
+    ]
+   },
+   {
+    "h": "Start without an account",
+    "items": [
+     "No account, no sign-in.",
+     "Questions and mock tests work without internet.",
+     "A question of the day, every day.",
+     "Plain explanations for the first 20 questions are free."
+    ]
+   }
+  ],
+  "rank": {
+   "h": "Premium: pay once, no subscription",
+   "p": "All questions and translations are free. After your first 2 mock tests, you still get 1 free mock test every day.",
+   "note": "Premium removes ads and unlocks all explanations, unlimited mock tests, review of every wrong answer and listening to the questions in German. Listening uses your phone's German text-to-speech."
+  },
+  "ads": {
+   "h": "How ads work",
+   "p": [
+    "In the free version you may see a banner on the home screen and a full-screen ad after a mock test result. No ads appear during a test.",
+    "You can choose to watch an ad to unlock one more mock test; that is always up to you. Premium has no ads."
+   ]
+  },
+  "shots": [
+   {
+    "h": "German question, your language",
+    "s": "Each answer translated right below"
+   },
+   {
+    "h": "33 questions, 60 minutes",
+    "s": "A mock test in the real format"
+   },
+   {
+    "h": "Review your mistakes",
+    "s": "See which questions held you back"
+   },
+   {
+    "h": "See how ready you are",
+    "s": "Pick your state, follow your progress"
+   }
+  ]
+ },
+ "de": {
+  "title": "LiD Koçu: Einbürgerungstest",
+  "short": "Einbürgerungstest und Leben in Deutschland üben: alle Fragen mit Übersetzung.",
+  "question": "Die Frage auf Deutsch lesen, in deiner Sprache verstehen. Probier eine aus.",
+  "how": "Übe die Fragen für den Einbürgerungstest und „Leben in Deutschland“ auf Deutsch, mit Übersetzung auf Türkisch, Englisch oder Arabisch.",
+  "official": "Diese App ist nicht amtlich und steht in keiner Verbindung zum BAMF oder zu einer anderen Behörde.",
+  "source": "Quelle der Fragen: BAMF-Katalog, Stand 07.05.2025",
+  "groups": [
+   {
+    "h": "Alle Fragen, vier Sprachen",
+    "items": [
+     "Alle 460 Fragen aus dem Katalog des BAMF: 300 allgemeine und 10 für jedes der 16 Bundesländer.",
+     "Du übst 310 davon: die allgemeinen Fragen und die 10 aus deinem Bundesland.",
+     "Jede Frage und jede Antwort auf Türkisch, Englisch und Arabisch.",
+     "Bei Fragen mit Bild steht statt des Bildes eine Beschreibung als Text."
+    ]
+   },
+   {
+    "h": "Wie im echten Test",
+    "items": [
+     "33 Fragen, 60 Minuten: 30 allgemeine und 3 aus deinem Bundesland.",
+     "Für die Einbürgerung brauchst du 17 richtige Antworten.",
+     "Falsche Antworten übst du gezielt noch einmal.",
+     "Die Lernstandsanzeige dient zur Orientierung und garantiert kein Testergebnis."
+    ]
+   },
+   {
+    "h": "Ohne Konto starten",
+    "items": [
+     "Kein Konto, keine Anmeldung.",
+     "Fragen und Probetests funktionieren auch ohne Internet.",
+     "Jeden Tag eine Frage des Tages.",
+     "Einfache Erklärungen zu den ersten 20 Fragen sind kostenlos."
+    ]
+   }
+  ],
+  "rank": {
+   "h": "Premium: einmal zahlen, kein Abo",
+   "p": "Alle Fragen und Übersetzungen sind kostenlos. Nach den ersten 2 Probetests bekommst du jeden Tag 1 weiteren kostenlos.",
+   "note": "Premium entfernt die Werbung und öffnet alle Erklärungen, unbegrenzte Probetests, das Üben aller falschen Antworten und das Anhören der Fragen auf Deutsch. Das Anhören nutzt die deutsche Sprachausgabe deines Handys."
+  },
+  "ads": {
+   "h": "Werbung in der App",
+   "p": [
+    "In der kostenlosen Version können ein Banner auf der Startseite und nach dem Ergebnis eines Probetests eine ganzseitige Werbung erscheinen. Während des Tests gibt es keine Werbung.",
+    "Wenn du möchtest, schaltest du mit einem Werbevideo einen zusätzlichen Probetest frei. Das bleibt immer freiwillig. Premium ist werbefrei."
+   ]
+  },
+  "shots": [
+   {
+    "h": "Deutsche Frage, klar erklärt",
+    "s": "Die richtige Antwort und der Grund dafür"
+   },
+   {
+    "h": "33 Fragen, 60 Minuten",
+    "s": "Probetest im echten Format"
+   },
+   {
+    "h": "Fehler noch einmal üben",
+    "s": "Sieh, wo es noch hakt"
+   },
+   {
+    "h": "Sieh, wie weit du bist",
+    "s": "Bundesland wählen, Fortschritt verfolgen"
+   }
+  ]
+ },
+ "ar": {
+  "title": "LiD Koçu: اختبار الجنسية",
+  "short": "اختبار الجنسية الألمانية وامتحان الحياة في ألمانيا: الأسئلة مع الترجمة والشرح.",
+  "question": "اقرأ السؤال بالألمانية وافهمه بلغتك. جرّب سؤالًا.",
+  "how": "تدرّب على أسئلة Einbürgerungstest وLeben in Deutschland بالألمانية مع ترجمتها إلى العربية أو التركية أو الإنجليزية.",
+  "official": "هذا التطبيق غير رسمي ولا يرتبط بـ BAMF أو بأي جهة حكومية.",
+  "source": "مصدر الأسئلة: كتالوج BAMF، الإصدار 07.05.2025",
+  "groups": [
+   {
+    "h": "كل الأسئلة بأربع لغات",
+    "items": [
+     "جميع أسئلة كتالوج BAMF وعددها 460: ‏300 سؤال عام و10 أسئلة لكل ولاية من الولايات الـ 16.",
+     "تتدرّب على 310 أسئلة: الأسئلة العامة وأسئلة ولايتك العشرة.",
+     "ترجمة كل سؤال وكل خيار إلى العربية والتركية والإنجليزية.",
+     "في الأسئلة المصوّرة يظهر وصف نصي بدلًا من الصورة."
+    ]
+   },
+   {
+    "h": "كما في الاختبار الحقيقي",
+    "items": [
+     "33 سؤالًا في 60 دقيقة: 30 سؤالًا عامًا و3 أسئلة من ولايتك.",
+     "تحتاج إلى 17 إجابة صحيحة للحصول على الجنسية.",
+     "تعيد التدرّب على الأسئلة التي أخطأت فيها.",
+     "مؤشر الاستعداد للاسترشاد، وليس ضمانًا لنتيجة الاختبار."
+    ]
+   },
+   {
+    "h": "ابدأ بلا حساب",
+    "items": [
+     "لا حساب ولا تسجيل دخول.",
+     "تعمل الأسئلة والاختبارات التجريبية دون إنترنت.",
+     "سؤال جديد كل يوم.",
+     "الشروح المبسّطة لأول 20 سؤالًا مجانية."
+    ]
+   }
+  ],
+  "rank": {
+   "h": "Premium: دفعة واحدة بلا اشتراك",
+   "p": "جميع الأسئلة والترجمات مجانية. وبعد أول اختبارين تجريبيين تحصل كل يوم على اختبار تجريبي مجاني.",
+   "note": "تزيل النسخة المميزة الإعلانات وتفتح جميع الشروح والاختبارات التجريبية بلا حدود وإعادة التدرّب على كل أخطائك والاستماع إلى الأسئلة بالألمانية. يعتمد الاستماع على ميزة تحويل النص إلى كلام بالألمانية في هاتفك."
+  },
+  "ads": {
+   "h": "الإعلانات في التطبيق",
+   "p": [
+    "في النسخة المجانية قد يظهر شريط إعلاني في الصفحة الرئيسية وإعلان بملء الشاشة بعد نتيجة الاختبار التجريبي. لا تظهر إعلانات أثناء الاختبار.",
+    "يمكنك مشاهدة إعلان لفتح اختبار تجريبي إضافي، والأمر دائمًا باختيارك. النسخة المميزة بلا إعلانات."
+   ]
+  },
+  "shots": [
+   {
+    "h": "السؤال بالألمانية وبلغتك",
+    "s": "ترجمة كل خيار تحته مباشرة"
+   },
+   {
+    "h": "33 سؤالًا في 60 دقيقة",
+    "s": "اختبار تجريبي بصيغة الاختبار الحقيقي"
+   },
+   {
+    "h": "راجع أخطاءك",
+    "s": "اعرف الأسئلة التي تعثّرت فيها"
+   },
+   {
+    "h": "اعرف مدى استعدادك",
+    "s": "اختر ولايتك وتابع تقدّمك"
+   }
+  ]
+ },
+ "es": {
+  "title": "LiD Koçu: Examen de nacionalidad alemana",
+  "short": "Prepara el examen de nacionalidad alemana y el test Leben in Deutschland, con traducciones.",
+  "question": "Lee la pregunta en alemán y entiéndela con su traducción. Prueba una.",
+  "how": "Practica en alemán las preguntas del Einbürgerungstest y de Leben in Deutschland, con traducción al turco, inglés o árabe. La app no está en español.",
+  "official": "Esta aplicación no es oficial ni está vinculada al BAMF ni a ningún organismo público.",
+  "source": "Fuente de las preguntas: catálogo del BAMF, versión del 07.05.2025",
+  "groups": [
+   {
+    "h": "Todas las preguntas, en cuatro idiomas",
+    "items": [
+     "Las 460 preguntas del catálogo del BAMF: 300 generales y 10 por cada uno de los 16 estados federados.",
+     "Tú practicas 310: las generales y las 10 de tu estado.",
+     "Cada pregunta y cada respuesta, traducidas al turco, inglés y árabe.",
+     "En las preguntas con imagen hay una descripción escrita en lugar de la imagen."
+    ]
+   },
+   {
+    "h": "Como en el examen real",
+    "items": [
+     "33 preguntas, 60 minutos: 30 generales y 3 de tu estado.",
+     "Para la nacionalidad necesitas 17 respuestas correctas.",
+     "Repasas las preguntas que has fallado.",
+     "El indicador de preparación es orientativo; no garantiza el resultado."
+    ]
+   },
+   {
+    "h": "Empieza sin cuenta",
+    "items": [
+     "Sin cuenta ni inicio de sesión.",
+     "Las preguntas y los exámenes de prueba funcionan sin internet.",
+     "Cada día, una pregunta del día.",
+     "Las explicaciones de las primeras 20 preguntas son gratis."
+    ]
+   }
+  ],
+  "rank": {
+   "h": "Premium: un solo pago, sin suscripción",
+   "p": "Todas las preguntas y traducciones son gratis. Tras los 2 primeros exámenes de prueba, tienes 1 más gratis cada día.",
+   "note": "Premium quita los anuncios y abre todas las explicaciones, exámenes de prueba ilimitados, el repaso de todos tus fallos y la escucha de las preguntas en alemán. La escucha usa la voz alemana de tu teléfono."
+  },
+  "ads": {
+   "h": "Cómo son los anuncios",
+   "p": [
+    "En la versión gratuita puede aparecer un banner en la pantalla de inicio y un anuncio a pantalla completa tras el resultado de un examen de prueba. Durante el examen no hay anuncios.",
+    "Si quieres, puedes ver un anuncio para abrir otro examen de prueba; siempre es opcional. Premium no tiene anuncios."
+   ]
+  },
+  "shots": [
+   {
+    "h": "Pregunta en alemán, con traducción",
+    "s": "Cada respuesta, traducida justo debajo"
+   },
+   {
+    "h": "33 preguntas, 60 minutos",
+    "s": "Un examen de prueba con el formato real"
+   },
+   {
+    "h": "Repasa tus fallos",
+    "s": "Mira en qué preguntas te atascas"
+   },
+   {
+    "h": "Mira si estás a punto",
+    "s": "Elige tu estado y sigue tu progreso"
+   }
+  ]
+ },
+ "pt": {
+  "title": "LiD Koçu: Teste de cidadania alemã",
+  "short": "Prepare-se para o teste de cidadania alemã e o Leben in Deutschland, com traduções.",
+  "question": "Leia a pergunta em alemão e entenda com a tradução. Experimente uma.",
+  "how": "Pratique em alemão as perguntas do Einbürgerungstest e do Leben in Deutschland, com tradução para turco, inglês ou árabe. O app não está em português.",
+  "official": "Este aplicativo não é oficial e não tem vínculo com o BAMF nem com qualquer órgão público.",
+  "source": "Fonte das perguntas: catálogo do BAMF, versão de 07.05.2025",
+  "groups": [
+   {
+    "h": "Todas as perguntas, em quatro idiomas",
+    "items": [
+     "As 460 perguntas do catálogo do BAMF: 300 gerais e 10 para cada um dos 16 estados.",
+     "Você pratica 310: as gerais e as 10 do seu estado.",
+     "Cada pergunta e cada resposta traduzidas para turco, inglês e árabe.",
+     "Nas perguntas com imagem, há uma descrição escrita no lugar da imagem."
+    ]
+   },
+   {
+    "h": "Como no teste real",
+    "items": [
+     "33 perguntas, 60 minutos: 30 gerais e 3 do seu estado.",
+     "Para a cidadania, você precisa de 17 respostas certas.",
+     "Você revisa as perguntas que errou.",
+     "O indicador de preparo é uma orientação; não garante o resultado."
+    ]
+   },
+   {
+    "h": "Comece sem conta",
+    "items": [
+     "Sem conta e sem login.",
+     "As perguntas e os simulados funcionam sem internet.",
+     "Uma pergunta do dia, todos os dias.",
+     "As explicações das primeiras 20 perguntas são grátis."
+    ]
+   }
+  ],
+  "rank": {
+   "h": "Premium: pagamento único, sem assinatura",
+   "p": "Todas as perguntas e traduções são grátis. Depois dos 2 primeiros simulados, você ainda tem 1 grátis por dia.",
+   "note": "O Premium remove os anúncios e libera todas as explicações, simulados ilimitados, a revisão de todos os erros e o áudio das perguntas em alemão. O áudio usa a voz alemã do seu celular."
+  },
+  "ads": {
+   "h": "Como são os anúncios",
+   "p": [
+    "Na versão gratuita, pode aparecer um banner na tela inicial e um anúncio em tela cheia depois do resultado de um simulado. Durante o simulado não há anúncios.",
+    "Se quiser, você pode ver um anúncio para liberar mais um simulado; é sempre opcional. O Premium não tem anúncios."
+   ]
+  },
+  "shots": [
+   {
+    "h": "Pergunta em alemão, com tradução",
+    "s": "Cada resposta traduzida logo abaixo"
+   },
+   {
+    "h": "33 perguntas, 60 minutos",
+    "s": "Um simulado no formato real"
+   },
+   {
+    "h": "Revise seus erros",
+    "s": "Veja em quais perguntas você travou"
+   },
+   {
+    "h": "Veja se está pronto",
+    "s": "Escolha seu estado e acompanhe o progresso"
+   }
+  ]
+ },
+ "ru": {
+  "title": "LiD Koçu: Тест на гражданство Германии",
+  "short": "Подготовка к тесту на гражданство Германии и Leben in Deutschland, с переводами.",
+  "question": "Прочитайте вопрос на немецком и поймите его с переводом. Попробуйте.",
+  "how": "Тренируйте вопросы Einbürgerungstest и Leben in Deutschland на немецком с переводом на турецкий, английский или арабский. Русского языка в приложении нет.",
+  "official": "Это приложение неофициальное и не связано с BAMF или другими государственными органами.",
+  "source": "Источник вопросов: каталог BAMF, версия от 07.05.2025",
+  "groups": [
+   {
+    "h": "Все вопросы на четырёх языках",
+    "items": [
+     "Все 460 вопросов каталога BAMF: 300 общих и по 10 для каждой из 16 земель.",
+     "Вы тренируете 310: общие вопросы и 10 вопросов вашей земли.",
+     "Каждый вопрос и каждый ответ переведён на турецкий, английский и арабский.",
+     "В вопросах с картинкой вместо неё дано текстовое описание."
+    ]
+   },
+   {
+    "h": "Как на настоящем тесте",
+    "items": [
+     "33 вопроса, 60 минут: 30 общих и 3 по вашей земле.",
+     "Для гражданства нужно 17 правильных ответов.",
+     "Вопросы с ошибками можно пройти ещё раз.",
+     "Показатель готовности служит ориентиром и не гарантирует результат."
+    ]
+   },
+   {
+    "h": "Начните без аккаунта",
+    "items": [
+     "Без аккаунта и входа.",
+     "Вопросы и пробные тесты работают без интернета.",
+     "Каждый день новый вопрос дня.",
+     "Пояснения к первым 20 вопросам бесплатны."
+    ]
+   }
+  ],
+  "rank": {
+   "h": "Premium: один платёж, без подписки",
+   "p": "Все вопросы и переводы бесплатны. После первых 2 пробных тестов каждый день доступен ещё 1 бесплатный.",
+   "note": "Premium убирает рекламу и открывает все пояснения, пробные тесты без ограничений, повторение всех ошибок и прослушивание вопросов на немецком. Для прослушивания используется немецкий синтез речи вашего телефона."
+  },
+  "ads": {
+   "h": "Реклама в приложении",
+   "p": [
+    "В бесплатной версии может появиться баннер на главном экране и полноэкранная реклама после результата пробного теста. Во время теста рекламы нет.",
+    "При желании можно посмотреть рекламу и открыть ещё один пробный тест; это всегда ваш выбор. В Premium рекламы нет."
+   ]
+  },
+  "shots": [
+   {
+    "h": "Вопрос на немецком, с переводом",
+    "s": "Перевод каждого ответа сразу под ним"
+   },
+   {
+    "h": "33 вопроса, 60 минут",
+    "s": "Пробный тест в настоящем формате"
+   },
+   {
+    "h": "Разберите свои ошибки",
+    "s": "Посмотрите, где вы ошиблись"
+   },
+   {
+    "h": "Узнайте, готовы ли вы",
+    "s": "Выберите землю и следите за прогрессом"
+   }
+  ]
+ },
+ "id": {
+  "title": "LiD Koçu: Tes Kewarganegaraan Jerman",
+  "short": "Latihan tes kewarganegaraan Jerman dan Leben in Deutschland, dengan terjemahan.",
+  "question": "Baca soalnya dalam bahasa Jerman, pahami lewat terjemahannya. Coba satu.",
+  "how": "Latih soal Einbürgerungstest dan Leben in Deutschland dalam bahasa Jerman, dengan terjemahan Turki, Inggris, atau Arab. Aplikasi ini belum tersedia dalam bahasa Indonesia.",
+  "official": "Aplikasi ini tidak resmi dan tidak terkait dengan BAMF atau lembaga pemerintah mana pun.",
+  "source": "Sumber soal: katalog BAMF, versi 07.05.2025",
+  "groups": [
+   {
+    "h": "Semua soal, empat bahasa",
+    "items": [
+     "Seluruh 460 soal katalog BAMF: 300 soal umum dan 10 soal untuk tiap 16 negara bagian.",
+     "Anda melatih 310 soal: soal umum dan 10 soal negara bagian Anda.",
+     "Setiap soal dan setiap jawaban diterjemahkan ke bahasa Turki, Inggris, dan Arab.",
+     "Soal bergambar dilengkapi deskripsi tertulis sebagai pengganti gambar."
+    ]
+   },
+   {
+    "h": "Seperti tes sebenarnya",
+    "items": [
+     "33 soal, 60 menit: 30 soal umum dan 3 soal negara bagian Anda.",
+     "Untuk kewarganegaraan, Anda perlu 17 jawaban benar.",
+     "Ulangi soal yang Anda jawab salah.",
+     "Indikator kesiapan hanya panduan, bukan jaminan hasil tes."
+    ]
+   },
+   {
+    "h": "Mulai tanpa akun",
+    "items": [
+     "Tanpa akun, tanpa login.",
+     "Soal dan tes latihan berfungsi tanpa internet.",
+     "Satu soal harian setiap hari.",
+     "Penjelasan untuk 20 soal pertama gratis."
+    ]
+   }
+  ],
+  "rank": {
+   "h": "Premium: sekali bayar, tanpa langganan",
+   "p": "Semua soal dan terjemahan gratis. Setelah 2 tes latihan pertama, Anda tetap mendapat 1 tes gratis setiap hari.",
+   "note": "Premium menghapus iklan dan membuka semua penjelasan, tes latihan tanpa batas, pengulangan semua jawaban salah, dan audio soal dalam bahasa Jerman. Audio memakai suara bahasa Jerman di ponsel Anda."
+  },
+  "ads": {
+   "h": "Iklan di aplikasi",
+   "p": [
+    "Di versi gratis, banner dapat muncul di layar utama dan iklan layar penuh setelah hasil tes latihan. Tidak ada iklan selama tes berlangsung.",
+    "Jika mau, Anda bisa menonton iklan untuk membuka satu tes latihan lagi; ini selalu pilihan Anda. Premium bebas iklan."
+   ]
+  },
+  "shots": [
+   {
+    "h": "Soal bahasa Jerman, dengan terjemahan",
+    "s": "Terjemahan tiap jawaban tepat di bawahnya"
+   },
+   {
+    "h": "33 soal, 60 menit",
+    "s": "Tes latihan dengan format sebenarnya"
+   },
+   {
+    "h": "Ulangi kesalahan Anda",
+    "s": "Lihat soal mana yang masih sulit"
+   },
+   {
+    "h": "Lihat seberapa siap Anda",
+    "s": "Pilih negara bagian, pantau kemajuan"
+   }
+  ]
+ }
+}

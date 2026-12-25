@@ -376,11 +376,31 @@ def cat(lang):
 
 TIDY_BOX = '<div class="kutu"><svg viewBox="0 0 440 440" id="esyalar"></svg><p class="kutusay" id="kutusay" aria-live="polite"></p></div>'
 
+LIDQ = json.loads((SRC / "worlds" / "lid-sorular.json").read_text(encoding="utf-8"))   # uygulamanın kendi soruları, çevirileri ve ücretsiz açıklamaları
+BAMF_KATALOG = "https://www.bamf.de/SharedDocs/Anlagen/DE/Integration/Einbuergerung/gesamtfragenkatalog-lebenindeutschland.pdf"
+
+
+def lid_quiz(lang):
+    """LiD Koçu sayfasındaki deneme kartı: Almanca soru, altında seçilen dilde çeviri (uygulamadaki dört dil düğmesiyle aynı)."""
+    dil = lang if lang in ("tr", "en", "de", "ar") else "en"
+    q, t = LIDQ[0], LIDQ[0]["t"][dil]
+    tabs = "".join(f'<button type="button" class="ld" data-l="{l}" lang="{l}" aria-pressed="{"true" if l == dil else "false"}">{n}</button>'
+                   for l, n in (("tr", "TR"), ("en", "EN"), ("de", "DE"), ("ar", "عر")))
+    opts = "".join(f'<button type="button" class="sik"><b lang="de" dir="ltr">{esc(o)}</b><small lang="{dil}" dir="auto">{esc(c)}</small></button>' for o, c in zip(q["o"], t.get("o", [""] * 4)))
+    veri = json.dumps({"q": LIDQ}, ensure_ascii=False).replace("<", "\\u003c")
+    return (f'<div class="lidk" id="lidk"><div class="ust"><span class="say" dir="ltr">1 / {len(LIDQ)}</span>'
+            f'<div class="dil" role="group" aria-label="{w(lang, "lid_lang")}">{tabs}</div></div>'
+            f'<h2 lang="de" dir="ltr">{esc(q["de"])}</h2><p class="cev" lang="{dil}" dir="auto">{esc(t.get("q", ""))}</p><div class="siklar">{opts}</div>'
+            f'<output></output><button type="button" class="ileri">{w(lang, "lid_next")}</button>'
+            f'<script type="application/json" id="lid-veri">{veri}</script></div>')
+
+
 # Uygulama sayfasının üst sahnesi: (sınıf, zemin, oyuncak). Listede olmayan uygulama için sayfa üretilmez, hata verir.
 PAGE_SCENES = {
     "arrowtile": ("w-ok", lambda lang: "", lambda lang: f'<div>{board(lang)}<div class="w-altyazi"><p>{w(lang, "hint")}</p></div></div>'),
     "miyo": ("w-miyo", lambda lang: f'<img class="oda" src="{wimg("oda.svg")}" alt="">', cat),
     "tidy-nook": ("w-tidy", lambda lang: "", lambda lang: TIDY_BOX),
+    "lid-kocu": ("w-lid", lambda lang: "", lid_quiz),
 }
 
 
@@ -646,7 +666,7 @@ def build_app_pages():
             il = lang if (pdir / f"{lang}-1.webp").is_file() else "en"     # oyunun bu dili yoksa İngilizce ekranlar
             og = f"{lang}-og.jpg" if (pdir / f"{lang}-og.jpg").is_file() else "og.jpg"
             iw, ih = Image.open(pdir / f"{il}-1.webp").size
-            wide = " is-wide" if iw > ih else " is-5" if len(d["shots"]) == 5 else ""
+            wide = " is-wide" if iw > ih else f" is-{len(d['shots'])}" if len(d["shots"]) in (4, 5) else ""
             sc_cls, sc_bg, sc_toy = PAGE_SCENES[slug]
             img = lambda n: f'/assets/pages/{slug}/{il}-{n}.webp{fv(f"pages/{slug}/{il}-{n}.webp")}'
             play = (f'<a class="play" href="{esc(play_url(lang, a, "uygulama-sayfasi"))}" rel="noopener">'
@@ -661,6 +681,9 @@ def build_app_pages():
                 f'<li><a href="/{lang}/{esc(o["slug"]) + "/" if has_page(o["slug"]) else "#" + esc(o["slug"])}"><span class="v-ico"{f""" style="--z:{ZOOM[o["slug"]]}" """ if o["slug"] in ZOOM else ""}>'
                 f'<span>{app_icon(o, 72)}</span></span><span class="v-name">{esc(o[lang]["name"])}</span></a></li>'
                 for o in by_status_of("live") if o["slug"] != slug)
+            # Resmî olmayan sınav uygulaması: uyarı ve kaynak indirme düğmesinin hemen altında durur.
+            official = (f'<p class="w-not">{esc(d["official"])} <a href="{BAMF_KATALOG}" rel="noopener">{esc(d["source"])}</a></p>'
+                        if "official" in d else "")
             body = f"""<section class="sahne {sc_cls} ap-sahne">{sc_bg(lang)}<div class="w-ic">
   <div class="ap-yazi">
     <p class="back"><a href="/{lang}/">{esc(ui(lang, "back_to_studio"))}</a></p>
@@ -668,7 +691,7 @@ def build_app_pages():
     <p class="ap-q">{esc(d["question"])}</p>
     <p class="w-alt">{esc(d["how"])}</p>
     <div class="w-dugme">{play.replace('class="play"', 'class="indir"')}<a class="w-bag" href="/privacy/{slug}/?lang={lang}">{esc(ui(lang, "privacy_policy"))}</a></div>
-    {app_langs_line(lang, slug)}
+    {app_langs_line(lang, slug)}{official}
   </div>
   {sc_toy(lang)}
 </div></section>
@@ -685,7 +708,7 @@ def build_app_pages():
 {world_text(lang)}"""
             path = f"/{lang}/{slug}/"
             ld = {"@context": "https://schema.org", "@type": "MobileApplication", "name": name, "operatingSystem": "Android",
-                  "applicationCategory": "GameApplication", "description": d["short"], "inLanguage": lang,
+                  "applicationCategory": "EducationalApplication" if slug == "lid-kocu" else "GameApplication", "description": d["short"], "inLanguage": lang,
                   "url": SITE_URL + path, "image": f"{SITE_URL}/assets/pages/{slug}/icon.webp",
                   "installUrl": f'https://play.google.com/store/apps/details?id={a["package"]}',
                   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},

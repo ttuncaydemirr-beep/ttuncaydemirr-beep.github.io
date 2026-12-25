@@ -135,3 +135,25 @@
 @media (min-width:880px){.w-miyo.ap-sahne .ap-yazi{padding:2rem 2.2rem;margin-bottom:3rem}}
 @media (max-width:879px){.w-miyo.ap-sahne .kedi{width:min(74%,320px)}}
 .w-tidy.ap-sahne .ap-name small{color:#FFDCCB}
+
+/* LiD Koçu sayfası: uygulamanın kendi mavisi ve orkidesi (sarı yok) */
+.w-lid.ap-sahne{--dug:#D9A9F0;--dugy:#26103A;background:#1B46A8;color:#fff}
+.w-lid.ap-sahne::before,.w-lid.ap-sahne::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.w-lid.ap-sahne::before{width:min(92vw,760px);aspect-ratio:1;inset-inline-end:-14%;top:-22%;background:#5463BA}
+.w-lid.ap-sahne::after{width:min(60vw,360px);aspect-ratio:1;inset-inline-start:24%;bottom:-34%;background:#2A53B2}
+.w-lid.ap-sahne .ap-name small{color:#E9C9F8}
+.w-lid.ap-sahne .w-not{max-width:33rem;line-height:1.5;margin-top:.9rem;padding-top:.8rem;border-top:1px solid #ffffff59}
+.w-lid.ap-sahne .w-not a{color:inherit;text-underline-offset:3px}
+.lidk{position:relative;background:#fff;color:#14233B;border-radius:28px;padding:1.4rem;width:min(100%,480px);margin:auto;box-shadow:0 26px 50px #0a1f5266}
+.lidk .ust{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1rem}.lidk .say{color:#566479;font-weight:600}
+.lidk .dil{display:flex;gap:.4rem}
+.lidk .ld{min-width:46px;min-height:44px;border-radius:12px;border:1px solid #C9D2E0;font-weight:600}
+.lidk .ld[aria-pressed=true]{background:#14233B;border-color:#14233B;color:#fff}
+.sahne .lidk h2{font:800 1.4rem/1.3 var(--font-display);letter-spacing:0;margin:0;color:#14233B;text-align:left}
+.lidk .cev{color:#566479;margin:.35rem 0 0;min-height:1.5em}
+.lidk .sik{display:block;width:100%;text-align:start;min-height:56px;padding:.55rem 1rem;margin-top:.6rem;border-radius:14px;border:1.5px solid #7A879B;transition:background .2s}
+.lidk .sik b{display:block;font-weight:600;text-align:left}.lidk .sik small{display:block;color:#566479;font-size:.94rem}
+.lidk .sik:hover{background:#F3F6FB}
+.lidk .dogru,.lidk .dogru:hover{background:#DDF3E6;border-color:#1B7A50}.lidk .yanlis,.lidk .yanlis:hover{background:#FBE4E0;border-color:#B3261E}
+.lidk output{display:block;min-height:3em;margin-top:.7rem;line-height:1.5;font-weight:500}
+.lidk .ileri{width:100%;min-height:52px;margin-top:.5rem;border-radius:14px;background:#1B46A8;color:#fff;font-weight:600}

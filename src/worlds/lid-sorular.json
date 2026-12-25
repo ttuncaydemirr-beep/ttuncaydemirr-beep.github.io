@@ -1,0 +1,140 @@
+[
+ {
+  "id": 6,
+  "de": "Wie heißt die deutsche Verfassung?",
+  "o": [
+   "Volksgesetz",
+   "Bundesgesetz",
+   "Deutsches Gesetz",
+   "Grundgesetz"
+  ],
+  "c": 3,
+  "t": {
+   "tr": {
+    "q": "Alman anayasasının adı nedir?",
+    "o": [
+     "Halk Yasası",
+     "Federal Yasa",
+     "Alman Yasası",
+     "Temel Yasa"
+    ],
+    "x": "Almanya'nın anayasasına Grundgesetz, yani Temel Yasa denir."
+   },
+   "en": {
+    "q": "What is the German constitution called?",
+    "o": [
+     "People's Law",
+     "Federal Law",
+     "German Law",
+     "Basic Law"
+    ],
+    "x": "The German constitution is the Grundgesetz, in English the Basic Law."
+   },
+   "de": {
+    "x": "Die deutsche Verfassung heißt Grundgesetz."
+   },
+   "ar": {
+    "q": "ما اسم الدستور الألماني؟",
+    "o": [
+     "قانون الشعب",
+     "القانون الاتحادي",
+     "القانون الألماني",
+     "القانون الأساسي"
+    ],
+    "x": "يسمى الدستور الألماني Grundgesetz، أي القانون الأساسي."
+   }
+  }
+ },
+ {
+  "id": 24,
+  "de": "Wie viele Bundesländer hat die Bundesrepublik Deutschland?",
+  "o": [
+   "14",
+   "15",
+   "16",
+   "17"
+  ],
+  "c": 2,
+  "t": {
+   "tr": {
+    "q": "Almanya Federal Cumhuriyeti kaç eyaletten (Bundesland) oluşur?",
+    "o": [
+     "14",
+     "15",
+     "16",
+     "17"
+    ],
+    "x": "Almanya 16 eyaletten oluşur."
+   },
+   "en": {
+    "q": "How many federal states (Bundesländer) does the Federal Republic of Germany have?",
+    "o": [
+     "14",
+     "15",
+     "16",
+     "17"
+    ],
+    "x": "Germany has 16 federal states."
+   },
+   "de": {
+    "x": "Deutschland besteht aus 16 Bundesländern."
+   },
+   "ar": {
+    "q": "كم ولاية اتحادية (Bundesland) لجمهورية ألمانيا الاتحادية؟",
+    "o": [
+     "14",
+     "15",
+     "16",
+     "17"
+    ],
+    "x": "تتألف ألمانيا من 16 ولاية اتحادية."
+   }
+  }
+ },
+ {
+  "id": 29,
+  "de": "Welches Tier ist das Wappentier der Bundesrepublik Deutschland?",
+  "o": [
+   "Löwe",
+   "Adler",
+   "Bär",
+   "Pferd"
+  ],
+  "c": 1,
+  "t": {
+   "tr": {
+    "q": "Almanya Federal Cumhuriyeti'nin arma hayvanı hangisidir?",
+    "o": [
+     "Aslan",
+     "Kartal",
+     "Ayı",
+     "At"
+    ],
+    "x": "Almanya'nın armasında kartal bulunur."
+   },
+   "en": {
+    "q": "Which animal is the heraldic animal of the Federal Republic of Germany?",
+    "o": [
+     "lion",
+     "eagle",
+     "bear",
+     "horse"
+    ],
+    "x": "The eagle is on Germany's coat of arms."
+   },
+   "de": {
+    "x": "Der Adler ist das Wappentier der Bundesrepublik Deutschland."
+   },
+   "ar": {
+    "q": "أي حيوان هو شعار النبالة لجمهورية ألمانيا الاتحادية؟",
+    "o": [
+     "الأسد",
+     "النسر",
+     "الدب",
+     "الحصان"
+    ],
+    "x": "يظهر النسر على شعار ألمانيا."
+   }
+  }
+ }
+]
