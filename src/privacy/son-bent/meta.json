@@ -1,0 +1,16 @@
+{
+  "slug": "son-bent",
+  "name": "Son Bent",
+  "package": "com.demirgamesstudio.sonbent",
+  "titles": {
+    "tr": "Son Bent – Gizlilik Politikası",
+    "en": "Son Bent – Privacy Policy",
+    "de": "Son Bent – Datenschutzerklärung",
+    "ar": "Son Bent – سياسة الخصوصية",
+    "es": "Son Bent – Política de privacidad",
+    "pt": "Son Bent – Política de Privacidade",
+    "ru": "Son Bent – Политика конфиденциальности",
+    "id": "Son Bent – Kebijakan Privasi"
+  },
+  "data_safety_notes": "Son Bent 0.4.0 (com.demirgamesstudio.sonbent). No data collected, none shared. No ads, IAP, analytics, crash reporting, account or server; no Android permissions (no INTERNET). WebView metrics opt-out, Safe Browsing off, allowBackup=false. On device only: localStorage sonbent-aksiyon-1 (progress), sonbent-ses (sound), sonbent-dil (language). Data safety form: collects or shares = No."
+}
