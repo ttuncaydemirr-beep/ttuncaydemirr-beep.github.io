@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#120e10">
+<title>K6 Operasyon Merkezi — 3D önizleme (örnek veri)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#120e10;color:#f4e8d4;font-family:'Plus Jakarta Sans',system-ui,sans-serif;overflow:hidden}
+#kap{position:fixed;inset:0;height:100dvh}
+.ust{position:fixed;top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));z-index:5;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 16px)}
+.seg{display:inline-flex;border:1px solid rgba(216,120,130,.55);border-radius:10px;overflow:hidden;background:rgba(20,14,16,.78)}
+.seg button{font:600 12px inherit;font-family:inherit;padding:7px 10px;min-height:34px;background:none;color:#f4e8d4;border:0;cursor:pointer}
+.seg button.on{background:#f4e8d4;color:#6e1c2c}
+.rozet{position:fixed;left:max(8px,env(safe-area-inset-left));top:max(8px,env(safe-area-inset-top));z-index:5;background:rgba(20,14,16,.78);border:1px solid rgba(216,120,130,.55);border-radius:999px;padding:5px 11px;font:700 11px 'Space Grotesk',sans-serif;letter-spacing:.06em}
+#msg{position:fixed;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;background:rgba(20,14,16,.88);border-radius:10px;padding:7px 12px;font-size:12px;display:none}
+#hata{position:fixed;inset:0;display:none;place-items:center;text-align:center;padding:30px}
+body.temiz .ust{display:none}
+</style></head><body>
+<div id="kap"></div>
+<div class="rozet">K6 OPERASYON MERKEZİ · ÖRNEK VERİ</div>
+<div class="ust">
+  <div class="seg" role="group" aria-label="Örnek gün"><button id="dy" class="on" type="button">Yoğun gün</button><button id="ds" type="button">Sakin gün</button></div>
+  <div class="seg" role="group" aria-label="Vakit"><button data-v="" class="on" type="button">Şimdi</button><button data-v="gunduz" type="button">Gündüz</button><button data-v="aksam" type="button">Akşam</button><button data-v="gece" type="button">Gece</button></div>
+</div>
+<div id="msg"></div><div id="hata">3D açılamadı — panel bu durumda 2D ofisi gösterir.</div>
+<script type="module">
+import './merkez3d.js';
+/* Örnek veri: panel/ofis/onizleme-uret.js'deki "Yoğun gün" ile aynı + birkaç yayın tabelası */
+const YOGUN = {
+  apps: [
+    { id: 'arrow', ad: 'Arrowtile', renk: '#e8742a', kurulu: 420, kurulum7: 38, crash: 0.62, anr: 0.12, satis7: true, yeniSurumGun: 1, tabela: { y: 'ÜRETİMDE · v1.4' } },
+    { id: 'bereket', ad: 'Bereket Çiftliği', renk: '#5f8a3e', kurulu: 64, kurulum7: 9, crash: 1.42, anr: 0.20, satis7: false, yeniSurumGun: null, tabela: { y: 'TEST · 9/14 GÜN' } },
+    { id: 'mozaik', ad: 'Mozaik Mantık', kurulu: null, kurulum7: null, crash: null, anr: null, satis7: false, yeniSurumGun: null, tabela: { y: 'TASLAK' } },
+    { id: 'zarfla', ad: 'Zarfla', renk: '#a8462e', kurulu: 37, kurulum7: 4, crash: 0.48, anr: 0.61, satis7: true, yeniSurumGun: null },
+    { id: 'lid', ad: 'LiD Koçu', renk: '#2c7a55', kurulu: 26, kurulum7: 12, crash: 0.31, anr: 0.09, satis7: true, yeniSurumGun: null },
+    { id: 'miyo', ad: 'Miyo', renk: '#c8648a', kurulu: 9, kurulum7: 0, crash: 0.22, anr: 0.05, satis7: false, yeniSurumGun: 0, tabela: { y: 'GOOGLE İNCELEMESİNDE' } },
+    { id: 'tidynook', ad: 'Tidy Nook', renk: '#9a6ab8', kurulu: 6, kurulum7: 2, crash: null, anr: null, satis7: false, yeniSurumGun: null }
+  ],
+  hazine: { tutar: 18450, para: 'TRY' },
+  site: { var: true, tik7: 412, tik28: 1560, tik1: 63 },
+  yt: { var: true, abone: 15, izlenme7: 2150, yeniGun: 1 }
+};
+const SAKIN = JSON.parse(JSON.stringify(YOGUN));
+SAKIN.apps.forEach(a => { if (a.kurulu != null) a.kurulu = Math.min(a.kurulu, 3); a.crash = a.crash == null ? null : .2; a.anr = a.anr == null ? null : .05; a.satis7 = false; a.yeniSurumGun = null; });
+const msg = document.getElementById('msg');
+let tm = 0; const say = t => { msg.textContent = t; msg.style.display = 'block'; clearTimeout(tm); tm = setTimeout(() => msg.style.display = 'none', 2600); };
+const ortak = {
+  uygulamayaGit: id => say('Dokunuldu: ' + id + ' → panelde uygulamanın sayfası açılır'),
+  gelireGit: () => say('Dokunuldu: Hazine → Gelir sayfası açılır'),
+  siteyeGit: () => say('Dokunuldu: Zamanname → Site sayfası açılır'),
+  kanalaGit: () => say('Dokunuldu: Fındık Film Stüdyosu → Kanal sayfası açılır')
+};
+const q = new URLSearchParams(location.search);
+if (q.has('temiz')) document.body.classList.add('temiz');
+let gun = q.get('gun') === 'sakin' ? 'sakin' : 'yogun', vakit = q.get('vakit') || '';
+const veri = () => { const v = JSON.parse(JSON.stringify(gun === 'sakin' ? SAKIN : YOGUN)); if (vakit) v._v = vakit; if (q.has('yari')) v._yari = true; return v; };
+let ornek = null;
+try { ornek = window.Merkez3D.goster(document.getElementById('kap'), veri(), ortak); window.__m3 = ornek; }
+catch (e) { console.warn(e); document.getElementById('hata').style.display = 'grid'; }
+const isaretle = () => { dy.classList.toggle('on', gun === 'yogun'); ds.classList.toggle('on', gun === 'sakin'); document.querySelectorAll('[data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === vakit)); };
+dy.onclick = () => { gun = 'yogun'; isaretle(); ornek && ornek.guncelle(veri()); };
+ds.onclick = () => { gun = 'sakin'; isaretle(); ornek && ornek.guncelle(veri()); };
+document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { vakit = b.dataset.v; isaretle(); ornek && ornek.guncelle(veri()); });
+isaretle();
+</script></body></html>
