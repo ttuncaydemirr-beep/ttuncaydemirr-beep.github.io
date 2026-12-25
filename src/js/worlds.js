@@ -77,7 +77,20 @@
   })();
 
   /* --- Zarfla --- */
-  (function () { var z = $(".zarf"); if (z) z.addEventListener("click", function () { z.setAttribute("aria-expanded", z.classList.toggle("acik")); }); })();
+  (function () {
+    var z = $(".zarf"); if (!z) return; var k = $(".zarfk"), t;
+    function ac(a) { z.classList.toggle("acik", a); z.setAttribute("aria-expanded", a); }
+    z.addEventListener("click", function () { clearTimeout(t); ac(!z.classList.contains("acik")); });
+    if (!k) return;
+    k.querySelectorAll(".tur").forEach(function (b) { b.addEventListener("click", function () {
+      var bekle = z.classList.contains("acik") && !az ? 900 : 0; clearTimeout(t); ac(false);
+      k.querySelectorAll(".tur").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+      t = setTimeout(function () {
+        k.className = "zarfk t-" + b.dataset.t; z.querySelector("bdi").textContent = b.dataset.ad; z.querySelector(".ad-tur").textContent = b.textContent;
+        t = setTimeout(function () { ac(true); }, az ? 0 : 420);
+      }, bekle);
+    }); });
+  })();
 
   /* --- Tidy Nook --- */
   (function () {

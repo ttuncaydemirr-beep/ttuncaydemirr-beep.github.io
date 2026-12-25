@@ -248,5 +248,15 @@
   "pt": "Idioma da tradução",
   "ru": "Язык перевода",
   "id": "Bahasa terjemahan"
+ },
+ "zarf_tur": {
+  "tr": "Etkinlik türü",
+  "en": "Event type",
+  "de": "Anlass",
+  "ar": "نوع المناسبة",
+  "es": "Tipo de evento",
+  "pt": "Tipo de evento",
+  "ru": "Тип события",
+  "id": "Jenis acara"
  }
 }

@@ -1,0 +1,602 @@
+{
+ "tr": {
+  "title": "Zarfla: Dijital Davetiye & LCV",
+  "short": "Düğün, nişan, kına ve doğum günü için dijital davetiyeni hazırla, tek bağlantıyla paylaş.",
+  "question": "En özel gününün davetiyesi. Zarfa dokun, açılsın.",
+  "how": "Tasarımını seç, isimleri ve tarihi yaz, bağlantıyı WhatsApp'tan gönder. Davetlilerin uygulama indirmeden tarayıcıda açar.",
+  "official": "Zarfla, WhatsApp ile bağlantılı değildir ve WhatsApp tarafından desteklenmez. WhatsApp, WhatsApp LLC'nin tescilli markasıdır.",
+  "source": "Satış ve iade koşulları",
+  "groups": [
+   {
+    "h": "Davetiyen sana benzesin",
+    "items": [
+     "43 tasarım, 13 sayfa düzeni ve 20 açılış animasyonu.",
+     "Kapak fotoğrafı ve 6 fotoğrafa kadar galeri.",
+     "Geri sayım, etkinlik programı ve \"Ricalarımız\" bölümü.",
+     "Ücretli davetiyede lisanslı listemizden arka plan müziği."
+    ]
+   },
+   {
+    "h": "Davetlilerin için kolay",
+    "items": [
+     "Tek bağlantı: uygulama indirmek ya da hesap açmak gerekmez.",
+     "Katılım yanıtları (LCV) doğrudan sana WhatsApp ile gelir.",
+     "Yol tarifi, takvime ekleme ve canlı yayın bağlantısı.",
+     "Davetiye 7 dilde hazırlanabilir; Arapça sağdan sola yazılır."
+    ]
+   },
+   {
+    "h": "Bilgilerin sende",
+    "items": [
+     "Davetiye metinleri ve fotoğraflar Frankfurt'taki sunucularda saklanır.",
+     "Davetiyeni uygulamadan istediğin zaman silebilirsin.",
+     "Davetlilerin yanıtları sunucumuzda tutulmaz.",
+     "Etkinliğin yaklaşınca hatırlatma alırsın; istersen kapatırsın."
+    ]
+   }
+  ],
+  "rank": {
+   "h": "Ücretsiz dene, yayınlarken öde",
+   "p": "Tüm tasarımları ücretsiz deneyebilirsin. Ücretsiz davetiye Papatya tasarımıyla yayınlanır, 24 saat açık kalır ve altında küçük bir \"Zarfla ile hazırlandı\" satırı görünür.",
+   "note": "1 Davetiye Hakkı tek seferlik ödemedir, abonelik değildir: bir etkinlik için tüm tasarımları açar ve davetiyeni 1 yıl yayında tutar. Düğün Zinciri aynı hakkı 3 etkinlik için verir. Yayından sonra etkinlik türü ve tasarım değişmez; isimleri 3, tarihi 2 kez düzeltebilirsin."
+  },
+  "ads": {
+   "h": "Reklam deneyimi",
+   "p": [
+    "Davetlilerinin gördüğü davetiye sayfasında hiçbir zaman reklam yoktur.",
+    "Uygulamada satın alma yapana kadar davetiye listesinin ve tasarım galerisinin altında banner görünebilir. Satın aldıktan sonra uygulamada reklam görmezsin."
+   ]
+  },
+  "shots": [
+   {
+    "h": "İlk bakışta büyüle",
+    "s": "İsimleriniz, kendi tasarımınızda"
+   },
+   {
+    "h": "43 tasarım",
+    "s": "Sade çiçeklerden altın detaylara"
+   },
+   {
+    "h": "Zarf gibi açılır",
+    "s": "20 açılış animasyonundan biri"
+   },
+   {
+    "h": "Kim geliyor, bil",
+    "s": "Yanıtlar WhatsApp'ına gelir"
+   },
+   {
+    "h": "Gün, saat, yer",
+    "s": "Geri sayım ve yol tarifi"
+   },
+   {
+    "h": "Her kutlamaya",
+    "s": "Kınadan doğum gününe"
+   }
+  ]
+ },
+ "en": {
+  "title": "Zarfla: Digital Invites & RSVP",
+  "short": "Create a digital invitation for a wedding, engagement, henna night or birthday and share it with one link.",
+  "question": "The invitation for your big day. Tap the envelope to open it.",
+  "how": "Pick a design, add the names and the date, and send the link on WhatsApp. Guests open it in their browser, with nothing to install.",
+  "official": "Zarfla is not affiliated with or endorsed by WhatsApp. WhatsApp is a trademark of WhatsApp LLC.",
+  "source": "Sales and refund terms",
+  "groups": [
+   {
+    "h": "Make it yours",
+    "items": [
+     "43 designs, 13 page layouts and 20 opening animations.",
+     "A cover photo and a gallery of up to 6 photos.",
+     "Countdown, event program and a section for special requests.",
+     "Background music from our licensed list with a paid invitation."
+    ]
+   },
+   {
+    "h": "Easy for your guests",
+    "items": [
+     "One link: no app to install, no account to create.",
+     "RSVPs come straight to you on WhatsApp.",
+     "Directions, add to calendar and a live stream link.",
+     "Invitations in 7 languages, with right-to-left Arabic."
+    ]
+   },
+   {
+    "h": "Your details stay yours",
+    "items": [
+     "Invitation texts and photos are stored on servers in Frankfurt.",
+     "Delete your invitation from the app whenever you like.",
+     "Your guests' replies are not kept on our server.",
+     "Get a reminder as your event approaches, or turn it off."
+    ]
+   }
+  ],
+  "rank": {
+   "h": "Try for free, pay when you publish",
+   "p": "Try every design for free. A free invitation is published with the Daisy design, stays open for 24 hours and shows a small “Made with Zarfla” line at the end.",
+   "note": "1 Invitation Pass is a one-time payment, not a subscription: it unlocks every design for one event and keeps your invitation online for 1 year. The 3-pass wedding bundle gives you the same for 3 events. After publishing, the event type and design are fixed; you can correct the names 3 times and the date twice."
+  },
+  "ads": {
+   "h": "How ads work",
+   "p": [
+    "The invitation page your guests see never has ads.",
+    "Until you make a purchase, the app may show a banner below your invitation list and the design gallery. After a purchase you see no ads in the app."
+   ]
+  },
+  "shots": [
+   {
+    "h": "A lovely first look",
+    "s": "Your names in your design"
+   },
+   {
+    "h": "43 designs",
+    "s": "From simple flowers to gold details"
+   },
+   {
+    "h": "Opens like an envelope",
+    "s": "One of 20 opening animations"
+   },
+   {
+    "h": "Know who's coming",
+    "s": "Replies arrive on WhatsApp"
+   },
+   {
+    "h": "Day, time, place",
+    "s": "Countdown and directions"
+   },
+   {
+    "h": "For every celebration",
+    "s": "From henna nights to birthdays"
+   }
+  ]
+ },
+ "de": {
+  "title": "Zarfla: Digitale Einladungen",
+  "short": "Digitale Einladungen für Hochzeit, Verlobung, Henna-Abend und Geburtstag gestalten und per Link teilen.",
+  "question": "Die Einladung für Ihren großen Tag. Tippen Sie auf den Umschlag.",
+  "how": "Design wählen, Namen und Datum eintragen, Link per WhatsApp senden. Ihre Gäste öffnen die Einladung im Browser, ohne etwas zu installieren.",
+  "official": "Zarfla ist nicht mit WhatsApp verbunden und wird nicht von WhatsApp unterstützt. WhatsApp ist eine Marke der WhatsApp LLC.",
+  "source": "Verkaufs- und Erstattungsbedingungen",
+  "groups": [
+   {
+    "h": "Ganz nach Ihrem Geschmack",
+    "items": [
+     "43 Designs, 13 Seitenlayouts und 20 Öffnungsanimationen.",
+     "Ein Titelbild und eine Galerie mit bis zu 6 Fotos.",
+     "Countdown, Ablaufplan und ein Abschnitt für besondere Wünsche.",
+     "Hintergrundmusik aus unserer lizenzierten Liste bei bezahlten Einladungen."
+    ]
+   },
+   {
+    "h": "Einfach für Ihre Gäste",
+    "items": [
+     "Ein Link genügt: keine App, kein Konto.",
+     "Zu- und Absagen kommen per WhatsApp direkt zu Ihnen.",
+     "Wegbeschreibung, Kalendereintrag und Link zum Livestream.",
+     "Einladungen in 7 Sprachen, Arabisch von rechts nach links."
+    ]
+   },
+   {
+    "h": "Ihre Daten bleiben bei Ihnen",
+    "items": [
+     "Texte und Fotos werden auf Servern in Frankfurt gespeichert.",
+     "Sie können Ihre Einladung jederzeit in der App löschen.",
+     "Antworten Ihrer Gäste speichern wir nicht auf unserem Server.",
+     "Vor Ihrem Fest erhalten Sie eine Erinnerung, die Sie abschalten können."
+    ]
+   }
+  ],
+  "rank": {
+   "h": "Kostenlos testen, erst beim Veröffentlichen zahlen",
+   "p": "Alle Designs können Sie kostenlos ausprobieren. Eine kostenlose Einladung erscheint im Design Gänseblümchen, bleibt 24 Stunden online und zeigt am Ende eine kleine Zeile mit dem Hinweis auf Zarfla.",
+   "note": "Das Einladungsguthaben für 1 Einladung ist eine einmalige Zahlung, kein Abo: Es öffnet alle Designs für einen Anlass und hält Ihre Einladung 1 Jahr online. Das Hochzeitspaket bietet dasselbe für 3 Anlässe. Nach der Veröffentlichung stehen Anlass und Design fest; die Namen können Sie 3-mal und das Datum 2-mal korrigieren."
+  },
+  "ads": {
+   "h": "Werbung in der App",
+   "p": [
+    "Auf der Einladungsseite, die Ihre Gäste sehen, gibt es niemals Werbung.",
+    "Bis zu einem Kauf kann in der App ein Banner unter Ihrer Einladungsliste und der Designgalerie erscheinen. Nach einem Kauf sehen Sie in der App keine Werbung mehr."
+   ]
+  },
+  "shots": [
+   {
+    "h": "Ein schöner erster Blick",
+    "s": "Ihre Namen in Ihrem Design"
+   },
+   {
+    "h": "43 Designs",
+    "s": "Von schlichten Blüten bis Golddetails"
+   },
+   {
+    "h": "Öffnet sich wie ein Umschlag",
+    "s": "Eine von 20 Öffnungsanimationen"
+   },
+   {
+    "h": "Wissen, wer kommt",
+    "s": "Antworten kommen per WhatsApp"
+   },
+   {
+    "h": "Tag, Uhrzeit, Ort",
+    "s": "Countdown und Wegbeschreibung"
+   },
+   {
+    "h": "Für jedes Fest",
+    "s": "Vom Henna-Abend bis zum Geburtstag"
+   }
+  ]
+ },
+ "ar": {
+  "title": "Zarfla: دعوة رقمية وتأكيد حضور",
+  "short": "حضّر دعوة رقمية للزفاف أو الخطوبة أو ليلة الحناء أو عيد الميلاد وشاركها برابط واحد.",
+  "question": "دعوة يومك المميز. المس الظرف ليُفتح.",
+  "how": "اختر التصميم واكتب الأسماء والتاريخ وأرسل الرابط عبر واتساب. يفتحها ضيوفك في المتصفح دون تنزيل أي تطبيق.",
+  "official": "تطبيق Zarfla غير مرتبط بواتساب ولا يحظى بدعمه. واتساب علامة تجارية لشركة WhatsApp LLC.",
+  "source": "شروط البيع والاسترداد",
+  "groups": [
+   {
+    "h": "دعوة تشبهك",
+    "items": [
+     "43 تصميمًا و13 تخطيطًا للصفحة و20 حركة افتتاح.",
+     "صورة غلاف ومعرض يضم حتى 6 صور.",
+     "عدّ تنازلي وبرنامج للمناسبة وقسم لطلباتكم الخاصة.",
+     "موسيقى خلفية من قائمتنا المرخّصة في الدعوة المدفوعة."
+    ]
+   },
+   {
+    "h": "سهلة على ضيوفك",
+    "items": [
+     "رابط واحد: لا تنزيل لتطبيق ولا إنشاء حساب.",
+     "تصلك ردود الحضور مباشرة عبر واتساب.",
+     "الاتجاهات والإضافة إلى التقويم ورابط البث المباشر.",
+     "دعوات بسبع لغات، والعربية من اليمين إلى اليسار."
+    ]
+   },
+   {
+    "h": "بياناتك ملكك",
+    "items": [
+     "تُحفظ نصوص الدعوة وصورها على خوادم في فرانكفورت.",
+     "يمكنك حذف دعوتك من التطبيق متى شئت.",
+     "لا نحتفظ بردود ضيوفك على خادمنا.",
+     "يصلك تذكير مع اقتراب مناسبتك، ويمكنك إيقافه."
+    ]
+   }
+  ],
+  "rank": {
+   "h": "جرّب مجانًا وادفع عند النشر",
+   "p": "يمكنك تجربة جميع التصاميم مجانًا. تُنشر الدعوة المجانية بتصميم الأقحوان وتبقى مفتوحة 24 ساعة ويظهر في نهايتها سطر صغير يشير إلى Zarfla.",
+   "note": "حق الدعوة الواحدة دفعة واحدة وليس اشتراكًا: يفتح جميع التصاميم لمناسبة واحدة ويُبقي دعوتك منشورة سنة كاملة. وتمنحك باقة الأفراح الميزة نفسها لثلاث مناسبات. بعد النشر يثبت نوع المناسبة والتصميم، ويمكنك تصحيح الأسماء 3 مرات والتاريخ مرتين."
+  },
+  "ads": {
+   "h": "الإعلانات في التطبيق",
+   "p": [
+    "صفحة الدعوة التي يراها ضيوفك خالية من الإعلانات دائمًا.",
+    "قبل الشراء قد يظهر في التطبيق شريط إعلاني أسفل قائمة دعواتك ومعرض التصاميم. بعد الشراء لا تظهر لك إعلانات في التطبيق."
+   ]
+  },
+  "shots": [
+   {
+    "h": "نظرة أولى ساحرة",
+    "s": "أسماؤكم بتصميمكم"
+   },
+   {
+    "h": "43 تصميمًا",
+    "s": "من الزهور البسيطة إلى التفاصيل الذهبية"
+   },
+   {
+    "h": "تُفتح كأنها ظرف",
+    "s": "واحدة من 20 حركة افتتاح"
+   },
+   {
+    "h": "اعرف من سيحضر",
+    "s": "تصلك الردود عبر واتساب"
+   },
+   {
+    "h": "اليوم والساعة والمكان",
+    "s": "عدّ تنازلي واتجاهات"
+   },
+   {
+    "h": "لكل احتفال",
+    "s": "من ليلة الحناء إلى عيد الميلاد"
+   }
+  ]
+ },
+ "es": {
+  "title": "Zarfla: Invitaciones Digitales",
+  "short": "Crea una invitación digital para tu boda, compromiso, noche de henna o cumpleaños y compártela con un enlace.",
+  "question": "La invitación para tu gran día. Toca el sobre para abrirlo.",
+  "how": "Elige un diseño, escribe los nombres y la fecha y envía el enlace por WhatsApp. Tus invitados la abren en el navegador, sin instalar nada.",
+  "official": "Zarfla no está afiliada a WhatsApp ni cuenta con su respaldo. WhatsApp es una marca de WhatsApp LLC.",
+  "source": "Condiciones de venta y reembolso (en inglés)",
+  "groups": [
+   {
+    "h": "Una invitación a tu estilo",
+    "items": [
+     "43 diseños, 13 disposiciones de página y 20 animaciones de apertura.",
+     "Foto de portada y una galería de hasta 6 fotos.",
+     "Cuenta regresiva, programa del evento y un apartado para peticiones especiales.",
+     "Música de fondo de nuestra lista con licencia en las invitaciones de pago."
+    ]
+   },
+   {
+    "h": "Fácil para tus invitados",
+    "items": [
+     "Un solo enlace: sin instalar apps ni crear cuentas.",
+     "Las confirmaciones te llegan directamente por WhatsApp.",
+     "Cómo llegar, agregar al calendario y enlace de transmisión en vivo.",
+     "Invitaciones en 7 idiomas, con el árabe de derecha a izquierda."
+    ]
+   },
+   {
+    "h": "Tus datos son tuyos",
+    "items": [
+     "Los textos y las fotos se guardan en servidores de Fráncfort.",
+     "Puedes eliminar tu invitación desde la app cuando quieras.",
+     "No guardamos en nuestro servidor las respuestas de tus invitados.",
+     "Recibes un recordatorio cuando se acerca tu evento; puedes desactivarlo."
+    ]
+   }
+  ],
+  "rank": {
+   "h": "Prueba gratis, paga al publicar",
+   "p": "Puedes probar todos los diseños gratis. La invitación gratuita se publica con el diseño Margarita, queda abierta 24 horas y muestra al final una pequeña línea «Hecho con Zarfla».",
+   "note": "1 Pase de invitación es un pago único, no una suscripción: abre todos los diseños para un evento y mantiene tu invitación en línea 1 año. El Trío de boda te da lo mismo para 3 eventos. Después de publicar, el tipo de evento y el diseño quedan fijos; puedes corregir los nombres 3 veces y la fecha 2 veces."
+  },
+  "ads": {
+   "h": "Cómo son los anuncios",
+   "p": [
+    "La página de la invitación que ven tus invitados nunca tiene anuncios.",
+    "Hasta que compres, la app puede mostrar un banner debajo de tu lista de invitaciones y de la galería de diseños. Después de una compra no verás anuncios en la app."
+   ]
+  },
+  "shots": [
+   {
+    "h": "Una primera impresión única",
+    "s": "Sus nombres, en su diseño"
+   },
+   {
+    "h": "43 diseños",
+    "s": "De flores sencillas a detalles dorados"
+   },
+   {
+    "h": "Se abre como un sobre",
+    "s": "Una de las 20 animaciones"
+   },
+   {
+    "h": "Sabrás quién viene",
+    "s": "Las respuestas llegan por WhatsApp"
+   },
+   {
+    "h": "Día, hora y lugar",
+    "s": "Cuenta regresiva y cómo llegar"
+   },
+   {
+    "h": "Para cada celebración",
+    "s": "De la noche de henna al cumpleaños"
+   }
+  ]
+ },
+ "pt": {
+  "title": "Zarfla: Convites Digitais",
+  "short": "Crie um convite digital para casamento, noivado, noite de henna ou aniversário e compartilhe com um link.",
+  "question": "O convite para o seu grande dia. Toque no envelope para abrir.",
+  "how": "Escolha um design, escreva os nomes e a data e envie o link pelo WhatsApp. Seus convidados abrem no navegador, sem instalar nada.",
+  "official": "O Zarfla não é afiliado ao WhatsApp nem endossado por ele. WhatsApp é uma marca da WhatsApp LLC.",
+  "source": "Condições de venda e reembolso (em inglês)",
+  "groups": [
+   {
+    "h": "Um convite com a sua cara",
+    "items": [
+     "43 designs, 13 layouts de página e 20 animações de abertura.",
+     "Foto de capa e galeria de até 6 fotos.",
+     "Contagem regressiva, programação e uma seção para pedidos especiais.",
+     "Música de fundo da nossa lista licenciada nos convites pagos."
+    ]
+   },
+   {
+    "h": "Fácil para os convidados",
+    "items": [
+     "Um único link: sem instalar app nem criar conta.",
+     "As confirmações chegam direto para você pelo WhatsApp.",
+     "Como chegar, adicionar ao calendário e link de transmissão ao vivo.",
+     "Convites em 7 idiomas, com o árabe da direita para a esquerda."
+    ]
+   },
+   {
+    "h": "Seus dados são seus",
+    "items": [
+     "Textos e fotos ficam em servidores em Frankfurt.",
+     "Você pode excluir seu convite pelo app quando quiser.",
+     "Não guardamos no nosso servidor as respostas dos convidados.",
+     "Você recebe um lembrete quando o evento se aproxima e pode desativá-lo."
+    ]
+   }
+  ],
+  "rank": {
+   "h": "Experimente grátis, pague ao publicar",
+   "p": "Você pode experimentar todos os designs de graça. O convite grátis é publicado com o design Margarida, fica aberto por 24 horas e mostra no final uma pequena linha “Feito com Zarfla”.",
+   "note": "1 Passe de Convite é um pagamento único, não uma assinatura: libera todos os designs para um evento e mantém o convite no ar por 1 ano. O Trio do Casamento oferece o mesmo para 3 eventos. Depois de publicar, o tipo de evento e o design ficam fixos; você pode corrigir os nomes 3 vezes e a data 2 vezes."
+  },
+  "ads": {
+   "h": "Como são os anúncios",
+   "p": [
+    "A página do convite que os seus convidados veem nunca tem anúncios.",
+    "Até você comprar, o app pode mostrar um banner abaixo da sua lista de convites e da galeria de designs. Depois da compra, você não vê anúncios no app."
+   ]
+  },
+  "shots": [
+   {
+    "h": "Um primeiro olhar encantador",
+    "s": "Os nomes de vocês, no seu design"
+   },
+   {
+    "h": "43 designs",
+    "s": "De flores simples a detalhes dourados"
+   },
+   {
+    "h": "Abre como um envelope",
+    "s": "Uma das 20 animações de abertura"
+   },
+   {
+    "h": "Saiba quem vem",
+    "s": "As respostas chegam pelo WhatsApp"
+   },
+   {
+    "h": "Dia, hora e lugar",
+    "s": "Contagem regressiva e como chegar"
+   },
+   {
+    "h": "Para cada celebração",
+    "s": "Da noite de henna ao aniversário"
+   }
+  ]
+ },
+ "ru": {
+  "title": "Zarfla: Цифровые приглашения",
+  "short": "Создайте цифровое приглашение на свадьбу, помолвку, вечер хны или день рождения и отправьте его одной ссылкой.",
+  "question": "Приглашение на ваш главный день. Нажмите на конверт, и он откроется.",
+  "how": "Выберите дизайн, укажите имена и дату и отправьте ссылку в WhatsApp. Гости откроют приглашение в браузере. Русского языка в приложении пока нет.",
+  "official": "Zarfla не связано с WhatsApp и не поддерживается им. WhatsApp является товарным знаком WhatsApp LLC.",
+  "source": "Условия продажи и возврата (на английском)",
+  "groups": [
+   {
+    "h": "Приглашение в вашем стиле",
+    "items": [
+     "43 дизайна, 13 вариантов страницы и 20 анимаций открытия.",
+     "Фото на обложке и галерея до 6 фотографий.",
+     "Обратный отсчёт, программа праздника и раздел с пожеланиями гостям.",
+     "Фоновая музыка из нашего лицензированного списка в платном приглашении."
+    ]
+   },
+   {
+    "h": "Просто для гостей",
+    "items": [
+     "Одна ссылка: без установки приложения и без аккаунта.",
+     "Ответы гостей приходят прямо к вам в WhatsApp.",
+     "Маршрут, добавление в календарь и ссылка на трансляцию.",
+     "Приглашения на 7 языках: турецком, английском, немецком, арабском, испанском, португальском и индонезийском."
+    ]
+   },
+   {
+    "h": "Ваши данные остаются вашими",
+    "items": [
+     "Тексты и фотографии хранятся на серверах во Франкфурте.",
+     "Приглашение можно удалить в приложении в любой момент.",
+     "Ответы гостей на нашем сервере не хранятся.",
+     "Перед праздником придёт напоминание; его можно отключить."
+    ]
+   }
+  ],
+  "rank": {
+   "h": "Попробуйте бесплатно, платите при публикации",
+   "p": "Все дизайны можно попробовать бесплатно. Бесплатное приглашение публикуется с дизайном «Ромашка», открыто 24 часа, а внизу видна небольшая строка о Zarfla.",
+   "note": "Право на 1 приглашение оплачивается один раз, это не подписка: оно открывает все дизайны для одного события и оставляет приглашение доступным 1 год. Свадебный пакет даёт то же для 3 событий. После публикации тип события и дизайн не меняются; имена можно исправить 3 раза, дату 2 раза."
+  },
+  "ads": {
+   "h": "Реклама в приложении",
+   "p": [
+    "На странице приглашения, которую видят гости, рекламы никогда нет.",
+    "До покупки в приложении может появляться баннер под списком приглашений и под галереей дизайнов. После покупки рекламы в приложении нет."
+   ]
+  },
+  "shots": [
+   {
+    "h": "Красивое первое впечатление",
+    "s": "Ваши имена в вашем дизайне"
+   },
+   {
+    "h": "43 дизайна",
+    "s": "От простых цветов до золотых деталей"
+   },
+   {
+    "h": "Открывается как конверт",
+    "s": "Одна из 20 анимаций открытия"
+   },
+   {
+    "h": "Знайте, кто придёт",
+    "s": "Ответы приходят в WhatsApp"
+   },
+   {
+    "h": "День, время, место",
+    "s": "Обратный отсчёт и маршрут"
+   },
+   {
+    "h": "Для любого праздника",
+    "s": "От вечера хны до дня рождения"
+   }
+  ]
+ },
+ "id": {
+  "title": "Zarfla: Undangan Digital",
+  "short": "Buat undangan digital untuk pernikahan, pertunangan, malam henna, atau ulang tahun dan bagikan dengan satu tautan.",
+  "question": "Undangan untuk hari istimewa Anda. Ketuk amplopnya untuk membuka.",
+  "how": "Pilih desain, isi nama dan tanggal, lalu kirim tautannya lewat WhatsApp. Tamu membukanya di browser tanpa memasang aplikasi.",
+  "official": "Zarfla tidak berafiliasi dengan dan tidak didukung oleh WhatsApp. WhatsApp adalah merek dagang WhatsApp LLC.",
+  "source": "Ketentuan penjualan dan pengembalian dana (dalam bahasa Inggris)",
+  "groups": [
+   {
+    "h": "Undangan sesuai gaya Anda",
+    "items": [
+     "43 desain, 13 tata letak halaman, dan 20 animasi pembuka.",
+     "Foto sampul dan galeri hingga 6 foto.",
+     "Hitung mundur, susunan acara, dan bagian untuk permintaan khusus.",
+     "Musik latar dari daftar berlisensi kami pada undangan berbayar."
+    ]
+   },
+   {
+    "h": "Mudah bagi tamu",
+    "items": [
+     "Satu tautan: tanpa memasang aplikasi, tanpa membuat akun.",
+     "Konfirmasi kehadiran langsung sampai kepada Anda lewat WhatsApp.",
+     "Petunjuk arah, tambah ke kalender, dan tautan siaran langsung.",
+     "Undangan dalam 7 bahasa, dengan bahasa Arab dari kanan ke kiri."
+    ]
+   },
+   {
+    "h": "Data Anda tetap milik Anda",
+    "items": [
+     "Teks dan foto undangan disimpan di server di Frankfurt.",
+     "Undangan bisa dihapus dari aplikasi kapan saja.",
+     "Balasan tamu tidak disimpan di server kami.",
+     "Anda mendapat pengingat saat acara mendekat dan bisa mematikannya."
+    ]
+   }
+  ],
+  "rank": {
+   "h": "Coba gratis, bayar saat menerbitkan",
+   "p": "Semua desain bisa dicoba gratis. Undangan gratis diterbitkan dengan desain Daisy, aktif selama 24 jam, dan menampilkan baris kecil “Dibuat dengan Zarfla” di bagian bawah.",
+   "note": "1 Tiket Undangan adalah pembayaran sekali, bukan langganan: membuka semua desain untuk satu acara dan menjaga undangan tetap aktif selama 1 tahun. Trio Pernikahan memberi hal yang sama untuk 3 acara. Setelah diterbitkan, jenis acara dan desain tidak bisa diubah; nama bisa diperbaiki 3 kali dan tanggal 2 kali."
+  },
+  "ads": {
+   "h": "Iklan di aplikasi",
+   "p": [
+    "Halaman undangan yang dilihat tamu Anda tidak pernah berisi iklan.",
+    "Sebelum Anda membeli, aplikasi dapat menampilkan banner di bawah daftar undangan dan galeri desain. Setelah pembelian, tidak ada iklan di aplikasi."
+   ]
+  },
+  "shots": [
+   {
+    "h": "Kesan pertama yang memikat",
+    "s": "Nama Anda dalam desain Anda"
+   },
+   {
+    "h": "43 desain",
+    "s": "Dari bunga sederhana hingga detail emas"
+   },
+   {
+    "h": "Terbuka seperti amplop",
+    "s": "Salah satu dari 20 animasi pembuka"
+   },
+   {
+    "h": "Tahu siapa yang datang",
+    "s": "Balasan masuk lewat WhatsApp"
+   },
+   {
+    "h": "Hari, jam, tempat",
+    "s": "Hitung mundur dan petunjuk arah"
+   },
+   {
+    "h": "Untuk setiap perayaan",
+    "s": "Dari malam henna hingga ulang tahun"
+   }
+  ]
+ }
+}

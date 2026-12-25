@@ -157,3 +157,28 @@
 .lidk .dogru,.lidk .dogru:hover{background:#DDF3E6;border-color:#1B7A50}.lidk .yanlis,.lidk .yanlis:hover{background:#FBE4E0;border-color:#B3261E}
 .lidk output{display:block;min-height:3em;margin-top:.7rem;line-height:1.5;font-weight:500}
 .lidk .ileri{width:100%;min-height:52px;margin-top:.5rem;border-radius:14px;background:#1B46A8;color:#fff;font-weight:600}
+
+/* Zarfla sayfası: zarf rengi etkinlik türüne göre uygulamanın kendi tasarımlarından gelir */
+.w-zarfla.ap-sahne .ap-name small{color:#E9D3A2}
+.w-zarfla.ap-sahne .w-not{max-width:33rem;line-height:1.5;margin-top:.9rem;padding-top:.8rem;border-top:1px solid #ffffff59}
+.w-zarfla.ap-sahne .w-not a{color:inherit;text-underline-offset:3px}
+.zarfk{--z1:#B84F68;--z2:#A23F58;--z3:#CF6E85;--ic:#8A3148;--yz:#9A2D4A;--mh:#7E1F38;text-align:center}
+.zarfk.t-nisan{--z1:#93A56B;--z2:#7E9157;--z3:#AABB84;--ic:#64753F;--yz:#4F632B}
+.zarfk.t-kina{--z1:#8E2438;--z2:#74182A;--z3:#A53A4E;--ic:#540F1D;--yz:#7A1B2C}
+.zarfk.t-dogum{--z1:#8571DB;--z2:#6F5AC9;--z3:#9D8BE8;--ic:#5341A6;--yz:#B8285A}
+.zarfk .zarf{margin:9.5rem auto 0;filter:drop-shadow(0 22px 22px #04140f80)}
+.zarfk .arka{background:var(--ic);transition:background .3s}.zarfk .on{background:linear-gradient(var(--z1),var(--z2));transition:background .3s}
+.zarfk .kpk{background:var(--z3)}
+.zarfk .muhur{background:radial-gradient(circle at 35% 30%,#E6C684,#B98A3A);box-shadow:inset 0 0 0 5px #ffffff3d,0 3px 8px #0000004d}
+.zarfk .muhur::after{content:"";position:absolute;inset:35%;background:#FBF1D9;clip-path:polygon(50% 0,88% 50%,50% 100%,12% 50%)}
+.zarfk .zarf{translate:0 -4rem;transition:translate .6s}.zarfk .zarf.acik{translate:0 0}
+.zarfk .kart{color:var(--yz);padding-top:5%;box-shadow:inset 0 0 0 7px #fffdf8,inset 0 0 0 8px color-mix(in srgb,var(--yz) 45%,#fff)}
+.zarfk .kart b{line-height:1.25}.zarfk .ad-tur{opacity:.85}
+.zarfk .sus{display:none;width:52px;height:52px}
+.t-dugun .s-dugun,.t-nisan .s-nisan,.t-kina .s-kina,.t-dogum .s-dogum{display:block}
+.zarfk .zarf.acik .kart{transform:translateY(-66%)}
+.zarfk .ornek{margin:.9rem 0 0;font-size:.94rem;opacity:.9}
+.turler{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-top:.8rem}
+.sahne .tur{min-height:46px;padding:0 1.05rem;border-radius:14px;border:1.5px solid #FBF5EA99;font-weight:600}
+.sahne .tur[aria-pressed=true]{background:#FBF5EA;color:#17463B;border-color:#FBF5EA}
+@media (max-width:879px){.zarfk .zarf{margin-top:9.2rem;width:min(100%,360px)}}

@@ -395,12 +395,33 @@ def lid_quiz(lang):
             f'<script type="application/json" id="lid-veri">{veri}</script></div>')
 
 
+ZTUR = json.loads((SRC / "worlds" / "zarfla-turler.json").read_text(encoding="utf-8"))
+# "official" metninin yanındaki bağlantı: LiD Koçu'da soruların kaynağı, Zarfla'da satış ve iade koşulları.
+NOTE_LINKS = {"lid-kocu": lambda lang: BAMF_KATALOG,
+              "zarfla": lambda lang: f'/terms/zarfla-satis/?lang={lang if lang in ("tr", "en", "de", "ar") else "en"}'}
+APP_CATEGORY = {"lid-kocu": "EducationalApplication", "zarfla": "LifestyleApplication"}
+
+
+def zarf(lang):
+    """Zarfla sayfasındaki oyuncak: seçilen etkinliğe göre renk değiştiren, dokununca açılan zarf (örnek davetiye)."""
+    tur, ad = ZTUR["tur"][lang], ZTUR["ad"][lang]
+    ids = ("dugun", "nisan", "kina", "dogum")
+    sus = "".join(f'<img class="sus s-{t}" src="{wimg(f"zarf-{t}.svg")}" alt="" width="60" height="60">' for t in ids)
+    dug = "".join(f'<button type="button" class="tur" data-t="{t}" data-ad="{esc(ad[1] if t == "dogum" else ad[0])}" '
+                  f'aria-pressed="{"true" if t == "dugun" else "false"}">{esc(tur[i])}</button>' for i, t in enumerate(ids))
+    return (f'<div class="zarfk t-dugun"><button class="zarf" type="button" aria-label="{w(lang, "env")}" aria-expanded="false"><span class="arka"></span>'
+            f'<span class="kart">{sus}<i>{w(lang, "invited")}</i><b><bdi>{esc(ad[0])}</bdi></b><i class="ad-tur">{esc(tur[0])}</i></span>'
+            f'<span class="on"></span><span class="kpk"></span><span class="muhur"></span></button>'
+            f'<p class="ornek">{w(lang, "sample")}</p><div class="turler" role="group" aria-label="{w(lang, "zarf_tur")}">{dug}</div></div>')
+
+
 # Uygulama sayfasının üst sahnesi: (sınıf, zemin, oyuncak). Listede olmayan uygulama için sayfa üretilmez, hata verir.
 PAGE_SCENES = {
     "arrowtile": ("w-ok", lambda lang: "", lambda lang: f'<div>{board(lang)}<div class="w-altyazi"><p>{w(lang, "hint")}</p></div></div>'),
     "miyo": ("w-miyo", lambda lang: f'<img class="oda" src="{wimg("oda.svg")}" alt="">', cat),
     "tidy-nook": ("w-tidy", lambda lang: "", lambda lang: TIDY_BOX),
     "lid-kocu": ("w-lid", lambda lang: "", lid_quiz),
+    "zarfla": ("w-zarfla", lambda lang: "", zarf),
 }
 
 
@@ -681,8 +702,8 @@ def build_app_pages():
                 f'<li><a href="/{lang}/{esc(o["slug"]) + "/" if has_page(o["slug"]) else "#" + esc(o["slug"])}"><span class="v-ico"{f""" style="--z:{ZOOM[o["slug"]]}" """ if o["slug"] in ZOOM else ""}>'
                 f'<span>{app_icon(o, 72)}</span></span><span class="v-name">{esc(o[lang]["name"])}</span></a></li>'
                 for o in by_status_of("live") if o["slug"] != slug)
-            # Resmî olmayan sınav uygulaması: uyarı ve kaynak indirme düğmesinin hemen altında durur.
-            official = (f'<p class="w-not">{esc(d["official"])} <a href="{BAMF_KATALOG}" rel="noopener">{esc(d["source"])}</a></p>'
+            # Yasal not ve bağlantısı indirme düğmesinin hemen altında durur.
+            official = (f'<p class="w-not">{esc(d["official"])} <a href="{NOTE_LINKS[slug](lang)}" rel="noopener">{esc(d["source"])}</a></p>'
                         if "official" in d else "")
             body = f"""<section class="sahne {sc_cls} ap-sahne">{sc_bg(lang)}<div class="w-ic">
   <div class="ap-yazi">
@@ -708,7 +729,7 @@ def build_app_pages():
 {world_text(lang)}"""
             path = f"/{lang}/{slug}/"
             ld = {"@context": "https://schema.org", "@type": "MobileApplication", "name": name, "operatingSystem": "Android",
-                  "applicationCategory": "EducationalApplication" if slug == "lid-kocu" else "GameApplication", "description": d["short"], "inLanguage": lang,
+                  "applicationCategory": APP_CATEGORY.get(slug, "GameApplication"), "description": d["short"], "inLanguage": lang,
                   "url": SITE_URL + path, "image": f"{SITE_URL}/assets/pages/{slug}/icon.webp",
                   "installUrl": f'https://play.google.com/store/apps/details?id={a["package"]}',
                   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},

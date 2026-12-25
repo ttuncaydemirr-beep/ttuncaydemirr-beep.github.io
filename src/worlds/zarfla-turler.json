@@ -1,0 +1,86 @@
+{
+ "tur": {
+  "tr": [
+   "Düğün",
+   "Nişan",
+   "Kına gecesi",
+   "Doğum günü"
+  ],
+  "en": [
+   "Wedding",
+   "Engagement",
+   "Henna night",
+   "Birthday"
+  ],
+  "de": [
+   "Hochzeit",
+   "Verlobung",
+   "Henna-Abend",
+   "Geburtstag"
+  ],
+  "ar": [
+   "زفاف",
+   "خطوبة",
+   "ليلة الحناء",
+   "عيد ميلاد"
+  ],
+  "es": [
+   "Boda",
+   "Compromiso",
+   "Noche de henna",
+   "Cumpleaños"
+  ],
+  "pt": [
+   "Casamento",
+   "Noivado",
+   "Noite de henna",
+   "Aniversário"
+  ],
+  "ru": [
+   "Свадьба",
+   "Помолвка",
+   "Вечер хны",
+   "День рождения"
+  ],
+  "id": [
+   "Pernikahan",
+   "Pertunangan",
+   "Malam henna",
+   "Ulang tahun"
+  ]
+ },
+ "ad": {
+  "tr": [
+   "Elif & Kerem",
+   "Defne"
+  ],
+  "en": [
+   "Emma & James",
+   "Sophie"
+  ],
+  "de": [
+   "Lena & Paul",
+   "Mia"
+  ],
+  "ar": [
+   "ليلى وعمر",
+   "سارة"
+  ],
+  "es": [
+   "Sofía y Mateo",
+   "Lucía"
+  ],
+  "pt": [
+   "Ana e Lucas",
+   "Júlia"
+  ],
+  "ru": [
+   "Анна и Максим",
+   "София"
+  ],
+  "id": [
+   "Putri & Rizky",
+   "Nadia"
+  ]
+ }
+}
