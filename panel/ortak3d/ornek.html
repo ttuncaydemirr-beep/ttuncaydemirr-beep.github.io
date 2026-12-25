@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ortak 3D insan katmanı — örnek sahne</title>
+<style>
+  html,body{margin:0;height:100%;background:#1d1a17;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+  #kap{position:fixed;inset:0}
+  #bilgi{position:fixed;left:10px;top:10px;color:#f3ece3;background:rgba(20,16,14,.62);padding:7px 10px;border-radius:9px;
+    font-size:12px;line-height:1.45;pointer-events:none;white-space:pre}
+  #durum{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#f3ece3;font-size:15px;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="kap"></div>
+<div id="bilgi">yükleniyor…</div>
+<div id="durum">Karakterler yükleniyor…</div>
+<script type="module">
+import * as THREE from './vendor/three.module.min.js';
+import { RoomEnvironment } from './vendor/jsm/environments/RoomEnvironment.js';
+import { insanKur } from './insan3d.js';
+
+const prm = new URLSearchParams(location.search);
+const kalite = prm.get('kalite') === 'yuksek' ? 'yuksek' : 'orta';
+const kap = document.getElementById('kap');
+const bilgi = document.getElementById('bilgi');
+const durum = document.getElementById('durum');
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.9;
+renderer.shadowMap.enabled = kalite === 'yuksek';
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+kap.appendChild(renderer.domElement);
+
+const sahne = new THREE.Scene();
+sahne.background = new THREE.Color(0x2a2420);
+sahne.fog = new THREE.Fog(0x2a2420, 18, 34);
+const pmrem = new THREE.PMREMGenerator(renderer);
+sahne.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+
+const kamera = new THREE.PerspectiveCamera(38, innerWidth / innerHeight, 0.1, 80);
+
+// --- ışık
+sahne.add(new THREE.HemisphereLight(0xfff3e6, 0x3a2e26, 0.55));
+const gunes = new THREE.DirectionalLight(0xfff0dc, 2.4);
+gunes.position.set(5, 9, 6);
+gunes.castShadow = kalite === 'yuksek';
+gunes.shadow.mapSize.set(2048, 2048);
+Object.assign(gunes.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 1, far: 30 });
+gunes.shadow.bias = -0.0004; gunes.shadow.normalBias = 0.03; gunes.shadow.radius = 4;
+sahne.add(gunes);
+
+// --- zemin: sıcak meşe parke (prosedürel)
+function parkeDokusu() {
+  const c = document.createElement('canvas'); c.width = c.height = 512;
+  const g = c.getContext('2d');
+  for (let y = 0; y < 8; y++) for (let x = 0; x < 2; x++) {
+    const ofs = (y % 2) * 128;
+    const l = 30 + Math.random() * 9;
+    g.fillStyle = `hsl(${26 + Math.random() * 6},${38 + Math.random() * 8}%,${l}%)`;
+    g.fillRect(x * 256 - ofs, y * 64, 256, 64); g.fillRect(x * 256 - ofs + 512, y * 64, 256, 64);
+    for (let i = 0; i < 26; i++) { g.strokeStyle = `rgba(60,35,20,${Math.random() * 0.12})`; g.beginPath();
+      const yy = y * 64 + Math.random() * 64; g.moveTo(0, yy); g.bezierCurveTo(170, yy + 4, 340, yy - 4, 512, yy); g.stroke(); }
+    g.fillStyle = 'rgba(40,25,15,.45)'; g.fillRect(0, y * 64, 512, 1.5); g.fillRect(x * 256 - ofs, y * 64, 1.5, 64);
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(16, 16); t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  return t;
+}
+const zemin = new THREE.Mesh(new THREE.PlaneGeometry(30, 30).rotateX(-Math.PI / 2),
+  new THREE.MeshStandardMaterial({ map: parkeDokusu(), roughness: 0.55, metalness: 0, envMapIntensity: 0.6 }));
+zemin.receiveShadow = true;
+sahne.add(zemin);
+// arka duvar
+const duvar = new THREE.Mesh(new THREE.PlaneGeometry(30, 6), new THREE.MeshStandardMaterial({ color: 0xd9cfc2, roughness: 0.9 }));
+duvar.position.set(0, 3, -7.5); duvar.receiveShadow = true; sahne.add(duvar);
+
+// --- masa + sandalye kutuları
+const ahsap = new THREE.MeshStandardMaterial({ color: 0x6b4630, roughness: 0.5 });
+const siyah = new THREE.MeshStandardMaterial({ color: 0x232220, roughness: 0.45, metalness: 0.3 });
+const ekran = new THREE.MeshStandardMaterial({ color: 0x10181c, emissive: 0x3fb8a8, emissiveIntensity: 0.55, roughness: 0.2 });
+function kutu(g, d, w, mat, x, y, z) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(g, d, w), mat); m.position.set(x, y, z);
+  m.castShadow = m.receiveShadow = kalite === 'yuksek'; sahne.add(m); return m;
+}
+
+// --- karakter katmanı
+const azami = +(prm.get('azami') || (kalite === 'yuksek' ? 30 : 14));
+const kamGorunum = prm.get('kamera') || 'genel'; // genel | yakin | masa
+const insan = await insanKur(THREE, { kok: 'insan/', kalite, envMapIntensity: 0.85, azami });
+await insan.yukle(undefined, { ilerleme: (i, n) => { durum.textContent = `Karakterler yükleniyor… ${i}/${n}`; } });
+durum.remove();
+
+const V = (x, z) => new THREE.Vector3(x, 0, z);
+// 6 yürüyen: CEO'nun çevresinde yuvarlak köşeli bir tur; 4'ü saat yönünde, 2'si ters yönde (karşılaşma + kaçınma)
+const tur = [V(-3.6, -2.2), V(-3.6, 2.4), V(3.6, 2.4), V(3.6, -2.2)];
+const turTers = tur.slice().reverse();
+const yuruyenler = [];
+[[0, 0.0], [0, 0.25], [0, 0.5], [0, 0.75], [1, 0.12], [1, 0.62]].forEach(([ters, f], i) => {
+  const r = ters ? turTers : tur;
+  // tur üzerinde f oranında bir yere koy
+  const kenar = Math.floor(f * 4), t = f * 4 - kenar;
+  const a = r[kenar], b = r[(kenar + 1) % 4];
+  const p = a.clone().lerp(b, t);
+  const k = insan.olustur({ rol: 'calisan', hareket: 'yurume', konum: p, yon: Math.atan2(b.x - a.x, b.z - a.z) });
+  k.rotaVer(r, 1.0 + (i % 3) * 0.12, true);
+  sahne.add(k.nesne); yuruyenler.push(k);
+});
+
+// 3 masada oturup yazan
+const ot = insan.oturmaBilgisi() || { kalcaY: 0.7, kalcaZ: -0.15 };
+[-2.4, 0, 2.4].forEach((x) => {
+  const z = -5.2;
+  const k = insan.olustur({ rol: 'calisan', hareket: 'oturup_yazma', konum: V(x, z), yon: 0 });
+  sahne.add(k.nesne);
+  const oz = z + ot.kalcaZ; // kalçanın zemindeki izdüşümü
+  kutu(0.48, 0.06, 0.46, siyah, x, 0.5, oz - 0.02);            // oturak
+  kutu(0.46, 0.55, 0.05, siyah, x, 0.82, oz - 0.27);           // sırtlık
+  kutu(0.06, 0.47, 0.06, siyah, x, 0.235, oz - 0.02);          // ayak
+  kutu(1.4, 0.04, 0.7, ahsap, x, 0.74, oz + 0.62);             // masa tablası
+  kutu(0.05, 0.72, 0.6, ahsap, x - 0.65, 0.36, oz + 0.62);     // masa ayakları
+  kutu(0.05, 0.72, 0.6, ahsap, x + 0.65, 0.36, oz + 0.62);
+  kutu(0.62, 0.36, 0.03, ekran, x, 1.06, oz + 0.86);           // monitör
+  kutu(0.42, 0.015, 0.14, siyah, x, 0.77, oz + 0.5);           // klavye
+});
+
+// 2 telefonda, 1 kahve
+[[V(-1.7, 0.9), 0.6, 'telefon'], [V(1.8, -1.0), -2.4, 'telefon'], [V(1.5, 1.3), -0.5, 'kahve']].forEach(([p, yon, h]) => {
+  const k = insan.olustur({ rol: 'calisan', hareket: h, konum: p, yon }); sahne.add(k.nesne);
+});
+// CEO ortada bekliyor
+const ceo = insan.olustur({ rol: 'ceo', hareket: 'bekleme', konum: V(0, 0.1), yon: 0.25 });
+sahne.add(ceo.nesne);
+
+// --- döngü
+addEventListener('resize', () => {
+  renderer.setSize(innerWidth, innerHeight);
+  kamera.aspect = innerWidth / innerHeight; kamera.updateProjectionMatrix();
+});
+const saat = new THREE.Clock();
+let t = 0, fpsKare = 0, fpsZaman = 0, fps = 0, minMesafe = Infinity;
+const dikey = () => innerHeight > innerWidth;
+function kare() {
+  const dt = Math.min(saat.getDelta(), 0.1);
+  t += dt;
+  const aci = Math.sin(t * 0.12) * 0.45;
+  if (kamGorunum === 'yakin') { kamera.position.set(0.6 + Math.sin(aci) * 0.3, 1.5, 2.0); kamera.lookAt(-1.7, 1.15, 0.9); }
+  else if (kamGorunum === 'masa') { kamera.position.set(1.6, 1.7, -2.0); kamera.lookAt(-0.6, 0.8, -5.2); }
+  else {
+    const uz = dikey() ? 13.5 : 11.5;
+    kamera.position.set(Math.sin(aci) * uz, dikey() ? 4.4 : 4.6, Math.cos(aci) * uz);
+    kamera.lookAt(0, dikey() ? 1.25 : 0.8, -1.2);
+  }
+  insan.guncelle(dt, kamera);
+  // denetim: iki kişi arasındaki en küçük mesafe (en az biri yürürken)
+  const ks = insan.karakterler;
+  for (let i = 0; i < ks.length; i++) for (let j = i + 1; j < ks.length; j++) {
+    if (!ks[i].rota && !ks[j].rota) continue;
+    minMesafe = Math.min(minMesafe, ks[i].nesne.position.distanceTo(ks[j].nesne.position));
+  }
+  renderer.render(sahne, kamera);
+  fpsKare++; fpsZaman += dt;
+  if (fpsZaman > 0.5) {
+    fps = fpsKare / fpsZaman; fpsKare = 0; fpsZaman = 0;
+    const r = renderer.info.render, s = insan.istatistik;
+    bilgi.textContent = `kalite: ${kalite}   ${fps.toFixed(0)} FPS\nçizim çağrısı: ${r.calls}   üçgen: ${(r.triangles / 1000).toFixed(1)}k\n` +
+      `karakter: ${s.toplam} (görünür ${s.gorunur})\nen yakın geçiş: ${minMesafe === Infinity ? '-' : minMesafe.toFixed(2) + ' m'}`;
+  }
+  requestAnimationFrame(kare);
+}
+window.__ornek = { insan, renderer, sahne, kamera, get minMesafe() { return minMesafe; } };
+kare();
+</script>
+</body>
+</html>
