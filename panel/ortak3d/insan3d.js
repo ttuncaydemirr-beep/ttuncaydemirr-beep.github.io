@@ -11,6 +11,7 @@ import * as OZ_THREE from './vendor/three.module.min.js';
 import { GLTFLoader } from './vendor/jsm/loaders/GLTFLoader.js';
 import * as SkeletonUtils from './vendor/jsm/utils/SkeletonUtils.js';
 import { MeshoptDecoder } from './vendor/jsm/libs/meshopt_decoder.module.js';
+import { modelAl } from './model-al.js';
 
 export const KADINLAR = ['selin', 'aylin', 'zara', 'mei', 'elif', 'leyla', 'nadia', 'ece', 'hana', 'sofia'];
 export const HAREKETLER = ['poz', 'yurume', 'bekleme', 'telefon', 'kahve', 'oturup_yazma'];
@@ -212,7 +213,7 @@ export async function insanKur(THREE, ayar = {}) {
       while (bekleyen.length) {
         const ad = bekleyen.shift();
         try {
-          const gltf = await yukleyici.loadAsync(dosyaAdi(ad));
+          const gltf = await yukleyici.parseAsync(await modelAl(dosyaAdi(ad)), kok);
           modeller.set(ad, modeliHazirla(ad, gltf));
         } catch (e) { hatalar.push(ad); console.warn('[insan3d] yüklenemedi:', ad, e); }
         biten++;

@@ -278,6 +278,12 @@ body[data-st=auth] #btnRef,body[data-st=auth] #updTxt{display:none}
 #m3Katman.iki #m3Kapat{bottom:auto;top:calc(10px + env(safe-area-inset-top))}
 @media (orientation:portrait),(max-height:600px){#m3Kapat{bottom:auto;top:calc(10px + env(safe-area-inset-top))}}
 body.m3acik{overflow:hidden}
+.s3perde{position:absolute;inset:0;z-index:3;overflow:hidden;background:#241a14;transition:opacity .6s}
+.s3perde.git{opacity:0;pointer-events:none}
+.s3perde img{display:block;width:100%;height:100%;object-fit:cover}
+.s3bilgi{position:absolute;left:14px;right:14px;top:14px;padding:11px 14px;border-radius:12px;background:rgba(36,26,20,.86);color:#f6eadb;font-size:13px;font-weight:600}
+.s3cubuk{height:4px;margin-top:8px;border-radius:4px;background:rgba(246,234,219,.22);overflow:hidden}
+.s3cubuk i{display:block;height:100%;width:100%;background:#D9825B;transform:scaleX(.04);transform-origin:left;transition:transform .3s}
 </style>
 </head>
 <body data-st="loading">
@@ -1029,7 +1035,7 @@ function ofisVeri(){
 }
 /* K4 kancası: "Ofis Sokağı 3D" (panel/ofis3d, window.Sokak3D) Genel'deki ofisin yerine burada takılır.
    Sahne yüklü değilse ya da açılamazsa false döner ve aşağıdaki 2D ofis çizilir. */
-/* Önce 2D ofis çizilir; modül arkadan yüklenir, hazır olunca yerine 3D sokak geçer. Kapatmak için adrese #sokak=kapali, açmak için #sokak=acik */
+/* 3D sokak yüklenirken onun kendi görüntüsü (perde) durur; 2D ofis yalnız 3D açılamazsa çizilir. Kapatmak için adrese #sokak=kapali, açmak için #sokak=acik */
 const S3={durum:(()=>{try{
   const h=String(location.hash||'')+'&'+String(location.search||'');
   if(/sokak=kapali/.test(h))localStorage.setItem('pp_sokak','kapali');else if(/sokak=acik/.test(h))localStorage.removeItem('pp_sokak');
@@ -1045,19 +1051,49 @@ function sokak3dYukle(){
   const sil=()=>{try{localStorage.removeItem('pp_sokak_dene')}catch(e){}};
   try{localStorage.setItem('pp_sokak_dene',String((+localStorage.getItem('pp_sokak_dene')||0)+1))}catch(e){}
   setTimeout(sil,25000);addEventListener('pagehide',sil);document.addEventListener('visibilitychange',()=>{if(document.hidden)sil()});
-  setTimeout(()=>import('./ofis3d/sokak3d.js').then(()=>{S3.durum='hazir';if(M&&S.view==='genel')renderYerleske()})
-    .catch(e=>{S3.durum='hata';try{console.error('3D sokak yüklenemedi:',e&&e.message)}catch(x){}}),400);
+  const ciz=()=>{if(M&&S.view==='genel')renderYerleske()};
+  const birak=e=>{if(S3.durum!=='yukleniyor')return;S3.durum='hata';try{console.error('3D sokak yüklenemedi:',e&&e.message)}catch(x){}ciz()};
+  const sure=setTimeout(()=>birak(new Error('20 saniyede inmedi')),20000);
+  try{new Image().src=s3Resim()}catch(e){}
+  /* modül zincirini sırayla beklemeden birlikte indir */
+  try{['ofis3d/sokak3d','ofis3d/kalite3d','ofis3d/sokak-insan','ortak3d/insan3d','ortak3d/model-al','ortak3d/vendor/three.module.min','ortak3d/vendor/jsm/loaders/GLTFLoader','ortak3d/vendor/jsm/utils/BufferGeometryUtils','ortak3d/vendor/jsm/utils/SkeletonUtils','ortak3d/vendor/jsm/libs/meshopt_decoder.module'].forEach(y=>{const l=document.createElement('link');l.rel='modulepreload';l.href=y+'.js';document.head.appendChild(l)})}catch(e){}
+  import('./ofis3d/sokak3d.js').then(()=>{clearTimeout(sure);if(S3.durum!=='yukleniyor')return;window.Sokak3D.onYukle();S3.durum='hazir';ciz()}).catch(e=>{clearTimeout(sure);birak(e)});
+}
+/* yükleme perdesi: sahnenin kendisinden alınmış, saate uygun görüntü */
+function s3Resim(){
+  let s=12;try{s=+new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Istanbul',hour:'numeric',hourCycle:'h23'}).format(new Date())}catch(e){}
+  let v=s>=7&&s<17?'gunduz':s>=20||s<6?'gece':'aksam';
+  try{if(window.Sokak3D)v={day:'gunduz',evening:'aksam',night:'gece'}[window.Sokak3D.istanbul().mode]}catch(e){}
+  return 'ofis3d/perde/'+v+(innerWidth<700?'-tel':'-genis')+'.webp';
+}
+const s3Boy=kap=>{kap.style.position='relative';kap.style.height=innerWidth<700?'68svh':'min(74vh,700px)'};
+function s3Perde(kap){
+  let p=kap.querySelector('.s3perde');if(p)return p;
+  p=document.createElement('div');p.className='s3perde';
+  p.innerHTML='<img alt="" src="'+s3Resim()+'"><div class="s3bilgi" role="status">Ofis açılıyor…<div class="s3cubuk"><i></i></div></div>';
+  kap.appendChild(p);return p;
+}
+function s3PerdeKaldir(kap){const p=kap.querySelector('.s3perde');if(!p||p.classList.contains('git'))return;p.classList.add('git');setTimeout(()=>p.remove(),700)}
+function s3Baslik(kap,ortak){
+  const bas=ortak.bas;try{if(ortak.ozet&&window.Ofis)ortak.ozet.textContent=window.Ofis.ozetMetni(null,ofisVeri())}catch(e){}
+  if(!bas||bas.__s3Bagli)return;bas.__s3Bagli=true;
+  const uygula=()=>{bas.setAttribute('aria-expanded',String(!kap.hidden));if(kap.__s3)kap.__s3.duraklat(kap.hidden)};
+  try{kap.hidden=localStorage.getItem('pp_yerleske_acik')==='0'}catch(e){}uygula();
+  bas.addEventListener('click',()=>{if(!kap.__s3&&!kap.querySelector('.s3perde'))return;kap.hidden=!kap.hidden;uygula();try{localStorage.setItem('pp_yerleske_acik',kap.hidden?'0':'1')}catch(e){}});
 }
 function sokak3dKanca(kap,ortak){
-  if(S3.durum!=='hazir'||!window.Sokak3D){sokak3dYukle();return false}
+  if(S3.durum==='yok')sokak3dYukle();
+  if(S3.durum==='yukleniyor'){s3Boy(kap);s3Perde(kap);s3Baslik(kap,ortak);return true}
+  if(S3.durum!=='hazir'||!window.Sokak3D){const p=kap.querySelector('.s3perde');if(p){p.remove();kap.style.height=''}return false}
   try{
     if(kap.__s3)kap.__s3.guncelle(ofisVeri());
     else{
-      const bas=ortak.bas;
-      if(bas&&!bas.__s3Bagli){bas.__s3Bagli=true;bas.addEventListener('click',()=>{if(!kap.__s3)return;kap.hidden=!kap.hidden;bas.setAttribute('aria-expanded',String(!kap.hidden));kap.__s3.duraklat(kap.hidden);try{localStorage.setItem('pp_yerleske_acik',kap.hidden?'0':'1')}catch(e){}})}
       if(kap.__of){try{kap.__of.yokEt&&kap.__of.yokEt()}catch(e){}kap.__of=null}
-      kap.innerHTML='';kap.style.height=innerWidth<700?'68svh':'min(74vh,700px)';
-      kap.__s3=window.Sokak3D.goster(kap,ofisVeri(),ortak);window.__s3=kap.__s3;
+      [...kap.children].forEach(c=>{if(!c.classList.contains('s3perde'))c.remove()});
+      s3Boy(kap);const cubuk=s3Perde(kap).querySelector('i');
+      const kaldir=()=>s3PerdeKaldir(kap);setTimeout(kaldir,20000);
+      kap.__s3=window.Sokak3D.goster(kap,ofisVeri(),Object.assign({},ortak,{ilerleme:(b,t)=>{cubuk.style.transform='scaleX('+Math.max(.04,b/t)+')'},hazirOlunca:kaldir}));window.__s3=kap.__s3;
+      s3Baslik(kap,ortak);if(kap.hidden)kap.__s3.duraklat(true);
     }
     return true;
   }catch(e){try{console.error('3D sokak hatası:',e&&e.message)}catch(x){}S3.durum='hata';kap.__s3=null;kap.style.height='';kap.innerHTML='';return false}
@@ -2387,7 +2423,7 @@ document.addEventListener('change',e=>{
 window.addEventListener('hashchange',()=>{const v=String(location.hash||'').slice(1);if(M&&v&&v!==S.view&&VIEWS[v])go(v)});
 (function boot(){
   try{const h=String(location.hash||'').slice(1);if(h&&VIEWS[h])S.view=h}catch(e){}
-  if(ORNEK||getTok())load();else showAuth();
+  if(ORNEK||getTok()){if(S.view==='genel')sokak3dYukle();load()}else showAuth();
 })();
 </script>
 </body>

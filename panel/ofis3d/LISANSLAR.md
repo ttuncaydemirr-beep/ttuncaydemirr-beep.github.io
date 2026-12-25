@@ -19,5 +19,7 @@ Hiçbir dış CDN, varlık satın alımı, kullanıcı takibi, oyun müziği vey
 
 ## Güncel durum — 26 Aralık 2026
 
+- `perde/*.webp`: açılış perdesi, bu sahnenin kendi ekran görüntüleri.
+
 - İnsan figürleri artık kodla üretilmiyor; CC0 gövdeden üretilen ortak karakterler kullanılıyor: `../ortak3d/insan/LISANSLAR.md`. Yukarıdaki `figur3d.js`, `scene.js`, `favicon.png` ve test satırları eski taslağa aittir, dosyaları yayında yok.
 - Three.js ortak kopyadan yüklenir: `../ortak3d/vendor/` (MIT, `THREE-LICENSE`).

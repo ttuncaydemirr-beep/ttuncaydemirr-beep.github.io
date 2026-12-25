@@ -3,19 +3,28 @@
    'yakin' yerler ayrıntılı modeli, gerisi hafif '-uzak' modeli alır. */
 import * as T from '../ortak3d/vendor/three.module.min.js';
 import { insanKur, UZAK } from '../ortak3d/insan3d.js';
+import { onIndir } from '../ortak3d/model-al.js';
 const KOK = new URL('../ortak3d/insan/', import.meta.url).href;
 const YAKIN_SIRA = ['sofia-k2', 'aylin', 'zara-k3', 'selin-k2', 'mei', 'elif-k3', 'leyla-k2', 'hana', 'nadia-k2', 'ece-k2'];
 const UZAK_TEL = ['ece-uzak', 'mei-k2-uzak', 'aylin-k2-uzak', 'hana-k2-uzak', 'selin-k3-uzak', 'nadia-k2-uzak', 'elif-k2-uzak', 'leyla-uzak', 'zara-uzak', 'sofia-uzak'];
 
-export function insanYukle({ yuksek, mobil }) {
+const kadro = (mobil) => ({ uzak: mobil ? UZAK_TEL : UZAK, yakin: YAKIN_SIRA.slice(0, mobil ? 6 : 10) });
+/* Panel verisi beklenirken model dosyalarını indirmeye başlar (sahne kurulunca hazır olsunlar) */
+export function insanOnYukle({ yuksek, mobil }) {
+  const { uzak, yakin } = kadro(mobil), ek = yuksek && !mobil ? '' : '-15k';
+  const sira = [...uzak, ...[...yakin, 'ceo'].map((a) => a + ek)].map((a) => new URL(`${a}.glb`, KOK).href);
+  const isci = async () => { while (sira.length) { try { await onIndir(sira.shift()); } catch (e) { } } };
+  for (let i = 0; i < 6; i++) isci();
+}
+export function insanYukle({ yuksek, mobil, ilerleme }) {
   const S = { ins: null, hazir: false, hata: null, malz: new Set(), kisiler: [], env: 1 };
-  const uzak = mobil ? UZAK_TEL : UZAK, yakin = YAKIN_SIRA.slice(0, mobil ? 6 : 10);
+  const { uzak, yakin } = kadro(mobil);
   S.soz = insanKur(T, { kok: KOK, kalite: yuksek && !mobil ? 'yuksek' : 'orta', azami: mobil ? 8 : 14, azamiUzak: mobil ? 44 : 90, golge: false, tohum: 1599,
     malzemeAyar: (m) => {
       if (m.alphaToCoverage || m.transparent || m.alphaTest > 0) { m.alphaToCoverage = false; m.transparent = false; m.depthWrite = true; m.alphaTest = Math.max(m.alphaTest || 0, .5); m.roughness = Math.max(m.roughness ?? .6, .72); m.metalness = 0; }
       m.userData.envBaz = m.envMapIntensity; S.malz.add(m);
     } })
-    .then(async (ins) => { S.ins = ins; await ins.yukle([...uzak, ...yakin, 'ceo'], { esZamanli: 4 }); S.uzak = uzak; S.yakin = yakin; S.hazir = true; return S; })
+    .then(async (ins) => { S.ins = ins; await ins.yukle([...uzak, ...yakin, 'ceo'], { esZamanli: 4, ilerleme }); S.uzak = uzak; S.yakin = yakin; S.hazir = true; return S; })
     .catch((e) => { S.hata = e; console.warn('Sokak3D insan:', e); return S; });
   return S;
 }

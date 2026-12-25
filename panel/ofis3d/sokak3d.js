@@ -1,6 +1,6 @@
 import * as T from '../ortak3d/vendor/three.module.min.js';
 import {goruntuIsleme, ortamDokusu, yuzeyHaritalari} from './kalite3d.js';
-import {insanYukle, insanYerlestir, insanIsik, insanGuncelle, insanKaldir, insanYokEt} from './sokak-insan.js';
+import {insanYukle, insanOnYukle, insanYerlestir, insanIsik, insanGuncelle, insanKaldir, insanYokEt} from './sokak-insan.js';
 
 // Panel contract: no account/network access, no mutation of incoming data.
 export const EKIPLER=['Araştırma','Tasarım','Yazılım','Test','Finans','Hukuk','Sistem Güvenliği','Müşteri Hizmetleri','Teknik Destek','Bilgi Teknolojileri','İnsan Kaynakları'];
@@ -34,6 +34,10 @@ export function istanbul(date=new Date()){
  const s=p.hour+p.minute/60,doy=(Date.UTC(p.year,p.month-1,p.day)-Date.UTC(p.year,0,0))/864e5,yg=6.2+1.3*Math.cos(2*Math.PI*(doy-172)/365),d=13.08-yg,b=13.08+yg;
  return {mode:s<d-.6||s>=b+.7?'night':s<d+.4||s>=b-.5?'evening':'day',half:p.month===11&&p.day===10};
 }
+const kaliteIste=()=>new URLSearchParams(globalThis.location?.search||'').get('kalite');
+/* Panel verisi gelmeden önce çağrılır: model dosyaları arkadan inmeye başlar */
+export function onYukle(){insanOnYukle({yuksek:kaliteIste()!=='orta',mobil:innerWidth<600||matchMedia('(pointer: coarse)').matches})}
+/* ortak.ilerleme(biten,toplam): çalışan modelleri; ortak.hazirOlunca(): çalışanlar yerleşip ekrana çizildi */
 export function goster(kap,veri={},ortak={}){
  if(!kap||typeof kap.appendChild!=='function')throw new TypeError('3D sahne kabı gerekli');
  if(kap.__sokak3d)kap.__sokak3d.yokEt();
@@ -58,8 +62,8 @@ export function goster(kap,veri={},ortak={}){
  let scene=new T.Scene(),camera=new T.PerspectiveCamera(64,1,.08,190),world,yerler=[],flags=[],pickTargets=[],lighting={},effects=[],allTex=new Set(),allGeo=new Set(),allMat=new Set();
  const kucuk=()=>(root.clientWidth||kap.clientWidth||innerWidth)<600||matchMedia('(pointer: coarse)').matches;
  renderer.shadowMap.autoUpdate=false;
- let imza=JSON.stringify(veri),durdu=false;const INS=insanYukle({yuksek:forcedQuality!=='orta',mobil:kucuk()});
- INS.soz.then(()=>{if(INS.iptal||disposed){insanYokEt(INS);return}insanYerlestir(INS,yerler);if(reduced)insanGuncelle(INS,.02,camera);schedule()});
+ let imza=JSON.stringify(veri),durdu=false;const INS=insanYukle({yuksek:forcedQuality!=='orta',mobil:kucuk(),ilerleme:(b,t)=>{try{ortak.ilerleme?.(b,t)}catch(e){}}});let hazirKare=-1;const ilkAn=performance.now();
+ INS.soz.then(()=>{if(INS.iptal||disposed){insanYokEt(INS);return}insanYerlestir(INS,yerler);if(reduced)insanGuncelle(INS,.02,camera);hazirKare=2;schedule()});
  let data=veri,plan=planla(data),visible=true,disposed=false,motion=matchMedia('(prefers-reduced-motion: reduce)'),reduced=motion.matches,raf=0,last=0,sim=0,lastDraw=0,lastTime=0,modeOverride=null,selected='genel',cursor=0,frame=0,stats={fps:0,dpr:1},cameraTarget=new T.Vector3(),lookTarget=new T.Vector3(),look=new T.Vector3();
 const rng=(seed=>()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296})(983);
 const materials=new Map(),surfaceMaps=new Map(); const palette={wall:0xd8cabe,stone:0xb9b1a0,metal:0x423730,brass:0xb48b54,wood:0x83593c,white:0xf3e8d4,stoneDark:0x56504a};
@@ -283,9 +287,9 @@ function makeFlag(type){return texture(384,256,(c,w,h)=>{c.fillStyle=type===0?'#
  function schedule(){if(!disposed&&!raf&&visible&&!document.hidden)raf=requestAnimationFrame(tick)}
  function tick(t){raf=0;if(disposed||!visible||document.hidden)return;const dt=last?Math.min(.1,(t-last)/1000):.016;last=t;if(dt>.05)slowFrames++;else slowFrames=Math.max(0,slowFrames-1);if(slowFrames>=45&&!adaptive&&(high||stats.dpr>1.5)){adaptive=true;resize()}if(t-lastTime>30000){applyTime();lastTime=t}
   if(!reduced){animate(dt);const k=1-Math.exp(-dt*(sim<introUntil?1.65:5));camera.position.lerp(cameraTarget,k);look.lerp(lookTarget,k)}else{camera.position.copy(cameraTarget);look.copy(lookTarget)}
-  camera.lookAt(look);yaw+=(yawH-yaw)*.18;if(Math.abs(yaw)>.001)camera.rotateOnWorldAxis(YUKARI,yaw);if(t-lastDraw>=(high?15:31)){
+  camera.lookAt(look);yaw+=(yawH-yaw)*.18;if(Math.abs(yaw)>.001)camera.rotateOnWorldAxis(YUKARI,yaw);const perdeAltinda=ortak.hazirOlunca&&hazirKare<0&&frame>0&&t-ilkAn<20000;/* perde varken boşa çizme, modeller daha çabuk hazırlansın */if(!perdeAltinda&&t-lastDraw>=(high?15:31)){
    if(post)post.draw(scene,camera);else renderer.render(scene,camera);
-   stats.fps=lastDraw?1000/(t-lastDraw):0;lastDraw=t;frame++;
+   stats.fps=lastDraw?1000/(t-lastDraw):0;lastDraw=t;frame++;if(hazirKare>0&&--hazirKare===0){introUntil=reduced?0:sim+2.45;try{ortak.hazirOlunca?.()}catch(e){}}
   }schedule()
  }
  let gorunur=true;
@@ -300,4 +304,4 @@ function makeFlag(type){return texture(384,256,(c,w,h)=>{c.fillStyle=type===0?'#
  vakit(mode){modeOverride=['day','evening','night'].includes(mode)?mode:null;applyTime(true);schedule()},gorunum(id){setStop(id)},get durum(){return {rooms:plan.rooms.map(({id,ad,kind})=>({id,ad,kind})),teams:plan.teams.length,kisi:INS.kisiler.length,insanHata:INS.hata?String(INS.hata):null,cagri:renderer.info.render.calls,ucgen:renderer.info.render.triangles,events:olaylar(data),mode:lighting.mode,half:lighting.half,selected,frame,dpr:stats.dpr,kalite:high?'yuksek':'orta',sonIslem:!!post,fps:stats.fps,disposed}}};
  try{build();resize();resizeObs.observe(root);interObs?.observe(root);kap.__sokak3d=api;schedule();return api}catch(e){api.yokEt();throw e}
 }
-if(typeof window!=='undefined')window.Sokak3D={goster};
+if(typeof window!=='undefined')window.Sokak3D={goster,onYukle,istanbul};
