@@ -115,3 +115,13 @@ insan.guncelle(dt, kamera);
 - Oturma tek pozda (sandalye boyu modele göre ±5 cm oynayabilir); sohbet eden çift, göz kırpma, bakış çevirme klibi yok
   (GLB'lerde yok; yeni klip gelince `HAREKETLER` listesine eklemek yeterli).
 - Örnek sahne yazılımsal WebGL ile denendi (~10 FPS); gerçek telefonda FPS ölçümü yapılmadı.
+
+## v2 kombinleri ve `poz` klibi (26 Aralık 2026)
+
+- Modeller v2 (CEO onaylı). Her kadının ana kombini `<ad>.glb`; bazılarında ek kombinler `<ad>-k2.glb`, `<ad>-k3.glb` (liste: `KOMBINLER`).
+  Telefon/orta kalitede `-15k` sürümü, yüksek kalitede tam sürüm otomatik seçilir.
+- Kombin yüklemek için adını verin: `await insan.yukle(['selin-k2', 'zara-k3', 'mei', 'ceo'])`.
+- `olustur({ ad: 'selin-k2' })` ya da `olustur({ ad: 'selin', kombin: 2 })`. Ad verilmezse dağıtıcı yüklenmiş kişiler arasından
+  seçer; aynı kişinin birden çok kombini yüklüyse sahnede en az kullanılanı verir. `k.kisi` kişi adını ('selin') verir.
+- `HAREKETLER` artık `poz` (vitrin duruşu) içerir: `k.hareketAyarla('poz')`.
+- `oturmaBilgisi(ad?)`: ad verilmezse yüklü ilk kadın modelinin ölçüsü.

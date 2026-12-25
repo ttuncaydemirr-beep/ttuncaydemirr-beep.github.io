@@ -1,57 +1,54 @@
-# Lisanslar ve kaynaklar — 3D ofis karakterleri
+# Lisanslar ve kaynaklar — 3D ofis karakterleri (v2)
 
-Bu klasördeki her `.glb` dosyası aşağıdaki serbest lisanslı parçalardan üretildi. Panele kopyalanan her şey
-CC0 (kamu malı) ya da stüdyonun kendi işidir. Mixamo, Ready Player Me, mağaza varlığı, NC/editorial ya da
-lisansı belirsiz hiçbir şey kullanılmadı.
+Bu klasördeki her `.glb` yalnız CC0 (kamu malı) parçalardan ve stüdyonun kendi üretiminden oluşur.
+Mixamo, Ready Player Me, mağaza varlığı, NC/editorial ya da lisansı belirsiz hiçbir şey kullanılmadı.
 
-## 1. Üretim araçları (panele KOPYALANMADI)
+## 1. Üretim araçları (panele KOPYALANMAZ)
 
 | Araç | Kaynak | Lisans | Not |
 |---|---|---|---|
-| MPFB 2.0.18 (MakeHuman Blender eklentisi) | https://github.com/makehumancommunity/mpfb2 | Kod: GPL-3.0-or-later | Yalnız üretim makinesinde çalıştı; kodu çıktıya girmez. |
-| Blender 5.1.2 Python modülü (`bpy`) | PyPI `bpy` | GPL | Yalnız üretim aracı. |
-| Üretim betikleri (`/home/claude/insan-uretim/araclar/*.py`) | Demir Games Studio | Stüdyonun kendi kodu | Panele kopyalanmadı. |
+| MPFB 2 (MakeHuman Blender eklentisi) | https://github.com/makehumancommunity/mpfb2 | Kod: GPL-3.0-or-later | Yalnız üretim makinesinde çalışır; çıktı dosyalarına kod girmez. |
+| Blender 5.1.2 Python modülü (`bpy`) | PyPI `bpy` | GPL | Yalnız üretim/render aracı. |
+| numpy, scipy, Pillow | PyPI | BSD / HPND | Yalnız üretim aracı (doku üretimi). |
+| Üretim betikleri `/home/claude/insan-uretim/v2/*.py` | Demir Games Studio | Stüdyonun kendi kodu | Panele kopyalanmaz. |
 
-GLB dosyaları bu araçların *çıktısıdır*; GPL çıktı dosyalarına geçmez. MPFB'nin kendisi de MakeHuman ile üretilen
-karakterlerin CC0 olduğunu belirtir.
-
-## 2. Karakter gövdesi, yüz şekilleri ve iskelet
+## 2. Gövde, yüz şekilleri, iskelet (CC0)
 
 | Parça | Kaynak | Yazar | Lisans |
 |---|---|---|---|
-| hm08 temel insan modeli (`base.obj`) | MPFB2 deposu `src/mpfb/data/3dobjs` | MakeHuman ekibi (Data Collection AB, Joel Palmius, Jonas Hauquier) | CC0 1.0 (`LICENSE.ASSETS.md`) |
-| Yaş/cinsiyet/kilo/boy ve yüz hedefleri (`targets/*`) | MPFB2 deposu `src/mpfb/data/targets` | MakeHuman ekibi | CC0 1.0 |
-| "default" iskelet ve ağırlıklar (`rig.default.json`, `weights.default.json`) — 163 kemik, tüm karakterlerde ortak | MPFB2 deposu `src/mpfb/data/rigs/standard` | MakeHuman ekibi | CC0 1.0 |
-| Makyaj maskeleri (`mpfb_lips.jpg`, `mpfb_eyelids.jpg`) — ruj/far bölgesi için | MPFB2 deposu `src/mpfb/data/textures` | MakeHuman ekibi | CC0 1.0 |
+| hm08 temel insan modeli, yaş/cinsiyet/kilo/boy ve yüz hedefleri, ifade hedefleri (hafif gülümseme) | MPFB2 deposu `src/mpfb/data` (`LICENSE.ASSETS.md`) | MakeHuman ekibi (Data Collection AB, Joel Palmius, Jonas Hauquier) | CC0 1.0 |
+| "default" iskelet + ağırlıklar (163 kemik, tüm karakterlerde ortak) | MPFB2 deposu `data/rigs/standard` | MakeHuman ekibi | CC0 1.0 |
 
-## 3. Ten, göz, kaş, kirpik, saç, kıyafet, ayakkabı
+## 3. CC0 varlık paketleri
 
-Tümü şu depodan, `CC0` etiketli sürüm paketleri olarak indirildi:
-https://github.com/Makehuman-2/MH2_Asset_Repository_CCO/releases/tag/CC0 (depo lisansı: CC0 1.0; her paketin README'si de CC0 diyor)
+Tümü: https://github.com/Makehuman-2/MH2_Asset_Repository_CCO/releases/tag/CC0 (depo lisansı CC0 1.0; commit `201ff6409432de7eb67b1b834b668b423cd655ff`). Makinece okunur kayıt: `MANIFEST.json`.
 
-| Paket (zip) | Kullanılan parçalar | Yazar (dosya başlığı / manifest) | Lisans |
+| Paket | Kullanılan parçalar | Yazar | Lisans |
 |---|---|---|---|
-| `legacy-mh_system_CC0.zip` (MakeHuman sistem varlıkları) | Tenler: young_caucasian_female, young_caucasian_female2, young_african_female, young_asian_female, middleage_caucasian_female, middleage_caucasian_male · Göz: low-poly + göz dokuları (green, blue, bluegreen, brown, brownlight) · Kaşlar: eyebrow001/002/006/007/008/009/010 · Kirpik: eyelashes01 · Saç: long01, afro01, ponytail01, braid01, short02 · Kıyafet: female_elegantsuit01, female_casualsuit01, male_elegantsuit01, shoes04 | Data Collection AB, Joel Palmius, Jonas Hauquier ("explicitly released as CC0 in september 2020") | CC0 1.0 |
-| `legacy-dresses_pk1_CC0.zip` | dress_knee_halter, dress_shift, dress_midi_halter, dress_keyhole_neck, dress_cut_outs (yazar MRT); sequend_bodikon (Cortu Johnstone); BlackDress (yazar "unknown", dosyada ve manifestte CC0) | MRT, Cortu Johnstone, bilinmeyen topluluk üyesi | CC0 1.0 |
-| `legacy-CC0_Footwear_pk1.zip` | peeptoepumps, booties_stiletto | MRT | CC0 1.0 |
-| `legacy-community_hair_pack1_CC0.zip` | bob_blunt_bangs, bob_curled_under, bob_inverted (MRT); straight_bangs, strawberry_cloud (Cortu Johnstone); Messy_Bun (Rehman) | MRT, Cortu Johnstone, Rehman | CC0 1.0 |
+| `legacy-mh_system_CC0.zip` | Ten dokuları: young_caucasian_female, young_caucasian_female2, young_african_female, young_asian_female, middleage_caucasian_male · Göz ağı: high-poly · Göz dokuları: brown, green, brownlight · Kaşlar: eyebrow001/002/006/007/008/009/010 · Kirpik: eyelashes01 · CEO: male_elegantsuit01 (takım+gömlek+kravat), shoes04 | Data Collection AB, Joel Palmius, Jonas Hauquier | CC0 1.0 |
+| `legacy-realistic_eyes_CC0.zip` | Göz dokuları: diffuse_hazel, diffuse_amber, diffuse_blue, diffuse_grey | Topluluk (paket README: CC0) | CC0 1.0 |
+| `legacy-mh_system_poses_CC0.zip` | `walk_female.bvh`, `walk_normal.bvh` (yürüme hareketi) | MakeHuman Community | CC0 1.0 |
 
-Not: Tüm kıyafet/saç dokuları stüdyoda yeniden renklendirildi (desen kaldırma, renk değiştirme), etekler kısaltıldı
-ve ağlar azaltıldı. CC0 buna izin verir; atıf zorunlu değildir ama yukarıda kayıt için tutuldu.
+## 4. Işık ortamı (yalnız önizleme render'ında; GLB'ye girmez)
 
-## 4. Hareketler (animasyonlar)
-
-| Animasyon | Kaynak | Yazar | Lisans |
+| Parça | Kaynak | Yazar | Lisans |
 |---|---|---|---|
-| `yurume` (kadınlar: walk_female.bvh, CEO: walk_normal.bvh) | `legacy-mh_system_poses_CC0.zip`, aynı CC0 depo | MakeHuman Community (README: "punkduck's idles & walks" dahil) | CC0 1.0 |
-| `bekleme` (idle1.bvh, döngü dikişi yumuşatıldı) | `legacy-mh_system_poses_CC0.zip` | MakeHuman Community | CC0 1.0 |
-| `telefon`, `kahve` | bekleme hareketinin üstüne iskelette elle anahtar kare / 2 kemikli IK | Demir Games Studio | Stüdyonun kendi işi |
-| `oturup_yazma` | Sıfırdan iskelette elle kurulan oturma pozu + klavye el hareketi | Demir Games Studio | Stüdyonun kendi işi |
+| `lobby.exr` HDRI (512×256) | npm `@pmndrs/assets` (paket lisansı CC0 1.0); özgün kaynak Poly Haven | Poly Haven | CC0 1.0 |
 
-Mixamo ya da CMU ham verisi kullanılmadı.
+## 5. Stüdyonun kendi üretimi (Demir Games Studio)
 
-## 5. Aksesuarlar
+Aşağıdakiler CC0 gövdeden betikle türetildi ya da sıfırdan üretildi; hiçbir üçüncü taraf dosya içermez:
 
-| Parça | Kaynak | Lisans |
-|---|---|---|
-| `aksesuar_fincan` (kahve fincanı), `aksesuar_telefon` (akıllı telefon) — her GLB'nin içinde, yalnız ilgili animasyonda görünür | Blender'da stüdyo tarafından modellendi | Stüdyonun kendi işi |
+- **Saçlar** (tüm modeller): kart saç üreteci (`sac.py`) + tel dokusu (numpy ile çizilir).
+- **Kıyafetler**: blazer ve yaka devriği, saten/ipek bluzlar, kalem/deri/A kesim mini etekler, yırtmaçlı midi etek,
+  kruvaze elbise, dekolteli kalem elbise, omzu açık bluz, yüksek bel pantolon, V yakalı tulum, kısa ceket, kemerler (`giysi.py`).
+- **Stiletto ayakkabılar** (ayak ağından kalıp + ince topuk) ve yüksek topuk ayak duruşu.
+- **Takılar**: kolye, küpe, saat (`taki.py`); fincan ve telefon aksesuarları (v1'den, stüdyo modeli).
+- **Makyaj, fondöten, ince çorap, saç dibi gölgesi**: ten dokusuna betikle işlenir (`yuz.py`).
+- **Kumaş normal haritaları**: numpy ile üretilir.
+- **Hareketler**: `poz` (zarif duruş), `bekleme` (nefesli), `telefon`, `kahve`, `oturup_yazma` anahtar kareleri (`hareket.py`).
+  `yurume` CC0 BVH'den yeniden hedeflendi.
+
+## 6. Kullanılmayanlar
+
+v1'deki topluluk saç paketleri, elbise paketi ve ayakkabı paketi v2'de kullanılmadı (hepsi yerine stüdyo üretimi geçti).

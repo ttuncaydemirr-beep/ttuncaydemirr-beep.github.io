@@ -12,7 +12,15 @@ import { GLTFLoader } from './vendor/jsm/loaders/GLTFLoader.js';
 import * as SkeletonUtils from './vendor/jsm/utils/SkeletonUtils.js';
 
 export const KADINLAR = ['selin', 'aylin', 'zara', 'mei', 'elif', 'leyla', 'nadia', 'ece', 'hana', 'sofia'];
-export const HAREKETLER = ['yurume', 'bekleme', 'telefon', 'kahve', 'oturup_yazma'];
+export const HAREKETLER = ['poz', 'yurume', 'bekleme', 'telefon', 'kahve', 'oturup_yazma'];
+// v2 kombinleri: '<ad>-k2' / '<ad>-k3' (aynı iskelet ve klipler). Yüklenen her kombin ayrı model gibi kullanılabilir.
+export const KOMBINLER = {
+  selin: ['selin', 'selin-k2', 'selin-k3'], aylin: ['aylin', 'aylin-k2', 'aylin-k3'], zara: ['zara', 'zara-k2', 'zara-k3'],
+  mei: ['mei', 'mei-k2', 'mei-k3'], elif: ['elif', 'elif-k2', 'elif-k3'], leyla: ['leyla', 'leyla-k2'], nadia: ['nadia', 'nadia-k2'],
+  ece: ['ece', 'ece-k2'], hana: ['hana', 'hana-k2'], sofia: ['sofia', 'sofia-k2'], ceo: ['ceo'],
+};
+/** Model adından kişi adı: 'selin-k2' -> 'selin' */
+export const kisiAdi = (ad) => String(ad).replace(/-k\d+$/, '');
 
 const VARIS_HAREKETLERI = ['bekleme', 'telefon', 'kahve', 'bekleme'];
 
@@ -83,7 +91,7 @@ export async function insanKur(THREE, ayar = {}) {
   // ---- dağıtıcı: kadınları karışık sırayla verir, tur bitince yeniden karıştırır (art arda aynı kişi gelmez)
   let sira = [], sonVerilen = null;
   function sıradakiKadin(konum) {
-    const mevcut = KADINLAR.filter((a) => modeller.has(a));
+    const mevcut = KADINLAR.filter((a) => kombinleri(a).length);
     if (!mevcut.length) throw new Error('[insan3d] Yüklenmiş kadın modeli yok; önce yukle() çağırın.');
     if (!sira.length) {
       sira = karistir(mevcut, rnd);
@@ -92,13 +100,19 @@ export async function insanKur(THREE, ayar = {}) {
     // yakında (6 m) aynı kişi varsa sıradaki uygun kişiyi seç
     let sec = 0;
     if (konum) {
-      const yakin = new Set(karakterler.filter((k) => k.nesne.position.distanceToSquared(konum) < 36).map((k) => k.ad));
+      const yakin = new Set(karakterler.filter((k) => k.nesne.position.distanceToSquared(konum) < 36).map((k) => k.kisi));
       const i = sira.findIndex((a) => !yakin.has(a));
       if (i > 0) sec = i;
     }
     sonVerilen = sira.splice(sec, 1)[0];
-    return sonVerilen;
+    // kişinin yüklenmiş kombinlerinden, sahnede en az kullanılanı
+    const ks = kombinleri(sonVerilen);
+    const say = (a) => karakterler.filter((k) => k.ad === a).length;
+    const enAz = Math.min(...ks.map(say));
+    const aday = ks.filter((a) => say(a) === enAz);
+    return aday[Math.floor(rnd() * aday.length)];
   }
+  function kombinleri(kisi) { return (KOMBINLER[kisi] || [kisi]).filter((a) => modeller.has(a)); }
 
   function dokuKucult(tex, sinir) {
     const img = tex && tex.image;
@@ -199,13 +213,16 @@ export async function insanKur(THREE, ayar = {}) {
       }
     };
     await Promise.all(Array.from({ length: Math.max(1, esZamanli) }, isci));
-    if (!KADINLAR.some((a) => modeller.has(a))) throw new Error('[insan3d] hiçbir karakter yüklenemedi');
+    if (![...modeller.keys()].some((a) => KADINLAR.includes(kisiAdi(a)))) throw new Error('[insan3d] hiçbir karakter yüklenemedi');
     return { yuklenen: [...modeller.keys()], hatalar };
   }
 
   // ------------------------------------------------------------ Karakter
-  function olustur({ ad, rol = 'calisan', hareket = 'bekleme', konum, yon = 0, olcek = 1 } = {}) {
+  function olustur({ ad, kombin, rol = 'calisan', hareket = 'bekleme', konum, yon = 0, olcek = 1 } = {}) {
     if (!ad) ad = rol === 'ceo' ? 'ceo' : sıradakiKadin(konum);
+    // 'selin' + kombin 2 -> 'selin-k2'; kişi adı verilip ana kombin yüklenmemişse yüklü ilk kombin
+    if (kombin && kombin > 1) ad = `${kisiAdi(ad)}-k${kombin}`;
+    if (!modeller.has(ad) && KOMBINLER[ad]) ad = kombinleri(ad)[0] || ad;
     const kayit = modeller.get(ad);
     if (!kayit) throw new Error(`[insan3d] "${ad}" yüklenmemiş`);
 
@@ -240,7 +257,7 @@ export async function insanKur(THREE, ayar = {}) {
 
     const k = {
       kimlik: kimlikSayac++,
-      ad, rol, nesne, mixer,
+      ad, kisi: kisiAdi(ad), rol, nesne, mixer,
       oncelik: rnd(),
       hareket: null,
       aktif: null,
@@ -490,7 +507,11 @@ export async function insanKur(THREE, ayar = {}) {
     set azami(n) { azami = n; },
     get azami() { return azami; },
     /** Oturma ölçüsü: sandalye/masa yerleştirmek için (model köküne göre metre). */
-    oturmaBilgisi(ad = 'selin') { return modeller.get(ad)?.oturma || null; },
+    oturmaBilgisi(ad) {
+      if (ad && modeller.get(ad)?.oturma) return modeller.get(ad).oturma;
+      for (const m of modeller.values()) if (m.oturma && m.ad !== 'ceo') return m.oturma;
+      return null;
+    },
     yuklenenler() { return [...modeller.keys()]; },
   };
 }
