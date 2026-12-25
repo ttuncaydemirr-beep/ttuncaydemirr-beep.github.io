@@ -13,5 +13,8 @@
     {"slug": "zamanname-gunun-tarihi", "status": "soon"},
     {"slug": "vardiya-cebi", "status": "soon"},
     {"slug": "gladyator", "status": "soon"}
+  ],
+  "privacy_only": [
+    {"slug": "son-bent"}
   ]
 }

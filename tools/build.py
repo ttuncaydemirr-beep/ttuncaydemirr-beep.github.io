@@ -713,7 +713,7 @@ def multilang_page(title_by_lang, panels_by_lang, *, back_label_key="back_to_stu
 def build_privacy():
     pdir = SRC / "privacy"
     index_items = {l: [] for l in LANGS}
-    for cfg in apps_cfg["apps"]:
+    for cfg in apps_cfg["apps"] + apps_cfg.get("privacy_only", []):  # privacy_only: kartı olmayan, yalnız gizlilik sayfası
         slug = cfg["slug"]
         d = pdir / slug
         if not d.is_dir():
@@ -889,7 +889,7 @@ def build_music():
 
 def build_sitemap():
     urls = [f"{SITE_URL}/{l}/" for l in LANGS] + [f"{SITE_URL}/privacy/"]
-    urls += [f"{SITE_URL}/privacy/{c['slug']}/" for c in apps_cfg["apps"] if (SRC / "privacy" / c["slug"]).is_dir()]
+    urls += [f"{SITE_URL}/privacy/{c['slug']}/" for c in apps_cfg["apps"] + apps_cfg.get("privacy_only", []) if (SRC / "privacy" / c["slug"]).is_dir()]
     urls += [f"{SITE_URL}/{l}/{a['slug']}/" for a in by_status_of("live") if has_page(a["slug"]) for l in LANGS]
     if (SRC / "terms").is_dir():
         urls += [f"{SITE_URL}/terms/{d.name}/" for d in sorted((SRC / "terms").iterdir()) if d.is_dir()]
