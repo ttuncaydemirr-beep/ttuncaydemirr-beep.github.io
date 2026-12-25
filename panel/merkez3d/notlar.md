@@ -22,6 +22,14 @@ CEO'nun 25 Aralık 2026 09.20 isteği ("Basit bir iş istemiyorum") üzerine ilk
 - **Kalite kademeleri:** `yuksek` (GTAO + zemin yansıması + 2048 gölge + ayrıntılı figür) / `orta` (GTAO ve gerçek yansıma kapalı, bloom + SMAA açık, 1024 gölge, sade figür örgüsü). Seçim otomatik: masaüstü yüksek, telefon orta başlar; kare süresi 42 ms'yi aşarsa yüksek → orta, sonra çözünürlük 2 → 1,5 → 1'e iner; çok hızlı telefonda bir kez yükseğe çıkmayı dener. `?kalite=` ya da `ortak.kalite` ile sabitlenir.
 - Korunanlar: veri bağlantısı ve eşikler (`Yerleske.ESLE` varsa o), 4 olay (kalabalık, yeni sürüm pankartı + konfeti, çökme lambası + turuncu yelekli teknisyen + "! HATA", satış kuryesi → asansör → Hazine), İstanbul saatine göre vakit, 10 Kasım'da bayrakların yarıya inmesi, ekran dışında/sekme gizliyken durma, "hareketi azalt" desteği, WebGL yoksa hata fırlatıp 2D'ye dönüş.
 
+## Güzellik ve kıyafet turu (CEO 25 Aralık 11.09)
+- Yüz: daha büyük badem göz, uzun kirpik + eyeliner, şekilli kaş, dolgun dudak, elmacık ışığı, ruj tonuna uyumlu allık; hafif gülümseme; **göz kırpma** (gölgelendiricide, her figür ayrı zamanda); tende sıcak alt yüzey saçılma hissi.
+- Saç: uzun modellerde iki katman + düzensiz uçlar, öne düşen ince tutamlar (şerit yerine 3'er tel grubu), parlak saç yansıması; topuzda yana taranmış perçem, daha alçak saç çizgisi.
+- Vücut: daha ince bel, biraz daha uzun ve ince siluet, omuzlar geride duruş.
+- Kıyafet: **30 kombin** (her figüre sırayla farklısı): blazer + mini etek, saten bluz + kalem mini etek, deri mini etek + ipek gömlek, kruvaze elbise, dekolteli kalem elbise, omuzları açık bluz + yüksek bel pantolon, yırtmaçlı midi etek, V yakalı tulum, kısa ceket + mini elbise, kolsuz saten elbise, kare yaka elbise…; ince çorap (siyah / ten), çanta, kemer, kolye, küpe, bilezik. Yeni yaka biçimleri (derin V, kruvaze, kare, omuz açık) ve yırtmaç gölgelendiricide keskin çizilir.
+- Ölçü: iş ortamı şıklığı; pozlar aynı doğal ofis hareketleri, kamera yüz/üst gövde portresinde. Herkes yetişkin.
+- `?yakin=1|2|3` üç farklı kadının yakın planını açar; `yakin-figurler.png` bu üçünün yan yana hâli.
+
 ## Ekran görüntüleri (örnek veri, yoğun gün)
 `masaustu.png` (1280×800, akşam, yüksek) · `masaustu-gece.png` (gece, yüksek) · `telefon.png` (430×900, orta) · `telefon-yatay.png` (900×430, orta) · `yakin-figur.png` (yakın plan: yüz, saç, kıyafet; yüksek).
 Görüntüler yazılımsal WebGL ile, cihaz piksel oranı 1'de alındı; gerçek ekranda (oran 2) yazılar ve kenarlar daha keskindir. Yazı tipi bu ortamda indirilemediği için görüntülerde sistem yazı tipi var.

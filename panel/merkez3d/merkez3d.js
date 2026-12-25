@@ -46,7 +46,7 @@ function goster(kap, veri, ortak) {
   const mobil = matchMedia('(pointer: coarse)').matches || Math.min(screen.width || 9999, screen.height || 9999) < 700;
   const kIstek = ortak.kalite || Q.get('kalite'), kilit = kIstek === 'yuksek' || kIstek === 'orta';
   let kalite = kilit ? kIstek : (mobil ? 'orta' : 'yuksek'), yukseltmeDenendi = false;
-  const yakinMod = Q.get('yakin') === '1' || ortak.yakin === true, girisIste = Q.get('giris') !== '0' && ortak.giris !== false && !yakinMod;
+  const yakinNo = +(Q.get('yakin') || (ortak.yakin === true ? 1 : 0)) || 0, yakinMod = yakinNo > 0, girisIste = Q.get('giris') !== '0' && ortak.giris !== false && !yakinMod;
   let O = ozetle(veri), olcuW = 1, olcuH = 1, dikey = false, olu = false, hazir = false, V = null, W = null, kare = 0;
 
   const renderer = new T.WebGLRenderer({ antialias: false, powerPreference: 'high-performance', alpha: false, stencil: false });
@@ -129,7 +129,7 @@ function goster(kap, veri, ortak) {
   }
   function geriDon() { if (!W) return; if (yakinMod) yakinKamera(false); else anaKamera(false); kartKapat(); }
   function yakinKamera(aninda) {
-    const f = W.DYN.yakinFig; if (!f) return anaKamera(aninda); f.kok.updateWorldMatrix(true, false);
+    const fl = W.DYN.yakinFigler || [], f = fl[(yakinNo - 1) % Math.max(1, fl.length)]; if (!f) return anaKamera(aninda); f.kok.updateWorldMatrix(true, false);
     const p = _a.setFromMatrixPosition(f.kok.matrixWorld), yon = _n.set(0, 0, 1).transformDirection(f.kok.matrixWorld);
     K.mod = 'yakin'; K.hBak.set(p.x, p.y + 1.36, p.z); K.hBak.y += .06; K.hPoz.copy(K.hBak).addScaledVector(yon, 1.42); K.hPoz.x += .18; K.hPoz.y += .04; K.hZoom = 1; K.hYaw = 0; K.hPitch = 0;
     if (aninda) { K.poz.copy(K.hPoz); K.bak.copy(K.hBak); K.giris = 1; }
@@ -261,6 +261,7 @@ function goster(kap, veri, ortak) {
       else { f.kok.visible = false; D.hazineIsik.intensity = Math.max(0, 12 - (K2.t - T1 - T2 - T3) * 8); D.asansor.position.y = Math.max(0, KY * (1 - (K2.t - T1 - T2 - T3) / 1.5)); }
       if (K2.t > TOP) { K2.t = 0; K2.sira++; }
     }
+    if (insanMat) insanMat.userData.zaman.value = sim;
     const figs = D.figur, yari = kalite === 'orta';
     for (let i = 0; i < figs.length; i++) { const f = figs[i]; if (!f.kok.visible) continue; if (yari && hareket && f.hal.startsWith('otur') && (i + kare) % 2) continue; insanPoz(f, sim); }
     if (!hareket) return;
