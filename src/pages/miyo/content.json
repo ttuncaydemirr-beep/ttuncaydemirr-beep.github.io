@@ -1,0 +1,602 @@
+{
+ "tr": {
+  "title": "Miyo: Kedi Simülatörü 3D",
+  "short": "Sevimli bir ev kedisi ol! Yaramazlık yap, dostlarınla birlikte oyna.",
+  "question": "Sıcacık bir malikanenin en sevimli sakini olmaya hazır mısın?",
+  "how": "Evi bir kedinin gözünden keşfet, minik yaramazlıklar yap, güneşte kestir ve seni çok seven sahibinle vakit geçir.",
+  "groups": [
+   {
+    "h": "Yaramazlık zamanı",
+    "items": [
+     "Masadaki eşyaları patinle aşağı it.",
+     "Tezgâhtaki balığı kap, sahibin seni gülerek kovalasın.",
+     "Kâğıt havluyu yuvarla, evin içine saç.",
+     "Kanepeyi tırmala, saksıyı devir.",
+     "Yaramazlık çubuğun dolunca Miyo rüya görür: ay ışığında çatılara tırman, altın yumağı bul."
+    ]
+   },
+   {
+    "h": "Kocaman bir malikane",
+    "items": [
+     "Şömineli salon, mutfak, banyo, yatak odası, top havuzlu çocuk odası, çatı katı ve bodrum.",
+     "Robot süpürgeye bin, kutuya saklan, kitaplığın tepesine tırman.",
+     "Bahçede oyuncak fareyi, kelebeği ve kırmızı noktayı yakala.",
+     "Gece ile gündüz değişir; bazı günler yağmur ya da kar yağar."
+    ]
+   },
+   {
+    "h": "Kedin, dostların, evin",
+    "items": [
+     "Tüy ve göz rengini istediğin zaman ücretsiz değiştir, kedine isim ver.",
+     "Kumbarana para biriktir; eve kanarya, köpek yavrusu ya da yavru kedi al.",
+     "Halı, perde, tablo ve kedi ağacıyla evini süsle.",
+     "Hediye çarkını her gün bir kez ücretsiz çevir.",
+     "10 hikâye görevi, günlük görevler, saklı altın balıklar ve rozetler."
+    ]
+   }
+  ],
+  "rank": {
+   "h": "Birlikte oyna",
+   "p": "Aynı Wi-Fi ağında bir oda aç, kodu paylaş; en fazla 4 oyuncu bir araya gelsin. 4 yarışma var: balık avı, saklambaç, yaramazlık yarışı ve çatıya yarış.",
+   "note": "Serbest yazışma yoktur; yalnızca hazır mesajlar, kedi sesleri ve çıkartmalar kullanılır."
+  },
+  "ads": {
+   "h": "Aileler için",
+   "p": [
+    "Sakin, sevimli ve neşeli; korkutucu hiçbir şey yok. Hesap açmak gerekmez. Tek başına oynarken internet gerekmez; ilerleme yalnızca cihazda saklanır.",
+    "Miyo ücretsizdir, oyun içinde satın alma yoktur. 1.3.11 sürümünde reklam da yoktur. Sonraki sürümlerde reklam yer alırsa çocuklara uygun ve kişiselleştirilmemiş olur, oynarken çıkmaz."
+   ]
+  },
+  "shots": [
+   {
+    "h": "Kocaman malikane senin!",
+    "s": "Oda oda gez, her köşeyi keşfet"
+   },
+   {
+    "h": "Çocuk odasında oyun zamanı!",
+    "s": "Top havuzu, oyuncaklar ve yeni dostlar"
+   },
+   {
+    "h": "Mutfakta lezzetli keşifler!",
+    "s": "Tezgâhtaki balığa dikkat"
+   },
+   {
+    "h": "Çatı katında dostlarınla buluş!",
+    "s": "Hayvan dostlarının kendi odası"
+   },
+   {
+    "h": "Arkadaşlarınla birlikte oyna!",
+    "s": "Aynı Wi-Fi ağında en fazla 4 oyuncu"
+   },
+   {
+    "h": "Oynarken öğren!",
+    "s": "Matematik, doğa ve hayvanlar üzerine kısa sorular"
+   }
+  ]
+ },
+ "en": {
+  "title": "Miyo: Cat Simulator 3D",
+  "short": "Be a cute house cat! Cause mischief and play together with friends.",
+  "question": "Ready to become the cutest resident of a cozy mansion?",
+  "how": "Explore the house through a cat's eyes, get up to a little mischief, nap in the sunshine and spend time with the owner who adores you.",
+  "groups": [
+   {
+    "h": "Mischief time",
+    "items": [
+     "Bat things off the table with your paw.",
+     "Snatch the fish from the counter while your owner laughs and chases you.",
+     "Unroll the paper towels and scatter them around the house.",
+     "Scratch the sofa and knock over the flowerpot.",
+     "When your mischief bar fills up, Miyo dreams: climb moonlit rooftops and find the golden yarn ball."
+    ]
+   },
+   {
+    "h": "A huge mansion",
+    "items": [
+     "A living room with a fireplace, kitchen, bathroom, bedroom, a kids' room with a ball pit, an attic and a basement.",
+     "Ride the robot vacuum, hide in a cardboard box, climb to the top of the bookshelf.",
+     "Catch the toy mouse, the butterfly and the red dot in the garden.",
+     "Day turns to night, and on some days it rains or snows."
+    ]
+   },
+   {
+    "h": "Your cat, pets and home",
+    "items": [
+     "Change the fur and eye color whenever you like, for free, and name your cat.",
+     "Save up coins and bring home a canary, a puppy or a kitten.",
+     "Decorate with rugs, curtains, paintings and a cat tree.",
+     "Spin the gift wheel once a day for free.",
+     "10 story quests, daily quests, hidden golden fish and badges."
+    ]
+   }
+  ],
+  "rank": {
+   "h": "Play together",
+   "p": "Open a room on the same Wi-Fi network and share the code; up to 4 players can join. There are 4 contests: fish hunt, hide and seek, mischief race and race to the attic.",
+   "note": "There is no free typing; only ready-made messages, cat sounds and stickers."
+  },
+  "ads": {
+   "h": "For parents",
+   "p": [
+    "Calm, cute and cheerful, with nothing scary. No account needed. Playing alone needs no internet; progress is stored only on the device.",
+    "Miyo is free and has no in-app purchases. Version 1.3.11 has no ads either. If later versions include ads, they will be child-appropriate and non-personalized, and never appear while playing."
+   ]
+  },
+  "shots": [
+   {
+    "h": "The whole mansion is yours!",
+    "s": "Roam from room to room, explore every corner"
+   },
+   {
+    "h": "Playtime in the kids' room!",
+    "s": "A ball pit, toys and new friends"
+   },
+   {
+    "h": "Tasty adventures in the kitchen!",
+    "s": "Keep an eye on the fish on the counter"
+   },
+   {
+    "h": "Meet your friends in the attic!",
+    "s": "A room just for your pets"
+   },
+   {
+    "h": "Play together with friends!",
+    "s": "Up to 4 players on the same Wi-Fi"
+   },
+   {
+    "h": "Learn while you play!",
+    "s": "Short questions on math, nature and animals"
+   }
+  ]
+ },
+ "de": {
+  "title": "Miyo: Katzensimulator 3D",
+  "short": "Sei eine süße Hauskatze! Stell Unfug an und spiel mit Freunden.",
+  "question": "Bereit, der niedlichste Bewohner einer gemütlichen Villa zu werden?",
+  "how": "Erkunde das Haus aus der Sicht einer Katze, stell kleine Streiche an, halte ein Nickerchen in der Sonne und verbring Zeit mit deinem Besitzer, der dich über alles liebt.",
+  "groups": [
+   {
+    "h": "Zeit für Unfug",
+    "items": [
+     "Schubse Dinge mit der Pfote vom Tisch.",
+     "Schnapp dir den Fisch von der Arbeitsplatte, während dein Besitzer lachend hinter dir herrennt.",
+     "Roll das Küchenpapier ab und verteil es im ganzen Haus.",
+     "Kratz am Sofa und wirf den Blumentopf um.",
+     "Ist dein Unfug-Meter voll, träumt Miyo: Klettere im Mondlicht auf Dächer und finde das goldene Wollknäuel."
+    ]
+   },
+   {
+    "h": "Eine riesige Villa",
+    "items": [
+     "Wohnzimmer mit Kamin, Küche, Bad, Schlafzimmer, Kinderzimmer mit Bällebad, Dachboden und Keller.",
+     "Fahr auf dem Saugroboter, versteck dich im Karton, klettere aufs Bücherregal.",
+     "Fang im Garten die Spielzeugmaus, den Schmetterling und den roten Punkt.",
+     "Tag und Nacht wechseln sich ab, und an manchen Tagen regnet oder schneit es."
+    ]
+   },
+   {
+    "h": "Deine Katze, Tiere und dein Zuhause",
+    "items": [
+     "Ändere Fell- und Augenfarbe jederzeit kostenlos und gib deiner Katze einen Namen.",
+     "Spar Münzen und hol dir einen Kanarienvogel, einen Welpen oder ein Kätzchen ins Haus.",
+     "Gestalte dein Zuhause mit Teppichen, Vorhängen, Bildern und Kratzbaum.",
+     "Dreh das Glücksrad jeden Tag einmal kostenlos.",
+     "10 Story-Aufgaben, tägliche Aufgaben, versteckte goldene Fische und Abzeichen."
+    ]
+   }
+  ],
+  "rank": {
+   "h": "Zusammen spielen",
+   "p": "Öffne im selben WLAN einen Raum und teile den Code; bis zu 4 Spieler können mitmachen. Es gibt 4 Wettbewerbe: Fischjagd, Verstecken, Unfug-Wettstreit und Wettlauf zum Dachboden.",
+   "note": "Es gibt keine freie Texteingabe; nur vorgefertigte Nachrichten, Katzenlaute und Sticker."
+  },
+  "ads": {
+   "h": "Für Eltern",
+   "p": [
+    "Ruhig, niedlich und fröhlich, nichts Gruseliges. Kein Konto nötig. Allein spielen geht ohne Internet; der Fortschritt wird nur auf dem Gerät gespeichert.",
+    "Miyo ist kostenlos und hat keine Käufe im Spiel. Version 1.3.11 enthält auch keine Werbung. Falls spätere Versionen Werbung enthalten, ist sie kindgerecht, nicht personalisiert und erscheint nie während des Spielens."
+   ]
+  },
+  "shots": [
+   {
+    "h": "Die ganze Villa gehört dir!",
+    "s": "Streife von Raum zu Raum und erkunde jede Ecke"
+   },
+   {
+    "h": "Spielzeit im Kinderzimmer!",
+    "s": "Bällebad, Spielzeug und neue Freunde"
+   },
+   {
+    "h": "Leckere Abenteuer in der Küche!",
+    "s": "Behalte den Fisch auf der Arbeitsplatte im Auge"
+   },
+   {
+    "h": "Triff Freunde auf dem Dachboden!",
+    "s": "Ein Raum nur für deine Tiere"
+   },
+   {
+    "h": "Spiel mit deinen Freunden!",
+    "s": "Bis zu 4 Spieler im selben WLAN"
+   },
+   {
+    "h": "Spielend lernen!",
+    "s": "Kurze Fragen zu Mathe, Natur und Tieren"
+   }
+  ]
+ },
+ "ar": {
+  "title": "Miyo: محاكي القطط 3D",
+  "short": "كن قطة منزلية لطيفة! اصنع المقالب والعب مع أصدقائك.",
+  "question": "هل أنت مستعد لتصبح ألطف ساكن في قصر دافئ؟",
+  "how": "استكشف البيت بعيني قطة، وافعل بعض المقالب الصغيرة، وخذ قيلولة تحت الشمس، واقضِ وقتك مع صاحبك الذي يحبك كثيرًا.",
+  "groups": [
+   {
+    "h": "وقت المقالب",
+    "items": [
+     "ادفع الأشياء عن الطاولة بمخلبك.",
+     "اخطف السمكة من المطبخ بينما يطاردك صاحبك ضاحكًا.",
+     "افرد ورق المطبخ وانثره في أرجاء البيت.",
+     "اخدش الأريكة واقلب أصيص النبات.",
+     "عندما يمتلئ مقياس الشقاوة، تحلم ميو: تسلّق الأسطح تحت ضوء القمر وابحث عن كرة الصوف الذهبية."
+    ]
+   },
+   {
+    "h": "قصر كبير للاستكشاف",
+    "items": [
+     "غرفة معيشة بمدفأة، ومطبخ، وحمام، وغرفة نوم، وغرفة أطفال بحوض كرات، وعلية، وقبو.",
+     "اركب المكنسة الروبوت، واختبئ في الصناديق، وتسلّق إلى أعلى المكتبة.",
+     "اصطد في الحديقة فأر اللعبة والفراشة والنقطة الحمراء.",
+     "يتعاقب الليل والنهار، وفي بعض الأيام تمطر أو تثلج."
+    ]
+   },
+   {
+    "h": "قطتك وأصدقاؤك وبيتك",
+    "items": [
+     "غيّر لون الفرو والعينين في أي وقت مجانًا، واختر اسمًا لقطتك.",
+     "ادّخر العملات واجلب إلى البيت كناريًا أو جروًا أو قطة صغيرة.",
+     "زيّن بيتك بالسجاد والستائر واللوحات وشجرة القطط.",
+     "أدر عجلة الهدايا مرة كل يوم مجانًا.",
+     "10 مهام قصصية، ومهام يومية، وأسماك ذهبية مخبأة، وأوسمة."
+    ]
+   }
+  ],
+  "rank": {
+   "h": "العبوا معًا",
+   "p": "افتح غرفة على نفس شبكة Wi-Fi وشارك الرمز؛ ويمكن أن ينضم حتى 4 لاعبين. هناك 4 مسابقات: صيد السمك، والغميضة، وسباق الشقاوة، وسباق إلى العلّية.",
+   "note": "لا توجد كتابة حرة؛ فقط رسائل جاهزة وأصوات قطط وملصقات."
+  },
+  "ads": {
+   "h": "للآباء والأمهات",
+   "p": [
+    "هادئة ولطيفة ومرحة، ولا شيء مخيف فيها. لا حاجة إلى حساب. اللعب منفردًا لا يحتاج إلى الإنترنت، ويُحفظ التقدم على الجهاز فقط.",
+    "ميو مجانية ولا توجد مشتريات داخل اللعبة. ولا توجد إعلانات أيضًا في الإصدار 1.3.11. وإذا تضمنت الإصدارات اللاحقة إعلانات فستكون مناسبة للأطفال وغير مخصصة، ولن تظهر أثناء اللعب."
+   ]
+  },
+  "shots": [
+   {
+    "h": "القصر الكبير كلّه لك!",
+    "s": "تجوّل من غرفة إلى غرفة واستكشف كل زاوية"
+   },
+   {
+    "h": "وقت اللعب في غرفة الأطفال!",
+    "s": "حوض كرات وألعاب وأصدقاء جدد"
+   },
+   {
+    "h": "مغامرات لذيذة في المطبخ!",
+    "s": "راقب السمكة في المطبخ"
+   },
+   {
+    "h": "قابل أصدقاءك في العلّية!",
+    "s": "غرفة مخصصة لحيواناتك"
+   },
+   {
+    "h": "العب مع أصدقائك!",
+    "s": "حتى 4 لاعبين على نفس شبكة Wi-Fi"
+   },
+   {
+    "h": "تعلّم وأنت تلعب!",
+    "s": "أسئلة قصيرة عن الرياضيات والطبيعة والحيوانات"
+   }
+  ]
+ },
+ "es": {
+  "title": "Miyo: Simulador de gato 3D",
+  "short": "¡Sé un adorable gato doméstico! Haz travesuras y juega con tus amigos.",
+  "question": "¿Listo para ser el habitante más adorable de una acogedora mansión?",
+  "how": "Explora la casa a través de los ojos de un gato, haz pequeñas travesuras, duerme la siesta al sol y pasa tiempo con quien te cuida y te adora.",
+  "groups": [
+   {
+    "h": "Hora de las travesuras",
+    "items": [
+     "Tira cosas de la mesa con la pata.",
+     "Roba el pescado de la encimera mientras te persiguen entre risas.",
+     "Desenrolla el papel de cocina y espárcelo por toda la casa.",
+     "Araña el sofá y vuelca la maceta.",
+     "Cuando se llena la barra de travesuras, Miyo sueña: trepa a los tejados a la luz de la luna y encuentra el ovillo dorado."
+    ]
+   },
+   {
+    "h": "Una mansión enorme",
+    "items": [
+     "Salón con chimenea, cocina, baño, dormitorio, cuarto infantil con piscina de bolas, desván y sótano.",
+     "Súbete al robot aspirador, escóndete en una caja, trepa a lo alto de la estantería.",
+     "Atrapa en el jardín el ratón de juguete, la mariposa y el punto rojo.",
+     "El día da paso a la noche, y algunos días llueve o nieva."
+    ]
+   },
+   {
+    "h": "Tu gato, tus mascotas y tu casa",
+    "items": [
+     "Cambia gratis el color del pelo y de los ojos cuando quieras y ponle nombre a tu gato.",
+     "Ahorra monedas y lleva a casa un canario, un cachorro o un gatito.",
+     "Decora con alfombras, cortinas, cuadros y un árbol para gatos.",
+     "Gira gratis la ruleta de regalos una vez al día.",
+     "10 misiones de historia, misiones diarias, peces dorados escondidos e insignias."
+    ]
+   }
+  ],
+  "rank": {
+   "h": "Jugad juntos",
+   "p": "Abre una sala en la misma red Wi-Fi y comparte el código; pueden unirse hasta 4 jugadores. Hay 4 competiciones: caza de peces, escondite, carrera de travesuras y carrera al desván.",
+   "note": "No se puede escribir libremente; solo hay mensajes predefinidos, sonidos de gato y pegatinas."
+  },
+  "ads": {
+   "h": "Para las familias",
+   "p": [
+    "Tranquilo, tierno y alegre, sin nada que dé miedo. No hace falta crear una cuenta. Para jugar en solitario no se necesita internet; el progreso se guarda solo en el dispositivo.",
+    "Miyo es gratis y no tiene compras dentro del juego. La versión 1.3.11 tampoco tiene anuncios. Si versiones posteriores incluyen anuncios, serán aptos para niños y no personalizados, y nunca aparecerán mientras se juega."
+   ]
+  },
+  "shots": [
+   {
+    "h": "¡Toda la mansión es tuya!",
+    "s": "Pasea de una habitación a otra y explora cada rincón"
+   },
+   {
+    "h": "¡Hora de jugar en el cuarto infantil!",
+    "s": "Piscina de bolas, juguetes y nuevos amigos"
+   },
+   {
+    "h": "¡Sabrosas aventuras en la cocina!",
+    "s": "No pierdas de vista el pescado de la encimera"
+   },
+   {
+    "h": "¡Reúnete con tus amigos en el desván!",
+    "s": "Una habitación solo para tus mascotas"
+   },
+   {
+    "h": "¡Juega con tus amigos!",
+    "s": "Hasta 4 jugadores en la misma red Wi-Fi"
+   },
+   {
+    "h": "¡Aprende jugando!",
+    "s": "Preguntas cortas de matemáticas, naturaleza y animales"
+   }
+  ]
+ },
+ "pt": {
+  "title": "Miyo: Simulador de Gato 3D",
+  "short": "Seja um gatinho fofo de casa! Apronte travessuras e brinque com os amigos.",
+  "question": "Pronto para ser o morador mais fofo de uma mansão aconchegante?",
+  "how": "Explore a casa pelos olhos de um gato, apronte pequenas travessuras, tire uma soneca ao sol e passe um tempo com quem cuida de você e adora você.",
+  "groups": [
+   {
+    "h": "Hora da travessura",
+    "items": [
+     "Derrube as coisas da mesa com a pata.",
+     "Pegue o peixe da bancada enquanto correm atrás de você dando risada.",
+     "Desenrole o papel-toalha e espalhe pela casa.",
+     "Arranhe o sofá e derrube o vaso de planta.",
+     "Quando a barra de travessuras enche, Miyo sonha: suba nos telhados ao luar e encontre o novelo dourado."
+    ]
+   },
+   {
+    "h": "Uma mansão enorme",
+    "items": [
+     "Sala com lareira, cozinha, banheiro, quarto, quarto das crianças com piscina de bolinhas, sótão e porão.",
+     "Ande no robô aspirador, esconda-se na caixa, suba até o topo da estante.",
+     "No jardim, pegue o ratinho de brinquedo, a borboleta e o ponto vermelho.",
+     "O dia vira noite, e em alguns dias chove ou neva."
+    ]
+   },
+   {
+    "h": "Seu gato, seus bichinhos e sua casa",
+    "items": [
+     "Mude a cor do pelo e dos olhos quando quiser, de graça, e dê um nome ao seu gato.",
+     "Junte moedas e leve para casa um canário, um cachorrinho ou um gatinho.",
+     "Decore com tapetes, cortinas, quadros e uma árvore para gatos.",
+     "Gire a roleta de presentes de graça uma vez por dia.",
+     "10 missões de história, missões diárias, peixes dourados escondidos e medalhas."
+    ]
+   }
+  ],
+  "rank": {
+   "h": "Brinquem juntos",
+   "p": "Abra uma sala na mesma rede Wi-Fi e compartilhe o código; até 4 jogadores podem entrar. Há 4 competições: caça ao peixe, esconde-esconde, corrida de travessuras e corrida até o sótão.",
+   "note": "Não há digitação livre; apenas mensagens prontas, sons de gato e figurinhas."
+  },
+  "ads": {
+   "h": "Para as famílias",
+   "p": [
+    "Calmo, fofo e alegre, sem nada assustador. Não é preciso criar conta. Para jogar sozinho não é preciso internet; o progresso fica salvo apenas no aparelho.",
+    "Miyo é grátis e não tem compras no jogo. A versão 1.3.11 também não tem anúncios. Se versões futuras tiverem anúncios, eles serão adequados para crianças e não personalizados, e nunca aparecerão durante o jogo."
+   ]
+  },
+  "shots": [
+   {
+    "h": "A mansão inteira é sua!",
+    "s": "Passeie de cômodo em cômodo e explore cada canto"
+   },
+   {
+    "h": "Hora de brincar no quarto das crianças!",
+    "s": "Piscina de bolinhas, brinquedos e novos amigos"
+   },
+   {
+    "h": "Aventuras gostosas na cozinha!",
+    "s": "Fique de olho no peixe da bancada"
+   },
+   {
+    "h": "Encontre seus amigos no sótão!",
+    "s": "Um cômodo só para os seus bichinhos"
+   },
+   {
+    "h": "Brinque com os amigos!",
+    "s": "Até 4 jogadores na mesma rede Wi-Fi"
+   },
+   {
+    "h": "Aprenda brincando!",
+    "s": "Perguntas curtas de matemática, natureza e animais"
+   }
+  ]
+ },
+ "ru": {
+  "title": "Miyo: Симулятор кота 3D",
+  "short": "Стань милым домашним котом! Шали и играй вместе с друзьями.",
+  "question": "Хочешь стать самым милым жителем уютного особняка?",
+  "how": "Исследуй дом глазами кота, устраивай маленькие шалости, дремли на солнышке и проводи время с любящим хозяином.",
+  "groups": [
+   {
+    "h": "Время шалостей",
+    "items": [
+     "Сталкивай лапой вещи со стола.",
+     "Стащи рыбу с кухонного стола, пока за тобой со смехом гонятся.",
+     "Размотай бумажные полотенца и разбросай их по дому.",
+     "Царапай диван и опрокинь цветочный горшок.",
+     "Когда шкала шалостей заполнится, Miyo увидит сон: забирайся на крыши при лунном свете и найди золотой клубок."
+    ]
+   },
+   {
+    "h": "Огромный особняк",
+    "items": [
+     "Гостиная с камином, кухня, ванная, спальня, детская с бассейном из шариков, чердак и подвал.",
+     "Катайся на роботе-пылесосе, прячься в коробке, забирайся на самый верх книжного шкафа.",
+     "Лови в саду игрушечную мышку, бабочку и красную точку.",
+     "День сменяется ночью, а иногда идёт дождь или снег."
+    ]
+   },
+   {
+    "h": "Твой кот, питомцы и дом",
+    "items": [
+     "Меняй цвет шерсти и глаз бесплатно в любое время и дай коту имя.",
+     "Копи монеты и приведи домой канарейку, щенка или котёнка.",
+     "Укрась дом коврами, шторами, картинами и кошачьим деревом.",
+     "Крути колесо подарков бесплатно раз в день.",
+     "10 сюжетных заданий, ежедневные задания, спрятанные золотые рыбки и значки."
+    ]
+   }
+  ],
+  "rank": {
+   "h": "Играйте вместе",
+   "p": "Открой комнату в одной сети Wi-Fi и поделись кодом; играть могут до 4 игроков. Есть 4 состязания: охота за рыбой, прятки, гонка шалостей и бег на чердак.",
+   "note": "Свободного ввода текста нет; только готовые сообщения, кошачьи звуки и стикеры."
+  },
+  "ads": {
+   "h": "Для родителей",
+   "p": [
+    "Спокойная, милая и весёлая игра, в которой нет ничего страшного. Учётная запись не нужна. Для одиночной игры не нужен интернет; прогресс хранится только на устройстве.",
+    "Miyo — бесплатная игра без внутриигровых покупок. В версии 1.3.11 нет и рекламы. Если реклама появится в следующих версиях, она будет подходить детям, не будет персонализированной и не будет показываться во время игры."
+   ]
+  },
+  "shots": [
+   {
+    "h": "Весь особняк — твой!",
+    "s": "Гуляй по комнатам и исследуй каждый уголок"
+   },
+   {
+    "h": "Время играть в детской!",
+    "s": "Бассейн с шариками, игрушки и новые друзья"
+   },
+   {
+    "h": "Вкусные приключения на кухне!",
+    "s": "Присматривай за рыбой на столе"
+   },
+   {
+    "h": "Встречайся с друзьями на чердаке!",
+    "s": "Комната специально для твоих питомцев"
+   },
+   {
+    "h": "Играй вместе с друзьями!",
+    "s": "До 4 игроков в одной сети Wi-Fi"
+   },
+   {
+    "h": "Учись играя!",
+    "s": "Короткие вопросы о математике, природе и животных"
+   }
+  ]
+ },
+ "id": {
+  "title": "Miyo: Simulator Kucing 3D",
+  "short": "Jadilah kucing rumahan yang imut! Berbuat usil dan bermain bersama teman.",
+  "question": "Siap menjadi penghuni paling imut di sebuah rumah besar yang nyaman?",
+  "how": "Jelajahi rumah lewat mata seekor kucing, lakukan sedikit kenakalan, tidur siang di bawah sinar matahari, dan habiskan waktu bersama pemilik yang sangat menyayangimu.",
+  "groups": [
+   {
+    "h": "Waktunya usil",
+    "items": [
+     "Jatuhkan barang-barang dari meja dengan cakarmu.",
+     "Ambil ikan dari meja dapur sementara pemilikmu mengejar sambil tertawa.",
+     "Gulirkan tisu dapur dan sebarkan ke seluruh rumah.",
+     "Cakar sofa dan jatuhkan pot bunga.",
+     "Saat bilah kenakalan penuh, Miyo bermimpi: panjat atap di bawah cahaya bulan dan temukan gulungan benang emas."
+    ]
+   },
+   {
+    "h": "Rumah yang sangat besar",
+    "items": [
+     "Ruang tamu dengan perapian, dapur, kamar mandi, kamar tidur, kamar anak dengan kolam bola, loteng, dan ruang bawah tanah.",
+     "Naiki robot penyedot debu, sembunyi di dalam kardus, panjat sampai ke puncak rak buku.",
+     "Tangkap tikus mainan, kupu-kupu, dan titik merah di taman.",
+     "Siang berganti malam, dan pada hari tertentu turun hujan atau salju."
+    ]
+   },
+   {
+    "h": "Kucingmu, temanmu, rumahmu",
+    "items": [
+     "Ubah warna bulu dan mata kapan saja secara gratis, dan beri nama kucingmu.",
+     "Kumpulkan koin dan bawa pulang burung kenari, anak anjing, atau anak kucing.",
+     "Hias rumah dengan karpet, tirai, lukisan, dan pohon kucing.",
+     "Putar roda hadiah gratis sekali sehari.",
+     "10 misi cerita, misi harian, ikan emas tersembunyi, dan lencana."
+    ]
+   }
+  ],
+  "rank": {
+   "h": "Bermain bersama",
+   "p": "Buka ruang di jaringan Wi-Fi yang sama dan bagikan kodenya; hingga 4 pemain bisa bergabung. Ada 4 lomba: berburu ikan, petak umpet, lomba usil, dan balapan ke loteng.",
+   "note": "Tidak ada pengetikan bebas; hanya pesan siap pakai, suara kucing, dan stiker."
+  },
+  "ads": {
+   "h": "Untuk keluarga",
+   "p": [
+    "Tenang, imut, dan ceria, tanpa hal yang menakutkan. Tidak perlu akun. Bermain sendiri tidak memerlukan internet; kemajuan hanya disimpan di perangkat.",
+    "Miyo gratis dan tidak memiliki pembelian dalam game. Versi 1.3.11 juga tidak memiliki iklan. Jika versi berikutnya memuat iklan, iklannya akan sesuai untuk anak dan tidak dipersonalisasi, serta tidak pernah muncul saat bermain."
+   ]
+  },
+  "shots": [
+   {
+    "h": "Seluruh rumah besar ini milikmu!",
+    "s": "Jelajahi setiap ruangan dan sudutnya"
+   },
+   {
+    "h": "Waktu bermain di kamar anak!",
+    "s": "Kolam bola, mainan, dan teman baru"
+   },
+   {
+    "h": "Petualangan lezat di dapur!",
+    "s": "Awasi ikan di atas meja dapur"
+   },
+   {
+    "h": "Temui teman-temanmu di loteng!",
+    "s": "Ruangan khusus untuk hewan peliharaanmu"
+   },
+   {
+    "h": "Bermain bersama teman!",
+    "s": "Hingga 4 pemain di Wi-Fi yang sama"
+   },
+   {
+    "h": "Belajar sambil bermain!",
+    "s": "Pertanyaan singkat tentang matematika, alam, dan hewan"
+   }
+  ]
+ }
+}

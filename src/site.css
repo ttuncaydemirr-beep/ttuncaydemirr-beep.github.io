@@ -316,3 +316,7 @@ section[id],article[id]{scroll-margin-top:1rem}
 .ap-others.v-group ul{grid-template-columns:repeat(4,minmax(0,1fr));max-width:32rem}
 @media (max-width:480px){.ap-name{gap:.9rem}.ap-name img{width:80px;height:80px}}
 @media (max-width:379px){.menu a{font-size:.8rem}html[lang=ru] .menu a{font-size:.74rem;letter-spacing:-.02em}}
+/* yatay oyunların ekran görüntüleri */
+.ap-shots.is-wide{grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem 1.4rem}
+.app-page .is-wide .phone img{aspect-ratio:16/9}
+@media (max-width:879px){.ap-shots.is-wide li{flex-basis:min(84%,420px)}}

@@ -367,6 +367,18 @@ def eyes():
             + one.format(x=-104, r=5) + one.format(x=104, r=-5) + '</g></svg>')
 
 
+def cat(lang):
+    return (f'<button class="kedi" type="button" aria-label="{w(lang, "cat")}"><span class="miyav">{w(lang, "meow")}</span>'
+            f'<img src="{wimg("kedi.svg")}" alt="" width="850" height="904">{eyes()}</button>')
+
+
+# Uygulama sayfasının üst sahnesi: (sınıf, zemin, oyuncak). Listede olmayan uygulama için sayfa üretilmez, hata verir.
+PAGE_SCENES = {
+    "arrowtile": ("w-ok", lambda lang: "", lambda lang: f'<div>{board(lang)}<div class="w-altyazi"><p>{w(lang, "hint")}</p></div></div>'),
+    "miyo": ("w-miyo", lambda lang: f'<img class="oda" src="{wimg("oda.svg")}" alt="">', cat),
+}
+
+
 def world(lang, a):
     """Yayındaki uygulamanın sahnesi; sahnesi olmayan yeni uygulama eski kartla (app_feature) gösterilir."""
     slug, name = a["slug"], esc(a[lang]["name"])
@@ -375,7 +387,7 @@ def world(lang, a):
     if slug == "miyo":
         return f"""<section class="sahne w-miyo" id="miyo"><img class="oda" src="{wimg("oda.svg")}" alt="" loading="lazy"><div class="w-ic">
 {head("", "miyo", f'<img src="{wimg("miyo-yazi.svg")}" alt="{name}" width="380" height="190">')}
-<button class="kedi" type="button" aria-label="{w(lang, "cat")}"><span class="miyav">{w(lang, "meow")}</span><img src="{wimg("kedi.svg")}" alt="" width="850" height="904">{eyes()}</button></div></section>"""
+{cat(lang)}</div></section>"""
     if slug == "zarfla":
         return f"""<section class="sahne w-zarfla" id="zarfla"><div class="w-ic w-ters">{head("", "zarfla")}
 <button class="zarf" type="button" aria-label="{w(lang, "env")}" aria-expanded="false"><span class="arka"></span><span class="kart"><i>{w(lang, "invited")}</i><b><bdi>Elif &amp; Kerem</bdi></b><i>{w(lang, "sample")}</i></span><span class="on"></span><span class="kpk"></span><span class="muhur"></span></button></div></section>"""
@@ -564,6 +576,7 @@ def has_page(slug):
 def build_app_pages():
     """/<dil>/<uygulama>/: tanıtım sayfası. Metin ve görseller uygulamanın onaylı Google Play mağaza metinlerinden gelir
     (src/pages/<slug>/content.json); puan, yorum veya indirme sayısı uydurulmaz."""
+    from PIL import Image
     for a in by_status_of("live"):
         slug = a["slug"]
         if not has_page(slug):
@@ -572,10 +585,16 @@ def build_app_pages():
         for lang in LANGS:
             d, name = data[lang], a[lang]["name"]
             sub = d["title"].split(":", 1)[-1].strip()
-            img = lambda n: f'/assets/pages/{slug}/{lang}-{n}.webp{fv(f"pages/{slug}/{lang}-{n}.webp")}'
+            pdir = SRC / "pages" / slug
+            il = lang if (pdir / f"{lang}-1.webp").is_file() else "en"     # oyunun bu dili yoksa İngilizce ekranlar
+            og = f"{lang}-og.jpg" if (pdir / f"{lang}-og.jpg").is_file() else "og.jpg"
+            iw, ih = Image.open(pdir / f"{il}-1.webp").size
+            wide = " is-wide" if iw > ih else ""
+            sc_cls, sc_bg, sc_toy = PAGE_SCENES[slug]
+            img = lambda n: f'/assets/pages/{slug}/{il}-{n}.webp{fv(f"pages/{slug}/{il}-{n}.webp")}'
             play = (f'<a class="play" href="{esc(play_url(lang, a, "uygulama-sayfasi"))}" rel="noopener">'
                     f'{esc(ui(lang, "get_on_google_play"))}</a>')
-            phone = lambda n, lazy: (f'<span class="phone"><img src="{img(n)}" alt="{esc(d["shots"][n - 1]["h"])}" width="540" height="960"'
+            phone = lambda n, lazy: (f'<span class="phone"><img src="{img(n)}" alt="{esc(d["shots"][n - 1]["h"])}" width="{iw}" height="{ih}"'
                                      f'{" loading=lazy" if lazy else ""} decoding="async"></span>')
             shots = "".join(f'<li><figure>{phone(n, True)}<figcaption><b>{esc(s["h"])}</b>{esc(s["s"])}</figcaption></figure></li>'
                             for n, s in enumerate(d["shots"], 1))
@@ -585,8 +604,8 @@ def build_app_pages():
                 f'<li><a href="/{lang}/#{esc(o["slug"])}"><span class="v-ico"{f""" style="--z:{ZOOM[o["slug"]]}" """ if o["slug"] in ZOOM else ""}>'
                 f'<span>{app_icon(o, 72)}</span></span><span class="v-name">{esc(o[lang]["name"])}</span></a></li>'
                 for o in by_status_of("live") if o["slug"] != slug)
-            body = f"""<section class="sahne w-ok ap-sahne"><div class="w-ic">
-  <div>
+            body = f"""<section class="sahne {sc_cls} ap-sahne">{sc_bg(lang)}<div class="w-ic">
+  <div class="ap-yazi">
     <p class="back"><a href="/{lang}/">{esc(ui(lang, "back_to_studio"))}</a></p>
     <div class="ap-name"><img src="/assets/pages/{slug}/icon.webp{fv(f"pages/{slug}/icon.webp")}" alt="" width="104" height="104"><h1><bdi>{esc(name)}</bdi><small>{esc(sub)}</small></h1></div>
     <p class="ap-q">{esc(d["question"])}</p>
@@ -594,10 +613,10 @@ def build_app_pages():
     <div class="w-dugme">{play.replace('class="play"', 'class="indir"')}<a class="w-bag" href="/privacy/{slug}/?lang={lang}">{esc(ui(lang, "privacy_policy"))}</a></div>
     {app_langs_line(lang, slug)}
   </div>
-  <div>{board(lang)}<div class="w-altyazi"><p>{w(lang, "hint")}</p></div></div>
+  {sc_toy(lang)}
 </div></section>
 <div class="wrap app-page">
-<ul class="ap-shots">{shots}</ul>
+<ul class="ap-shots{wide}">{shots}</ul>
 <div class="ap-groups">{groups}</div>
 <div class="ap-two">
   <section><h2>{esc(d["rank"]["h"])}</h2><p>{esc(d["rank"]["p"])}</p><p>{esc(d["rank"]["note"])}</p></section>
@@ -619,7 +638,7 @@ def build_app_pages():
             out = ROOT / lang / slug / "index.html"
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(page(lang, f'{d["title"]} | Demir Games Studio', body, path=path, alternates=alternates_for("/{lang}/" + slug + "/"),
-                                description=d["short"], head_extra=extra, og=(f"/assets/pages/{slug}/{lang}-og.jpg", 500)), encoding="utf-8")
+                                description=d["short"], head_extra=extra, og=(f"/assets/pages/{slug}/{og}", 500)), encoding="utf-8")
 
 
 LANG_PICK_JS = """<script>
