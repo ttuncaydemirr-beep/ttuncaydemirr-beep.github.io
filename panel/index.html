@@ -265,6 +265,19 @@ body[data-st=auth] #btnRef,body[data-st=auth] #updTxt{display:none}
 #pjDetay .pl,#pjDetay .pt>div{min-width:0}
 #pjDetay td{white-space:normal}
 #pjDetay td small{display:block;color:var(--muted);font-size:11px}
+.m3kart{padding:0;overflow:hidden}
+.m3kart img{display:block;width:100%;aspect-ratio:7/2;object-fit:cover;cursor:pointer;background:var(--surface2)}
+.m3alt{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px}
+.m3alt .d2{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.m3btn{border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);font:700 15px inherit;font-family:inherit;padding:12px 18px;cursor:pointer}
+#m3Katman{position:fixed;left:0;top:0;width:100%;height:100vh;height:100dvh;z-index:1000;background:#171316;display:flex;flex-direction:column}
+#m3Katman[hidden],#m3Not[hidden]{display:none}
+#m3Govde{flex:1;min-height:0;position:relative;overflow:auto}
+#m3Not{margin:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#2A2526;color:#F4E8D4;font-size:13px;text-align:center}
+#m3Kapat{position:absolute;right:calc(10px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));z-index:5;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(20,16,18,.82);color:#fff;font:700 14px inherit;font-family:inherit;padding:11px 16px;cursor:pointer}
+#m3Katman.iki #m3Kapat{bottom:auto;top:calc(10px + env(safe-area-inset-top))}
+@media (orientation:portrait),(max-height:600px){#m3Kapat{bottom:auto;top:calc(10px + env(safe-area-inset-top))}}
+body.m3acik{overflow:hidden}
 </style>
 </head>
 <body data-st="loading">
@@ -399,6 +412,11 @@ body[data-st=auth] #btnRef,body[data-st=auth] #updTxt{display:none}
   <section class="view" id="v-diger">
     <h2>Diğer</h2>
     <p class="sub">Zamanname sitesi, kanal, mağaza, yorumlar, aylık rapor, hedefler ve veri durumu</p>
+    <div class="card m3kart">
+      <img src="merkez3d/kart.jpg" alt="Operasyon Merkezi üç boyutlu görünümünden bir kare" loading="lazy" data-a="m3ac">
+      <div class="m3alt"><div><b>Operasyon Merkezi</b><span class="d2">Stüdyonun canlı üç boyutlu görünümü, tam ekran</span></div>
+      <button class="m3btn" data-a="m3ac">3D Merkezi aç</button></div>
+    </div>
     <button class="row" data-a="go" data-v="site"><div class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 12h7M7 15h4"/></svg></div><div><b>Zamanname</b><span class="d2">zamanname.com: Google arama, sorgular, sayfalar, AdSense</span></div><span class="ch">›</span></button>
     <button class="row" data-a="go" data-v="kanal"><div class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg></div><div><b>Kanal</b><span class="d2">YouTube: abone, izlenme, en iyi videolar, gelir eşiği</span></div><span class="ch">›</span></button>
     <button class="row" data-a="go" data-v="magaza"><div class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.2 12.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8z"/><path d="M8.5 7a3.5 3.5 0 0 1 7 0"/></svg></div><div><b>Mağaza</b><span class="d2">Ziyaretçi, edinme, kaynak, cihaz ve dil</span></div><span class="ch">›</span></button>
@@ -568,6 +586,12 @@ body[data-st=auth] #btnRef,body[data-st=auth] #updTxt{display:none}
   <p class="note">Veriler her gün kendiliğinden güncellenir; istediğinizde üstteki "Şimdi güncelle" düğmesiyle de güncelleyebilirsiniz; Google rakamları birkaç gün geriden gelir. Satış ve reklam rakamları Google'ın tahmini raporlarına dayanır.</p>
   </div>
 </main>
+
+<div id="m3Katman" hidden role="dialog" aria-label="Operasyon Merkezi">
+  <div id="m3Govde"></div>
+  <p id="m3Not" hidden></p>
+  <button id="m3Kapat" data-a="m3kapat" aria-label="Kapat">✕ Kapat</button>
+</div>
 
 <nav class="tabs" id="tabs">
   <button id="t_genel" data-a="tab" data-v="genel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Genel</button>
@@ -989,22 +1013,41 @@ const SAHNE_ESKI=(()=>{
   }catch(e){return /yerleske=eski/.test(String(location.hash||''))}
 })();
 /* yüklenmiş modelden sahne (hata olsa da panel çalışmaya devam eder) */
-function renderYerleske(){
-  const kap=$('#yerleskeGovde');
-  const ortak={
-    bas:$('#yerleskeBas'),ozet:$('#yerleskeOzet'),
+/* sahnelerden panele geçişler (2D ofis, 3D merkez ve ileride 3D sokak aynısını kullanır) */
+function sahneOrtak(){
+  return {
     uygulamayaGit:id=>{S.detail=id;S.ofisten='uygulamalar';go('uygulamalar');try{setTimeout(()=>{const el=$('#appDetail');if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'})},60)}catch(e){}},
     gelireGit:()=>{S.ofisten='gelir';go('gelir')},
     siteyeGit:()=>{S.ofisten='site';go('site')},
     kanalaGit:()=>{S.ofisten='kanal';go('kanal')}
   };
+}
+/* 2D ofisin ve 3D sahnelerin aldığı ortak veri */
+function ofisVeri(){
+  if(ORNEK)return JSON.parse(JSON.stringify(ORNEK_OFIS));
+  return pjOfis(amYerleske(window.Ofis.modeldenVeri(M,{qual,short,site:siteYerleske(),yt:ytYerleske()})));
+}
+/* K4 kancası: "Ofis Sokağı 3D" (panel/ofis3d, window.Sokak3D) geldiğinde Genel'deki ofisin yerine burada takılacak.
+   Sahne yüklü değilse ya da açılamazsa false döner ve aşağıdaki 2D ofis çizilir. */
+function sokak3dKanca(kap,ortak){
+  if(!window.Sokak3D)return false;
+  try{
+    if(kap.__s3)kap.__s3.guncelle(ofisVeri());
+    else kap.__s3=window.Sokak3D.goster(kap,ofisVeri(),ortak);
+    return true;
+  }catch(e){try{console.error('3D sokak hatası:',e&&e.message)}catch(x){}kap.__s3=null;kap.innerHTML='';return false}
+}
+function renderYerleske(){
+  const kap=$('#yerleskeGovde');
+  const ortak=Object.assign({bas:$('#yerleskeBas'),ozet:$('#yerleskeOzet')},sahneOrtak());
   const baslik=ad=>{try{const b=document.querySelector('#yerleskeBas b');if(b&&b.textContent!==ad)b.textContent=ad}catch(e){}};
+  if(M&&sokak3dKanca(kap,ortak))return;
   if(!SAHNE_ESKI&&window.Ofis&&M){
     try{
       const O=window.Ofis;
       baslik('Demir Games Studio Ofisi');
       if(kap.__yr){try{kap.__yr.yokEt&&kap.__yr.yokEt()}catch(e){}kap.__yr=null;kap.innerHTML=''}
-      O.goster(kap,pjOfis(amYerleske(O.modeldenVeri(M,{qual,short,site:siteYerleske(),yt:ytYerleske()}))),ortak);
+      O.goster(kap,ofisVeri(),ortak);
       return;
     }catch(e){
       try{console.error('ofis hatası:',e&&e.message)}catch(x){}
@@ -1018,6 +1061,57 @@ function renderYerleske(){
     Y.goster(kap,amYerleske(Y.modeldenVeri(M,{qual,short,site:siteYerleske(),yt:ytYerleske()})),ortak);
   }catch(e){try{console.error('yerleşke hatası:',e&&e.message)}catch(x){}}
 }
+/* ---------- K6 Operasyon Merkezi (3D): modül yalnız açılınca yüklenir ---------- */
+let M3=null; /* açık olan görünüm: {ornek, iki} */
+function m3Ortak(){
+  const o=sahneOrtak();
+  Object.keys(o).forEach(k=>{const f=o[k];o[k]=x=>{m3Kapat();f(x)}});
+  return o;
+}
+function m3IkiBoyut(o,e){
+  if(M3!==o||o.iki)return;
+  try{console.error('3D merkez açılamadı:',e&&e.message)}catch(x){}
+  try{o.ornek&&o.ornek.yokEt()}catch(x){}
+  o.ornek=null;o.iki=true;
+  const kat=$('#m3Katman'),kap=$('#m3Govde'),not=$('#m3Not');
+  kap.innerHTML='';kap.removeAttribute('style');kat.classList.add('iki');
+  const ic=document.createElement('div');ic.style.cssText='max-width:900px;margin:0 auto;padding:64px 10px 16px';kap.appendChild(ic);
+  not.hidden=false;not.textContent='Bu cihazda 3D açılamadı, 2D ofis gösteriliyor.';
+  try{o.ikiKap=ic;window.Ofis.goster(ic,ofisVeri(),m3Ortak())}
+  catch(x){not.textContent='Bu cihazda 3D açılamadı.'}
+}
+function m3Ac(){
+  if(!M||M3)return;
+  const o=M3={ornek:null,iki:false};
+  const kat=$('#m3Katman'),kap=$('#m3Govde'),not=$('#m3Not');
+  kat.hidden=false;kat.classList.remove('iki');document.body.classList.add('m3acik');
+  not.hidden=false;not.textContent='3D Merkez yükleniyor…';
+  /* tam ekran yalnız dokunma anında istenebilir; desteklemeyen cihazda (iPhone) sabit tam sayfa katman kalır */
+  try{const f=kat.requestFullscreen||kat.webkitRequestFullscreen;if(f){const p=f.call(kat);if(p&&p.catch)p.catch(()=>{})}}catch(e){}
+  import('./merkez3d/merkez3d.js').then(()=>{
+    if(M3!==o)return;
+    not.hidden=true;kap.style.height='100%';
+    o.ornek=window.Merkez3D.goster(kap,ofisVeri(),Object.assign(m3Ortak(),{hata:e=>setTimeout(()=>m3IkiBoyut(o,e),0)}));
+    window.__m3=o.ornek;
+  }).catch(e=>m3IkiBoyut(o,e));
+}
+function m3Kapat(){
+  const o=M3;if(!o)return;M3=null;
+  try{o.ornek&&o.ornek.yokEt()}catch(e){}
+  try{const k=o.ikiKap;if(k&&k.__of){k.__of.yokEt&&k.__of.yokEt();k.__of=null}}catch(e){}
+  window.__m3=null;
+  const kat=$('#m3Katman'),kap=$('#m3Govde');
+  kap.innerHTML='';kap.removeAttribute('style');kat.hidden=true;kat.classList.remove('iki');document.body.classList.remove('m3acik');
+  try{if(document.fullscreenElement||document.webkitFullscreenElement){const f=document.exitFullscreen||document.webkitExitFullscreen;const p=f&&f.call(document);if(p&&p.catch)p.catch(()=>{})}}catch(e){}
+}
+/* veri yenilenince açık sahneyi de yenile; başka sayfaya geçilmişse kapat */
+function m3Tazele(){
+  const o=M3;if(!o)return;
+  if(S.view!=='diger'){m3Kapat();return}
+  try{if(o.ornek)o.ornek.guncelle(ofisVeri());else if(o.ikiKap)window.Ofis.goster(o.ikiKap,ofisVeri(),m3Ortak())}catch(e){}
+}
+['fullscreenchange','webkitfullscreenchange'].forEach(t=>document.addEventListener(t,()=>{if(!document.fullscreenElement&&!document.webkitFullscreenElement)m3Kapat()}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')m3Kapat()});
 function renderGenel(){
   renderYerleske();
   const apps=selApps(),cs=S.country,rg=R();
@@ -2068,6 +2162,7 @@ function render(){
   try{const hd=document.querySelector('header');document.documentElement.style.setProperty('--hh',(hd?hd.offsetHeight:0)+'px')}catch(e){}
   renderOfisSerit();
   try{const f=$('#filters');if(f)f.style.display=['projeler','proje','takvim','apple','saglik'].includes(S.view)?'none':''}catch(e){}
+  m3Tazele();
   try{renderAlert();VIEWS[S.view]()}
   catch(e){$('#renderErr').hidden=false;try{console.error('render hatası:',e&&e.message)}catch(x){}}
 }
@@ -2093,9 +2188,24 @@ function initUI(){
 
 /* ---------- yükleme / giriş ---------- */
 let LID=0;
-function showAuth(msg){setSt('auth');$('#authMsg').textContent=msg||'';try{$('#tokIn').value=''}catch(e){}}
-function showErr(msg){setSt('error');$('#errMsg').textContent=msg}
+/* Önizleme: adres ?ornek=1 ise panel sahte veriyle açılır; anahtar okunmaz, canlı veri istenmez. */
+const ORNEK=/[?&]ornek=1\b/.test(String(location.search||''));
+const ORNEK_OFIS=(()=>{
+  const u=(id,ad,kurulu,kurulum7,crash,anr,satis7,yeniSurumGun)=>({id,ad,kurulu,kurulum7,crash,anr,satis7,yeniSurumGun});
+  return {apps:[u('arrow','Arrowtile',420,38,.62,.12,true,1),u('bereket','Bereket Çiftliği',64,9,1.42,.2,false,null),u('mozaik','Mozaik Mantık',null,null,null,null,false,null),
+    u('zarfla','Zarfla',37,4,.48,.61,true,null),u('lid','LiD Koçu',26,12,.31,.09,true,null),u('miyo','Miyo',9,0,.22,.05,false,0),u('tidynook','Tidy Nook',6,2,null,null,false,null)],
+    hazine:{tutar:18450,para:'TRY'},site:{var:true,tik7:412,tik28:1560,tik1:63},yt:{var:true,abone:15,izlenme7:2150,yeniGun:1}};
+})();
+function ornekYukle(){
+  const apps=ORNEK_OFIS.apps.map(a=>({paket:'ornek.'+a.id,ad:a.ad}));
+  M=buildModel({durum:{},apps,kal:{},hat:{}});initUI();
+  $('#updTxt').textContent='ÖRNEK VERİ (gerçek değil)';
+  setSt('ready');go(VIEWS[S.view]?S.view:'genel');
+}
+function showAuth(msg){m3Kapat();setSt('auth');$('#authMsg').textContent=msg||'';try{$('#tokIn').value=''}catch(e){}}
+function showErr(msg){m3Kapat();setSt('error');$('#errMsg').textContent=msg}
 async function load(){
+  if(ORNEK){ornekYukle();return}
   const id=++LID,tok=getTok();
   if(!tok){showAuth();return}
   setSt('loading');
@@ -2186,6 +2296,8 @@ function act(a,d){
     case 'calistirHayir':if(!RUN){runMsg('');runBtn(true)}return;
     case 'fresh':{const n=$('#freshNote');n.hidden=!n.hidden;setExp(!n.hidden);return}
     case 'logout':logout();return;
+    case 'm3ac':m3Ac();return;
+    case 'm3kapat':m3Kapat();return;
     case 'tab':case 'go':if(M)go(d.v);return;
     case 'proje':if(M){S.proje=d.id;try{sessionStorage.setItem('pp_proje',d.id)}catch(e){}go('proje')}return;
     case 'pjfiltre':S.pjF=d.f;render();return;
@@ -2249,7 +2361,7 @@ document.addEventListener('change',e=>{
 window.addEventListener('hashchange',()=>{const v=String(location.hash||'').slice(1);if(M&&v&&v!==S.view&&VIEWS[v])go(v)});
 (function boot(){
   try{const h=String(location.hash||'').slice(1);if(h&&VIEWS[h])S.view=h}catch(e){}
-  if(getTok())load();else showAuth();
+  if(ORNEK||getTok())load();else showAuth();
 })();
 </script>
 </body>
