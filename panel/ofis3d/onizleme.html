@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><link rel="icon" href="./favicon.png"><meta name="viewport" content="width=device-width, initial-scale=1"><title>K4 Ofis Sokağı — bağımsız önizleme</title><style>
+*{box-sizing:border-box}body{margin:0;background:#332c25;color:#f6eee2;font:14px system-ui}header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 10px}header strong{margin-right:auto}button{min-height:44px;border:1px solid #bda58b;border-radius:8px;background:#574438;color:#fff;padding:6px 12px}#sahne{width:100%;height:calc(100dvh - 112px);min-height:280px}#durum{padding:5px 10px;font-size:12px}
+</style></head><body><header><strong>K4 · Örnek veri</strong><button data-mode="day">Gündüz</button><button data-mode="evening">Akşam</button><button data-mode="night">Gece</button><button data-mode="auto">Otomatik</button><button id="degistir">Veriyi güncelle</button><button id="yakin">Figür yakın planı</button></header><main id="sahne"></main><div id="durum" role="status">Örnek veri; canlı panele bağlı değil.</div>
+<script type="module">
+import {goster} from './sokak3d.js';
+const names=['Arrowtile','Miyo','Zarfla','LiD Koçu','Tidy Nook','Yakamoz Athletics Manager','Mozaik Mantık','Randevu Takibi','Spor Programı','Çalışan Takibi','Borç Takip','Araba Yarışı'];
+const sample={apps:names.map((ad,i)=>({id:'demo-'+i,ad,kurulu: i<4?[121,25,9,4][i]:0,crash:i===1?1.4:0,anr:0,yeniSurumGun:i===2?1:10,satis7:i===0?2:0})),hazine:{tutar:0,para:'TRY'},site:{tik7:54},yt:{abone:27}};
+const status=document.querySelector('#durum'),say=x=>status.textContent='Örnek gezinme: '+x;
+try{const api=goster(document.querySelector('#sahne'),sample,{uygulamayaGit:id=>say(id),gelireGit:()=>say('Hazine'),siteyeGit:()=>say('Zamanname'),kanalaGit:()=>say('Fındık’ın Masal Ormanı')});window.__k4=api;document.querySelector('#yakin').onclick=()=>api.gorunum('yakin-sarisin');document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>api.vakit(b.dataset.mode));document.querySelector('#degistir').onclick=()=>api.guncelle({...sample,apps:sample.apps.map((a,i)=>({...a,kurulu:i===0?225:a.kurulu,satis7:i===3?1:0}))});}
+catch(e){status.textContent='3D açılamadı: '+e.message;document.querySelector('#sahne').textContent='WebGL desteği gerekli. Panel entegrasyonunda 2D görünüm kullanılacak.'}
+</script></body></html>
