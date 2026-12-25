@@ -134,3 +134,4 @@
 .w-miyo.ap-sahne .kedi{margin-top:3.6rem}
 @media (min-width:880px){.w-miyo.ap-sahne .ap-yazi{padding:2rem 2.2rem;margin-bottom:3rem}}
 @media (max-width:879px){.w-miyo.ap-sahne .kedi{width:min(74%,320px)}}
+.w-tidy.ap-sahne .ap-name small{color:#FFDCCB}

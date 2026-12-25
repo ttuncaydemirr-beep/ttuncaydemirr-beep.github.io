@@ -1,0 +1,570 @@
+{
+ "tr": {
+  "title": "Tidy Nook: Ev Düzenleme Oyunu",
+  "short": "Kutuları düzenle, evini döşe, rahatla. Süre yok, kaybetmek yok.",
+  "question": "Dağınık bir kutu, her eşyaya bir yer. Biraz sakinleşmeye ne dersin?",
+  "how": "Eşyaları sürükle, yerlerine bırak. Yumurta kutusundan dikiş kutusuna, her parça yerine oturduğunda tatlı bir \"tık\" sesi gelir.",
+  "groups": [
+   {
+    "h": "Yeni evini döşe",
+    "items": [
+     "Her bölüm bir taşınma kutusu açar ve evine yeni bir eşya getirir.",
+     "On üç oda: mutfaktan çatı atölyesine, balkondan bahçeye ve seraya.",
+     "Her eşyanın üç stili var; ilk ikisi ücretsiz, üçüncüsü bonus kutulardan açılır.",
+     "Günlük kutuları topladıkça evine kedi, akvaryum, tavşan ve ötücü kuş gelir."
+    ]
+   },
+   {
+    "h": "Sakin ama hep yeni",
+    "items": [
+     "45 el yapımı bölüm, her biri bir öncekinden azıcık daha zorlu.",
+     "Gizemli kutular: yalnızca gri şekiller görünür, şekle göre eşleştirirsin.",
+     "12 bölümden sonra sonsuz bonus kutular.",
+     "Her gün yeni bir kutu ve üç küçük görev.",
+     "1 Aralık - 15 Ocak arasında yedi kış kutusu ve bahçene bir kardan adam."
+    ]
+   },
+   {
+    "h": "Herkes için rahat",
+    "items": [
+     "Süre sınırı yok, kaybetmek yok.",
+     "Her gün 3 ücretsiz ipucu.",
+     "İnternetsiz de çalışır.",
+     "Benzer eşyaların üzerinde ayırt edici desenler var: renk körü dostu.",
+     "Açık ve koyu tema."
+    ]
+   }
+  ],
+  "rank": {
+   "h": "Tek seferlik satın almalar",
+   "p": "Tüm bölümler ücretsiz. İstersen tek seferlik bir satın alımla bölümler arasındaki reklamları kaldırıp ipuçlarını sınırsız yapabilirsin. Destekçi Paketi buna her eşyanın üçüncü stilini ve bir yavru köpeği ekler.",
+   "note": "Sıcacık Kış Paketi ise 5 kış süsü ve 6 eşya için kış stili getirir; reklamları kaldırmaz, ipucu içermez. Hepsi isteğe bağlıdır."
+  },
+  "ads": {
+   "h": "Reklam deneyimi",
+   "p": [
+    "Reklamlar kısadır ve bölüm sırasında asla çıkmaz. İlk bölümlerden sonra, bir kutuyu bitirdiğinde kısa bir reklam görebilirsin.",
+    "Ödül için reklam izlemek her zaman senin seçimin. Reklamlar yalnızca internet varken görünür."
+   ]
+  },
+  "shots": [
+   {
+    "h": "Her kutuyu parça parça düzenle",
+    "s": "Eşyayı sürükle, yerine bırak"
+   },
+   {
+    "h": "Kutuları aç, evini döşe",
+    "s": "Oda oda dolan bir ev"
+   },
+   {
+    "h": "Gizemli kutular",
+    "s": "Renk yok, şekle göre eşleştir"
+   },
+   {
+    "h": "Her gün yeni kutu",
+    "s": "Üstüne sonsuz bonus kutu"
+   },
+   {
+    "h": "Stilini seç",
+    "s": "Her eşyanın üç görünümü var"
+   }
+  ]
+ },
+ "en": {
+  "title": "Tidy Nook: Organize & Decorate",
+  "short": "Unpack cozy boxes, fill your home and relax. No timers, no way to lose.",
+  "question": "A messy box, a spot for every item. Ready for a calm moment?",
+  "how": "Drag each item and drop it in its spot. From an egg carton to a sewing box, every piece clicks into place with a soft sound.",
+  "groups": [
+   {
+    "h": "Furnish your new home",
+    "items": [
+     "Every level unpacks a moving box and adds something to your home.",
+     "Thirteen rooms, from the kitchen to an attic studio, a balcony, a garden and a greenhouse.",
+     "Every piece comes in three styles; the first two are free, the third unlocks in bonus boxes.",
+     "Collect daily boxes to welcome a cat, a fishbowl, a bunny and a songbird."
+    ]
+   },
+   {
+    "h": "Calm, but always new",
+    "items": [
+     "45 handmade levels, each a gentle step up.",
+     "Mystery boxes: only grey shapes are shown, so you match by shape.",
+     "Endless bonus boxes after 12 levels.",
+     "A new box and three small tasks every day.",
+     "Seven winter boxes from 1 December to 15 January, and a snowman for your garden."
+    ]
+   },
+   {
+    "h": "Comfortable for everyone",
+    "items": [
+     "No timers, no way to lose.",
+     "3 free hints every day.",
+     "Plays offline too.",
+     "Similar items carry their own patterns, so it is colour-blind friendly.",
+     "Light and dark theme."
+    ]
+   }
+  ],
+  "rank": {
+   "h": "One-time purchases",
+   "p": "Every level is free. If you like, a one-time purchase removes the ads between levels and gives you unlimited hints. The Supporter Pack adds a third style for every piece and a puppy.",
+   "note": "The Winter Cozy Pack brings 5 winter decorations and a winter style for 6 pieces; it does not remove ads or include hints. All of it is optional."
+  },
+  "ads": {
+   "h": "Ad experience",
+   "p": [
+    "Ads are short and never appear during a level. After the first levels, you may see a short one when you finish a box.",
+    "Watching an ad for a bonus is always your choice. Ads only show when you are online."
+   ]
+  },
+  "shots": [
+   {
+    "h": "Tidy every box, one piece at a time",
+    "s": "Drag an item, drop it in its spot"
+   },
+   {
+    "h": "Unpack boxes, furnish your home",
+    "s": "A house that fills up room by room"
+   },
+   {
+    "h": "Mystery boxes",
+    "s": "No colours, match by shape"
+   },
+   {
+    "h": "A new box daily",
+    "s": "Plus endless bonus boxes"
+   },
+   {
+    "h": "Pick your style",
+    "s": "Three looks for every piece"
+   }
+  ]
+ },
+ "de": {
+  "title": "Tidy Nook: Aufräumspiel & Deko",
+  "short": "Räum Kartons auf, richte dein Zuhause ein und entspann dich. Ohne Zeitlimit.",
+  "question": "Ein chaotischer Karton, ein Platz für jedes Teil. Lust auf einen ruhigen Moment?",
+  "how": "Zieh jedes Teil an seinen Platz. Vom Eierkarton bis zum Nähkästchen rastet jedes Stück mit einem sanften Klick ein.",
+  "groups": [
+   {
+    "h": "Richte dein Zuhause ein",
+    "items": [
+     "Jedes Level packt einen Umzugskarton aus und bringt etwas Neues in dein Zuhause.",
+     "Dreizehn Zimmer, von der Küche über Dachatelier und Balkon bis zu Garten und Gewächshaus.",
+     "Jedes Möbelstück gibt es in drei Stilen; die ersten beiden sind kostenlos, den dritten bringen Bonusboxen.",
+     "Sammle Tagesboxen, damit Katze, Goldfischglas, Häschen und Singvogel einziehen."
+    ]
+   },
+   {
+    "h": "Ruhig, aber immer neu",
+    "items": [
+     "45 handgemachte Level, jedes ein kleines Stück schwieriger.",
+     "Geheimboxen: Du siehst nur graue Umrisse und ordnest nach der Form zu.",
+     "Endlose Bonusboxen nach 12 Leveln.",
+     "Jeden Tag eine neue Box und drei kleine Aufgaben.",
+     "Vom 1. Dezember bis 15. Januar sieben Winterboxen und ein Schneemann für deinen Garten."
+    ]
+   },
+   {
+    "h": "Angenehm für alle",
+    "items": [
+     "Kein Zeitlimit, kein Verlieren.",
+     "3 kostenlose Tipps pro Tag.",
+     "Spielt auch offline.",
+     "Ähnliche Teile tragen eigene Muster: farbenblind-freundlich.",
+     "Helles und dunkles Design."
+    ]
+   }
+  ],
+  "rank": {
+   "h": "Einmalige Käufe",
+   "p": "Alle Level sind kostenlos. Wenn du möchtest, entfernt ein einmaliger Kauf die Werbung zwischen den Leveln und schaltet unbegrenzte Tipps frei. Das Unterstützer-Paket bringt zusätzlich den dritten Stil für jedes Stück und einen Welpen.",
+   "note": "Das Gemütliche Winter-Paket enthält 5 Winterdekos und einen Winterstil für 6 Möbelstücke; es entfernt keine Werbung und enthält keine Tipps. Alles ist optional."
+  },
+  "ads": {
+   "h": "Werbung",
+   "p": [
+    "Werbung ist kurz und erscheint nie während eines Levels. Nach den ersten Leveln siehst du manchmal eine, wenn du einen Karton beendest.",
+    "Eine Werbung für einen Bonus anzusehen ist immer deine Entscheidung. Werbung erscheint nur mit Internet."
+   ]
+  },
+  "shots": [
+   {
+    "h": "Räum jede Box Stück für Stück auf",
+    "s": "Teil ziehen, an seinen Platz legen"
+   },
+   {
+    "h": "Kartons auspacken, Zuhause einrichten",
+    "s": "Ein Haus, das sich Zimmer für Zimmer füllt"
+   },
+   {
+    "h": "Geheimboxen",
+    "s": "Ohne Farben, nach Umriss sortieren"
+   },
+   {
+    "h": "Täglich neue Box",
+    "s": "Dazu endlose Bonusboxen"
+   },
+   {
+    "h": "Dein Stil",
+    "s": "Drei Looks für jedes Möbelstück"
+   }
+  ]
+ },
+ "ar": {
+  "title": "Tidy Nook: لعبة ترتيب وديكور",
+  "short": "رتّب الصناديق وأثّث بيتك واسترخِ. بلا وقت محدد وبلا خسارة.",
+  "question": "صندوق فوضوي، ومكان لكل غرض. هل أنت مستعد للحظة هدوء؟",
+  "how": "اسحب كل غرض وضعه في مكانه. من علبة البيض إلى صندوق الخياطة، تستقر كل قطعة بصوت نقرة لطيف.",
+  "groups": [
+   {
+    "h": "أثّث بيتك الجديد",
+    "items": [
+     "كل مرحلة تفتح صندوق انتقال وتضيف شيئًا جديدًا إلى بيتك.",
+     "ثلاث عشرة غرفة، من المطبخ إلى مشغل العلّية والشرفة والحديقة والدفيئة.",
+     "لكل قطعة ثلاثة أنماط؛ الأولان مجانيان، والثالث تفتحه من الصناديق الإضافية.",
+     "اجمع صناديق اليوم لتنضم إلى بيتك قطة وحوض سمك وأرنب وطائر مغرّد."
+    ]
+   },
+   {
+    "h": "هادئة ومتجددة دائمًا",
+    "items": [
+     "45 مرحلة مصممة يدويًا، كل واحدة أصعب قليلًا من التي قبلها.",
+     "صناديق غامضة: تظهر الأشكال الرمادية فقط، فتطابق بالشكل.",
+     "صناديق إضافية بلا نهاية بعد 12 مرحلة.",
+     "صندوق جديد وثلاث مهام صغيرة كل يوم.",
+     "سبعة صناديق شتوية من 1 ديسمبر إلى 15 يناير، ورجل ثلج لحديقتك."
+    ]
+   },
+   {
+    "h": "مريحة للجميع",
+    "items": [
+     "بلا وقت محدد وبلا خسارة.",
+     "3 تلميحات مجانية كل يوم.",
+     "تعمل دون إنترنت أيضًا.",
+     "للأغراض المتشابهة نقوش تميّزها: مناسبة لعمى الألوان.",
+     "مظهر فاتح وداكن."
+    ]
+   }
+  ],
+  "rank": {
+   "h": "عمليات شراء لمرة واحدة",
+   "p": "كل المراحل مجانية. إن شئت، تزيل عملية شراء لمرة واحدة الإعلانات بين المراحل وتمنحك تلميحات غير محدودة. وتضيف حزمة الداعم النمط الثالث لكل قطعة وجروًا لبيتك.",
+   "note": "أما حزمة الشتاء الدافئة فتضيف 5 زينات شتوية ونمطًا شتويًا لـ6 قطع؛ وهي لا تزيل الإعلانات ولا تتضمن تلميحات. كل ذلك اختياري."
+  },
+  "ads": {
+   "h": "الإعلانات",
+   "p": [
+    "الإعلانات قصيرة ولا تظهر أبدًا أثناء المرحلة. بعد المراحل الأولى قد ترى إعلانًا قصيرًا عند إنهاء صندوق.",
+    "مشاهدة إعلان مقابل مكافأة اختيارك دائمًا. تظهر الإعلانات فقط عند الاتصال بالإنترنت."
+   ]
+  },
+  "shots": [
+   {
+    "h": "رتّب كل صندوق قطعة قطعة",
+    "s": "اسحب الغرض وضعه في مكانه"
+   },
+   {
+    "h": "افتح الصناديق وأثّث بيتك",
+    "s": "بيت يمتلئ غرفة بعد غرفة"
+   },
+   {
+    "h": "صناديق غامضة",
+    "s": "بلا ألوان، طابق حسب الشكل"
+   },
+   {
+    "h": "صندوق جديد كل يوم",
+    "s": "وصناديق إضافية بلا نهاية"
+   },
+   {
+    "h": "اختر نمطك",
+    "s": "ثلاثة أشكال لكل قطعة"
+   }
+  ]
+ },
+ "es": {
+  "title": "Tidy Nook: Ordena y decora",
+  "short": "Ordena cajas, amuebla tu casa y relájate. Sin límite de tiempo, sin perder.",
+  "question": "Una caja desordenada y un lugar para cada cosa. ¿Te apetece un momento de calma?",
+  "how": "Arrastra cada objeto y suéltalo en su sitio. De la huevera al costurero, cada pieza encaja con un suave clic.",
+  "groups": [
+   {
+    "h": "Amuebla tu nueva casa",
+    "items": [
+     "Cada nivel abre una caja de mudanza y añade algo a tu casa.",
+     "Trece espacios: de la cocina al estudio del ático, el balcón, el jardín y el invernadero.",
+     "Cada mueble tiene tres estilos; los dos primeros son gratis y el tercero se consigue en las cajas extra.",
+     "Reúne cajas diarias para que lleguen un gato, una pecera, un conejito y un pájaro cantor."
+    ]
+   },
+   {
+    "h": "Tranquilo, pero siempre nuevo",
+    "items": [
+     "45 niveles hechos a mano, cada uno un poquito más difícil.",
+     "Cajas misteriosas: solo se ven siluetas grises y emparejas por la forma.",
+     "Cajas extra infinitas después de 12 niveles.",
+     "Una caja nueva y tres pequeñas tareas cada día.",
+     "Siete cajas de invierno del 1 de diciembre al 15 de enero y un muñeco de nieve para tu jardín."
+    ]
+   },
+   {
+    "h": "Cómodo para todos",
+    "items": [
+     "Sin límite de tiempo y sin perder.",
+     "3 pistas gratis al día.",
+     "También funciona sin conexión.",
+     "Los objetos parecidos llevan dibujos propios: apto para personas daltónicas.",
+     "Tema claro y oscuro."
+    ]
+   }
+  ],
+  "rank": {
+   "h": "Compras únicas",
+   "p": "Todos los niveles son gratis. Si quieres, una compra única quita los anuncios entre niveles y te da pistas ilimitadas. El Paquete de apoyo añade el tercer estilo de cada mueble y un cachorro.",
+   "note": "El Paquete de invierno trae 5 adornos y un estilo invernal para 6 muebles; no quita los anuncios ni incluye pistas. Todo es opcional."
+  },
+  "ads": {
+   "h": "Anuncios",
+   "p": [
+    "Los anuncios son breves y nunca aparecen durante un nivel. Después de los primeros niveles, puedes ver uno corto al terminar una caja.",
+    "Ver un anuncio a cambio de un premio siempre es decisión tuya. Los anuncios solo aparecen con conexión a internet."
+   ]
+  },
+  "shots": [
+   {
+    "h": "Ordena cada caja, pieza a pieza",
+    "s": "Arrastra un objeto y suéltalo en su sitio"
+   },
+   {
+    "h": "Abre cajas y amuebla tu casa",
+    "s": "Una casa que se llena habitación a habitación"
+   },
+   {
+    "h": "Cajas misteriosas",
+    "s": "Sin colores, empareja por la forma"
+   },
+   {
+    "h": "Una caja nueva cada día",
+    "s": "Y cajas extra infinitas"
+   },
+   {
+    "h": "Elige tu estilo",
+    "s": "Tres aspectos para cada mueble"
+   }
+  ]
+ },
+ "pt": {
+  "title": "Tidy Nook: Organize e decore",
+  "short": "Organize caixas, mobilie sua casa e relaxe. Sem limite de tempo, sem perder.",
+  "question": "Uma caixa bagunçada e um lugar para cada coisa. Que tal um momento de calma?",
+  "how": "Arraste cada item e solte no lugar certo. Da caixa de ovos à caixa de costura, cada peça se encaixa com um clique suave.",
+  "groups": [
+   {
+    "h": "Mobilie sua nova casa",
+    "items": [
+     "Cada fase abre uma caixa de mudança e traz algo novo para a sua casa.",
+     "Treze ambientes: da cozinha ao ateliê no sótão, à varanda, ao jardim e à estufa.",
+     "Cada móvel tem três estilos; os dois primeiros são grátis e o terceiro vem nas caixas bônus.",
+     "Junte caixas diárias para receber um gato, um aquário, um coelhinho e um passarinho."
+    ]
+   },
+   {
+    "h": "Calmo, mas sempre novo",
+    "items": [
+     "45 fases feitas à mão, cada uma um pouquinho mais difícil.",
+     "Caixas misteriosas: só aparecem silhuetas cinza e você combina pela forma.",
+     "Caixas bônus infinitas depois de 12 fases.",
+     "Uma caixa nova e três pequenas tarefas por dia.",
+     "Sete caixas de inverno de 1º de dezembro a 15 de janeiro e um boneco de neve para o jardim."
+    ]
+   },
+   {
+    "h": "Confortável para todos",
+    "items": [
+     "Sem limite de tempo e sem perder.",
+     "3 dicas grátis por dia.",
+     "Também funciona offline.",
+     "Itens parecidos têm estampas próprias: amigável para daltônicos.",
+     "Tema claro e escuro."
+    ]
+   }
+  ],
+  "rank": {
+   "h": "Compras únicas",
+   "p": "Todas as fases são grátis. Se quiser, uma compra única remove os anúncios entre as fases e libera dicas ilimitadas. O Pacote de Apoiador acrescenta o terceiro estilo de cada móvel e um cachorrinho.",
+   "note": "O Pacote de Inverno traz 5 enfeites e um estilo de inverno para 6 móveis; ele não remove anúncios nem inclui dicas. Tudo é opcional."
+  },
+  "ads": {
+   "h": "Anúncios",
+   "p": [
+    "Os anúncios são curtos e nunca aparecem durante uma fase. Depois das primeiras fases, você pode ver um anúncio curto ao terminar uma caixa.",
+    "Assistir a um anúncio em troca de um bônus é sempre escolha sua. Os anúncios só aparecem com internet."
+   ]
+  },
+  "shots": [
+   {
+    "h": "Organize cada caixa, peça por peça",
+    "s": "Arraste um item e solte no lugar"
+   },
+   {
+    "h": "Abra caixas e mobilie sua casa",
+    "s": "Uma casa que se enche cômodo a cômodo"
+   },
+   {
+    "h": "Caixas misteriosas",
+    "s": "Sem cores, combine pela forma"
+   },
+   {
+    "h": "Uma caixa nova por dia",
+    "s": "E caixas bônus infinitas"
+   },
+   {
+    "h": "Escolha seu estilo",
+    "s": "Três visuais para cada móvel"
+   }
+  ]
+ },
+ "ru": {
+  "title": "Tidy Nook: Порядок и уют",
+  "short": "Разбирай коробки, обставляй дом и отдыхай. Без таймера и проигрышей.",
+  "question": "Коробка с беспорядком и место для каждой вещи. Хочешь немного покоя?",
+  "how": "Перетаскивай предметы на свои места. От коробки для яиц до швейной шкатулки каждая вещь встаёт на место с мягким щелчком.",
+  "groups": [
+   {
+    "h": "Обставь новый дом",
+    "items": [
+     "Каждый уровень открывает коробку для переезда и приносит в дом что-то новое.",
+     "Тринадцать помещений: от кухни до мастерской на чердаке, балкона, сада и теплицы.",
+     "У каждой вещи три стиля: первые два бесплатны, третий открывается в бонусных коробках.",
+     "Собирай ежедневные коробки, и в доме поселятся кот, аквариум, кролик и певчая птичка."
+    ]
+   },
+   {
+    "h": "Спокойно, но всегда по-новому",
+    "items": [
+     "45 уровней ручной работы, каждый чуть сложнее предыдущего.",
+     "Загадочные коробки: видны только серые силуэты, подбирай по форме.",
+     "Бесконечные бонусные коробки после 12 уровней.",
+     "Каждый день новая коробка и три маленьких задания.",
+     "С 1 декабря по 15 января семь зимних коробок и снеговик для твоего сада."
+    ]
+   },
+   {
+    "h": "Удобно каждому",
+    "items": [
+     "Без таймера и без проигрышей.",
+     "3 бесплатные подсказки в день.",
+     "Работает и без интернета.",
+     "У похожих предметов свои узоры: удобно при дальтонизме.",
+     "Светлая и тёмная тема."
+    ]
+   }
+  ],
+  "rank": {
+   "h": "Разовые покупки",
+   "p": "Все уровни бесплатны. При желании разовая покупка убирает рекламу между уровнями и даёт неограниченные подсказки. Набор поддержки добавляет третий стиль для каждой вещи и щенка.",
+   "note": "Зимний набор приносит 5 украшений и зимний стиль для 6 вещей; рекламу он не убирает и подсказок не содержит. Всё это по желанию."
+  },
+  "ads": {
+   "h": "Реклама",
+   "p": [
+    "Реклама короткая и никогда не появляется во время уровня. После первых уровней ты можешь увидеть короткий ролик, когда закончишь коробку.",
+    "Смотреть рекламу ради бонуса или нет, всегда решаешь ты. Реклама показывается только при подключении к интернету."
+   ]
+  },
+  "shots": [
+   {
+    "h": "Разбирай коробки по одной вещи",
+    "s": "Перетащи предмет на его место"
+   },
+   {
+    "h": "Открывай коробки, обставляй дом",
+    "s": "Дом заполняется комната за комнатой"
+   },
+   {
+    "h": "Загадочные коробки",
+    "s": "Без цветов, подбирай по форме"
+   },
+   {
+    "h": "Каждый день новая коробка",
+    "s": "И бесконечные бонусные"
+   },
+   {
+    "h": "Выбери стиль",
+    "s": "Три варианта для каждой вещи"
+   }
+  ]
+ },
+ "id": {
+  "title": "Tidy Nook: Rapikan & Hias Rumah",
+  "short": "Rapikan kotak, isi rumahmu, dan bersantai. Tanpa batas waktu, tanpa kalah.",
+  "question": "Satu kotak berantakan, satu tempat untuk setiap barang. Siap untuk momen yang tenang?",
+  "how": "Seret setiap barang dan letakkan di tempatnya. Dari kotak telur hingga kotak jahit, setiap benda masuk dengan bunyi klik yang lembut.",
+  "groups": [
+   {
+    "h": "Isi rumah barumu",
+    "items": [
+     "Setiap level membuka kotak pindahan dan menambah sesuatu ke rumahmu.",
+     "Tiga belas ruang, dari dapur hingga studio loteng, balkon, taman, dan rumah kaca.",
+     "Setiap perabot punya tiga gaya; dua yang pertama gratis, yang ketiga terbuka dari kotak bonus.",
+     "Kumpulkan kotak harian agar kucing, akuarium, kelinci, dan burung penyanyi datang ke rumahmu."
+    ]
+   },
+   {
+    "h": "Tenang, tetapi selalu baru",
+    "items": [
+     "45 level buatan tangan, masing-masing sedikit lebih sulit.",
+     "Kotak misteri: hanya bentuk abu-abu yang terlihat, cocokkan menurut bentuknya.",
+     "Kotak bonus tanpa akhir setelah 12 level.",
+     "Satu kotak baru dan tiga tugas kecil setiap hari.",
+     "Tujuh kotak musim dingin dari 1 Desember hingga 15 Januari dan manusia salju untuk tamanmu."
+    ]
+   },
+   {
+    "h": "Nyaman untuk semua",
+    "items": [
+     "Tanpa batas waktu, tanpa kalah.",
+     "3 petunjuk gratis setiap hari.",
+     "Bisa dimainkan offline.",
+     "Barang yang mirip punya pola sendiri: ramah buta warna.",
+     "Tema terang dan gelap."
+    ]
+   }
+  ],
+  "rank": {
+   "h": "Pembelian satu kali",
+   "p": "Semua level gratis. Jika mau, satu kali pembelian menghapus iklan di antara level dan memberi petunjuk tanpa batas. Paket Pendukung menambahkan gaya ketiga untuk setiap perabot dan seekor anak anjing.",
+   "note": "Paket Musim Dingin berisi 5 hiasan dan gaya musim dingin untuk 6 perabot; paket ini tidak menghapus iklan dan tidak berisi petunjuk. Semuanya opsional."
+  },
+  "ads": {
+   "h": "Iklan",
+   "p": [
+    "Iklannya singkat dan tidak pernah muncul di tengah level. Setelah beberapa level pertama, kamu mungkin melihat iklan singkat saat menyelesaikan kotak.",
+    "Menonton iklan untuk bonus selalu menjadi pilihanmu. Iklan hanya muncul saat ada internet."
+   ]
+  },
+  "shots": [
+   {
+    "h": "Rapikan setiap kotak satu per satu",
+    "s": "Seret barang, letakkan di tempatnya"
+   },
+   {
+    "h": "Buka kotak, isi rumahmu",
+    "s": "Rumah yang terisi ruang demi ruang"
+   },
+   {
+    "h": "Kotak misteri",
+    "s": "Tanpa warna, cocokkan bentuknya"
+   },
+   {
+    "h": "Kotak baru setiap hari",
+    "s": "Ditambah kotak bonus tanpa akhir"
+   },
+   {
+    "h": "Pilih gayamu",
+    "s": "Tiga tampilan untuk setiap perabot"
+   }
+  ]
+ }
+}
