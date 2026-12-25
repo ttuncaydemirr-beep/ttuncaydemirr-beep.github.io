@@ -125,3 +125,15 @@ insan.guncelle(dt, kamera);
   seçer; aynı kişinin birden çok kombini yüklüyse sahnede en az kullanılanı verir. `k.kisi` kişi adını ('selin') verir.
 - `HAREKETLER` artık `poz` (vitrin duruşu) içerir: `k.hareketAyarla('poz')`.
 - `oturmaBilgisi(ad?)`: ad verilmezse yüklü ilk kadın modelinin ölçüsü.
+
+## Küçültülmüş paket ve kalabalık modelleri (26 Aralık 2026)
+
+- Paket ~110 MB → ~26 MB. GLB'ler meshopt ile sıkıştırıldı (`EXT_meshopt_compression`); `insan3d.js` çözücüyü kendisi bağlar.
+  Başka bir yükleyici kullanacaksanız `GLTFLoader.setMeshoptDecoder(MeshoptDecoder)` gerekir (`vendor/jsm/libs/meshopt_decoder.module.js`, MIT).
+- Pakette **yakın plan** için 10 kadın (`YAKIN`) + CEO var. Öteki kombinlerin özgün dosyaları `sohbet/ofis-3d-insan` dalında (85e4b51) durur.
+  `yukle()` ad verilmezse `YAKIN` + CEO'yu indirir. `nadia` ana kombini kaldırıldı (kolları eksikti); yerine `nadia-k2`.
+- **Kalabalık** için `<ad>-uzak` (24 görünüm, `UZAK`): tek örgü, tek malzeme, ~6 bin üçgen, ~200 kB; klipler `bekleme`, `yurume`, `oturup_yazma`.
+  Parmak ve yüz kemikleri yoktur (40 kemik). `olustur({ ad: 'mei-k2-uzak', temasli: false })`. Ayrı üst sınır: `azamiUzak` (varsayılan 60).
+- Bir kişinin bütün parçaları artık tek iskeleti paylaşır (parça başına ayrı kemik hesabı yok).
+- Yürüyenler yalnız **aynı gruptaki** (aynı ebeveyn) ve aynı kattaki kişilerden kaçınır.
+- Üretim betikleri: gizli veri deposu `play-paneli-veri/scripts/ofis3d/` (`sikistir.mjs`, `uzak.mjs`).

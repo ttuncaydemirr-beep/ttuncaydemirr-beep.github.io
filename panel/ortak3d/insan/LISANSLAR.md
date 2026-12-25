@@ -10,6 +10,7 @@ Mixamo, Ready Player Me, mağaza varlığı, NC/editorial ya da lisansı belirsi
 | MPFB 2 (MakeHuman Blender eklentisi) | https://github.com/makehumancommunity/mpfb2 | Kod: GPL-3.0-or-later | Yalnız üretim makinesinde çalışır; çıktı dosyalarına kod girmez. |
 | Blender 5.1.2 Python modülü (`bpy`) | PyPI `bpy` | GPL | Yalnız üretim/render aracı. |
 | numpy, scipy, Pillow | PyPI | BSD / HPND | Yalnız üretim aracı (doku üretimi). |
+| meshoptimizer çözücü (`vendor/jsm/libs/meshopt_decoder.module.js`) | three.js r160 paketi | MIT | Panelde GLB açmak için. |
 | Üretim betikleri `/home/claude/insan-uretim/v2/*.py` | Demir Games Studio | Stüdyonun kendi kodu | Panele kopyalanmaz. |
 
 ## 2. Gövde, yüz şekilleri, iskelet (CC0)

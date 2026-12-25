@@ -117,7 +117,7 @@ function goster(kap, veri, ortak) {
   function fovAyarla() {
     if (!W) return; const Y = W.YER, asp = olcuW / olcuH, D = _a.set(...Y.poz).distanceTo(_b.set(...Y.bak));
     const hw = dikey ? Y.genislik / 2 : (asp > 2.5 ? 11.5 : 14.7), hh = dikey ? 0 : 6.6;
-    cam.aspect = asp; cam.fov = T.MathUtils.radToDeg(2 * Math.atan(Math.max(hw / (D * asp), hh / D))); cam.updateProjectionMatrix(); K.fovAna = cam.fov;
+    cam.aspect = asp; cam.fov = T.MathUtils.radToDeg(2 * Math.max(Math.atan(Math.max(hw / (D * asp), hh / D)), dikey ? Y.yariAci : 0)); cam.updateProjectionMatrix(); K.fovAna = cam.fov;
   }
   function odakla(h) {
     const b = h.userData.bilgi; h.updateWorldMatrix(true, false);
@@ -240,6 +240,7 @@ function goster(kap, veri, ortak) {
     if (ort > .042 && kalite === 'yuksek') { kalite = 'orta'; yukseltmeDenendi = true; sonIslemKur(); olcule(); kur(); }
     else if (ort > .048 && dpr > 1.5) { dpr = 1.5; olcule(); }
     else if (ort > .055 && dpr > 1) { dpr = Math.max(1, dpr - .25); olcule(); }
+    else if (ort > .055 && INS && INS.ins && INS.ins.azamiUzak > 24) INS.ins.azamiUzak = 24; // çok yavaş cihaz: kalabalığı azalt
     else if (ort < .021 && kalite === 'orta' && !yukseltmeDenendi) { yukseltmeDenendi = true; kalite = 'yuksek'; sonIslemKur(); olcule(); kur(); }
   }
   function animasyon(dt) {

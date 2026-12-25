@@ -10,17 +10,23 @@
 import * as OZ_THREE from './vendor/three.module.min.js';
 import { GLTFLoader } from './vendor/jsm/loaders/GLTFLoader.js';
 import * as SkeletonUtils from './vendor/jsm/utils/SkeletonUtils.js';
+import { MeshoptDecoder } from './vendor/jsm/libs/meshopt_decoder.module.js';
 
 export const KADINLAR = ['selin', 'aylin', 'zara', 'mei', 'elif', 'leyla', 'nadia', 'ece', 'hana', 'sofia'];
 export const HAREKETLER = ['poz', 'yurume', 'bekleme', 'telefon', 'kahve', 'oturup_yazma'];
 // v2 kombinleri: '<ad>-k2' / '<ad>-k3' (aynı iskelet ve klipler). Yüklenen her kombin ayrı model gibi kullanılabilir.
 export const KOMBINLER = {
   selin: ['selin', 'selin-k2', 'selin-k3'], aylin: ['aylin', 'aylin-k2', 'aylin-k3'], zara: ['zara', 'zara-k2', 'zara-k3'],
-  mei: ['mei', 'mei-k2', 'mei-k3'], elif: ['elif', 'elif-k2', 'elif-k3'], leyla: ['leyla', 'leyla-k2'], nadia: ['nadia', 'nadia-k2'],
+  mei: ['mei', 'mei-k2', 'mei-k3'], elif: ['elif', 'elif-k2', 'elif-k3'], leyla: ['leyla', 'leyla-k2'], nadia: ['nadia-k2'], // 'nadia' ana kombini kullanımdan kalktı: kolları eksik
   ece: ['ece', 'ece-k2'], hana: ['hana', 'hana-k2'], sofia: ['sofia', 'sofia-k2'], ceo: ['ceo'],
 };
-/** Model adından kişi adı: 'selin-k2' -> 'selin' */
-export const kisiAdi = (ad) => String(ad).replace(/-k\d+$/, '');
+// Pakette bulunan yakın plan modelleri (tam + '-15k'). Diğer kombinlerin yakın plan dosyaları sohbet/ofis-3d-insan dalında durur.
+export const YAKIN = ['selin-k2', 'aylin', 'zara-k3', 'mei', 'elif-k3', 'leyla-k2', 'nadia-k2', 'ece-k2', 'hana', 'sofia-k2'];
+// Uzaktan görünen kalabalık modelleri: her kombinin '<ad>-uzak' sürümü (tek çizim, ~6 bin üçgen, ~200 kB; bekleme/yurume/oturup_yazma)
+export const UZAK = KADINLAR.flatMap((k) => KOMBINLER[k]).map((a) => `${a}-uzak`);
+export const uzakMi = (ad) => /-uzak$/.test(ad);
+/** Model adından kişi adı: 'selin-k2' -> 'selin', 'selin-k2-uzak' -> 'selin' */
+export const kisiAdi = (ad) => String(ad).replace(/-uzak$/, '').replace(/-k\d+$/, '');
 
 const VARIS_HAREKETLERI = ['bekleme', 'telefon', 'kahve', 'bekleme'];
 
@@ -49,6 +55,7 @@ export async function insanKur(THREE, ayar = {}) {
   const kok = (ayar.kok || 'panel/ortak3d/insan/').replace(/\/?$/, '/');
   const kalite = ayar.kalite === 'yuksek' ? 'yuksek' : 'orta';
   let azami = ayar.azami ?? (kalite === 'yuksek' ? 30 : 14);
+  let azamiUzak = ayar.azamiUzak ?? 60; // '-uzak' modeller ayrı sayılır
   const gölgeDüşür = ayar.golge ?? (kalite === 'yuksek');
   const temasGolgesi = ayar.temasGolgesi ?? true;
   // telefonda GPU belleği için: yüz/ten dokusu hariç dokular bu boyuta indirilir (0 = dokunma)
@@ -65,7 +72,7 @@ export async function insanKur(THREE, ayar = {}) {
 
   const modeller = new Map(); // ad -> { sahne, klipler: Map, yuruHiz, oturma }
   const karakterler = [];
-  const yukleyici = new GLTFLoader();
+  const yukleyici = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   let kimlikSayac = 0;
 
   // ---- temas gölgesi (paylaşılan doku + geometri + malzeme)
@@ -142,7 +149,7 @@ export async function insanKur(THREE, ayar = {}) {
       // ten: biraz daha yumuşak yansıma (plastik görünmesin)
       if (/Human\.body/.test(m.name)) { m.roughness = Math.max(m.roughness, 0.55); }
       if (m.alphaMode === 'MASK' || m.alphaTest > 0) { m.alphaToCoverage = true; }
-      if (dokuSiniri > 0 && !/Human\.body|goz_/.test(m.name)) {
+      if (dokuSiniri > 0 && !/Human\.body|ten_yuz|goz_|uzak_/.test(m.name)) {
         ['map', 'normalMap', 'roughnessMap', 'metalnessMap'].forEach((k) => m[k] && dokuKucult(m[k], dokuSiniri));
       }
       if (malzemeAyar) malzemeAyar(m, ad);
@@ -195,9 +202,9 @@ export async function insanKur(THREE, ayar = {}) {
     } catch (e) { console.warn('[insan3d] ölçüm yapılamadı', kayit.ad, e); }
   }
 
-  function dosyaAdi(ad) { return kok + (kalite === 'yuksek' ? `${ad}.glb` : `${ad}-15k.glb`); }
+  function dosyaAdi(ad) { return kok + (uzakMi(ad) ? `${ad}.glb` : kalite === 'yuksek' ? `${ad}.glb` : `${ad}-15k.glb`); }
 
-  async function yukle(adlar = [...KADINLAR, 'ceo'], { esZamanli = 2, ilerleme = null } = {}) {
+  async function yukle(adlar = [...YAKIN, 'ceo'], { esZamanli = 2, ilerleme = null } = {}) {
     const bekleyen = adlar.filter((a) => !modeller.has(a));
     let biten = 0;
     const hatalar = [];
@@ -218,7 +225,7 @@ export async function insanKur(THREE, ayar = {}) {
   }
 
   // ------------------------------------------------------------ Karakter
-  function olustur({ ad, kombin, rol = 'calisan', hareket = 'bekleme', konum, yon = 0, olcek = 1 } = {}) {
+  function olustur({ ad, kombin, rol = 'calisan', hareket = 'bekleme', konum, yon = 0, olcek = 1, temasli = true } = {}) {
     if (!ad) ad = rol === 'ceo' ? 'ceo' : sıradakiKadin(konum);
     // 'selin' + kombin 2 -> 'selin-k2'; kişi adı verilip ana kombin yüklenmemişse yüklü ilk kombin
     if (kombin && kombin > 1) ad = `${kisiAdi(ad)}-k${kombin}`;
@@ -229,10 +236,17 @@ export async function insanKur(THREE, ayar = {}) {
     const nesne = new THREE.Group();
     nesne.name = `insan_${ad}_${kimlikSayac}`;
     const govde = SkeletonUtils.clone(kayit.sahne);
+    // aynı deriye bağlı parçalar tek iskeleti paylaşsın (parça başına ayrı kemik dokusu ve hesabı olmasın)
+    const iskeletler = new Map();
+    govde.traverse((o) => {
+      if (!o.isSkinnedMesh) return;
+      const v = iskeletler.get(o.skeleton.boneInverses);
+      if (v) o.skeleton = v; else iskeletler.set(o.skeleton.boneInverses, o.skeleton);
+    });
     govde.scale.setScalar(olcek);
     nesne.add(govde);
     let temas = null;
-    if (temasMat) {
+    if (temasMat && temasli) {
       temas = new THREE.Mesh(temasGeo, temasMat);
       temas.scale.set(0.75 * olcek, 1, 0.75 * olcek);
       temas.position.y = 0.004;
@@ -257,7 +271,7 @@ export async function insanKur(THREE, ayar = {}) {
 
     const k = {
       kimlik: kimlikSayac++,
-      ad, kisi: kisiAdi(ad), rol, nesne, mixer,
+      ad, kisi: kisiAdi(ad), uzak: uzakMi(ad), rol, nesne, mixer,
       oncelik: rnd(),
       hareket: null,
       aktif: null,
@@ -275,7 +289,7 @@ export async function insanKur(THREE, ayar = {}) {
         return this;
       },
       _oynat(adi, gecisSn) {
-        const yeni = eylem(adi);
+        const yeni = eylem(adi) || eylem('bekleme');
         if (!yeni || yeni === this.aktif) return;
         yeni.reset();
         yeni.time = rnd() * yeni.getClip().duration; // faz kayması
@@ -313,6 +327,7 @@ export async function insanKur(THREE, ayar = {}) {
       yokEt() {
         mixer.stopAllAction();
         mixer.uncacheRoot(govde);
+        iskeletler.forEach((s) => s.dispose());
         nesne.parent && nesne.parent.remove(nesne);
         const i = karakterler.indexOf(this);
         if (i >= 0) karakterler.splice(i, 1);
@@ -329,6 +344,8 @@ export async function insanKur(THREE, ayar = {}) {
   const BAKIS = 1.3;         // önünü kontrol ettiği mesafe (m)
   const DONUS_HIZI = 3.2;    // rad/sn
 
+  // konumlar yerel: yalnız aynı gruptaki ve aynı kattaki kişiler birbirine engel sayılır
+  const ayniYer = (a, b) => a.nesne.parent === b.nesne.parent && Math.abs(a.nesne.position.y - b.nesne.position.y) < 1;
   function rotaAdimi(k, dt) {
     const p = k.nesne.position;
     const hedef = k.rota[k.rotaIdx];
@@ -353,7 +370,7 @@ export async function insanKur(THREE, ayar = {}) {
     _ileri.set(Math.sin(k.nesne.rotation.y), 0, Math.cos(k.nesne.rotation.y));
     let engel = null, engelOnde = Infinity, yanaKac = 0;
     for (const o of karakterler) {
-      if (o === k || !o.nesne.parent) continue;
+      if (o === k || !o.nesne.parent || !ayniYer(o, k)) continue;
       _v.set(o.nesne.position.x - p.x, 0, o.nesne.position.z - p.z);
       const d2 = _v.lengthSq();
       if (d2 > BAKIS * BAKIS) continue;
@@ -421,6 +438,7 @@ export async function insanKur(THREE, ayar = {}) {
       for (let j = 0; j < n; j++) {
         if (i === j) continue;
         const b = karakterler[j];
+        if (!ayniYer(a, b)) continue;
         const dx = a.nesne.position.x - b.nesne.position.x, dz = a.nesne.position.z - b.nesne.position.z;
         const d2 = dx * dx + dz * dz, min = YARICAP * 2 * 0.85;
         if (d2 < min * min && d2 > 1e-8) {
@@ -463,7 +481,7 @@ export async function insanKur(THREE, ayar = {}) {
         k._icinde = frustum.intersectsSphere(_kure);
       }
       liste = karakterler.filter((k) => k._icinde).sort((a, b) => a._kamUzak - b._kamUzak);
-      const izinli = new Set(liste.slice(0, azami));
+      const izinli = new Set([...liste.filter((k) => !k.uzak).slice(0, azami), ...liste.filter((k) => k.uzak).slice(0, azamiUzak)]);
       for (const k of karakterler) k.gorunur = izinli.has(k);
     }
     istatistik.toplam = karakterler.length; istatistik.gorunur = 0; istatistik.guncellenen = 0;
@@ -474,7 +492,7 @@ export async function insanKur(THREE, ayar = {}) {
       k.birikim += dt;
       // uzaktakiler seyrek güncellenir
       const u = k._kamUzak ?? 0;
-      const aralik = u < 9 ? 1 : u < 16 ? 2 : u < 26 ? 3 : 5;
+      const aralik = u < 9 ? 1 : u < 16 ? 2 : k.uzak && !k.rota ? 6 : u < 26 ? 3 : 5;
       if (k.ilkPoz || (kareNo + k.kare) % aralik === 0) {
         k.mixer.update(k.birikim);
         k.birikim = 0; k.ilkPoz = false;
@@ -506,6 +524,8 @@ export async function insanKur(THREE, ayar = {}) {
     get istatistik() { return { ...istatistik }; },
     set azami(n) { azami = n; },
     get azami() { return azami; },
+    set azamiUzak(n) { azamiUzak = n; },
+    get azamiUzak() { return azamiUzak; },
     /** Oturma ölçüsü: sandalye/masa yerleştirmek için (model köküne göre metre). */
     oturmaBilgisi(ad) {
       if (ad && modeller.get(ad)?.oturma) return modeller.get(ad).oturma;

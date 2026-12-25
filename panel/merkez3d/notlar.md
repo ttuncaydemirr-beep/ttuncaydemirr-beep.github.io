@@ -53,3 +53,9 @@ Görüntüler yazılımsal WebGL ile, cihaz piksel oranı 1'de alındı; gerçek
 - Sekreterya ve amfide oturup yazan, ön planda ayakta telefon/kahve/bekleme, salonda 2 yürüyen; CEO kendi odasında.
 - three tek kopya: tüm importlar panel/ortak3d/vendor/three.module.min.js. Telefon/orta: -15k modeller, azami çizim 9.
 - Satış kuryesi ve oda içi ek figürler şimdilik boş (modeli yok/yürüme hızı kayma yapar).
+
+## Dolu salon ve küçük dosya (26 Aralık 2026, gece)
+- Bütün masa, oda ve koridor yerlerinde çalışan var: telefon dikeyde 63, telefon yatayda 72, masaüstünde 87 kişi. Öne çıkan yerlerde yakın plan modeli, gerisinde `-uzak` modeli.
+- Dikey telefonda kamera yükseltildi (12,5 m), amfi sıraları yaklaştırıldı; salonun üç sırası da oda şeridinin üstünde görünür. Oda katı sayısı artınca kadraj kendini ayarlar.
+- Çok yavaş cihazda kalabalık 24 kişiye iner. İnen model boyutu: telefon ~6,7 MB (önce ~13), masaüstü ~19 MB (önce ~29).
+- `kart.jpg` gerçek sahneden (örnek rakam görünmeyen açı). Gerçek telefonda hız ölçülmedi.

@@ -163,12 +163,12 @@ export function dunyaKur(ctx) {
   for (const x of [-4.2, 4.2]) { B(salon, x, CH - .75, 5, .5, .09, 24, MZ.renk(0x2a2627, .5, .6), false); B(salon, x + .12, CH - .68, 5, .06, .06, 24, MZ.renk(0x7a1f33, .6), false); B(salon, x - .1, CH - .68, 5, .05, .05, 24, MZ.renk(0x1c1819, .6), false); }
   const huzT = (() => { const c = tuval(64, 256), x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, '#fff'); g.addColorStop(.35, '#777'); g.addColorStop(1, '#000'); x.fillStyle = g; x.fillRect(0, 0, 64, 256); for (let i = 0; i < 26; i++) { x.fillStyle = 'rgba(0,0,0,' + (.1 + (i * 37 % 10) / 28) + ')'; x.fillRect((i * 23) % 64, 0, 1 + (i % 3), 256); } return tex(c); })();
   const huzmeMat = MZ.ekle(new T.MeshBasicMaterial({ map: huzT, color: 0xffd9b0, transparent: true, opacity: .06, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide, fog: false })); ISIK.huzme = huzmeMat;
-  const spotY = dikey ? 9.4 : CH - .95;
+  const spotY = dikey ? 9.4 : CH - .95, lambaVar = !dikey; // dikeyde lambalar ekranı ve odaları kapatıyordu: yalnız huzme
   for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
-    const x = -5.4 + i * 3.6, z = -2 + j * 3.6; C(salon, x, spotY, z, .13, .2, mSiyahP, false); C(salon, x, spotY - .1, z, .1, .03, mLamba, false); if (!dikey) C(salon, x, spotY + .45, z, .012, .7, mMetalK, false);
+    const x = -5.4 + i * 3.6, z = -2 + j * 3.6; if (lambaVar) { C(salon, x, spotY, z, .13, .2, mSiyahP, false); C(salon, x, spotY - .1, z, .1, .03, mLamba, false); C(salon, x, spotY + .45, z, .012, .7, mMetalK, false); }
     if ((i + j) % 2 === 0) { const h = M(G.cone, huzmeMat, salon, x, spotY - .1 - (spotY - .1) / 2, z, 1.25, spotY - .1, 1.25, false); h.userData.dyn = 1; h.receiveShadow = false; DYN.huzme.push(h); DYN.aoGizle.push(h); }
   }
-  for (const z of [1.5, 5.5]) for (const x of [-2.6, 2.6]) { B(salon, x, spotY - .5, z, 3.2, .05, .09, mSiyahP, false); B(salon, x, spotY - .535, z, 3.1, .02, .06, mLamba, false); for (const k of [-1, 1]) C(salon, x + k * 1.4, spotY - .1, z, .006, .8, mMetalK, false); }
+  if (lambaVar) for (const z of [1.5, 5.5]) for (const x of [-2.6, 2.6]) { B(salon, x, spotY - .5, z, 3.2, .05, .09, mSiyahP, false); B(salon, x, spotY - .535, z, 3.1, .02, .06, mLamba, false); for (const k of [-1, 1]) C(salon, x + k * 1.4, spotY - .1, z, .006, .8, mMetalK, false); }
   // kolonlar
   if (!dikey) for (const s of [-1, 1]) { C(salon, s * 7.72, CH / 2, -6.15, .2, CH, mMetal); }
   // toz zerreleri (ışık huzmelerinde)
@@ -204,7 +204,7 @@ export function dunyaKur(ctx) {
 
   /* ---- amfi ekip masaları ---- */
   const bolumler = [['Araştırma', 'Tasarım', 'Yazılım', 'Test'], ['Finans', 'Sistem Güvenliği', 'Müşteri Hizmetleri', 'Teknik Destek'], ['Bilgi Teknolojileri', 'İnsan Kaynakları', 'Hukuk']];
-  const cz0 = -5.6, yaricap = [6.5, 8.75, 11.0], aci = dikey ? [.5, .4, .3] : [.62, .52, .38];
+  const cz0 = -5.6, yaricap = dikey ? [6.6, 8.45, 10.3] : [6.5, 8.75, 11.0], aci = dikey ? [.5, .4, .3] : [.62, .52, .38];
   bolumler.forEach((sira, r) => {
     const R = yaricap[r], yk = r * .3, A = aci[r];
     if (yk > 0) { const sh = new T.Shape(), a0 = Math.PI / 2 - A - .1, a1 = Math.PI / 2 + A + .1; sh.absarc(0, 0, R + 1.15, a0, a1, false); sh.absarc(0, 0, R - 1.05, a1, a0, true); const eg = new T.ExtrudeGeometry(sh, { depth: yk, bevelEnabled: false, curveSegments: 24 }); eg.rotateX(Math.PI / 2); eg.translate(0, yk, 0); const pl = new T.Mesh(eg, mBordoH); pl.position.set(0, 0, cz0); pl.receiveShadow = true; pl.castShadow = true; salon.add(pl);
@@ -238,10 +238,13 @@ export function dunyaKur(ctx) {
     for (const s of [-1, 1]) { koltuk(kg, s * 3.3, 0, .95, 0, 0x6e1c2c); kisi(kg, { hal: 'otur-yaz', x: s * 3.3, z: .93, ry: Math.PI, sac: s < 0 ? 'kizil' : 'esmer', model: s < 0 ? 'topuz' : 'uzun', kiyafet: s < 0 ? 16 : 23, detay: yuksek ? 2 : 1 }); B(kg, s * 3.3, .84, .12, .4, .014, .13, mSiyahP, false); } }
   /* ---- ön planda sohbet eden ikili + tek figür (yakın plan adayı) ---- */
   { const d = yuksek ? 2 : 1, z0 = dikey ? 11.6 : 8.5, xs = dikey ? 4.6 : 7.3;
-    const a = kisi(salon, { hal: 'kahve', x: -xs, z: z0, ry: -.35, sac: 'bal', model: 'dalgali', kiyafet: 17, detay: d });
-    kisi(salon, { hal: 'sohbet', x: -xs - 1.0, z: z0 + .5, ry: 1.9, sac: 'siyah', model: 'kut', kiyafet: 20, detay: d });
-    const b2 = kisi(salon, { hal: 'tablet', x: xs - .2, z: z0 - .1, ry: -.55, sac: 'esmer', model: 'uzun', kiyafet: 19, detay: d, bakY: 0 }); kisi(salon, { hal: 'sohbet', x: xs + .9, z: z0 + .5, ry: -2.3, sac: 'platin', model: 'atkuyrugu', kiyafet: 24, detay: d });
-    const c2 = kisi(salon, { hal: 'telefon', x: dikey ? .6 : -2.05, z: (dikey ? 12.6 : 9.4) - 1.3, ry: .1, sac: 'kizil', model: 'topuz', kiyafet: 25, detay: d });
+    // dikeyde ön plan kadrajın altında kalır: ekip ekranın önünde, görünen boşlukta durur
+    const yr = dikey ? [[-4.3, -2.1, .25], [-5.2, -1.7, 1.5], [4.2, -2.2, -.35], [5.1, -1.7, -1.7], [.9, -3.0, .1]] : [[-xs, z0, -.35], [-xs - 1, z0 + .5, 1.9], [xs - .2, z0 - .1, -.55], [xs + .9, z0 + .5, -2.3], [-2.05, 8.1, .1]];
+    const Yr = (i) => ({ x: yr[i][0], z: yr[i][1], ry: yr[i][2] });
+    const a = kisi(salon, { hal: 'kahve', ...Yr(0), sac: 'bal', model: 'dalgali', kiyafet: 17, detay: d });
+    kisi(salon, { hal: 'sohbet', ...Yr(1), sac: 'siyah', model: 'kut', kiyafet: 20, detay: d });
+    const b2 = kisi(salon, { hal: 'tablet', ...Yr(2), sac: 'esmer', model: 'uzun', kiyafet: 19, detay: d, bakY: 0 }); kisi(salon, { hal: 'sohbet', ...Yr(3), sac: 'platin', model: 'atkuyrugu', kiyafet: 24, detay: d });
+    const c2 = kisi(salon, { hal: 'telefon', ...Yr(4), sac: 'kizil', model: 'topuz', kiyafet: 25, detay: d });
     DYN.yakinFigler = [a, b2, c2]; }
 
   // salon dekoru: dinlenme köşesi, ödül vitrini, kahve köşesi, afişler
@@ -307,7 +310,7 @@ export function dunyaKur(ctx) {
   DYN.asansor = kabin;
 
   /* ---- dış dünya: gökyüzü, karşı kıyı, Boğaz (hareketli su), vapur, martılar ---- */
-  const camY = dikey ? 10.4 : 7.3, camZ = dikey ? 21.5 : 24.5, yH = camY + (KY + 1.25 - camY) * (60 + camZ) / (9.6 + camZ);
+  const camY = dikey ? 12.5 : 7.3, camZ = dikey ? 21.5 : 24.5, yH = camY + (KY + 1.25 - camY) * (60 + camZ) / (9.6 + camZ);
   const gokCnv = tuval(2048, 640), gokT = tex(gokCnv); DYN.gokCnv = gokCnv; DYN.gokT = gokT;
   { const gp = duzlem(dis, 100, 31.25, gokT, 0, yH + .12 * 31.25, -60, 0); gp.material.fog = false; DYN.gokMat = gp.material;
     const sg = new T.PlaneGeometry(170, 1, 1, 1), sp = sg.attributes.position; for (let i = 0; i < sp.count; i++) { const v = sp.getY(i) > 0; sp.setXYZ(i, sp.getX(i), v ? yH : KY - .4, v ? -59.5 : -10.2); } sg.computeVertexNormals(); const su = V.n.su.clone(); su.needsUpdate = true; su.repeat.set(26, 9); texEkle(su);
@@ -337,7 +340,7 @@ export function dunyaKur(ctx) {
   }
 
   /* ---- salonda yürüyenler ---- */
-  { const yollar = dikey ? [[[-5.6, -3.3], [5.6, -3.3]], [[6.6, -1], [6.7, 11]], [[-6.7, 11.5], [-6.6, -.5]], [[-4.6, 9.9], [4.6, 9.9]]] : [[[-6.2, -3.3], [6.2, -3.3]], [[6.9, -1], [7.7, 7.2]], [[-7.6, 7.4], [-6.9, -.5]], [[-4.8, 7.75], [4.8, 7.75]], [[5.6, -2.4], [-5.6, -2.4]]];
+  { const yollar = dikey ? [[[-5.6, -3.3], [5.6, -3.3]], [[6.6, -1], [6.7, 11]], [[-6.7, 11.5], [-6.6, -.5]], [[5.4, -.95], [-5.4, -.95]]] : [[[-6.2, -3.3], [6.2, -3.3]], [[6.9, -1], [7.7, 7.2]], [[-7.6, 7.4], [-6.9, -.5]], [[-4.8, 7.75], [4.8, 7.75]], [[5.6, -2.4], [-5.6, -2.4]]];
     const aks = ['dosya', 'telefon', 'kupa', 'canta', 'tablet'];
     yollar.forEach((yl, k) => { if (!yuksek && k > 3) return; const f = kisi(salon, { etiket: 'salonYuru', hal: 'yuru', aksesuar: aks[k % 5], x: yl[0][0], z: yl[0][1] }); DYN.yuruyen.push({ f, yol: yl, y: 0, hiz: .82 + k * .06, t: k * .37 }); });
     const f = kisi(kopru, { hal: 'yuru', aksesuar: 'dosya', x: -1.6, y: KY, z: -6.35 }); DYN.yuruyen.push({ f, yol: [[-6.9, -6.42], [6.9, -6.42]], y: KY, hiz: .75, t: .2 }); }
@@ -624,8 +627,13 @@ export function dunyaKur(ctx) {
   }
 
   /* kamera duruşları */
+  // dikey: üstte son oda katı, altta amfinin son sırası (oda şeridinin üstünde) kadraja girecek şekilde hesaplanır
+  const dikeyYer = () => {
+    const y = 12.5, z = 21.5, D = z + 6.95, ust = Math.atan((KY + 3.25 + katSay * KAT - y) / D) + .05, alt = Math.atan(y / (z - 5.4)) + .052, orta = (alt - ust) / 2;
+    return { poz: [0, y, z], bak: [0, y - (z + 6.5) * Math.tan(orta), -6.5], yukseklik: CH + 2.2, genislik: 13.2, yariAci: (ust + alt) / 2, girisPoz: [3.5, 15, 27], girisBak: [0, 5, -6] };
+  };
   const YER = dikey
-    ? { poz: [0, 10.2, 21.5], bak: [0, 8.5, -6.5], yukseklik: CH + 2.2, genislik: 13.6, girisPoz: [3.5, 14, 27], girisBak: [0, 6, -6] }
+    ? dikeyYer()
     : { poz: [0, 7.7, 24.5], bak: [0, 2.9, -5.6], yukseklik: 10.4, genislik: 0, girisPoz: [-9, 8.9, 31], girisBak: [1.5, 3.4, -5.6] };
   YER.CH = CH; YER.KY = KY;
   return { dunya, DYN, ISIK, hitler, YER, ekranCiz, kpiCiz, vakitUygula, figSay: () => figSay };
