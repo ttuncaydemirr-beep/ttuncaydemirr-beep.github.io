@@ -10,3 +10,9 @@
 | Node model testi | tests/model-check.mjs, isteğe bağlı mevcut @napi-rs/canvas | Sadece geliştirme kontrolü, dağıtılan web sayfasında kullanılmaz, yeni kurulum yapılmadı. |
 
 Hiçbir dış CDN, varlık satın alımı, kullanıcı takibi, oyun müziği veya ağ üzerinden çalışma zamanı bağımlılığı yok. Poly Haven veya diğer varlık kütüphanelerinden model kullanılmadı. MIT kütüphanesi yerel dosyadan çağrılır.
+
+## Kalite Çıtası v2 ara sürümü
+
+- `kalite3d.js`: özgün prosedürel HDR ortam dokusu, yüzey normal/pürüzlülük haritaları ve görüntü işleme. İndirilen HDRI veya doku yok.
+- `figur3d.js`: özgün prosedürel yüz, saç ve kıyafet geometrileri. Hazır insan modeli, dış rig veya animasyon kullanılmadı.
+- `K4-v2-figur-yakin-plan.jpg`: bu iki figürün aynı Three.js ağ geometrilerinden mevcut Blender ile alınmış yerel yakın plan. Kaynak figürler ve ışık düzeni bu çalışmaya ait.
