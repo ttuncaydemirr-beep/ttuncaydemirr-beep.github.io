@@ -1033,12 +1033,18 @@ function ofisVeri(){
 const S3={durum:(()=>{try{
   const h=String(location.hash||'')+'&'+String(location.search||'');
   if(/sokak=kapali/.test(h))localStorage.setItem('pp_sokak','kapali');else if(/sokak=acik/.test(h))localStorage.removeItem('pp_sokak');
+  if(/sokak=acik/.test(h))localStorage.removeItem('pp_sokak_dene');
   if(localStorage.getItem('pp_sokak')==='kapali')return 'kapali';
+  /* 3D açılırken sayfa art arda iki kez çöktüyse (telefon belleği) 2D ofiste kal */
+  if((+localStorage.getItem('pp_sokak_dene')||0)>=2)return 'kapali';
 }catch(e){}return SAHNE_ESKI?'kapali':'yok'})()};
 function sokak3dYukle(){
   if(S3.durum!=='yok')return;
   try{const d=document.createElement('canvas');if(!d.getContext('webgl2')){S3.durum='hata';return}}catch(e){S3.durum='hata';return}
   S3.durum='yukleniyor';
+  const sil=()=>{try{localStorage.removeItem('pp_sokak_dene')}catch(e){}};
+  try{localStorage.setItem('pp_sokak_dene',String((+localStorage.getItem('pp_sokak_dene')||0)+1))}catch(e){}
+  setTimeout(sil,25000);addEventListener('pagehide',sil);document.addEventListener('visibilitychange',()=>{if(document.hidden)sil()});
   setTimeout(()=>import('./ofis3d/sokak3d.js').then(()=>{S3.durum='hazir';if(M&&S.view==='genel')renderYerleske()})
     .catch(e=>{S3.durum='hata';try{console.error('3D sokak yüklenemedi:',e&&e.message)}catch(x){}}),400);
 }

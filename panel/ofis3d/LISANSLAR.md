@@ -16,3 +16,8 @@ Hiçbir dış CDN, varlık satın alımı, kullanıcı takibi, oyun müziği vey
 - `kalite3d.js`: özgün prosedürel HDR ortam dokusu, yüzey normal/pürüzlülük haritaları ve görüntü işleme. İndirilen HDRI veya doku yok.
 - `figur3d.js`: özgün prosedürel yüz, saç ve kıyafet geometrileri. Hazır insan modeli, dış rig veya animasyon kullanılmadı.
 - `K4-v2-figur-yakin-plan.jpg`: bu iki figürün aynı Three.js ağ geometrilerinden mevcut Blender ile alınmış yerel yakın plan. Kaynak figürler ve ışık düzeni bu çalışmaya ait.
+
+## Güncel durum — 26 Aralık 2026
+
+- İnsan figürleri artık kodla üretilmiyor; CC0 gövdeden üretilen ortak karakterler kullanılıyor: `../ortak3d/insan/LISANSLAR.md`. Yukarıdaki `figur3d.js`, `scene.js`, `favicon.png` ve test satırları eski taslağa aittir, dosyaları yayında yok.
+- Three.js ortak kopyadan yüklenir: `../ortak3d/vendor/` (MIT, `THREE-LICENSE`).

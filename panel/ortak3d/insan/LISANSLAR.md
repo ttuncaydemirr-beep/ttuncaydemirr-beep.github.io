@@ -53,3 +53,7 @@ Aşağıdakiler CC0 gövdeden betikle türetildi ya da sıfırdan üretildi; hi�
 ## 6. Kullanılmayanlar
 
 v1'deki topluluk saç paketleri, elbise paketi ve ayakkabı paketi v2'de kullanılmadı (hepsi yerine stüdyo üretimi geçti).
+
+## 7. Kaynak kontrolü — 26 Aralık 2026
+
+Üç paket kaynaktan yeniden alınıp SHA-256 değerleri `MANIFEST.json` ile karşılaştırıldı: üçü de aynı. Depo lisansı (201ff64) CC0 1.0. MPFB `LICENSE.md` C bölümü gövde, hedef, doku, kıyafet, iskelet ve pozları CC0 sayıyor. `@pmndrs/assets` CC0-1.0, three.js ve fflate MIT.
