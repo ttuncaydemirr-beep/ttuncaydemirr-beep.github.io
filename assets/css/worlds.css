@@ -121,3 +121,16 @@
 .w-miyo .kedi{margin-bottom:-2px}
 @media (min-width:1000px){.home .grid3,.home .soon{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:600px){.dock .v-stat{flex-direction:column;align-items:center}}
+
+/* Miyo sayfası: yazılar krem bir kâğıtta, kedi odanın zemininde oturur */
+.w-miyo.ap-sahne{padding-bottom:0}
+.w-miyo.ap-sahne .ap-yazi{align-self:center;background:#fff8ecf2;color:#4A2A18;border-radius:28px;padding:1.3rem 1.4rem 1.5rem;margin-bottom:1rem}
+.w-miyo.ap-sahne .back a,.w-miyo.ap-sahne .app-langs,.w-miyo.ap-sahne .app-langs *{color:#4A2A18}
+.w-miyo.ap-sahne h1{color:#4A2A18}
+.w-miyo.ap-sahne .ap-name small{color:#A63A15}
+.w-miyo.ap-sahne .ap-name img{box-shadow:0 0 0 1px #4a2a1826,0 8px 18px #4a2a1840}
+.w-miyo.ap-sahne .w-alt,.w-miyo.ap-sahne .w-bag{background:none;padding-inline:0;border-radius:0}
+.w-miyo.ap-sahne .w-alt{padding:0}
+.w-miyo.ap-sahne .kedi{margin-top:3.6rem}
+@media (min-width:880px){.w-miyo.ap-sahne .ap-yazi{padding:2rem 2.2rem;margin-bottom:3rem}}
+@media (max-width:879px){.w-miyo.ap-sahne .kedi{width:min(74%,320px)}}
