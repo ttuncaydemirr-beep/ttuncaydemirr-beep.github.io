@@ -160,8 +160,44 @@ function makeFlag(type){return texture(384,256,(c,w,h)=>{c.fillStyle=type===0?'#
  if(type===1){c.fillStyle='#e8b741';c.fillRect(0,0,w/2,h)}
  if(type===2){c.fillStyle='#e9c79e';c.font='bold 70px system-ui';c.textAlign='center';c.fillText('DGS',w/2,119);c.font='bold 23px system-ui';c.fillText('DEMİR GAMES STUDIO',w/2,166)}
  })}
-function createFlags(){for(let i=0;i<3;i++){const x=1.72,z=-3.65-i*.68;cyl(x,.07,z,.20,.14,brass);cyl(x,1.30,z,.018,2.6,brass);sphere(x,2.61,z,.045,.045,.045,brass);const geo=new T.PlaneGeometry(.57,.40,15,8);const arr=geo.attributes.position.array.slice();const flag=mesh(geo,new T.MeshStandardMaterial({map:makeFlag(i),side:T.DoubleSide,roughness:.85}),x,2.30,z-.30,1,1,1,world,false);flag.rotation.y=Math.PI/2;flags.push({geo,arr,i})}}
-function skyline(){const city=group(0,0,-15);const earth=box(0,-.4,-8,42,.5,26,mat(0x9b9e86),city,false);for(let i=0;i<28;i++){const x=(i%14-6.5)*2.7,z=-2-Math.floor(i/14)*5-rng()*2,h=1.2+rng()*5;const m=mat([0xb4a491,0xd2b8a0,0x8f8c7d,0xbac0b3][i%4]);box(x,h*.5-.4,z,1.7,h,1.9,m,city,false);for(let j=0;j<Math.min(4,Math.floor(h));j++)for(let k=0;k<2;k++)box(x-.4+k*.8,.4+j*.9,z+.954,.34,.40,.02,mat(0x716f61),city,false)}}
+function createFlags(){
+ // Three separate front-facing fabrics grouped to the right of reception, behind
+ // the pedestrian lane. The poles remain independent for a future half-mast mode.
+ const corner=group(0,0,-5.92);corner.name='Dalgalanan üç bayrak';
+ const width=.61,height=.407;
+ for(let i=0;i<3;i++){
+  const x=.68+i*.61,poleHeight=i===0?3.03:2.94;
+  cyl(x,.07,0,.14,.14,brass,corner);cyl(x,poleHeight/2,0,.018,poleHeight,brass,corner);sphere(x,poleHeight,.0,.039,.039,.039,brass,corner);
+  const geo=new T.PlaneGeometry(width,height,15,8),arr=geo.attributes.position.array.slice();
+  const flag=mesh(geo,new T.MeshStandardMaterial({map:makeFlag(i),side:T.DoubleSide,roughness:.82}),x+width/2,poleHeight-.29,0,1,1,1,corner,false);
+  flag.name=['Türk bayrağı','Sarı-kırmızı bayrak','DGS bayrağı'][i];flags.push({geo,arr,i,width,object:flag});
+ }
+}
+function waterTexture(){
+ return texture(512,256,(c,w,h)=>{
+  c.fillStyle='#538d8e';c.fillRect(0,0,w,h);
+  for(let i=0;i<520;i++){const x=rng()*w,y=rng()*h,len=8+rng()*43;c.strokeStyle=i%3===0?'#c7dfcf55':i%3===1?'#315f6555':'#7bb1b077';c.lineWidth=.6+rng()*1.25;c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+len*.5,y-1.0,x+len,y+.4);c.stroke()}
+ },[5,2]);
+}
+function skyline(){
+ // Stylised Bosphorus panorama, not a geographic reconstruction. The near
+ // waterfront starts outside the back glazing; the opposite shore is distant.
+ const view=group();view.name='Boğaz manzarası';
+ const seaMat=new T.MeshStandardMaterial({map:waterTexture(),color:0xffffff,roughness:.46,metalness:.05,emissive:0x254844,emissiveIntensity:.03});
+ const sea=box(0,-.84,-25.4,72,.14,26.4,seaMat,view,false);sea.name='Boğaz su yüzeyi';sea.receiveShadow=false;
+ box(0,-.32,-40.5,72,.78,5.1,mat(0x9b927b),view,false);
+ box(0,-.65,-48,72,1.0,15,mat(0x758579),view,false);
+ for(let i=0;i<7;i++)sphere(-28+i*9.2,1.1,-48.8-(i%2)*2,7.8,1.1+(i%3)*.60,5.0,mat([0x84958a,0x909d8e,0x788e87][i%3]),view,false);
+ const farWindow=new T.MeshStandardMaterial({color:0x8a806d,emissive:0xffd59c,emissiveIntensity:0,roughness:.9});
+ for(let i=0;i<25;i++){
+  const x=(i%13-6)*3.1+(i>=13?1.1:0),z=-39.0-Math.floor(i/13)*4.6-rng()*1.4,h=1.15+rng()*2.55,w=1.45+rng()*.60;
+  const m=mat([0xcbb9a3,0xc1a28b,0xa79e87,0xc5b8aa][i%4]);box(x,h*.5-.03,z,w,h,1.7,m,view,false);
+  box(x,h-.03,z,w+.08,.09,1.78,mat(0x876f60),view,false);
+  for(let j=0;j<Math.min(3,Math.floor(h/.7));j++)for(let k=0;k<2;k++)
+   box(x+(k-.5)*.68,.38+j*.7,z+.862,.25,.28,.018,farWindow,view,false);
+ }
+ lighting.water=seaMat;lighting.shoreWindows=farWindow;
+}
 // Batch only static opaque meshes with identical geometry and material. Keep interactive
 // room objects, animated characters, flag fabric, signage and translucent glass independent.
 function batchStatic(){
@@ -206,6 +242,9 @@ function setup(){
  box(0,3.83,-12,4.79,.19,.16,oakBeam,roofGroup);
  // Narrow pendants at the sides keep the central daylight opening unobstructed.
  const lampMat=new T.MeshStandardMaterial({color:0xffebcb,emissive:0xffd199,emissiveIntensity:.8,roughness:.34});
+ lighting.lampMat=lampMat;lighting.roofGlass=roofGlass;
+ // Two shadow-free warm pools add evening mood without extra shadow maps.
+ lighting.interiorLights=[3.1,-4.0].map(z=>{const l=new T.PointLight(0xffd4a2,0,12,2);l.position.set(0,3.38,z);scene.add(l);return l});
  for(let i=0;i<6;i++){const z=9.6-i*3.85;for(const side of [-1,1]){box(side*1.75,3.63,z,.023,.35,.024,frameMat,roofGroup,false);sphere(side*1.75,3.43,z,.095,.095,.095,lampMat,roofGroup,false)}}
  for(const r of rooms.filter(r=>r.id!=='secretary'))roomDecor(r);
  // Reception in front of CEO, two distinct women.
@@ -214,7 +253,8 @@ function setup(){
  createFlags();skyline();
  // Freestanding framed studio name at the entry, not a third-party logo.
  facePlane(0,3.18,-5.75,2.35,.48,sign('DEMİR GAMES STUDIO','OFİS SOKAĞI'));
- const walker1=person('Koridor çalışanı 1',-1.12,2.3,'woman',0x4c2a20,0x9a655a,0xc48f76,world,{hairStyle:'bun',skirtColor:0x6a4948});const walker2=person('Koridor çalışanı 2',1.15,-1.4,'woman',0xc6a779,0x687d63,0xd1a18c,world,{hairStyle:'long',skirtColor:0x485c48});walker1.walk={x:-1.08,z:2.0,range:2.7,speed:.55};walker2.walk={x:1.13,z:-1.7,range:2.6,speed:.44};
+ const walker1=person('Koridor çalışanı 1',-1.12,2.3,'woman',0x4c2a20,0x9a655a,0xc48f76,world,{hairStyle:'bun',skirtColor:0x6a4948});const walker2=person('Koridor çalışanı 2',1.15,-1.4,'woman',0xc6a779,0x687d63,0xd1a18c,world,{hairStyle:'long',skirtColor:0x485c48});walker1.walk={x:-1.08,z:2.0,range:2.7,speed:.55};walker2.walk={x:1.13,z:-1.6,range:2.5,speed:.44};
+ const walker3=person('Koridor çalışanı 3',-1.10,-3.1,'woman',0x8c4a30,0xb89b82,0xc68f71,world,{hairStyle:'long',skirtColor:0x794849});walker3.walk={x:-1.10,z:-3.0,range:1.15,speed:.46,phase:.75};
  courier=person('Satış kuryesi',1.24,4,'woman',0x5b3629,0x81704c);box(.24,.75,.04,.15,.28,.27,mat(0xb68850),courier.object);courier.object.visible=false;
  visitor=person('Ziyaretçi',-1.1,6.1,'woman',0x9a622e,0x9c6a68);visitor.object.visible=false;technician=person('Teknik destek uzmanı',1.0,6.5,'woman',0x312c23,0x7e6e55);box(.24,.82,.03,.16,.24,.23,mat(0x483b2f),technician.object);technician.object.visible=false;
  releaseSign=facePlane(-2.53,2.66,-3.12,1.75,.65,sign('YENİ SÜRÜM','MİYO'),world,Math.PI/2);releaseSign.visible=false;
@@ -224,7 +264,20 @@ function setup(){
 }
 function fail(message){failed=true;ready=false;fallback.hidden=false;$('#fallback-text').textContent=message;$('#scene-status').textContent='Sade görünüm';if(renderer)renderer.domElement.style.display='none';labelLayer.innerHTML=''}
 function resize(){if(!renderer||failed)return;const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=cameraPose(selected)[2];camera.updateProjectionMatrix();if(selected==='overview'){const [p,l]=cameraPose(selected);targetPos.set(...p);targetLook.set(...l);if(frame===0||paused){camera.position.copy(targetPos);look.copy(targetLook);camera.lookAt(look)}}}
-function setLight(mode){if(!['day','evening','night'].includes(mode))return;lightMode=mode;$$('[data-light]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.light===mode)));if(!scene)return;const modes={day:[0xd3deda,0xffe4b6,2.65,2.05,1.05,1.14],evening:[0xd49c78,0xffb674,1.75,1.35,.85,1.18],night:[0x6b6155,0xe7b079,.40,.78,1.75,1.35]};const [bg,sunColor,si,hi,fi,ex]=modes[mode];scene.background.set(bg);scene.fog.color.set(bg);lighting.sun.color.set(sunColor);lighting.sun.intensity=si;lighting.hemi.intensity=hi;lighting.fill.intensity=fi;renderer.toneMappingExposure=ex}
+function setLight(mode){
+ const modes={
+  day:{bg:0xd3deda,sun:0xffe4b6,si:2.65,sky:0xffecd4,ground:0x776255,hi:2.05,fill:0xf0d8bb,fi:1.05,ex:1.14,lamp:.8,pool:0,water:0xffffff,waterGlow:.03,shore:0,glass:0xc9dddf},
+  evening:{bg:0xcba28b,sun:0xffb36f,si:1.45,sky:0xffe1ca,ground:0x776051,hi:1.55,fill:0xffddba,fi:1.15,ex:1.18,lamp:1.55,pool:5.5,water:0xe9ccb3,waterGlow:.06,shore:.45,glass:0xe4c3ab},
+  night:{bg:0x35433e,sun:0xc3d6cf,si:.15,sky:0xe8e8dc,ground:0x6b6055,hi:1.25,fill:0xffe0bc,fi:1.42,ex:1.22,lamp:2.15,pool:10,water:0x687f77,waterGlow:.10,shore:1.15,glass:0x80948c}
+ };
+ const m=modes[mode];if(!m)return;lightMode=mode;$$('[data-light]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.light===mode)));if(!scene)return;
+ scene.background.set(m.bg);scene.fog.color.set(m.bg);lighting.sun.color.set(m.sun);lighting.sun.intensity=m.si;
+ lighting.hemi.color.set(m.sky);lighting.hemi.groundColor.set(m.ground);lighting.hemi.intensity=m.hi;
+ lighting.fill.color.set(m.fill);lighting.fill.intensity=m.fi;renderer.toneMappingExposure=m.ex;
+ lighting.lampMat.emissiveIntensity=m.lamp;lighting.interiorLights.forEach(l=>{l.intensity=m.pool});
+ lighting.water.color.set(m.water);lighting.water.emissiveIntensity=m.waterGlow;
+ lighting.shoreWindows.emissiveIntensity=m.shore;lighting.roofGlass.color.set(m.glass);
+}
 $$('[data-light]').forEach(b=>b.onclick=()=>setLight(b.dataset.light));
 function buildLabels(){const coords={arrowtile:[-2.37,2.77,4.2],zarfla:[2.37,2.77,4.2],miyo:[-2.37,2.77,-2.6],soon:[2.37,2.77,-2.6],ceo:[0,3.10,-7.05],gm:[4.7,2.85,-7.04],treasury:[-4.7,2.85,-7.04],secretary:[0,1.13,-5.1]};for(const r of rooms){const b=document.createElement('button');b.textContent=r.name;b.type='button';b.setAttribute('aria-label',r.name+' odasına git');b.onclick=()=>selectRoom(r.id);labelLayer.append(b);labels.push({id:r.id,button:b,pos:new T.Vector3(...coords[r.id])})}}
 function updateLabels(){const w=host.clientWidth,h=host.clientHeight,occupied=[];for(const l of labels){l.button.hidden=true;if(selected!=='overview'&&selected!==l.id)continue;const p=l.pos.clone().project(camera),x=(p.x+1)*w/2,y=(1-p.y)*h/2;if(p.z< -1||p.z>1||x<38||x>w-38||y<52||y>h-68)continue;if(occupied.some(q=>Math.abs(q.x-x)<((w<550)?75:95)&&Math.abs(q.y-y)<38))continue;l.button.style.left=x+'px';l.button.style.top=y+'px';l.button.classList.toggle('selected',selected===l.id);l.button.hidden=false;occupied.push({x,y})}}
@@ -238,7 +291,7 @@ function activate(type){const now=sim;switch(type){
  }refresh()}
 $$('[data-event]').forEach(b=>b.onclick=()=>activate(b.dataset.event));
 $('#reset').onclick=()=>{data=structuredClone(dataDefaults);animations=[];if(ready){for(const a of [courier,visitor,technician])a.object.visible=false;releaseSign.visible=warningSign.visible=false;for(const c of confetti)c.p.visible=false}announce('Örnek veri sıfırlandı.');selectRoom('overview');};
-function updateAnimations(dt){for(const a of actors){if(a.walk){const w=a.walk,z=w.z+Math.sin(sim*w.speed)*w.range;a.object.position.set(w.x,0,z);a.object.rotation.y=Math.cos(sim*w.speed)>=0?0:Math.PI;poseWalk(a,sim*4.8,1)}}for(const flag of flags){const p=flag.geo.attributes.position;for(let i=0;i<p.count;i++){const x=flag.arr[i*3],y=flag.arr[i*3+1],wave=(x+.285)*.18*Math.sin(sim*3+x*13+flag.i);p.setXYZ(i,x,y,wave)}p.needsUpdate=true}
+function updateAnimations(dt){for(const a of actors){if(a.walk){const w=a.walk,phase=w.phase||0,t=sim*w.speed+phase,z=w.z+Math.sin(t)*w.range;a.object.position.set(w.x,0,z);a.object.rotation.y=Math.cos(t)>=0?0:Math.PI;poseWalk(a,sim*4.8+phase,1)}}for(const flag of flags){const p=flag.geo.attributes.position;for(let i=0;i<p.count;i++){const x=flag.arr[i*3],y=flag.arr[i*3+1],wave=(x+flag.width/2)*.15*Math.sin(sim*3+x*13+flag.i);p.setXYZ(i,x,y,wave)}p.needsUpdate=true}
  for(const a of animations){const progress=Math.max(0,Math.min(1,(sim-a.start)/a.duration));if(a.type==='release'){releaseSign.visible=progress<1;for(const c of confetti){c.p.visible=progress<1;const t=(progress*3+c.phase)%1;c.p.position.set(-3.05+c.dx,2.9-t*1.8,-3.1+c.dz);c.p.rotation.set(t*6,c.phase+t*7,t*4)}}
  if(a.type==='sale'){path(courier,[[1.2,3.7],[1.2,-4.6],[-3.6,-6.8],[-5.45,-8.6]],progress);courier.object.visible=progress<1;if(followCourier&&progress<1){const x=courier.object.position.x,z=courier.object.position.z;targetPos.set(T.MathUtils.clamp(x*.5,-2.1,1.3),2.5,Math.min(10.5,z+3.1));targetLook.set(x,1.1,z-.5)}if(progress>=1){if(followCourier)selectRoom('treasury');announce('Zarfla · Örnek satış Hazine’ye ulaştı.')}}
  if(a.type==='install'){path(visitor,[[-1.1,6.1],[-1.1,3.85],[-4.2,3.85]],progress);visitor.object.visible=progress<1}
