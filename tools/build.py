@@ -602,7 +602,16 @@ def ev_shelf(lang, title, apps):
         return ""
     li = "".join(f'<li class="mk" id="{esc(a["slug"])}"><div class="mk-cizim" aria-hidden="true">{ev.maket(a["slug"]) or app_icon(a, 72)}</div>'
                  f'<h3><bdi>{esc(a[lang]["name"])}</bdi></h3><p>{esc(a[lang]["tagline"])}</p></li>' for a in apps)
-    return f'<div class="raf-grup"><h3 class="etiket">{esc(title)}</h3><ul>{li}</ul></div>'
+    # Sütun sayısı uygulama sayısına uyar; kalabalıkta iki dengeli satıra bölünür.
+    n = len(apps)
+    return f'<div class="raf-grup" style="--k:{max(2, n if n <= 5 else -(-n // 2))}"><h3 class="etiket">{esc(title)}</h3><ul>{li}</ul></div>'
+
+
+def raf_oran(a, b):
+    """Geniş ekranda iki raf yan yana: genişlikler uygulama sayısıyla orantılı. 8'den fazlaysa veya biri boşsa alt alta."""
+    if not a or not b or len(a) + len(b) > 8 or max(len(a), len(b)) > 5:
+        return '<div class="raflar alt-alta">'
+    return f'<div class="raflar" style="--a:{max(2, len(a))}fr;--b:{max(2, len(b))}fr">'
 
 
 def build_home(lang):
@@ -640,7 +649,7 @@ def build_home(lang):
 <div class="kiris" aria-hidden="true"></div>
 <section class="atolye" id="atolye" aria-labelledby="atolye-bas"><div class="kat-ic">
 <div class="kat-bas"><h2 id="atolye-bas">{esc(m["shelf"])}</h2><p>{esc(m["shelf_p"])}</p></div>
-<div class="raflar">{ev_shelf(lang, m["test"], by["testing"])}{ev_shelf(lang, m["soon"], by["soon"])}</div>
+{raf_oran(by["testing"], by["soon"])}{ev_shelf(lang, m["test"], by["testing"])}{ev_shelf(lang, m["soon"], by["soon"])}</div>
 </div></section>
 <div class="kiris" aria-hidden="true"></div>
 <section class="kat3" id="web" aria-labelledby="web-bas"><div class="kat-ic">
