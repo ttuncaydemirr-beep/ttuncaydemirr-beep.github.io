@@ -1,0 +1,23 @@
+{
+ "counts": {
+  "themes": 43,
+  "themes_free": 1,
+  "themes_premium": 42,
+  "layouts": 13,
+  "openings": 20,
+  "event_types": 19,
+  "languages": 7,
+  "music_tracks": 17,
+  "music_categories": 6,
+  "fonts": 4,
+  "gallery_max": 6,
+  "program_steps_max": 6,
+  "notes_max": 4
+ },
+ "plans": {
+  "free_hours": 24,
+  "paid_days": 365,
+  "name_fixes": 3,
+  "date_fixes": 2
+ }
+}

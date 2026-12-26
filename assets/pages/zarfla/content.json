@@ -10,8 +10,8 @@
    {
     "h": "Davetiyen sana benzesin",
     "items": [
-     "43 tasarım, 13 sayfa düzeni ve 20 açılış animasyonu.",
-     "Kapak fotoğrafı ve 6 fotoğrafa kadar galeri.",
+     "{{zf.counts.themes}} tasarım, {{zf.counts.layouts}} sayfa düzeni ve {{zf.counts.openings}} açılış animasyonu.",
+     "Kapak fotoğrafı ve {{zf.counts.gallery_max}} fotoğrafa kadar galeri.",
      "Geri sayım, etkinlik programı ve \"Ricalarımız\" bölümü.",
      "Ücretli davetiyede lisanslı listemizden arka plan müziği."
     ]
@@ -22,7 +22,7 @@
      "Tek bağlantı: uygulama indirmek ya da hesap açmak gerekmez.",
      "Katılım yanıtları (LCV) doğrudan sana WhatsApp ile gelir.",
      "Yol tarifi, takvime ekleme ve canlı yayın bağlantısı.",
-     "Davetiye 7 dilde hazırlanabilir; Arapça sağdan sola yazılır."
+     "Davetiye {{zf.counts.languages}} dilde hazırlanabilir; Arapça sağdan sola yazılır."
     ]
    },
    {
@@ -37,8 +37,8 @@
   ],
   "rank": {
    "h": "Ücretsiz dene, yayınlarken öde",
-   "p": "Tüm tasarımları ücretsiz deneyebilirsin. Ücretsiz davetiye Papatya tasarımıyla yayınlanır, 24 saat açık kalır ve altında küçük bir \"Zarfla ile hazırlandı\" satırı görünür.",
-   "note": "1 Davetiye Hakkı tek seferlik ödemedir, abonelik değildir: bir etkinlik için tüm tasarımları açar ve davetiyeni 1 yıl yayında tutar. Düğün Zinciri aynı hakkı 3 etkinlik için verir. Yayından sonra etkinlik türü ve tasarım değişmez; isimleri 3, tarihi 2 kez düzeltebilirsin."
+   "p": "Tüm tasarımları ücretsiz deneyebilirsin. Ücretsiz davetiye Papatya tasarımıyla yayınlanır, {{zf.plans.free_hours}} saat açık kalır ve altında küçük bir \"Zarfla ile hazırlandı\" satırı görünür.",
+   "note": "1 Davetiye Hakkı tek seferlik ödemedir, abonelik değildir: bir etkinlik için tüm tasarımları açar ve davetiyeni 1 yıl yayında tutar. Düğün Zinciri aynı hakkı 3 etkinlik için verir. Yayından sonra etkinlik türü ve tasarım değişmez; isimleri {{zf.plans.name_fixes}}, tarihi {{zf.plans.date_fixes}} kez düzeltebilirsin."
   },
   "ads": {
    "h": "Reklam deneyimi",
@@ -53,12 +53,12 @@
     "s": "İsimleriniz, kendi tasarımınızda"
    },
    {
-    "h": "43 tasarım",
+    "h": "{{zf.counts.themes}} tasarım",
     "s": "Sade çiçeklerden altın detaylara"
    },
    {
     "h": "Zarf gibi açılır",
-    "s": "20 açılış animasyonundan biri"
+    "s": "{{zf.counts.openings}} açılış animasyonundan biri"
    },
    {
     "h": "Kim geliyor, bil",
@@ -85,8 +85,8 @@
    {
     "h": "Make it yours",
     "items": [
-     "43 designs, 13 page layouts and 20 opening animations.",
-     "A cover photo and a gallery of up to 6 photos.",
+     "{{zf.counts.themes}} designs, {{zf.counts.layouts}} page layouts and {{zf.counts.openings}} opening animations.",
+     "A cover photo and a gallery of up to {{zf.counts.gallery_max}} photos.",
      "Countdown, event program and a section for special requests.",
      "Background music from our licensed list with a paid invitation."
     ]
@@ -97,7 +97,7 @@
      "One link: no app to install, no account to create.",
      "RSVPs come straight to you on WhatsApp.",
      "Directions, add to calendar and a live stream link.",
-     "Invitations in 7 languages, with right-to-left Arabic."
+     "Invitations in {{zf.counts.languages}} languages, with right-to-left Arabic."
     ]
    },
    {
@@ -112,8 +112,8 @@
   ],
   "rank": {
    "h": "Try for free, pay when you publish",
-   "p": "Try every design for free. A free invitation is published with the Daisy design, stays open for 24 hours and shows a small “Made with Zarfla” line at the end.",
-   "note": "1 Invitation Pass is a one-time payment, not a subscription: it unlocks every design for one event and keeps your invitation online for 1 year. The 3-pass wedding bundle gives you the same for 3 events. After publishing, the event type and design are fixed; you can correct the names 3 times and the date twice."
+   "p": "Try every design for free. A free invitation is published with the Daisy design, stays open for {{zf.plans.free_hours}} hours and shows a small “Made with Zarfla” line at the end.",
+   "note": "1 Invitation Pass is a one-time payment, not a subscription: it unlocks every design for one event and keeps your invitation online for 1 year. The 3-pass wedding bundle gives you the same for 3 events. After publishing, the event type and design are fixed; you can correct the names {{zf.plans.name_fixes}} times and the date twice."
   },
   "ads": {
    "h": "How ads work",
@@ -128,12 +128,12 @@
     "s": "Your names in your design"
    },
    {
-    "h": "43 designs",
+    "h": "{{zf.counts.themes}} designs",
     "s": "From simple flowers to gold details"
    },
    {
     "h": "Opens like an envelope",
-    "s": "One of 20 opening animations"
+    "s": "One of {{zf.counts.openings}} opening animations"
    },
    {
     "h": "Know who's coming",
@@ -160,8 +160,8 @@
    {
     "h": "Ganz nach Ihrem Geschmack",
     "items": [
-     "43 Designs, 13 Seitenlayouts und 20 Öffnungsanimationen.",
-     "Ein Titelbild und eine Galerie mit bis zu 6 Fotos.",
+     "{{zf.counts.themes}} Designs, {{zf.counts.layouts}} Seitenlayouts und {{zf.counts.openings}} Öffnungsanimationen.",
+     "Ein Titelbild und eine Galerie mit bis zu {{zf.counts.gallery_max}} Fotos.",
      "Countdown, Ablaufplan und ein Abschnitt für besondere Wünsche.",
      "Hintergrundmusik aus unserer lizenzierten Liste bei bezahlten Einladungen."
     ]
@@ -172,7 +172,7 @@
      "Ein Link genügt: keine App, kein Konto.",
      "Zu- und Absagen kommen per WhatsApp direkt zu Ihnen.",
      "Wegbeschreibung, Kalendereintrag und Link zum Livestream.",
-     "Einladungen in 7 Sprachen, Arabisch von rechts nach links."
+     "Einladungen in {{zf.counts.languages}} Sprachen, Arabisch von rechts nach links."
     ]
    },
    {
@@ -187,8 +187,8 @@
   ],
   "rank": {
    "h": "Kostenlos testen, erst beim Veröffentlichen zahlen",
-   "p": "Alle Designs können Sie kostenlos ausprobieren. Eine kostenlose Einladung erscheint im Design Gänseblümchen, bleibt 24 Stunden online und zeigt am Ende eine kleine Zeile mit dem Hinweis auf Zarfla.",
-   "note": "Das Einladungsguthaben für 1 Einladung ist eine einmalige Zahlung, kein Abo: Es öffnet alle Designs für einen Anlass und hält Ihre Einladung 1 Jahr online. Das Hochzeitspaket bietet dasselbe für 3 Anlässe. Nach der Veröffentlichung stehen Anlass und Design fest; die Namen können Sie 3-mal und das Datum 2-mal korrigieren."
+   "p": "Alle Designs können Sie kostenlos ausprobieren. Eine kostenlose Einladung erscheint im Design Gänseblümchen, bleibt {{zf.plans.free_hours}} Stunden online und zeigt am Ende eine kleine Zeile mit dem Hinweis auf Zarfla.",
+   "note": "Das Einladungsguthaben für 1 Einladung ist eine einmalige Zahlung, kein Abo: Es öffnet alle Designs für einen Anlass und hält Ihre Einladung 1 Jahr online. Das Hochzeitspaket bietet dasselbe für 3 Anlässe. Nach der Veröffentlichung stehen Anlass und Design fest; die Namen können Sie {{zf.plans.name_fixes}}-mal und das Datum {{zf.plans.date_fixes}}-mal korrigieren."
   },
   "ads": {
    "h": "Werbung in der App",
@@ -203,12 +203,12 @@
     "s": "Ihre Namen in Ihrem Design"
    },
    {
-    "h": "43 Designs",
+    "h": "{{zf.counts.themes}} Designs",
     "s": "Von schlichten Blüten bis Golddetails"
    },
    {
     "h": "Öffnet sich wie ein Umschlag",
-    "s": "Eine von 20 Öffnungsanimationen"
+    "s": "Eine von {{zf.counts.openings}} Öffnungsanimationen"
    },
    {
     "h": "Wissen, wer kommt",
@@ -235,8 +235,8 @@
    {
     "h": "دعوة تشبهك",
     "items": [
-     "43 تصميمًا و13 تخطيطًا للصفحة و20 حركة افتتاح.",
-     "صورة غلاف ومعرض يضم حتى 6 صور.",
+     "{{zf.counts.themes}} تصميمًا و{{zf.counts.layouts}} تخطيطًا للصفحة و{{zf.counts.openings}} حركة افتتاح.",
+     "صورة غلاف ومعرض يضم حتى {{zf.counts.gallery_max}} صور.",
      "عدّ تنازلي وبرنامج للمناسبة وقسم لطلباتكم الخاصة.",
      "موسيقى خلفية من قائمتنا المرخّصة في الدعوة المدفوعة."
     ]
@@ -262,8 +262,8 @@
   ],
   "rank": {
    "h": "جرّب مجانًا وادفع عند النشر",
-   "p": "يمكنك تجربة جميع التصاميم مجانًا. تُنشر الدعوة المجانية بتصميم الأقحوان وتبقى مفتوحة 24 ساعة ويظهر في نهايتها سطر صغير يشير إلى Zarfla.",
-   "note": "حق الدعوة الواحدة دفعة واحدة وليس اشتراكًا: يفتح جميع التصاميم لمناسبة واحدة ويُبقي دعوتك منشورة سنة كاملة. وتمنحك باقة الأفراح الميزة نفسها لثلاث مناسبات. بعد النشر يثبت نوع المناسبة والتصميم، ويمكنك تصحيح الأسماء 3 مرات والتاريخ مرتين."
+   "p": "يمكنك تجربة جميع التصاميم مجانًا. تُنشر الدعوة المجانية بتصميم الأقحوان وتبقى مفتوحة {{zf.plans.free_hours}} ساعة ويظهر في نهايتها سطر صغير يشير إلى Zarfla.",
+   "note": "حق الدعوة الواحدة دفعة واحدة وليس اشتراكًا: يفتح جميع التصاميم لمناسبة واحدة ويُبقي دعوتك منشورة سنة كاملة. وتمنحك باقة الأفراح الميزة نفسها لثلاث مناسبات. بعد النشر يثبت نوع المناسبة والتصميم، ويمكنك تصحيح الأسماء {{zf.plans.name_fixes}} مرات والتاريخ مرتين."
   },
   "ads": {
    "h": "الإعلانات في التطبيق",
@@ -278,12 +278,12 @@
     "s": "أسماؤكم بتصميمكم"
    },
    {
-    "h": "43 تصميمًا",
+    "h": "{{zf.counts.themes}} تصميمًا",
     "s": "من الزهور البسيطة إلى التفاصيل الذهبية"
    },
    {
     "h": "تُفتح كأنها ظرف",
-    "s": "واحدة من 20 حركة افتتاح"
+    "s": "واحدة من {{zf.counts.openings}} حركة افتتاح"
    },
    {
     "h": "اعرف من سيحضر",
@@ -310,8 +310,8 @@
    {
     "h": "Una invitación a tu estilo",
     "items": [
-     "43 diseños, 13 disposiciones de página y 20 animaciones de apertura.",
-     "Foto de portada y una galería de hasta 6 fotos.",
+     "{{zf.counts.themes}} diseños, {{zf.counts.layouts}} disposiciones de página y {{zf.counts.openings}} animaciones de apertura.",
+     "Foto de portada y una galería de hasta {{zf.counts.gallery_max}} fotos.",
      "Cuenta regresiva, programa del evento y un apartado para peticiones especiales.",
      "Música de fondo de nuestra lista con licencia en las invitaciones de pago."
     ]
@@ -322,7 +322,7 @@
      "Un solo enlace: sin instalar apps ni crear cuentas.",
      "Las confirmaciones te llegan directamente por WhatsApp.",
      "Cómo llegar, agregar al calendario y enlace de transmisión en vivo.",
-     "Invitaciones en 7 idiomas, con el árabe de derecha a izquierda."
+     "Invitaciones en {{zf.counts.languages}} idiomas, con el árabe de derecha a izquierda."
     ]
    },
    {
@@ -337,8 +337,8 @@
   ],
   "rank": {
    "h": "Prueba gratis, paga al publicar",
-   "p": "Puedes probar todos los diseños gratis. La invitación gratuita se publica con el diseño Margarita, queda abierta 24 horas y muestra al final una pequeña línea «Hecho con Zarfla».",
-   "note": "1 Pase de invitación es un pago único, no una suscripción: abre todos los diseños para un evento y mantiene tu invitación en línea 1 año. El Trío de boda te da lo mismo para 3 eventos. Después de publicar, el tipo de evento y el diseño quedan fijos; puedes corregir los nombres 3 veces y la fecha 2 veces."
+   "p": "Puedes probar todos los diseños gratis. La invitación gratuita se publica con el diseño Margarita, queda abierta {{zf.plans.free_hours}} horas y muestra al final una pequeña línea «Hecho con Zarfla».",
+   "note": "1 Pase de invitación es un pago único, no una suscripción: abre todos los diseños para un evento y mantiene tu invitación en línea 1 año. El Trío de boda te da lo mismo para 3 eventos. Después de publicar, el tipo de evento y el diseño quedan fijos; puedes corregir los nombres {{zf.plans.name_fixes}} veces y la fecha {{zf.plans.date_fixes}} veces."
   },
   "ads": {
    "h": "Cómo son los anuncios",
@@ -353,12 +353,12 @@
     "s": "Sus nombres, en su diseño"
    },
    {
-    "h": "43 diseños",
+    "h": "{{zf.counts.themes}} diseños",
     "s": "De flores sencillas a detalles dorados"
    },
    {
     "h": "Se abre como un sobre",
-    "s": "Una de las 20 animaciones"
+    "s": "Una de las {{zf.counts.openings}} animaciones"
    },
    {
     "h": "Sabrás quién viene",
@@ -385,8 +385,8 @@
    {
     "h": "Um convite com a sua cara",
     "items": [
-     "43 designs, 13 layouts de página e 20 animações de abertura.",
-     "Foto de capa e galeria de até 6 fotos.",
+     "{{zf.counts.themes}} designs, {{zf.counts.layouts}} layouts de página e {{zf.counts.openings}} animações de abertura.",
+     "Foto de capa e galeria de até {{zf.counts.gallery_max}} fotos.",
      "Contagem regressiva, programação e uma seção para pedidos especiais.",
      "Música de fundo da nossa lista licenciada nos convites pagos."
     ]
@@ -397,7 +397,7 @@
      "Um único link: sem instalar app nem criar conta.",
      "As confirmações chegam direto para você pelo WhatsApp.",
      "Como chegar, adicionar ao calendário e link de transmissão ao vivo.",
-     "Convites em 7 idiomas, com o árabe da direita para a esquerda."
+     "Convites em {{zf.counts.languages}} idiomas, com o árabe da direita para a esquerda."
     ]
    },
    {
@@ -412,8 +412,8 @@
   ],
   "rank": {
    "h": "Experimente grátis, pague ao publicar",
-   "p": "Você pode experimentar todos os designs de graça. O convite grátis é publicado com o design Margarida, fica aberto por 24 horas e mostra no final uma pequena linha “Feito com Zarfla”.",
-   "note": "1 Passe de Convite é um pagamento único, não uma assinatura: libera todos os designs para um evento e mantém o convite no ar por 1 ano. O Trio do Casamento oferece o mesmo para 3 eventos. Depois de publicar, o tipo de evento e o design ficam fixos; você pode corrigir os nomes 3 vezes e a data 2 vezes."
+   "p": "Você pode experimentar todos os designs de graça. O convite grátis é publicado com o design Margarida, fica aberto por {{zf.plans.free_hours}} horas e mostra no final uma pequena linha “Feito com Zarfla”.",
+   "note": "1 Passe de Convite é um pagamento único, não uma assinatura: libera todos os designs para um evento e mantém o convite no ar por 1 ano. O Trio do Casamento oferece o mesmo para 3 eventos. Depois de publicar, o tipo de evento e o design ficam fixos; você pode corrigir os nomes {{zf.plans.name_fixes}} vezes e a data {{zf.plans.date_fixes}} vezes."
   },
   "ads": {
    "h": "Como são os anúncios",
@@ -428,12 +428,12 @@
     "s": "Os nomes de vocês, no seu design"
    },
    {
-    "h": "43 designs",
+    "h": "{{zf.counts.themes}} designs",
     "s": "De flores simples a detalhes dourados"
    },
    {
     "h": "Abre como um envelope",
-    "s": "Uma das 20 animações de abertura"
+    "s": "Uma das {{zf.counts.openings}} animações de abertura"
    },
    {
     "h": "Saiba quem vem",
@@ -460,8 +460,8 @@
    {
     "h": "Приглашение в вашем стиле",
     "items": [
-     "43 дизайна, 13 вариантов страницы и 20 анимаций открытия.",
-     "Фото на обложке и галерея до 6 фотографий.",
+     "{{zf.counts.themes}} дизайна, {{zf.counts.layouts}} вариантов страницы и {{zf.counts.openings}} анимаций открытия.",
+     "Фото на обложке и галерея до {{zf.counts.gallery_max}} фотографий.",
      "Обратный отсчёт, программа праздника и раздел с пожеланиями гостям.",
      "Фоновая музыка из нашего лицензированного списка в платном приглашении."
     ]
@@ -472,7 +472,7 @@
      "Одна ссылка: без установки приложения и без аккаунта.",
      "Ответы гостей приходят прямо к вам в WhatsApp.",
      "Маршрут, добавление в календарь и ссылка на трансляцию.",
-     "Приглашения на 7 языках: турецком, английском, немецком, арабском, испанском, португальском и индонезийском."
+     "Приглашения на {{zf.counts.languages}} языках: турецком, английском, немецком, арабском, испанском, португальском и индонезийском."
     ]
    },
    {
@@ -487,8 +487,8 @@
   ],
   "rank": {
    "h": "Попробуйте бесплатно, платите при публикации",
-   "p": "Все дизайны можно попробовать бесплатно. Бесплатное приглашение публикуется с дизайном «Ромашка», открыто 24 часа, а внизу видна небольшая строка о Zarfla.",
-   "note": "Право на 1 приглашение оплачивается один раз, это не подписка: оно открывает все дизайны для одного события и оставляет приглашение доступным 1 год. Свадебный пакет даёт то же для 3 событий. После публикации тип события и дизайн не меняются; имена можно исправить 3 раза, дату 2 раза."
+   "p": "Все дизайны можно попробовать бесплатно. Бесплатное приглашение публикуется с дизайном «Ромашка», открыто {{zf.plans.free_hours}} часа, а внизу видна небольшая строка о Zarfla.",
+   "note": "Право на 1 приглашение оплачивается один раз, это не подписка: оно открывает все дизайны для одного события и оставляет приглашение доступным 1 год. Свадебный пакет даёт то же для 3 событий. После публикации тип события и дизайн не меняются; имена можно исправить {{zf.plans.name_fixes}} раза, дату {{zf.plans.date_fixes}} раза."
   },
   "ads": {
    "h": "Реклама в приложении",
@@ -503,12 +503,12 @@
     "s": "Ваши имена в вашем дизайне"
    },
    {
-    "h": "43 дизайна",
+    "h": "{{zf.counts.themes}} дизайна",
     "s": "От простых цветов до золотых деталей"
    },
    {
     "h": "Открывается как конверт",
-    "s": "Одна из 20 анимаций открытия"
+    "s": "Одна из {{zf.counts.openings}} анимаций открытия"
    },
    {
     "h": "Знайте, кто придёт",
@@ -535,8 +535,8 @@
    {
     "h": "Undangan sesuai gaya Anda",
     "items": [
-     "43 desain, 13 tata letak halaman, dan 20 animasi pembuka.",
-     "Foto sampul dan galeri hingga 6 foto.",
+     "{{zf.counts.themes}} desain, {{zf.counts.layouts}} tata letak halaman, dan {{zf.counts.openings}} animasi pembuka.",
+     "Foto sampul dan galeri hingga {{zf.counts.gallery_max}} foto.",
      "Hitung mundur, susunan acara, dan bagian untuk permintaan khusus.",
      "Musik latar dari daftar berlisensi kami pada undangan berbayar."
     ]
@@ -547,7 +547,7 @@
      "Satu tautan: tanpa memasang aplikasi, tanpa membuat akun.",
      "Konfirmasi kehadiran langsung sampai kepada Anda lewat WhatsApp.",
      "Petunjuk arah, tambah ke kalender, dan tautan siaran langsung.",
-     "Undangan dalam 7 bahasa, dengan bahasa Arab dari kanan ke kiri."
+     "Undangan dalam {{zf.counts.languages}} bahasa, dengan bahasa Arab dari kanan ke kiri."
     ]
    },
    {
@@ -562,8 +562,8 @@
   ],
   "rank": {
    "h": "Coba gratis, bayar saat menerbitkan",
-   "p": "Semua desain bisa dicoba gratis. Undangan gratis diterbitkan dengan desain Daisy, aktif selama 24 jam, dan menampilkan baris kecil “Dibuat dengan Zarfla” di bagian bawah.",
-   "note": "1 Tiket Undangan adalah pembayaran sekali, bukan langganan: membuka semua desain untuk satu acara dan menjaga undangan tetap aktif selama 1 tahun. Trio Pernikahan memberi hal yang sama untuk 3 acara. Setelah diterbitkan, jenis acara dan desain tidak bisa diubah; nama bisa diperbaiki 3 kali dan tanggal 2 kali."
+   "p": "Semua desain bisa dicoba gratis. Undangan gratis diterbitkan dengan desain Daisy, aktif selama {{zf.plans.free_hours}} jam, dan menampilkan baris kecil “Dibuat dengan Zarfla” di bagian bawah.",
+   "note": "1 Tiket Undangan adalah pembayaran sekali, bukan langganan: membuka semua desain untuk satu acara dan menjaga undangan tetap aktif selama 1 tahun. Trio Pernikahan memberi hal yang sama untuk 3 acara. Setelah diterbitkan, jenis acara dan desain tidak bisa diubah; nama bisa diperbaiki {{zf.plans.name_fixes}} kali dan tanggal {{zf.plans.date_fixes}} kali."
   },
   "ads": {
    "h": "Iklan di aplikasi",
@@ -578,12 +578,12 @@
     "s": "Nama Anda dalam desain Anda"
    },
    {
-    "h": "43 desain",
+    "h": "{{zf.counts.themes}} desain",
     "s": "Dari bunga sederhana hingga detail emas"
    },
    {
     "h": "Terbuka seperti amplop",
-    "s": "Salah satu dari 20 animasi pembuka"
+    "s": "Salah satu dari {{zf.counts.openings}} animasi pembuka"
    },
    {
     "h": "Tahu siapa yang datang",

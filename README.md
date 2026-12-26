@@ -19,3 +19,9 @@ Yayın adresi: https://ttuncaydemirr-beep.github.io
   hiçbir yerde yan yana kullanılmaz. Üst bilgide yalnız Türk bayrağı (10 Kasım'da yarıya iner, `?yarim=1` önizleme), Atatürk
   portresi, dil menüsü ve açık/koyu tema düğmesi (`src/js/site.js`; `?theme=dark` önizleme) var. Google Play düğmesi logosuz, yazılı.
 - Kurala uymayan ekran görüntüleri silinmez, `tools/build.py` içindeki `SKIP_SHOTS` listesiyle gizlenir.
+
+## Güncel Bilgi İlkesi (Zarfla, 26 Aralık 2026)
+`src/pages/zarfla/content.json` içindeki sayılar çıplak yazılmaz; `{{zf.counts.themes}}` gibi yer tutucular derlemede
+`src/pages/zarfla/facts.json` dosyasından doldurulur. Bu dosya Zarfla deposundaki `facts/zarfla.json`'ın kopyasıdır; elle değiştirilmez.
+Sayılar değişince derleme durur ve metinlerin 8 dilde gözden geçirilmesini ister (çoğul ekleri, yazıyla geçen sayılar);
+gözden geçirdikten sonra derlemenin verdiği özet `facts_reviewed.txt` dosyasına yazılır. Fiyat, Zarfla deposunda doğrulanıp onaylanmadan yazılmaz.
