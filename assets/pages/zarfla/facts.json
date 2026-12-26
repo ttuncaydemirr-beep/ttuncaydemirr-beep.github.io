@@ -1,23 +1,75 @@
 {
- "counts": {
-  "themes": 43,
-  "themes_free": 1,
-  "themes_premium": 42,
-  "layouts": 13,
-  "openings": 20,
-  "event_types": 19,
-  "languages": 7,
-  "music_tracks": 17,
-  "music_categories": 6,
-  "fonts": 4,
-  "gallery_max": 6,
-  "program_steps_max": 6,
-  "notes_max": 4
- },
- "plans": {
-  "free_hours": 24,
-  "paid_days": 365,
-  "name_fixes": 3,
-  "date_fixes": 2
- }
+  "counts": {
+    "themes": 43,
+    "themes_free": 1,
+    "themes_premium": 42,
+    "layouts": 13,
+    "openings": 20,
+    "event_types": 19,
+    "languages": 7,
+    "music_tracks": 16,
+    "music_categories": 6,
+    "fonts": 4,
+    "gallery_max": 6,
+    "program_steps_max": 6,
+    "notes_max": 4
+  },
+  "plans": {
+    "free_hours": 24,
+    "paid_days": 365,
+    "name_fixes": 3,
+    "date_fixes": 2
+  },
+  "prices": {
+    "eur": {
+      "currency": "EUR",
+      "zarfla_invite_1": 9.99,
+      "zarfla_invite_3": 22.99,
+      "exclude": [
+        "BF",
+        "BJ",
+        "CF",
+        "GA",
+        "GW",
+        "ML",
+        "NE",
+        "TG"
+      ]
+    },
+    "prices": {
+      "ID": {
+        "zarfla_invite_1": 99000,
+        "zarfla_invite_3": 229000,
+        "currency": "IDR"
+      },
+      "BR": {
+        "zarfla_invite_1": 39.9,
+        "zarfla_invite_3": 89.9,
+        "currency": "BRL"
+      },
+      "MX": {
+        "zarfla_invite_1": 149,
+        "zarfla_invite_3": 349,
+        "currency": "MXN"
+      }
+    },
+    "try": {
+      "zarfla_invite_1": null,
+      "zarfla_invite_3": null,
+      "verified_at": null,
+      "source": "Play Console (elle doğrulanacak)"
+    },
+    "publish_allowed": false
+  },
+  "generated_from": [
+    "lib/data/catalog.dart",
+    "lib/data/music.dart",
+    "lib/cloud/invite_contract.dart",
+    "lib/logic/lock_rules.dart",
+    "functions/src/logic.js",
+    "firestore.rules",
+    "pubspec.yaml",
+    "assets/invite/invite.html",
+    "play-meta/data.json"
+  ]
 }
