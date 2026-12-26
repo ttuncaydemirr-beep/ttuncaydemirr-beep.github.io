@@ -680,6 +680,46 @@ def has_page(slug):
     return (SRC / "pages" / slug / "content.json").is_file()
 
 
+def load_page_content(slug):
+    """src/pages/<slug>/content.json; facts.json varsa {{zf.a.b}} yer tutucuları ondan doldurulur (Güncel Bilgi İlkesi).
+    facts.json'daki sayılar, metinlerin son gözden geçirildiği hâlden (facts_reviewed.txt) farklıysa derleme durur:
+    sayı değişince 8 dildeki metin (çoğul ekleri, "iki kez" gibi yazıyla geçen sayılar) elle gözden geçirilmelidir."""
+    import hashlib, re as _re
+    pdir = SRC / "pages" / slug
+    raw = (pdir / "content.json").read_text(encoding="utf-8")
+    fpath = pdir / "facts.json"
+    if not fpath.is_file():
+        if "{{zf." in raw:
+            raise SystemExit(f"{slug}: yer tutucu var ama facts.json yok")
+        return json.loads(raw)
+    facts = json.loads(fpath.read_text(encoding="utf-8"))
+    core = json.dumps({"counts": facts.get("counts", {}), "plans": facts.get("plans", {})}, sort_keys=True, ensure_ascii=False)
+    digest = hashlib.sha256(core.encode("utf-8")).hexdigest()
+    rev = pdir / "facts_reviewed.txt"
+    if not rev.is_file() or rev.read_text(encoding="utf-8").strip() != digest:
+        raise SystemExit(f"{slug}: facts.json değişti; content.json metinlerini 8 dilde gözden geçirip "
+                         f"facts_reviewed.txt dosyasına şunu yazın: {digest}")
+    def val(m):
+        cur = facts
+        for k in m.group(1).split("."):
+            if not isinstance(cur, dict) or k not in cur:
+                raise SystemExit(f"{slug}: bilinmeyen yer tutucu {{{{zf.{m.group(1)}}}}}")
+            cur = cur[k]
+        if isinstance(cur, (dict, list)) or cur is None:
+            raise SystemExit(f"{slug}: yer tutucu sayı değil: zf.{m.group(1)}")
+        return str(cur)
+    def fill(o):
+        if isinstance(o, dict): return {k: fill(v) for k, v in o.items()}
+        if isinstance(o, list): return [fill(v) for v in o]
+        if isinstance(o, str): return _re.sub(r"\{\{zf\.([a-z_.]+)\}\}", val, o)
+        return o
+    data = fill(json.loads(raw))
+    left = _re.search(r"\{\{zf\.", json.dumps(data, ensure_ascii=False))
+    if left:
+        raise SystemExit(f"{slug}: doldurulamayan yer tutucu kaldı")
+    return data
+
+
 def build_app_pages():
     """/<dil>/<uygulama>/: tanıtım sayfası. Metin ve görseller uygulamanın onaylı Google Play mağaza metinlerinden gelir
     (src/pages/<slug>/content.json); puan, yorum veya indirme sayısı uydurulmaz."""
@@ -688,7 +728,7 @@ def build_app_pages():
         slug = a["slug"]
         if not has_page(slug):
             continue
-        data = json.loads((SRC / "pages" / slug / "content.json").read_text(encoding="utf-8"))
+        data = load_page_content(slug)
         for lang in LANGS:
             d, name = data[lang], a[lang]["name"]
             sub = d["title"].split(":", 1)[-1].strip()
