@@ -526,7 +526,7 @@
       "slug": "vardiya-cebi",
       "package": "com.demirgamesstudio.vardiyacebi",
       "status": "coming_soon",
-      "status_note": "ADAY-008; calisma adi Kurye Kazanc Defteri, magaza adi Kazanyol (eski ad Vardiya Cebi; 21 Aralik 2026). Simge henuz yok.",
+      "status_note": "ADAY-008; calisma adi Kurye Kazanc Defteri, magaza adi Kazanyol (eski ad Vardiya Cebi; 21 Aralik 2026). Kapali test (Alpha) 1.0.148, 26 Aralik 2026; satis kapali. Turkce metinde 'vardiya' yok (tescilli marka), 'mesai' kullanilir.",
       "category": "Finance",
       "audience": "Everyone",
       "icon_192": "icons/vardiya-cebi-192.webp",
@@ -544,7 +544,7 @@
       "tr": {
         "name": "Kazanyol",
         "tagline": "Kuryeler ve sürücüler için kazanç ve gider defteri",
-        "description": "Vardiyadaki kazancını, yakıt ve diğer giderlerini kaydet; günlük, haftalık ve aylık özetini gör. Hesap açmadan çalışır, bilgilerin yalnızca telefonunda kalır."
+        "description": "Mesaideki kazancını, yakıt ve diğer giderlerini kaydet; günlük, haftalık ve aylık özetini gör. Hesap açmadan çalışır, bilgilerin yalnızca telefonunda kalır."
       },
       "en": {
         "name": "Kazanyol",
