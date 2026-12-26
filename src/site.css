@@ -193,6 +193,8 @@ figure,blockquote{margin:0}
 .menu{display:flex;gap:.2rem;margin-inline:auto}
 .menu a{color:var(--text);text-decoration:none;font-weight:600;font-size:.97rem;padding:.6rem .8rem;border-radius:10px}
 .menu a:hover{background:var(--surface-2);color:var(--primary)}
+@media (min-width:900px) and (max-width:1040px){.top-in{flex-wrap:wrap;row-gap:.1rem;padding-bottom:.25rem}.menu{order:3;width:100%;justify-content:center;gap:1.2rem;margin:0}.menu a{padding:.45rem .6rem}}
+@media (min-width:1041px) and (max-width:1159px){html:is([lang=ru],[lang=id]) .top-in{flex-wrap:wrap;row-gap:.1rem;padding-bottom:.25rem}html:is([lang=ru],[lang=id]) .menu{order:3;width:100%;justify-content:center;gap:1.2rem;margin:0}html:is([lang=ru],[lang=id]) .menu a{padding:.45rem .6rem}}
 @media (max-width:899px){.top-in{flex-wrap:wrap;row-gap:.25rem;padding-bottom:.25rem}.menu{order:3;width:100%;justify-content:space-between;margin:0}.menu a{padding:.65rem .15rem;font-size:.92rem}}
 section[id],article[id]{scroll-margin-top:1rem}
 .hero{padding-block:clamp(1.4rem,4vw,3.2rem)}
