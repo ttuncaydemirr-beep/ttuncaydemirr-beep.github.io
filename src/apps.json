@@ -9,9 +9,9 @@
     {"slug": "apex-12-racing", "status": "testing"},
     {"slug": "apartman-aidat-defteri", "status": "testing"},
     {"slug": "pistora", "status": "testing"},
+    {"slug": "vardiya-cebi", "status": "testing"},
     {"slug": "mozaik-mantik", "status": "soon"},
     {"slug": "zamanname-gunun-tarihi", "status": "soon"},
-    {"slug": "vardiya-cebi", "status": "soon"},
     {"slug": "gladyator", "status": "soon"}
   ],
   "privacy_only": [
