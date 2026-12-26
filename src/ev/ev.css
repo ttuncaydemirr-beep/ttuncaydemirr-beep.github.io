@@ -216,7 +216,7 @@ a.k-ad:hover{text-decoration:underline;text-decoration-thickness:2px;text-underl
   .giris h1 br{display:none}
   .sahne{aspect-ratio:1000/560}
   .sergi-ic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
-  .raf-grup ul{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .raf-grup ul{grid-template-columns:repeat(var(--k,4),minmax(0,1fr));max-width:calc(var(--k,4)*180px)}
   .oiler{grid-template-columns:repeat(2,minmax(0,1fr))}
   .oi.destek{grid-column:1/-1}
 }
@@ -244,11 +244,14 @@ a.k-ad:hover{text-decoration:underline;text-decoration-thickness:2px;text-underl
   .kart.secili{order:0;transform:translateY(-8px)}
   .kart.secili::before{content:"";position:absolute;left:50%;top:-9px;width:18px;height:18px;margin-left:-9px;transform:rotate(45deg);background:var(--dugme);border-radius:4px 0 0 0}
   .atolye{padding:2.4rem 0 3rem}
-  .raflar{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.6rem}
   .raf-grup ul{column-gap:.3rem}
   .oiler{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.05fr)}
   .oi.destek{grid-column:auto}
   .soz-ic{grid-template-columns:auto 1fr;justify-items:start;text-align:start;gap:2rem;align-items:center}
+}
+@media (min-width:1180px){
+  .raflar:not(.alt-alta){grid-template-columns:minmax(0,var(--a,1fr)) minmax(0,var(--b,1fr));gap:2.6rem}
+  .raflar:not(.alt-alta) ul{max-width:none}
 }
 @media (min-width:900px) and (max-width:1180px){.k-ad{font-size:1.12rem}.k-soz{font-size:.88rem}.indir{font-size:.88rem;padding-inline:.4rem}.oi{grid-template-columns:1fr}}
 @media (max-width:559.98px){
