@@ -99,7 +99,7 @@
 <li><strong>Yalnızca cihazda:</strong> kedinin adı, tüy, göz, tasma, şapka ve desen seçimleri, madeni paralar, rozetler, görev ilerlemesi ve dil tercihi. Bu bilgiler oyunun uygulama içi tarayıcı bileşeninin yerel depolama alanında tutulur. Bu bilgiler bize veya başka bir tarafa gönderilmez; sunucumuz yoktur.</li>
 <li>Oyun tüm oyun dosyalarını (görüntüler, yazı tipleri, kodlar) uygulamanın içinden yükler ve internet olmadan oynanabilir.</li>
 <li>Uygulamanın özel izinleri şunlardır: <strong>internet</strong> (yalnızca reklam yazılımı ve Firebase'in anonim istatistik ile çökme raporları için kullanılır) ile <strong>ACCESS_WIFI_STATE</strong> ve <strong>CHANGE_WIFI_MULTICAST_STATE</strong> (yalnızca "Birlikte Oyna"da yerel ağdaki odaları bulmak için). Konum, kamera, mikrofon, kişiler, depolama veya telefon izni istemeyiz. Android'in reklam kimliği (AD_ID) izni uygulamadan bilerek çıkarılmıştır.</li>
-<li>Oyun içinden yalnızca gizlilik politikası bağlantısı dış tarayıcıda açılabilir; başka dış bağlantılar engellenir. Oda kodunu paylaşmak Android'in paylaşım menüsünü açar; hangi uygulamanın kullanılacağını oyuncu seçer, kod bize ulaşmaz.</li>
+<li>Oyun içinden yalnızca iki bağlantı dışarıda açılabilir: gizlilik politikası (dış tarayıcıda) ve sürüm 1.3.15'ten itibaren Miyo'nun Google Play puanlama sayfası. İkisi de önce ebeveyn sorusunun doğru cevaplanmasını ister; başka dış bağlantılar engellenir. Oda kodunu paylaşmak Android'in paylaşım menüsünü açar; hangi uygulamanın kullanılacağını oyuncu seçer, kod bize ulaşmaz.</li>
 <li><strong>Birlikte Oyna (yalnızca yerel ağ):</strong> 2-4 cihaz, aynı Wi-Fi veya mobil erişim noktası üzerinde yerel ağdaki TCP/UDP bağlantılarıyla doğrudan birbirine bağlanır. İnternet üzerinden çalışan bir sunucu yoktur ve hiçbir veri yerel ağın dışına çıkmaz. Oyun TV'sinde gösterilen 6 haneli oda kodu paylaşılabilir. Cihazlar arasında yalnızca kedinin konumu ve animasyonu, 12 adlık sabit listeden seçilen kedi adı, kedinin rengi ve süsleri ile oyun olayları (ör. hazır ifadeler ve miyavlamalar) iletilir. Serbest metin, sohbet, kişisel bilgi veya hesap yoktur ve bu bilgiler bize gönderilmez.</li>
 </ul>
 
@@ -160,7 +160,7 @@
 <p>Sayın ebeveyn veya vasi, Miyo 6-12 yaş arası çocukların da oynayabileceği şekilde tasarlanmıştır ve Google Play Aileler Politikası ile COPPA ve GDPR'nin çocuklara ilişkin ilkeleri gözetilerek hazırlanmıştır. Bu kapsamda:</p>
 <ul>
 <li>Çocuklardan bilerek kişisel bilgi toplamayız; çocuğunuza ad, yaş, e-posta veya konum sormayız.</li>
-<li>Sohbet, hesap, çevrimiçi sosyal özellik veya dış bağlantı yoktur. Tek istisna, "Birlikte Oyna" adlı sınırlı ve yalnızca yerel ağda çalışan ortak oyundur: aynı Wi-Fi veya mobil erişim noktasındaki 2-4 cihaz arasında yalnızca hazır ifadeler ve miyavlamalar gibi oyun olayları iletilir. Serbest metin yazılamaz, veri toplanmaz, hiçbir şey internete gönderilmez.</li>
+<li>Sohbet, hesap veya çevrimiçi sosyal özellik yoktur; dış bağlantı olarak yalnızca ebeveyn sorusunun arkasındaki gizlilik politikası ve Google Play puanlama sayfası vardır. Tek istisna, "Birlikte Oyna" adlı sınırlı ve yalnızca yerel ağda çalışan ortak oyundur: aynı Wi-Fi veya mobil erişim noktasındaki 2-4 cihaz arasında yalnızca hazır ifadeler ve miyavlamalar gibi oyun olayları iletilir. Serbest metin yazılamaz, veri toplanmaz, hiçbir şey internete gönderilmez.</li>
 <li>Reklamlar çocuklara yönelik, kişiselleştirilmemiş ve G dereceli içeriklerle sınırlıdır. Davranışsal reklam, ilgi alanı profili ve yeniden pazarlama yoktur.</li>
 <li>Oyun sırasında reklam çıkmaz; ödüllü reklamı çocuk istemedikçe izlemek gerekmez. Gerçek parayla satın alma yoktur.</li>
 <li>Reklamların içeriği AdMob tarafından seçilir; uygunsuz bir reklam görürseniz lütfen bize e-posta ile bildirin, inceleyip gerekirse engelleriz.</li>
@@ -168,7 +168,7 @@
 </ul>
 
 <h2>13. Güvenlik</h2>
-<p>Reklam yazılımıyla ağ trafiği şifreli bağlantı (TLS) üzerinden yapılır; şifresiz (HTTP) trafiğe izin verilmez. Uygulama yalnızca gerekli izinleri ister, oyun dosyaları uygulamanın içinden yüklenir ve yalnızca gizlilik politikası bağlantısı dış tarayıcıda açılabilir. Hiçbir sistem tamamen risksiz değildir; ancak bu önlemlerle riski asgari düzeyde tutmaya çalışırız.</p>
+<p>Reklam yazılımıyla ağ trafiği şifreli bağlantı (TLS) üzerinden yapılır; şifresiz (HTTP) trafiğe izin verilmez. Uygulama yalnızca gerekli izinleri ister, oyun dosyaları uygulamanın içinden yüklenir ve yalnızca ebeveyn sorusundan sonra gizlilik politikası ile Google Play puanlama sayfası dışarıda açılabilir. Hiçbir sistem tamamen risksiz değildir; ancak bu önlemlerle riski asgari düzeyde tutmaya çalışırız.</p>
 
 <h2>14. Değişiklikler</h2>
 <p>Bu politikayı güncellersek yeni sürümü bu sayfada yeni "son güncelleme" tarihiyle yayımlarız. Önemli değişikliklerde (ör. yeni bir analitik hizmeti) güncelleme uygulama sürümünden önce yayımlanır.</p>
@@ -201,7 +201,7 @@
 <li><strong>On the device only:</strong> the cat's name, fur, eye, collar, hat and pattern choices, coins, badges, mission progress and language preference. This information is kept in the local storage of the game's in-app browser component. It is not sent to us or to anyone else; we operate no server.</li>
 <li>The game loads all its files (images, fonts, code) from inside the app and can be played without internet.</li>
 <li>The app's special permissions are: <strong>internet</strong> (used only by the ad software and by Firebase for anonymous statistics and crash reports) and <strong>ACCESS_WIFI_STATE</strong> and <strong>CHANGE_WIFI_MULTICAST_STATE</strong> (used only in "Play together" to find rooms on the local network). We do not request location, camera, microphone, contacts, storage or phone permissions. Android's advertising ID (AD_ID) permission has deliberately been removed from the app.</li>
-<li>From within the game only the privacy policy link can be opened in an external browser; other external links are blocked. Sharing the room code opens Android's share sheet; the player chooses which app to use and the code does not reach us.</li>
+<li>From within the game only two links can open outside the app: the privacy policy (in an external browser) and, from version 1.3.15, Miyo's Google Play rating page. Both first require the parent question to be answered correctly; other external links are blocked. Sharing the room code opens Android's share sheet; the player chooses which app to use and the code does not reach us.</li>
 <li><strong>Play together (local network only):</strong> 2-4 devices on the same Wi-Fi or hotspot connect directly to each other using TCP/UDP connections on the local network. There is no server on the internet and no data leaves the local network. The 6-digit room code shown on the in-game TV can be shared. Only the following is exchanged between devices: the cat's position and animation, the cat name chosen from a fixed list of 12 names, the cat's colour and cosmetics, and game events (for example preset emotes and meows). There is no free text, no chat, no personal information and no account, and none of this is sent to us.</li>
 </ul>
 
@@ -262,7 +262,7 @@
 <p>Dear parent or guardian, Miyo is designed so that children aged 6 to 12 can play it, and was prepared with regard to the Google Play Families Policy and the child-related principles of COPPA and the GDPR. In particular:</p>
 <ul>
 <li>We do not knowingly collect personal information from children; we do not ask your child for a name, age, email or location.</li>
-<li>There is no chat, no accounts, no online social features and no external links. The only exception is the limited, local-network-only co-op mode "Play together": between 2-4 devices on the same Wi-Fi or hotspot, only game events such as preset emotes and meows are exchanged. No free text can be typed, no data is collected and nothing is sent over the internet.</li>
+<li>There is no chat, no accounts and no online social features; the only external links are the privacy policy and the Google Play rating page, both behind the parent question. The only exception is the limited, local-network-only co-op mode "Play together": between 2-4 devices on the same Wi-Fi or hotspot, only game events such as preset emotes and meows are exchanged. No free text can be typed, no data is collected and nothing is sent over the internet.</li>
 <li>Ads are child-directed, non-personalized and limited to G-rated content. There is no behavioral advertising, interest profiling or remarketing.</li>
 <li>No ads appear during play; your child does not need to watch the rewarded ad unless they want to. There are no real-money purchases.</li>
 <li>The content of ads is selected by AdMob; if you see an unsuitable ad, please tell us by email and we will review it and block it if necessary.</li>
@@ -270,7 +270,7 @@
 </ul>
 
 <h2>13. Security</h2>
-<p>Network traffic with the ad software uses encrypted connections (TLS); unencrypted (HTTP) traffic is not allowed. The app requests only the permissions it needs, the game files are loaded from inside the app, and only the privacy policy link can be opened in an external browser. No system is completely free of risk, but we try to keep risk to a minimum with these measures.</p>
+<p>Network traffic with the ad software uses encrypted connections (TLS); unencrypted (HTTP) traffic is not allowed. The app requests only the permissions it needs, the game files are loaded from inside the app, and only the privacy policy and the Google Play rating page can be opened outside the app, after the parent question. No system is completely free of risk, but we try to keep risk to a minimum with these measures.</p>
 
 <h2>14. Changes</h2>
 <p>If we update this policy, we will publish the new version on this page with a new "last updated" date. For significant changes (for example a new analytics service), the update will be published before the app version that introduces it.</p>
@@ -303,7 +303,7 @@
 <li><strong>Nur auf dem Gerät:</strong> Name der Katze, Auswahl von Fell, Augen, Halsband, Hut und Muster, Münzen, Abzeichen, Missionsfortschritt und Spracheinstellung. Diese Angaben liegen im lokalen Speicher der im Spiel eingebetteten Browserkomponente. Sie werden weder an uns noch an Dritte gesendet; wir betreiben keinen Server.</li>
 <li>Das Spiel lädt alle Dateien (Bilder, Schriftarten, Code) aus der App selbst und kann ohne Internet gespielt werden.</li>
 <li>Die besonderen Berechtigungen der App sind: <strong>Internet</strong> (wird nur von der Werbesoftware und von Firebase für anonyme Statistiken und Absturzberichte genutzt) sowie <strong>ACCESS_WIFI_STATE</strong> und <strong>CHANGE_WIFI_MULTICAST_STATE</strong> (werden nur bei "Gemeinsam spielen" genutzt, um Räume im lokalen Netzwerk zu finden). Wir fordern keine Berechtigungen für Standort, Kamera, Mikrofon, Kontakte, Speicher oder Telefon an. Die Android-Berechtigung für die Werbe-ID (AD_ID) wurde bewusst aus der App entfernt.</li>
-<li>Aus dem Spiel heraus kann nur der Link zur Datenschutzerklärung in einem externen Browser geöffnet werden; andere externe Links sind gesperrt. Das Teilen des Raumcodes öffnet das Android-Teilen-Menü; die spielende Person wählt die App selbst aus, und der Code erreicht uns nicht.</li>
+<li>Aus dem Spiel heraus können nur zwei Links außerhalb der App geöffnet werden: die Datenschutzerklärung (in einem externen Browser) und ab Version 1.3.15 die Google-Play-Bewertungsseite von Miyo. Beide erfordern zuerst die richtige Antwort auf die Elternfrage; andere externe Links sind gesperrt. Das Teilen des Raumcodes öffnet das Android-Teilen-Menü; die spielende Person wählt die App selbst aus, und der Code erreicht uns nicht.</li>
 <li><strong>Gemeinsam spielen (nur lokales Netzwerk):</strong> 2 bis 4 Geräte im selben WLAN oder Hotspot verbinden sich über TCP/UDP-Verbindungen im lokalen Netzwerk direkt miteinander. Es gibt keinen Server im Internet, und keine Daten verlassen das lokale Netzwerk. Der im Spiel auf dem TV angezeigte 6-stellige Raumcode kann geteilt werden. Zwischen den Geräten werden nur ausgetauscht: Position und Animation der Katze, der aus einer festen Liste von 12 Namen gewählte Katzenname, Farbe und Kosmetik der Katze sowie Spielereignisse (z. B. vorgegebene Emotes und Miauen). Es gibt keinen Freitext, keinen Chat, keine persönlichen Angaben und kein Konto, und nichts davon wird an uns gesendet.</li>
 </ul>
 
@@ -364,7 +364,7 @@
 <p>Sehr geehrte Eltern und Erziehungsberechtigte, Miyo ist so gestaltet, dass Kinder von 6 bis 12 Jahren es spielen können, und wurde unter Berücksichtigung der Google Play Families-Richtlinie sowie der kinderbezogenen Grundsätze von COPPA und DSGVO erstellt. Insbesondere:</p>
 <ul>
 <li>Wir erheben wissentlich keine personenbezogenen Daten von Kindern; wir fragen Ihr Kind nicht nach Name, Alter, E-Mail-Adresse oder Standort.</li>
-<li>Es gibt keinen Chat, keine Konten, keine Online-Funktionen mit sozialem Bezug und keine externen Links. Die einzige Ausnahme ist der begrenzte, nur im lokalen Netzwerk funktionierende Koop-Modus "Gemeinsam spielen": Zwischen 2 bis 4 Geräten im selben WLAN oder Hotspot werden nur Spielereignisse wie vorgegebene Emotes und Miauen ausgetauscht. Es kann kein Freitext eingegeben werden, es werden keine Daten erhoben, und nichts wird über das Internet gesendet.</li>
+<li>Es gibt keinen Chat, keine Konten und keine Online-Funktionen mit sozialem Bezug; die einzigen externen Links sind die Datenschutzerklärung und die Google-Play-Bewertungsseite, beide hinter der Elternfrage. Die einzige Ausnahme ist der begrenzte, nur im lokalen Netzwerk funktionierende Koop-Modus "Gemeinsam spielen": Zwischen 2 bis 4 Geräten im selben WLAN oder Hotspot werden nur Spielereignisse wie vorgegebene Emotes und Miauen ausgetauscht. Es kann kein Freitext eingegeben werden, es werden keine Daten erhoben, und nichts wird über das Internet gesendet.</li>
 <li>Die Werbung ist kindgerichtet, nicht personalisiert und auf Inhalte mit G-Freigabe begrenzt. Es gibt keine verhaltensbasierte Werbung, keine Interessenprofile und kein Remarketing.</li>
 <li>Während des Spiels erscheint keine Werbung; Ihr Kind muss die Belohnungsanzeige nur ansehen, wenn es das möchte. Es gibt keine Käufe mit echtem Geld.</li>
 <li>Die Inhalte der Werbung wählt AdMob aus; sollten Sie eine ungeeignete Anzeige sehen, teilen Sie uns dies bitte per E-Mail mit; wir prüfen sie und sperren sie gegebenenfalls.</li>
@@ -372,7 +372,7 @@
 </ul>
 
 <h2>13. Sicherheit</h2>
-<p>Der Netzwerkverkehr mit der Werbesoftware läuft über verschlüsselte Verbindungen (TLS); unverschlüsselter (HTTP-)Verkehr ist nicht zugelassen. Die App fordert nur die notwendigen Berechtigungen an, die Spieldateien werden aus der App selbst geladen, und nur der Link zur Datenschutzerklärung kann in einem externen Browser geöffnet werden. Kein System ist völlig risikofrei; mit diesen Maßnahmen halten wir das Risiko jedoch möglichst gering.</p>
+<p>Der Netzwerkverkehr mit der Werbesoftware läuft über verschlüsselte Verbindungen (TLS); unverschlüsselter (HTTP-)Verkehr ist nicht zugelassen. Die App fordert nur die notwendigen Berechtigungen an, die Spieldateien werden aus der App selbst geladen, und nur die Datenschutzerklärung und die Google-Play-Bewertungsseite können nach der Elternfrage außerhalb der App geöffnet werden. Kein System ist völlig risikofrei; mit diesen Maßnahmen halten wir das Risiko jedoch möglichst gering.</p>
 
 <h2>14. Änderungen</h2>
 <p>Wenn wir diese Erklärung aktualisieren, veröffentlichen wir die neue Fassung auf dieser Seite mit einem neuen Datum "Zuletzt aktualisiert". Bei wesentlichen Änderungen (z. B. einem neuen Analysedienst) wird die Aktualisierung vor der App-Version veröffentlicht, die sie einführt.</p>
@@ -405,7 +405,7 @@
 <li><strong>على الجهاز فقط:</strong> اسم القطة واختيارات الفرو والعينين والطوق والقبعة والنقش، والعملات، والشارات، وتقدّم المهام، وتفضيل اللغة. تُحفظ هذه المعلومات في التخزين المحلي لمكوّن المتصفح المدمج في اللعبة. لا تُرسل إلينا ولا إلى أي جهة أخرى؛ فنحن لا نشغّل أي خادم.</li>
 <li>تحمّل اللعبة جميع ملفاتها (الصور والخطوط والشيفرة) من داخل التطبيق ويمكن لعبها دون اتصال بالإنترنت.</li>
 <li>الأذونات الخاصة بالتطبيق هي: <strong>الإنترنت</strong> (لا يستخدمه إلا برنامج الإعلانات وFirebase لإحصاءات مجهولة الهوية وتقارير الأعطال) و<strong>ACCESS_WIFI_STATE</strong> و<strong>CHANGE_WIFI_MULTICAST_STATE</strong> (لا يُستخدمان إلا في "العب معًا" للعثور على الغرف في الشبكة المحلية). لا نطلب أذونات الموقع أو الكاميرا أو الميكروفون أو جهات الاتصال أو التخزين أو الهاتف. وقد أُزيل إذن معرّف الإعلانات في أندرويد (AD_ID) من التطبيق عمدًا.</li>
-<li>لا يمكن من داخل اللعبة فتح سوى رابط سياسة الخصوصية في متصفح خارجي؛ أما الروابط الخارجية الأخرى فمحظورة. تؤدي مشاركة رمز الغرفة إلى فتح قائمة المشاركة في أندرويد؛ يختار اللاعب التطبيق بنفسه ولا يصلنا الرمز.</li>
+<li>لا يمكن من داخل اللعبة فتح سوى رابطين خارج التطبيق: سياسة الخصوصية (في متصفح خارجي)، ومنذ الإصدار 1.3.15 صفحة تقييم Miyo في Google Play. ويتطلب كلاهما أولاً الإجابة الصحيحة عن سؤال الوالدين؛ أما الروابط الخارجية الأخرى فمحظورة. تؤدي مشاركة رمز الغرفة إلى فتح قائمة المشاركة في أندرويد؛ يختار اللاعب التطبيق بنفسه ولا يصلنا الرمز.</li>
 <li><strong>العب معًا (الشبكة المحلية فقط):</strong> يتصل من 2 إلى 4 أجهزة على نفس شبكة Wi-Fi أو نقطة الاتصال ببعضها مباشرةً عبر اتصالات TCP/UDP في الشبكة المحلية. لا يوجد خادم على الإنترنت ولا تغادر أي بيانات الشبكة المحلية. يمكن مشاركة رمز الغرفة المكوّن من 6 أرقام الظاهر على التلفاز داخل اللعبة. لا يُتبادل بين الأجهزة سوى: موضع القطة وحركتها، واسم القطة المختار من قائمة ثابتة تضم 12 اسمًا، ولون القطة وزينتها، وأحداث اللعبة (مثل التعابير والمواءات الجاهزة). لا يوجد نص حر ولا دردشة ولا معلومات شخصية ولا حسابات، ولا يُرسل شيء من ذلك إلينا.</li>
 </ul>
 
@@ -466,7 +466,7 @@
 <p>عزيزي الوالد أو الوصي، صُمّمت Miyo بحيث يستطيع الأطفال من عمر 6 إلى 12 سنة لعبها، وأُعدّت مع مراعاة سياسة العائلات في Google Play والمبادئ المتعلقة بالأطفال في COPPA وGDPR. وبوجه خاص:</p>
 <ul>
 <li>لا نجمع عن علم معلومات شخصية من الأطفال؛ ولا نسأل طفلكم عن اسم أو عمر أو بريد إلكتروني أو موقع.</li>
-<li>لا توجد دردشة ولا حسابات ولا ميزات اجتماعية عبر الإنترنت ولا روابط خارجية. والاستثناء الوحيد هو وضع اللعب التعاوني المحدود "العب معًا" الذي يعمل على الشبكة المحلية فقط: بين 2 إلى 4 أجهزة على نفس شبكة Wi-Fi أو نقطة الاتصال لا تُتبادل سوى أحداث اللعبة مثل التعابير والمواءات الجاهزة. لا يمكن كتابة نص حر ولا تُجمع أي بيانات ولا يُرسل أي شيء عبر الإنترنت.</li>
+<li>لا توجد دردشة ولا حسابات ولا ميزات اجتماعية عبر الإنترنت؛ والروابط الخارجية الوحيدة هي سياسة الخصوصية وصفحة التقييم في Google Play، وكلاهما خلف سؤال الوالدين. والاستثناء الوحيد هو وضع اللعب التعاوني المحدود "العب معًا" الذي يعمل على الشبكة المحلية فقط: بين 2 إلى 4 أجهزة على نفس شبكة Wi-Fi أو نقطة الاتصال لا تُتبادل سوى أحداث اللعبة مثل التعابير والمواءات الجاهزة. لا يمكن كتابة نص حر ولا تُجمع أي بيانات ولا يُرسل أي شيء عبر الإنترنت.</li>
 <li>الإعلانات موجّهة للأطفال وغير مخصّصة ومقيّدة بمحتوى مصنّف G. لا يوجد إعلان سلوكي ولا ملفات اهتمامات ولا إعادة استهداف.</li>
 <li>لا تظهر إعلانات أثناء اللعب؛ ولا يحتاج طفلكم إلى مشاهدة الإعلان المكافئ إلا إذا رغب في ذلك. لا توجد مشتريات بأموال حقيقية.</li>
 <li>يختار AdMob محتوى الإعلانات؛ فإذا رأيتم إعلانًا غير مناسب فيرجى إبلاغنا بالبريد الإلكتروني وسنراجعه ونحجبه عند الحاجة.</li>
@@ -474,7 +474,7 @@
 </ul>
 
 <h2>13. الأمان</h2>
-<p>تتم حركة الشبكة مع برنامج الإعلانات عبر اتصالات مشفّرة (TLS)، ولا يُسمح بحركة غير مشفّرة (HTTP). يطلب التطبيق الأذونات اللازمة فقط، وتُحمَّل ملفات اللعبة من داخل التطبيق، ولا يمكن فتح سوى رابط سياسة الخصوصية في متصفح خارجي. لا يوجد نظام خالٍ تمامًا من المخاطر، لكننا نسعى إلى إبقاء المخاطر عند أدنى مستوى بهذه التدابير.</p>
+<p>تتم حركة الشبكة مع برنامج الإعلانات عبر اتصالات مشفّرة (TLS)، ولا يُسمح بحركة غير مشفّرة (HTTP). يطلب التطبيق الأذونات اللازمة فقط، وتُحمَّل ملفات اللعبة من داخل التطبيق، ولا يمكن فتح سوى سياسة الخصوصية وصفحة التقييم في Google Play خارج التطبيق بعد سؤال الوالدين. لا يوجد نظام خالٍ تمامًا من المخاطر، لكننا نسعى إلى إبقاء المخاطر عند أدنى مستوى بهذه التدابير.</p>
 
 <h2>14. التغييرات</h2>
 <p>إذا حدّثنا هذه السياسة فسننشر النسخة الجديدة في هذه الصفحة مع تاريخ "آخر تحديث" جديد. وفي حالة التغييرات الجوهرية (مثل خدمة تحليلات جديدة) يُنشر التحديث قبل إصدار التطبيق الذي يتضمنها.</p>
