@@ -1,0 +1,16 @@
+{
+  "slug": "corbalon",
+  "name": "Çorbalon",
+  "package": "com.demirgamesstudio.corbalon",
+  "titles": {
+    "tr": "Çorbalon – Gizlilik Politikası",
+    "en": "Chorbalon – Privacy Policy",
+    "de": "Chorbalon – Datenschutzerklärung",
+    "es": "Chorbalon – Política de privacidad",
+    "pt": "Chorbalon – Política de Privacidade",
+    "ru": "Чорбалон – Политика конфиденциальности",
+    "id": "Chorbalon – Kebijakan Privasi",
+    "ar": "شوربالون – سياسة الخصوصية"
+  },
+  "data_safety_notes": "Çorbalon 0.1.0 (2 Ocak 2027). No INTERNET or AD_ID permission, no SDK for ads/analytics/crash. Save in SharedPreferences, included in user-owned Android/iCloud backup. Target audience 6-12 (child-directed). Update before adding in-app purchases."
+}

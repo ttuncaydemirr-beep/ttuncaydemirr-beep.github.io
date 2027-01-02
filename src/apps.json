@@ -17,6 +17,7 @@
   "privacy_only": [
     {"slug": "son-bent"},
     {"slug": "personel-defteri"},
-    {"slug": "spor-planim"}
+    {"slug": "spor-planim"},
+    {"slug": "corbalon"}
   ]
 }
