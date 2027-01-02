@@ -15,6 +15,7 @@
     {"slug": "gladyator", "status": "soon"}
   ],
   "privacy_only": [
-    {"slug": "son-bent"}
+    {"slug": "son-bent"},
+    {"slug": "spor-planim"}
   ]
 }

@@ -1,0 +1,14 @@
+{
+  "slug": "spor-planim",
+  "name": "Spor Planım",
+  "package": "com.demirgamesstudio.sporplanim",
+  "titles": {
+    "tr": "Spor Planım – Gizlilik Politikası",
+    "en": "Spor Planım – Privacy Policy",
+    "de": "Spor Planım – Datenschutzerklärung",
+    "ar": "Spor Planım – سياسة الخصوصية",
+    "es": "Spor Planım – Política de privacidad",
+    "fr": "Spor Planım – Politique de confidentialité"
+  },
+  "data_safety_notes": "Spor Planım (com.demirgamesstudio.sporplanim), verified against code on 2 Jan 2027 (branch sohbet/play-kapali-test): WebView app + Firebase Auth (email/password) + Cloud Firestore (eur3, location stated by owner, not visible in repo) + Remote Config (ads_enabled switch, runs without consent) + Firebase Analytics (web SDK in WebView; off until Android passes consent: GDPR regions need TCF Purpose 1 AND 8, non-GDPR regions ON after UMP flow; Consent Mode ad_storage/ad_user_data/ad_personalization always denied; events: ad_shown/ad_loaded/ad_failed/ad_clicked + screen, user property ad_group) + AdMob banner (play-services-ads 25.5.0) after UMP 4.0.0 canRequestAds + Play Install Referrer (coach code only, kept on device). App Check NOT active (APPCHECK_SITE_KEY empty). No IAP, no Crashlytics, no location. Permissions: INTERNET, ACCESS_NETWORK_STATE (+AD_ID merged by ads SDK). allowBackup=false, cleartext off. Banner screens: athlete Today/Plan/History, coach Athletes/My code, coach athlete-detail; none on auth, complete-registration, wizard, preview, editor, session, Profile; ~50% of accounts (uid hash control group) get no ads. Data collected: Name, Email, User IDs (required, account/app functionality); Health info = age/height/weight + health flags knee/back/shoulder/heart/pregnant (optional, separate explicit consent, withdrawable - deleted from profile and all programs); Fitness info = sport profile, programs, workout logs, RPE (required for core use); Other user-generated content = workout notes (optional); Device or other IDs, App interactions, Diagnostics, Approximate location (AdMob: shared with Google for advertising/analytics/fraud prevention; Firebase Analytics/Remote Config: service provider, analytics). Coach sharing is user-initiated (request + coach approval) = not 'sharing' per Play definition. Encrypted in transit: yes. Deletion: in-app Profile > Delete my account (password re-auth) deletes Auth account, user doc, programs, logs, coach code/requests, local cache; coach name stripped from athletes' programs; deletedUsers/{uid} marker {at} kept (no expiry in code). Web deletion via email to destek@demirgamesstudio.com. Under-18 not allowed (age gate + rules). NOTE: app still opens bundled assets/gizlilik.html (old Nov 2026 text, old Gmail) and feedback uses old Gmail address - update app before next release."
+}
