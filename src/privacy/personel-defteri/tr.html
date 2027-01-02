@@ -1,0 +1,78 @@
+<h1>Personel Defteri – Gizlilik Politikası</h1>
+<p class="updated">Son güncelleme ve yürürlük tarihi: 2 Ocak 2027</p>
+<p>Personel Defteri, işletmelerin kendi çalışanlarının giriş-çıkış, izin, avans ve maaş/bordro kayıtlarını tutması için hazırlanmış bir uygulamadır. Geliştiriciye ait bir sunucu, geliştiricide açılan bir hesap veya bulut eşitleme yoktur: çalışan kayıtları cihazınızda şifreli saklanır ve bize gönderilmez. Uygulamada Google Play üzerinden alınan abonelikler vardır; yalnız ücretsiz pakette Google AdMob reklamları gösterilir.</p>
+<h2>1. Biz kimiz</h2>
+<p>Personel Defteri (paket adı: com.demirgamesstudio.personeldefteri), <strong>Demir Games Studio</strong> adıyla çalışan bireysel geliştirici <strong>Tuncay Demir</strong> tarafından geliştirilir ve yayımlanır. Adres: Gazi Mahallesi 1348 Sokak No:87/4 Sultangazi/İstanbul, Türkiye. Gizlilikle ilgili sorular ve talepler için: <a href="mailto:destek@demirgamesstudio.com">destek@demirgamesstudio.com</a> — stüdyo sitemiz: <a href="https://ttuncaydemirr-beep.github.io/">https://ttuncaydemirr-beep.github.io/</a></p>
+<p>Bu politika; 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK), AB ve Birleşik Krallık Genel Veri Koruma Tüzüğü (GDPR / UK GDPR) ve Google Play Kullanıcı Verileri politikası dikkate alınarak hazırlanmıştır.</p>
+<h2>2. Roller: çalışan verilerinin sorumlusu kimdir?</h2>
+<ul>
+<li><strong>Çalışan verileri:</strong> Veri sorumlusu, bu bilgileri uygulamaya giren <strong>işletme / işverendir</strong>. Demir Games Studio bu verileri toplamaz, görmez ve işlemez. Çalışanları aydınlatmak (KVKK md.10), doğru hukuki sebebe dayanmak, verileri güvende tutmak, saklama sürelerine uymak ve md.11 başvurularını yanıtlamak işverenin yükümlülüğüdür.</li>
+<li><strong>Uygulama, reklam, abonelik ve destek verileri:</strong> Reklam ve abonelik özelliklerinin çalışması ve bize yazdığınız e-postalar bakımından veri sorumlusu geliştiricidir. Google, reklam ve ödeme verilerini kendi politikaları uyarınca ayrıca kendi adına da işler.</li>
+</ul>
+<p>Uygulama, firma bilgilerinizle doldurulan bir <strong>KVKK çalışan aydınlatma metni şablonu</strong> (PDF) üretebilir. Bu bir yardımcı şablondur, hukuki danışmanlık değildir; metnin işletmenizin gerçek durumuna uygunluğunu kontrol etmek size aittir.</p>
+<h2>3. Cihazınızda saklanan veriler</h2>
+<ul>
+<li>Çalışan bilgileri: ad soyad, görev, telefon, doğum tarihi, işe giriş ve ayrılış tarihi, vardiya saatleri, notlar</li>
+<li>Giriş-çıkış, fazla çalışma, devamsızlık ve izin kayıtları; sağlık raporu nedeniyle izinli olunan günlerin <em>tarihleri</em> (tanı veya rapor içeriği yazmamanızı öneririz)</li>
+<li>Maaş, avans, prim, kesinti ve ödeme kayıtları, düzeltme geçmişi</li>
+<li>Firma bilgileri ve logo, muhasebeci bilgileri, kullanıcı adları ve yetkiler, uygulama ayarları</li>
+</ul>
+<p>Çalışan, maaş, izin ve avans kayıtları <strong>AES-256-GCM</strong> ile şifrelenir. Şifreleriniz saklanmaz; veri anahtarını açmak için kullanılır. Terminal modundaki PIN'ler açık olarak tutulmaz, cihazda PBKDF2 ile türetilen özetleri saklanır. Girişten önce ekranda görünen <strong>firma adı, logo ve kullanıcı adları</strong> şifrelenmeden cihazda durur. Android'in otomatik bulut yedeği ve cihazlar arası aktarımı uygulama verisi için kapatılmıştır.</p>
+<p>Uygulama ekranının internete istek göndermesi teknik olarak engellenmiştir. Çalışan ve kayıt verileri <strong>reklam ağına gönderilmez</strong>.</p>
+<h2>4. İzinler</h2>
+<ul>
+<li><strong>İnternet (INTERNET):</strong> reklamlar ve Google Play abonelikleri için.</li>
+<li><strong>Uygulama içi satın alma (com.android.vending.BILLING):</strong> Google Play abonelikleri için.</li>
+<li><strong>Bildirim (POST_NOTIFICATIONS):</strong> siz isterseniz hatırlatma göstermek için.</li>
+<li><strong>Açılışta çalışma (RECEIVE_BOOT_COMPLETED):</strong> telefon yeniden başlayınca hatırlatmaları tekrar kurmak için.</li>
+<li>Kullanılan Google kütüphaneleri (reklam, izin formu, ödeme) derleme sırasında başka izinler de ekler; örneğin ağ durumunu görme (ACCESS_NETWORK_STATE) ve reklam kimliği (AD_ID ile Android reklam hizmetleri izinleri).</li>
+</ul>
+<p>Uygulama konum, kamera, rehber, mikrofon veya parmak izi/yüz verisi izni istemez. Logo veya yedek yüklerken yalnız sizin seçtiğiniz dosya okunur.</p>
+<h2>5. Yedek, dışa aktarma ve paylaşım</h2>
+<p>Şifreli yedek dosyası, maaş pusulası, bordro, puantaj (CSV) ve kişisel veri dışa aktarımı yalnız siz başlattığınızda oluşturulur ve Android'in paylaşım menüsü veya yazdırma ekranı üzerinden seçtiğiniz yere gider; bize gönderilmez. <strong>Pusula, CSV ve kişisel veri dosyaları şifresizdir.</strong> Alıcıyı siz seçersiniz; seçtiğiniz hizmetin (e-posta, mesajlaşma, bulut depolama, yazdırma hizmeti) gizlilik kuralları geçerlidir.</p>
+<p><strong>Otomatik yedek isteğe bağlıdır ve yeni kurulumda kapalıdır.</strong> Açarsanız (Android 10 ve üzeri) haftada bir, kayıtların şifreli bir kopyası telefonun İndirilenler/PersonelDefteri klasörüne yazılır. Bu klasör ortak depolamadır: depolamaya erişebilen uygulamalar veya eşitleme/yedekleme hizmetleri şifreli dosyayı kopyalayabilir. Güçlü bir şifre kullanın.</p>
+<h2>6. Bildirimler, terminal modu, ekran görüntüsü ve bağlantılar</h2>
+<p>Maaş günü, SGK bildirgesi ve yedek hatırlatmaları cihazda yerel olarak kurulur; sunucu kullanılmaz ve bildirim metinleri kişi adı veya tutar içermez. Terminal modunda ekran sabitlenebilir. Ekran görüntüsünü ve ekran kaydını engelleme isteğe bağlı bir ayardır. Uygulamada dokunduğunuz telefon ve e-posta bağlantıları cihazınızın ilgili uygulamasında açılır.</p>
+<h2>7. Reklamlar (Google AdMob)</h2>
+<p>Reklam <strong>yalnız ücretsiz pakette</strong> (3 çalışana kadar) gösterilir; 14 günlük deneme süresince ve ücretli paketlerde reklam istenmez.</p>
+<ul>
+<li><strong>Açılış reklamı:</strong> en fazla 24 saatte bir; terminal kilidi açıkken gösterilmez.</li>
+<li><strong>Alt banner:</strong> Raporlar ve Ayarlar ekranları ile personel hesabının kendi bazı ekranlarında.</li>
+<li>Google Mobile Ads SDK; IP adresi (yaklaşık konum), reklam kimliği ve diğer cihaz tanımlayıcıları, cihaz ve uygulama bilgileri, uygulama ve reklam etkileşimleri ve tanılama verilerini toplayıp işleyebilir. Amaçlar: reklam gösterme ve ölçme, analiz, sahtekârlığı önleme ve güvenlik.</li>
+<li><strong>Türkiye'de ve izin istenmeyen diğer ülkelerde</strong> kişiselleştirilmemiş reklam istenir.</li>
+<li><strong>AEA, Birleşik Krallık ve İsviçre'de</strong> Google'ın Kullanıcı Mesajlaşma Platformu (UMP) izin formu gösterilir; seçiminizi uygulamadaki “Reklam gizlilik ayarları” bağlantısından değiştirebilirsiniz.</li>
+<li>Reklam kimliğinizi Android ayarlarından sıfırlayabilir veya silebilirsiniz.</li>
+</ul>
+<p>Bu veriler Google'ın politikalarına tabidir: <a href="https://policies.google.com/privacy">Google Gizlilik Politikası</a> ve <a href="https://policies.google.com/technologies/partner-sites">Google'ın iş ortaklarından gelen verileri kullanımı</a>.</p>
+<h2>8. Abonelikler (Google Play Faturalandırma)</h2>
+<p>Ücretsiz paket 3 çalışana kadardır. Daha büyük ekipler için Küçük İşletme, İşletme ve Sınırsız abonelikleri vardır. 14 günlük uygulama içi deneme kart bilgisi istemez. Ödeme, yenileme, iptal ve iade Google Play üzerinden ve Google'ın koşullarıyla yürür; <strong>uygulama ve geliştirici kart bilginizi görmez.</strong> Uygulama yalnız abonelik durumunu, ürün kimliğini ve satın alma durumunu okur ve cihazda saklar; bunlar bize gönderilmez. Aboneliği <a href="https://play.google.com/store/account/subscriptions">Google Play Abonelikler</a> sayfasından iptal edebilirsiniz; iade için <a href="https://support.google.com/googleplay/answer/2479637">Google Play iade kuralları</a> geçerlidir. Abonelik bitse de kayıtlarınız silinmez.</p>
+<h2>9. Amaçlar ve hukuki dayanaklar</h2>
+<table>
+<thead>
+<tr><th>Amaç</th><th>İlgili veriler</th><th>Hukuki dayanak</th></tr>
+</thead>
+<tbody>
+<tr><td>Personel kayıtlarının tutulması</td><td>Cihazdaki çalışan verileri</td><td>Bize ulaşmaz; dayanağı veri sorumlusu olan işveren belirler (ör. KVKK md. 5/2-c, ç, f; sağlık raporu tarihleri için md. 6/3)</td></tr>
+<tr><td>Abonelik hakkının sunulması</td><td>Abonelik ve satın alma durumu</td><td>Sözleşmenin ifası (KVKK md. 5/2-c; GDPR md. 6/1-b)</td></tr>
+<tr><td>Ücretsiz pakette reklam gösterme ve ölçme, sahtekârlığı önleme</td><td>Bölüm 7'deki reklam verileri</td><td>AEA, Birleşik Krallık ve İsviçre'de rıza (GDPR md. 6/1-a); diğer yerlerde meşru menfaat (KVKK md. 5/2-f)</td></tr>
+<tr><td>E-posta ve başvurulara yanıt</td><td>E-posta adresiniz ve mesajınız</td><td>Meşru menfaat ve hukuki yükümlülük (KVKK md. 5/2-f ve ç; GDPR md. 6/1-f ve c)</td></tr>
+</tbody>
+</table>
+<h2>10. Veri alıcıları ve yurt dışına aktarım</h2>
+<p>Verilerinizi satmayız. Reklam ve ödeme verilerinin alıcısı Google'dır (Google AdMob ve Google Play). Google bu verileri Türkiye, AEA ve Birleşik Krallık dışındaki ülkelerde, özellikle Amerika Birleşik Devletleri'nde işleyebilir ve kendi aktarım güvencelerine dayanır (KVKK md. 9; GDPR Bölüm V). Gizlilik sayfamızı barındıran GitHub Pages, sayfayı ziyaret ettiğinizde IP adresi gibi olağan bağlantı bilgilerini işleyebilir. Yasal zorunluluk halinde yetkili makamlara bilgi verebiliriz. Çalışan kayıtları cihazınızdan yalnız sizin başlattığınız dışa aktarma, paylaşım veya yazdırma ile (ya da açtığınız otomatik yedek dosyasının başka bir uygulamaca kopyalanmasıyla) çıkar.</p>
+<h2>11. Saklama ve silme</h2>
+<p>Cihazdaki veriler siz silene kadar kalır. İşveren, kayıtları ilgili mevzuattaki saklama sürelerine göre tutmak ve silmekten sorumludur. Uygulamayı kaldırmak veya Android ayarlarından verilerini temizlemek uygulama içindeki verileri siler; <strong>ancak dışa aktardığınız, paylaştığınız dosyaları ve İndirilenler/PersonelDefteri klasöründeki otomatik yedekleri silmez.</strong> Otomatik yedeği kaldırmadan önce uygulamadan kapatıp yedek dosyalarını sildirebilir veya Dosyalar uygulamasından elle silebilirsiniz. E-postalarınız talebiniz ve yasal yükümlülükler için gerekli süre boyunca saklanır. Reklam ve satın alma kayıtlarının saklama süresini Google belirler.</p>
+<p><strong>Hesap ve veri silme adımları:</strong> Personel Defteri'ndeki kullanıcı hesapları yalnız cihazda tutulan yerel profillerdir; bizde hesabınız yoktur. Bir kullanıcı hesabını silmek için yönetici olarak <em>Ayarlar → Kullanıcılar</em> bölümünden kullanıcıyı açıp silin; bir çalışanın kayıtlarını silmek için <em>Personel</em> ekranında kişiyi açıp <em>Düzenle → Sil</em> seçin. Tüm verileri ve yönetici hesabını silmek için uygulamayı kaldırın veya <em>Android Ayarlar → Uygulamalar → Personel Defteri → Depolama → Verileri temizle</em> yolunu izleyin. Silinen veriler geri getirilemez; geliştiricide kopyası bulunmaz. Sorularınız için: <a href="mailto:destek@demirgamesstudio.com">destek@demirgamesstudio.com</a>.</p>
+<h2>12. Haklarınız ve başvuru</h2>
+<p><strong>KVKK md.11:</strong> verinizin işlenip işlenmediğini öğrenme, bilgi isteme, amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme, yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme, düzeltilmesini, silinmesini veya yok edilmesini ve bunun aktarılan kişilere bildirilmesini isteme, otomatik analiz sonucu aleyhinize bir sonuca itiraz etme ve kanuna aykırı işleme nedeniyle zararın giderilmesini isteme.</p>
+<p><strong>GDPR / UK GDPR:</strong> erişim, düzeltme, silme, kısıtlama, taşınabilirlik, itiraz ve rızayı geri çekme hakları.</p>
+<p><strong>Çalışan iseniz</strong> kayıtlarınızla ilgili başvurunuzu işvereninize yapın; bu verilere erişemediğimiz için bize gelen talepleri işverene yönlendiririz. İşveren, uygulamadan kişinin verilerini dışa aktarabilir, düzeltebilir ve silebilir. Reklam, abonelik ve destek verileri için <a href="mailto:destek@demirgamesstudio.com">destek@demirgamesstudio.com</a> adresine yazın; en geç 30 gün içinde yanıtlarız.</p>
+<p><strong>Şikâyet:</strong> Kişisel Verileri Koruma Kurulu (<a href="https://www.kvkk.gov.tr/">kvkk.gov.tr</a>); AB/AEA'da ilgili <a href="https://edpb.europa.eu/about-edpb/about-edpb/members_en">denetim makamı</a>; Birleşik Krallık'ta <a href="https://ico.org.uk/">ICO</a>.</p>
+<h2>13. Çocuklar</h2>
+<p>Uygulama 18 yaş ve üzeri işletme sahipleri ve yöneticiler için tasarlanmıştır; 13 yaşın altındaki çocuklara yönelik değildir ve onlardan bilerek kişisel veri toplamayız.</p>
+<h2>14. Güvenlik ve veri ihlali</h2>
+<p>Hiçbir yöntem mutlak güvenlik sağlayamaz. Telefonunuzu ekran kilidiyle koruyun, güçlü şifre kullanın ve kurtarma kodunu güvenli yerde saklayın; şifre ve kurtarma kodu kaybolursa verileri biz açamayız. Personel hesaplarındaki kısıtlamalar ekran düzeyindedir: ortak cihazda teknik bilgisi olan biri yetkisinin ötesindeki verilere erişebilir. Cihazınızdaki çalışan verileriyle ilgili bir ihlalde bildirim yükümlülüğü veri sorumlusu olan işverene aittir. Bizim işlediğimiz verileri etkileyen bir ihlal olursa ilgili mevzuatın gerektirdiği şekilde Kurul'a, yetkili makamlara ve etkilenenlere bildiririz.</p>
+<h2>15. Değişiklikler</h2>
+<p>Uygulama veya mevzuat değiştiğinde bu politikayı güncelleriz. Güncel sürüm yeni tarihiyle bu sayfada yayımlanır.</p>
+<h2>16. İletişim</h2>
+<p>Demir Games Studio (Tuncay Demir) — Gazi Mahallesi 1348 Sokak No:87/4 Sultangazi/İstanbul — <a href="mailto:destek@demirgamesstudio.com">destek@demirgamesstudio.com</a></p>

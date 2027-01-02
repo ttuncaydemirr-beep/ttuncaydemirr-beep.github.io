@@ -1,0 +1,16 @@
+{
+  "slug": "personel-defteri",
+  "name": "Personel Defteri",
+  "package": "com.demirgamesstudio.personeldefteri",
+  "titles": {
+    "tr": "Personel Defteri – Gizlilik Politikası",
+    "en": "Personel Defteri – Privacy Policy",
+    "de": "Personel Defteri – Datenschutzerklärung",
+    "ar": "Personel Defteri – سياسة الخصوصية",
+    "es": "Personel Defteri - Política de privacidad",
+    "pt": "Personel Defteri - Política de Privacidade",
+    "ru": "Personel Defteri - Политика конфиденциальности",
+    "id": "Personel Defteri - Kebijakan Privasi"
+  },
+  "data_safety_notes": "Personel Defteri (com.demirgamesstudio.personeldefteri), 1.10.0 (2 Jan 2027). Employee records (names, phone, birth date, salary, clock-in/out, leave, sick-leave dates, advances, payroll) are entered by the business, stored only on device (AES-256-GCM vault) and never reach the developer: not collected. Company name, logo and user names shown on the login screen are stored unencrypted on device. No account with the developer, no server, no cloud sync, no analytics/crash SDK of our own; allowBackup=false and data extraction rules exclude app data. User-initiated export/share via Android share sheet (backup is encrypted; CSV/payslip files are not); optional weekly encrypted backup (off by default) to Downloads/PersonelDefteri. Google Play Billing subscriptions: payment handled by Google; app reads purchase status and product ID and stores plan status on device only (recommended conservative declaration: Purchase history, app functionality, not shared). Google AdMob only on the free plan (app open ad max once per 24h, bottom banner); no ads during the 14-day trial or on paid plans; non-personalized (npa=1) where no consent is required, including Turkey; Google UMP consent form in EEA/UK/Switzerland. AdMob data (collected and shared, purposes advertising, analytics, fraud prevention): approximate location from IP, app interactions, diagnostics, device or other IDs (advertising ID). App manifest permissions: INTERNET, com.android.vending.BILLING, POST_NOTIFICATIONS, RECEIVE_BOOT_COMPLETED; SDKs add more at build time (e.g. ACCESS_NETWORK_STATE, AD_ID) - verify against the merged manifest of the uploaded bundle. No location, camera, contacts, microphone or biometric permission in the app manifest. Audience 18+; not directed at under-13s."
+}
